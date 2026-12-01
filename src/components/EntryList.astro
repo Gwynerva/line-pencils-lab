@@ -1,0 +1,4 @@
+---
+const {entries}=Astro.props;
+---
+<ul class="entries">{entries.map(e=><li><div class="entry-meta">{e.level&&<span class={`badge ${e.level}`}>{e.level}</span>}{e.type&&<span>{e.type}</span>}<time datetime={new Date(e.updated).toISOString()}>{new Date(e.updated).toISOString().slice(0,10)}</time></div><h3><a href={e.url}>{e.title}</a></h3><p>{e.description}</p>{e.tags&&<div class="tags">{e.tags.map(tag=><span>{tag}</span>)}</div>}</li>)}</ul>

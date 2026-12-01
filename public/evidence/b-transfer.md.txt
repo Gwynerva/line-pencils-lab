@@ -1,0 +1,99 @@
+# Полное b: point-resource transfer и точное изоморфное сжатие
+
+1 декабря 2026, b_global. **FULL PASS structural_review для полного proof и b_point_graph_support.py; реализация и benchmark ниже.** Это глобальное symbolic compression всех рангов и всех профилей, не специальная полоса. Оно существенно уменьшило реальные ресурсные таблицы; новая worst-case оценка меньше 2^{Θ(n²)} НЕ заявляется.
+
+## 1. Ресурсы на n точках вместо r носителей
+
+Пусть G — граф доступных пар на конечном point set. Определим Z_G(y) как polynomial числа всех семейств rich cliques A⊆V(G), |A|≥3, чьи парные наборы попарно не пересекаются; weight семейства равен ∏_A y_|A|. Ordinary pairs определяются однозначно и не являются выбранными блоками.
+
+При E(G)=∅ имеем Z_G=1. Выбираем минимальное ребро e. Точно
+
+    Z_G=Z_(G−e)+Σ_(A clique, e⊂A, |A|≥3) y_|A| Z_(G−C(A,2)).    (1)
+
+Если e не используется, верна первая ветка. Иначе единственный rich block, использующий e, есть A, а все его пары удаляются. Обратно каждая child packing дополняется A. Тем самым истории в (1) уникальны: это непосредственная edge partition function, а не произвольное суммирование порядков вставки блоков. Ресурсный decrease — хотя бы одно ребро на каждом шаге.
+
+Отличие от carrier DP: здесь ровно n вершин и C(n,2) ресурсов; нет таблиц по числу rich carriers вплоть до Θ(n²), capacity box или неуказанного gain oracle. Полное b(n)=|supp Z_(K_n)|.
+
+## 2. Полное симметрическое замыкание
+
+Для любой point permutation σ имеется сохраняющая rank weights биекция packing families, поэтому
+
+    Z_G=Z_(σG).
+
+Следовательно весь recursive memo можно факторизовать по ИЗОМОРФИЗМУ остаточных point graphs. Canonical choice e не обязан быть equivariant: polynomial результата не зависит от того, какое ребро раскрывается. При memo reuse не нужны orbit multipliers. Если несколько разных cliques в родителе ведут к одному child isomorphism class, в обычном arithmetic polynomial каждая ветка всё равно складывается отдельно; её кратность тем самым сохраняется. В Boolean support algebra повторные branches объединяются idempotently.
+
+Это сжатие допустимо одновременно для root Hankel witness moments: можно хранить Z_G coefficients либо производные truncated moments вместо support sets. В текущей реализации используются прямо Boolean histogram supports, без подготовки огромных целых witness moments.
+
+Для disconnected G=⊔G_i выполняется Z_G=∏Z_(G_i), потому что rich clique не пересекает две компоненты. Изолированные вершины не меняют Z. Ребро, не лежащее ни в одном triangle, не может входить rich clique и удаляется сразу. Эти identities применимы ко ВСЕМ residual graphs, а не к отдельным исходным profiles.
+
+## 3. Histogram support без witness multiplicity
+
+Пусть M=C(n,2), B=M+1. Код histogram равен
+
+    h=Σ_(k=3)^n B^(k−3)t_k.
+
+У любого packing t_k≤M, поэтому код injective. Clique insertion — прибавление B^(k−3). В законной disjoint packing carry не возникает. Код имеет O(n log(n+1)) бит.
+
+Вместо Z сохраняем S_G⊂Z≥0. Переход (1) становится union child supports с соответствующим сдвигом; component product становится Minkowski sum. Результат |S_(K_n)| ТОЧНО b(n), все profiles и ranks охвачены. Список самих witnesses или configurations не строится. **Но множество support codes является явным символическим хранением histogram profiles**, по одному code на каждую достижимую гистограмму данного residual state. Нельзя описывать эту версию как отсутствие profile enumeration/storage вообще. Один support code объединяет все инцидентные реализации профиля ДО получения итогового count.
+
+Число возможных кодов ограничено energy-partition count D_n=[z^M](1−z)^−1 ∏_(k≥3)(1−z^C(k,2))^−1=exp(O(n^(2/3))). Текущий Python код использует более простой base-B, а не заявляет улучшенный mixed-radix range root; логарифмический размер конкретного code всё равно мал.
+
+## 4. Исполнение с точным, а не эвристическим quotient
+
+[b_point_graph_support.py](b_point_graph_support.py) реализует (1) для всех finite n. Без `--labelled` остаточные graphs сначала распределяются в buckets по (число неизолированных vertices, число edges, sorted degree sequence). **Это только necessary bucket key.** Каждое отождествление производится точным `networkx.is_isomorphic`; равные degree sequences сами по себе не сливаются. Старые representative graphs не изменяются.
+
+Флаг `--labelled` отключает ТОЛЬКО isomorphism quotient; остальные transfer, triangle-resource pruning, components и histogram arithmetic одинаковы. Поэтому comparison изолирует именно глобальное symbolic symmetry compression, а не замену математики shortcut формулами.
+
+## 5. Единый benchmark: arithmetic, isomorphism и память включены
+
+Python 3 с NetworkX 3.7, один запуск каждого варианта, `perf_counter` охватывает весь full computation, `tracemalloc` включён в обоих вариантах. Wall time включает graph construction, exact isomorphism tests, set operations и Python arbitrary-precision integer arithmetic. Это измерение, не обещание независимости от оборудования.
+
+|n|Режим|b(n)|Вычислено resource states|Exact iso tests|Stored support entries|Code additions|Max code bits|Wall seconds|Peak traced bytes|
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|7|labelled|17|2248|0|7028|4589|18|0.2830|734066|
+|7|quotient|17|67|126|307|519|18|0.0569|654719|
+|8|labelled|29|31444|0|132817|100056|25|4.9822|11551466|
+|8|quotient|29|166|397|1001|2304|25|0.1612|1245919|
+|9|quotient|56|515|1579|3917|10746|32|0.6922|3388527|
+|10|quotient|106|2295|11748|20334|53442|39|5.5009|14297819|
+
+n8 resource states уменьшены примерно в189 раз, wall time — в31 раз, measured memory — в9 раз. Это сравнение ПОЛНОГО b count, не fixed-r slice. Числа совпадают с authoritative 2026-11-27/line-pencils/data/results/sequences.json. Префиксные tests подтверждают implementation, а полнота любого n следует из §§1–3.
+
+Эти ratios относятся ТОЛЬКО к измеренному n8 и не экстраполируются на большие n. Labelled n9 run остановлен без результата; дорогие labelled inputs>8 дальше не запускаются. Для сравнения без histogram dictionaries structural_review реализует отдельный orbit-total modular-moment вариант. Общее exact-isomorphism interning API доступно как `ExactGraphRegistry().canonical(edges)` в support module; registry должен быть отдельным на каждое фиксированное полное n.
+
+[check_b_point_graph_support.py](check_b_point_graph_support.py) независимо сравнивает сами ПОЛНЫЕ support sets до/после quotient для n0..8, а не только их мощности: PASS. Их мощности одновременно сверены с authoritative sequences.json. Отдельная проверка degree-bucket collision сохраняет различие C6 и двух непересекающихся triangles, а relabelled graph сливается точно. n6 labelled/quotient computed states:256/31; все ranks включены.
+
+## 6. Честная полная bit-complexity
+
+Пусть C — число реально вычисленных residual isomorphism classes, Q — число labelled aliases в memo, T — число exact isomorphism tests, D=D_n, L=O(n log(n+1)). На state не больше2^n clique branches; disconnected convolution имеет≤D² additions. Хранение — O(Q n²+C(n²+DL)) бит, с polynomial Python overhead. Нельзя называть его O(C), игнорируя histogram support entries и aliases.
+
+Без использования недоказанной сложности NetworkX изоморфизм можно сверху оценить полным перебором n! bijections и O(n²) comparisons. Консервативный worst-case битовый upper bound всей схемы
+
+    O(T n! n² + Q n² + C 2^n D² L ·poly(n)).
+
+Здесь D² безопасно покрывает даже плохие hash collisions/linear membership comparison, а не предполагает unit-cost bigint или обязательный average-O(1) hash. В worst case C,Q≤2^M и T≤Q C; поэтому bound остаётся 2^(O(n²)). Симметрии уменьшают фактические состояния, но оценка #unlabelled graphs=2^(M−Θ(n log n)) всё ещё имеет quadratic exponent. Прорыв worst-case asymptotics не заявляется.
+
+Это nevertheless конкретное полное ускорение с доказанным quotient, существенным symbolic compression и exact controlled comparison. Главный следующий общий вопрос — доказать более сильное сжатие reachable graph functions или эффективную Hankel preparation, не перечисляя D witnesses/profiles отдельно. Текущий переход не подменяет это обещанием polynomial общего b(n).
+
+## 7. Другой полный переход: forward orbit DAG
+
+[b_forward_orbit_support.py](b_forward_orbit_support.py), **FULL code/proof PASS structural_review**, начинает с пустого USED point graph и S_empty={0}. Для каждого состояния G и любого k-subset A с C(A,2)∩E(G)=∅ выполняется
+
+    S_(G∪C(A,2)) ← S_(G∪C(A,2)) ∪ (S_G+B^(k−3)).
+
+Изоморфные used graphs отождествляются тем же exact registry. На орбите множество достижимых histogram codes одинаково: любой свидетель переименовывается к любому representative. Поэтому все варианты insertion из representative достаточны. Повторные порядки вставки поглощаются Boolean union; orbit multiplicities не нужны. В конце берется union ВСЕХ S_G, поскольку ordinary pairs произвольны. Edge mass строго возрастает≥3, layers после обработки очищаются. Это полный support transfer на shadows всех rich packings, а не только на специальных конфигурациях.
+
+Доказуемое отличие states: every reached used graph есть union pair-disjoint rich cliques; deletion recurrence может посещать другие residual graphs. Однако меньшая таблица сама по себе НЕ доказывает меньшую суммарную стоимость: exact isomorphism calls могут доминировать.
+
+Измерено с теми же tracemalloc/perf_counter:
+
+|n|b(n)|Forward states|Transfers|Iso tests|Processed profile entries|Seconds|Peak bytes|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|8|29|68|148|795|69|0.2885|997355|
+|9|56|377|1404|7116|380|5.5573|3942215|
+
+У forward меньше resource vectors и support storage, но runtime ХУЖЕ deletion quotient на этих n. Следовательно он не заменяет измеренного лидера автоматически. Это честное полное сравнение transfer choices, не объявление ускорением только по одной метрике. Forward также явно хранит histogram codes. No-histogram вариант structural_review использует orbit-total modular moments и certified Berlekamp–Massey; его factorial/Kronecker-shift independently FULL PASS в b-orbit-moment-independent-review.md.
+
+Необязательный forward n10 run остановлен без результата после существенно более долгого ожидания, чем завершившийся deletion n10. Поэтому ни значение, ни runtime завершённого forward n10 не заявляются. Дорогие labelled>8 не запускались повторно; новое расширение малых таблиц не требуется для доказательства.
+
+Текущий check_b_point_graph_support.py сравнивает сами полные supports для трёх вариантов (labelled deletion, quotient deletion, forward orbit DAG) на n0..8, и сверяет мощности с authoritative таблицей.

@@ -1,0 +1,155 @@
+# Полное ускорение tower-формулы: прямой histogram image oracle на 2n+1 переменных
+
+1 декабря 2026. Статус: доказанная полная редукция к постоянному числу polynomial constraints; асимптотика n^{O(n)} совпадает с лучшим общим sign-condition baseline. Строгого subexp(n log n) ускорения НЕ получено. Это не practically polynomial algorithm.
+
+## 1. Задача и выигрыш
+
+Tower-order PSD preparation из c-histogram-moment-rank-formula.md можно полностью устранить. Более того, не нужно вводить C(n,3) Boolean incidence variables, inverse variables или перечислять zero-patterns. Все профили являются конечным образом ОДНОЙ existential semialgebraic formula на 2n+1 variables с постоянным числом constraints degree O(n³). Единственная свободная переменная — integer histogram code h. Его полный image можно получить одной quantifier-elimination операцией и посчитать без повторов на real line.
+
+Это ускоряет именно tower-формулу, но не улучшает n^{O(n)} asymptotic baseline, уже доступный из sign-condition sampling. Отдельно доказано, что Reynolds/image dimension сами по себе не дают дальнейшего complexity bound.
+
+## 2. Индикаторы через ведущие коэффициенты, без Boolean lift
+
+Используем глобально symmetric multilinear histogram polynomial H(y) из §7 moment-rank файла, mixed-radix range 0≤H<D, D=exp(O(n)). Каждый monomial H — squarefree product не более n−2 variables y_A; coefficients рациональны с polynomial(n) bit-size (после common denominator также polynomial bit-size).
+
+Пусть x — 2n affine координат точек, d_A(x) — determinant тройки A, N=C(n,3). Введём формальный параметр ε и
+
+    Q_x(ε)=Π_A(d_A(x)²+ε),
+    R_x(ε)=Q_x(ε) H((ε/(d_A(x)²+ε))_A).
+
+Благодаря multilinearity R является POLYNOMIAL: для monomial y_S соответствующее слагаемое есть coefficient·ε^|S| Π_(A∉S)(d_A²+ε). Поэтому Q=Σ_(j=0)^N q_j(x)ε^j и R=Σ_(j=0)^N r_j(x)ε^j, все coefficients polynomial по x degree≤4N.
+
+Если точки различны и v — число нулевых determinants d_A, то q_j=0 при j<v, q_v>0. Все q_j неотрицательны для REAL x. При ε→0+ получаем y_A→1 ровно при collinearity и 0 иначе. Поэтому
+
+    H(real zero-pattern)=lim_(ε→0+)R/Q=r_v(x)/q_v(x).       (1)
+
+Здесь x фиксирован REAL до перехода к пределу: никаких moving infinitesimal point configurations, способных породить spurious intermediate indicators, не допускается. Равенство (1) доказывается pointwise и затем кодируется обычными polynomial coefficients.
+
+Следовательно h — реализуемый profile-code ТОЧНО если существует v∈{0,…,N},x∈R^(2n), для которых
+
+    P(x)>0,
+    Σ_(j<v)q_j(x)=0,
+    q_v(x)>0,
+    r_v(x)−h q_v(x)=0,                            (2)
+
+где P=Π_(i<j)||p_i−p_j||². Все слагаемые q_j≥0, поэтому одно равенство суммы заменяет все q_0,…,q_(v−1)=0. Это полная формула, включая все вырожденности и максимальные коллинеарные наборы.
+
+## 3. Постоянное число constraints для полного image
+
+Пусть L_v(t), v=0,…,N, — Lagrange basis на integers0,…,N. Введём
+
+    A(x,t)=Σ_v L_v(t) Σ_(j<v)q_j(x),
+    B(x,t)=Σ_v L_v(t) q_v(x),
+    C(x,t)=Σ_v L_v(t) r_v(x),
+    T(t)=Π_(v=0)^N(t−v).
+
+Тогда реализуемые codes составляют ТОЧНО множество
+
+    Z_n={h∈R: ∃x∈R^(2n),t∈R:
+         T(t)=0, P(x)>0, A(x,t)=0,
+         B(x,t)>0, C(x,t)−hB(x,t)=0}.            (3)
+
+Всего пять constraints; 2n+1 quantified variables и одна free variable h; degree O(n³). На Z_n автоматически h — integer0,…,D−1, несмотря на то, что integrality constraint не добавлялся. Именно геометрия ведущего коэффициента обеспечивает это свойство.
+
+Поэтому
+
+    c(n)=#Z_n.                                   (4)
+
+Это count IMAGE: разные witnesses x,t, разные labels и разные connected components дают один и тот же h и учитываются один раз. После quantifier elimination в одной переменной Z_n — finite union points. Его размер можно точно найти univariate sign determination/Sturm, без перебора n-point configurations или всех Boolean incidence patterns.
+
+## 4. Сложность и связь с image algebra
+
+Явное развёртывание q_j,r_j имеет degree O(n³) в 2n variables и не более n^{O(n)} monomials. Их coefficients имеют polynomial(n) bits: каждый исходный determinant имеет integer coefficients, произведение N факторов увеличивает bit-size на O(N log n); mixed-radix weights имеют O(n) bits; Lagrange denominators имеют O(N log N) bits. Число summands в H экспоненциально по n, что также укладывается в n^{O(n)} preparation.
+
+Single-block existential quantifier elimination с одной free variable, постоянным числом input polynomials и degree n^{O(1)} даёт n^{O(n)} bit complexity и univariate output degree/size n^{O(n)}. Используется тот же quantitative BPR single-block bound, который уже независимо проверен в fixed-excess-partition-correction.md; здесь число quantified variables O(n), а не O(n³) Boolean-lift variables. Поэтому tower PSD preparation заменена полной singly-exponential-in-n-log-n процедурой.
+
+Из Z_n можно восстановить canonical image annihilator
+
+    p_n(h)=Π_(z∈Z_n)(h−z),
+
+степени c(n), а также quotient algebra и все image-Hankel relations. Таким образом это exact alternative preparation моментной формулы, без huge ambient Nullstellensatz degree.
+
+## 5. Чего это НЕ доказывает
+
+(3) — новая явная полная projected-histogram formula, но generic QE bound остаётся n^{O(n)}. Поэтому относительно лучшего sign-condition baseline строгого асимптотического ускорения пока нет. Отсутствие zero-pattern enumeration — отличие структуры алгоритма, не само по себе доказательство меньшего running time.
+
+Для polynomial(n) или 2^{O(n)} полного счёта требуется специальное ускорение именно (3): например более сильный degree bound univariate image elimination, или bounded-size representation modules, сохраняющие exact finite image. Small dimension quotient exp(O(n)) НЕ гарантирует малую сложность его извлечения из ambient geometry. Reynolds averaging сокращает label redundancy, но пока не даёт доказанного bound числа relevant modules, независимого от elimination degree.
+
+Точная оставшаяся задача: вычислить число real values r_v/q_v при q_0=…=q_(v−1)=0, Pq_v>0, суммируя v и устраняя совпадения image, быстрее n^{O(n)}. Никакая неподтверждённая multiplicative recursion или unbounded SOS hierarchy решением этой задачи не объявляется.
+
+## 6. Строгое глобальное сжатие image-state: perfect hash weighted partitions
+
+Предыдущий mixed-radix range exp(O(n)) можно УМЕНЬШИТЬ до exp(O(n^(2/3))) при subexponential preparation. Это ускорение конечной image-algebra/moment стадии, а НЕ доказанное ускорение общего QE bottleneck.
+
+Пусть C_n — ВСЕ nonnegative integer vectors t_3,…,t_n с Σ C(j,2)t_j≤C(n,2), и A=|C_n|. Это уже архивный weighted-partition catalogue, а не новый asymptotic результат. Для полноты bound A≤exp(O(n^(2/3))) следует из Euler product: log Π_(j≥3)(1−e^(−βC(j,2)))^(-1)≤C β^(-1/2); оптимизация βE+Cβ^(-1/2) при E=C(n,2) даёт log A=O(E^(1/3)). Catalogue можно построить exact coin-DP/recursive generation за poly(n,A) операций.
+
+**Лемма perfect hash.** Для любого конечного C_n найдутся целые 0≤w_j≤A², такие что H(t)=Σw_jt_j различен на всех различных t∈C_n. Их можно построить детерминированно за poly(n,A) bit operations.
+
+Доказательство. Для каждой unordered pair a≠b рассмотрим Δ=a−b и её LAST nonzero coordinate j. При выборе w_3,w_4,… последовательно constraint Σ_i w_iΔ_i≠0 в такой паре, заканчивающейся на j, запрещает ровно одно rational value
+
+    w_j≠−Σ_(i<j)w_iΔ_i/Δ_j.
+
+Будущие coordinates не участвуют. Все пары, заканчивающиеся на j, запрещают не более C(A,2) values. Поэтому среди integers0,…,A² найдётся разрешённый. Выбор сохраняет все предыдущие constraints, а после последнего шага разделяет все пары. Перебор пар и точная проверка integral forbidden values требуют poly(n,A) времени. □
+
+Положим D'=1+Σw_jR_j, где R_j=floor(C(n,2)/C(j,2)). Тогда ΣR_j=O(n²), поэтому
+
+    0≤H(t)<D',  D'≤1+O(n²)A²=exp(O(n^(2/3))).
+
+Строим polynomial H(y)=Σw_jτ_j(y). Он по-прежнему globally symmetric, multilinear и degree≤n−2. Все §§2–4 настоящего файла и moment-rank formula остаются ТОЧНЫМИ с этим H и D'. В частности image-Hankel matrix dimension и degree поиска annihilator теперь exp(O(n^(2/3))), а не exp(O(n)). Все c-профили охвачены: C_n содержит каждый реализуемый профиль, дополнительные невозможные vectors только участвуют в harmless hash separation.
+
+Это не решает принятие/отвержение candidates: hash строится без геометрии, а geometric image (3) остаётся неизвестным subset C_n. Его single-block QE всё ещё n^{O(n)}. Но получено строгое доказанное сжатие ВСЕГО image-state, не fixed-rank/few-ordinary подкласса, и explicit constructive code без огромного mixed-radix промежутка. Статус полного running-time ускорения относительно n^{O(n)} остаётся открытым.
+
+Для n<3 имеем единственный пустой богатый профиль, c(n)=1; можно взять H=0,D'=1, без catalogue/geometry preparation. В hash algorithm надо исключать только INTEGER forbidden values в диапазоне0,…,A²; прочие rational values не запрещают ни одного кандидата. Выбирается smallest разрешённый integer. Координаты t_j имеют O(log n) bits, weights имеют O(log A) bits; partial dot-products O(n log n+log A) bits. Это уточняет заявленный poly(A,n) BIT bound и полностью задаёт детерминированный алгоритм.
+
+## 7. Polynomial-size straight-line подготовка Q,R: subset enumeration не требуется
+
+Даже экспоненциальное перечисление subsets в определении H не нужно. Запишем
+
+    H=Σ_(k=3)^n c_k M_k^sym,
+    c_k=Σ_(j=3)^k w_j (−1)^(k−j) C(k,j).
+
+Для каждой пары i<j обозначим star S_ij={A:|A|=3,{i,j}⊂A}; в нём n−2 троек. Тогда
+
+    M_k^sym=(1/C(k,2)) Σ_(i<j) e_(k−2)((y_A)_(A∈S_ij)),
+
+поскольку каждая k-subset со выбранной pair представлена ровно один раз. Для вычисления всех elementary symmetric functions используется обычная polynomial dynamic program, без перебора subsets.
+
+В частности положим
+
+    D_ij(ε)=Π_(A∈S_ij)(d_A²+ε),
+    P_ij(z,ε)=Π_(A∈S_ij)(d_A²+ε+zε),
+    A_(ij,l)(ε)=[z^l]P_ij(z,ε).
+
+Тогда exact rational identity e_l(y(ε))=A_(ij,l)(ε)/D_ij(ε) даёт
+
+    R(ε)=Σ_(i<j) [Π_(A∉S_ij)(d_A²+ε)]
+                      ·Σ_(l=1)^(n−2) [c_(l+2)/C(l+2,2)]A_(ij,l)(ε). (5)
+
+Здесь division отсутствует: Q/D_ij записан явным complementary product. Все коэффициенты по ε и z вычисляются простым coefficient convolution. Грубый bound числа arithmetic operations для ОДНОВРЕМЕННОЙ подготовки всех q_v,r_v — O(n^8): N=O(n³), каждый complementary product univariate degree≤N требует O(N²) операций, таких products O(n²); star bivariate products и final convolutions укладываются в тот же bound. Общие подвыражения сохраняются как arithmetic circuits, а не разворачиваются по monomials x.
+
+Lagrange-selector polynomials A,B,C,T также имеют polynomial-size circuits. Constants имеют poly(n)+O(log A) bits; с perfect-hash weights log A=O(n^(2/3)). Поэтому ПОСЛЕ subexponential hash preparation весь exact full-image formula (3) имеет polynomial(n) straight-line description, пять constraints и O(n) variables. С прежним mixed-radix code даже hash preparation не нужна и описание строится polynomial-time, но code range больше.
+
+Это строгое уменьшение объёма подготовки и представления полной формулы по сравнению с expanded monomial arrays. Сам generic QE может потребовать их развёртывания или эквивалентной n^{O(n)} работы; поэтому (5) не объявляется доказательством меньшего общего running time. Конкретный новый объект для дальнейшего ускорения — five-polynomial image formula с elementary-symmetric/star-product circuits (5), вместо произвольного high-degree input или произвольного incidence-pattern catalogue.
+
+## 8. Bounded target ideal: divisor известного squarefree polynomial
+
+Полный image Z_n конечен. Поэтому именно в этой постановке real-radical elimination точен, в отличие от общего counterexample xy=1 с незамкнутой проекцией.
+
+В (3) заменим inequalities двумя equations P(x)u²−1=0 и B(x,t)v²−1=0. Получим polynomial ideal
+
+    J=(T(t), P(x)u²−1, A(x,t), B(x,t)v²−1, C(x,t)−hB(x,t))
+
+на O(n) variables с постоянным числом generators degree O(n³). Его REAL projection на h равна Z_n. Следовательно
+
+    (sqrt_R J)∩R[h]=(p_n(h)),
+    p_n(h)=Π_(z∈Z_n)(h−z).
+
+Доказательство: contraction содержит точно polynomials, исчезающие на real projection. Поскольку projection FINITE, она уже algebraically closed в real line; vanishing ideal именно squarefree principal ideal p_n. Никакая гипотеза closedness произвольного геометрического projected state не используется.
+
+Perfect-hash catalogue §6 заранее даёт известный polynomial
+
+    F_n(h)=Π_(t∈C_n)(h−H(t)), degree A=exp(O(n^(2/3))).
+
+Его roots различны, целые, coefficients целые. Он строится за poly(A,n) bit operations с coefficient bit-size O(A log D'). Точный неизвестный p_n является MONIC DIVISOR F_n. Поэтому полная geometric image elimination не ищет arbitrary high-degree polynomial: она выбирает divisor заранее заданного finite candidate annihilator.
+
+Это ограничивает target degree до A и заменяет tower-unknown annihilator конкретным known zero-dimensional split algebra Q[h]/(F_n) dimension A. Однако выбор divisor эквивалентен принятию/отвержению geometric fibers. Ни стандартный real radical, ни известная factorization F_n не решают этот выбор автоматически. Доказанного poly(A,n) алгоритма вычисления нужного divisor здесь нет; generic geometric step остаётся n^{O(n)}. Именно эта divisor-selection задача, с O(n)-variable constant-generator lift J и star-product structure §7, является конкретной следующей целью ускорения.

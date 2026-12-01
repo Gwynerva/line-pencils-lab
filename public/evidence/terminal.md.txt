@@ -1,0 +1,37 @@
+# 143. An EXACT polynomial class with unbounded terminal size, rank and high-demand count
+
+## Intended gain
+
+Extract an optimality region from 141/142 which needs NO bounded-core preparation and is not merely a sufficient point-cost certificate. A sufficiently large demand-2 population makes the universal pair bound dominate the entire private high-carrier cost. Geometry then ceases to obstruct the residual minimum.
+
+## Exact residual theorem
+
+For ANY positive-demand list, let p_1,p_2 be its counts of 1,2, and let S,E be the mass and pair energy of all demands >=3. Upper bounds may be arbitrary above their lower demands; helper capacities are arbitrary. Put
+
+    q_pair=max(rho(E+p_2),[the positive list is nonempty]).
+
+If
+
+    q_pair>=S,                                             (1)
+
+then the exact minimum is q_pair, for BOTH b and c.
+
+Necessity is the pair budget: distinct high carriers consume at least E pairs and the p_2 distinct demand-2 carriers consume at least one pair each. A nonempty demand list needs a point. For attainment put every high carrier's demanded points privately on generic carrier lines, on S points. Pad generically to q_pair. Their only rich lines are the high carriers, and they leave binom(q_pair,2)-E>=p_2 distinct ordinary lines; assign those to the demand-2 labels. Demand-1 labels are fresh generic lines through a selected point and helpers are empty. All positive lengths are EXACT, so every upper bound holds. This proves equality without any condition on the number, ranks or repetition of high carriers.
+
+## Full canonical-profile class and polynomial count
+
+Define the pair-dominated peeling class to consist of original rich profiles whose unique numerical peeling terminal satisfies (1). Its membership is a property of the PROFILE, independent of the target point count n.
+
+For every profile in this class, exact long removal gives
+
+    N_b(k)=N_c(k)=C+q_pair,                               (2)
+
+where C is its accumulated long cost. Thus it is an EXACT full class, not a certificate which could overestimate its own members' minima.
+
+Use the high-mass/energy terminal coin DP and canonical interval transfer of 142, but retain only numerical terminal states satisfying (1), and weight them by z^q_pair. All high demand counts and sizes are unbounded. Coordinates S<=n, E<=binom(n,2), p_1,p_2,r=O(n^2) suffice for degree-n coefficients. Every original multiset still has one long/dying/surviving decomposition and one terminal state. The same polynomial bound, e.g. O(n^16) integer arithmetic operations with polynomial-bit operands, applies to the ENTIRE class at ALL n, including the empty profile.
+
+There is no finite geometry preparation, no eventual threshold, and no histogram or witness enumeration. Existing helper/upper-state information is irrelevant in this region because the attaining terminal witness uses every positive length exactly and no side-rich line.
+
+## Limitation
+
+Condition (1) is sufficient for the pair bound to be optimal, not necessary. Pure3 terminals fail it badly: S=3r while rho(E) is only of order sqrt(r). Thus this exact polynomial class does not close either full scalar sequence. It is the strongest parameter-free positive region extracted at the deadline, rather than a full completion claim.

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /line-pencils-lab/
+Sitemap: https://gwynerva.github.io/line-pencils-lab/sitemap.xml

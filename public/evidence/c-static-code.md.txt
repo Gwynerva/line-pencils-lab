@@ -1,0 +1,76 @@
+Дата записи: 2026-12-01 12:05:59 UTC
+
+# Полный static image code: exp(O√n) диапазон, polynomial preparation, без предыдущего c-support
+
+## Общий выигрыш
+
+В основном c-acceleration.md candidate alphabet был pair-budget partitions размера exp(O(n^(2/3))); perfect hash готовился за poly(A,n). Здесь для ВСЕХ реальных profiles одновременно получен static alphabet размера exp(O√n), а биективный consecutive-integer code и его polynomial invariant representation готовятся за polynomial(n), вообще БЕЗ перечисления A candidates.
+
+Это строго ускоряет representation/preparation и сокращает finite base algebra до правильного √n entropy scale. GEOMETRIC QE step всё ещё n^{O(n)}; нового overall subexp(n logn) count algorithm не объявляется. Adaptive previous-support code note1018 имеет меньшую relative overhead, но требует уже полного предыдущего support; здесь это не требуется.
+
+## Полный ST alphabet
+
+Для dyadic K=2,4,8,…≤n берём ranks I_K=[max(3,K),min(n,2K−1)], d_K=|I_K|, a_K=min I_K. Любой real histogram удовлетворяет
+
+    Σ_(k∈I_K)t_k≤B_K,
+    B_K=min(floor(C(n,2)/C(a_K,2)),
+            floor(108n²/a_K³+6n/a_K)).          (1)
+
+Crossing proof: consecutive-segment graph выбранных L≥a lines имеет e≥(a−1)L и crossing≤L²/2. Если e≥4n, crossing lemma e³/(64n²) даёт L≤32n²/(a−1)³≤108n²/a³ для a≥3; иначе L<4n/(a−1)≤6n/a. Все вырожденности допускаются.
+
+Декартов weak-composition alphabet имеет размер
+
+    A_ST=∏_K binom(B_K+d_K,d_K)=exp(O√n).       (2)
+
+Для K≤√n log factor≤C K[1+log(√n/K)], а для K≥√n≤C(n/K)[1+log(K²/n)]. Dyadic sums O√n. Это конструктивная версия уже классического ST histogram entropy bound, а не новый asymptotic upper theorem.
+
+## Явный binomial ranking polynomial, без hash-подготовки
+
+Для block vector v₁,…,v_d≥0, Σv≤B, p_i=Σ_(j≤i)v_j, lexicographic rank среди ВСЕХ weak compositions равен
+
+    R(v)=Σ_(i=1)^d [binom(B−p_(i−1)+d−i+1,d−i+1)
+                    −binom(B−p_i+d−i+1,d−i+1)]. (3)
+
+Hockey-stick identity доказывает bijection на0,…,binom(B+d,d)−1. Каждый binomial — polynomial рациональных коэффициентов в affine linear form, degree≤d. Mixed-radix сумма block ranks — polynomial H_ST(t₃,…,t_n) degree≤n, имеющий точный диапазон0,…,A_ST−1 и injective на всём ST alphabet.
+
+Таким образом не нужны ни randomized projection, ни список candidate pairs, ни perfect-hash prep poly(A). SLP размера polynomial(n), rational coefficients polynomial(n) bit-size. Integer code имеет O√n bits. n1,2 обрабатываются H0,A1.
+
+code/st_contiguous_code.py проверил exhaustive block bijections и fresh real supports1..14. Кодирование и decoding — integer binomial arithmetic; большого A не перечисляют.
+
+## Более тесный alphabet: ST + полный pair energy, тот же polynomial preparation
+
+Добавим Σ C(k,2)t_k≤E=C(n,2). Используем suffix count table F_k(e,c), где e — оставшийся energy budget, c — оставшаяся count capacity текущего dyadic блока:
+
+    F_k(e,c)=F_(k+1)(e,c)+F_k(e−C(k,2),c−1),   (4)
+
+с reset c=B_next на block boundary; negative states0, послеk=n terminal1. Это complete finite integer DP, не real solver. Суммарное число cells
+
+    O(E Σ_K d_K(B_K+1))=O(n⁴).
+
+Каждое integer имеет O√n bits, поскольку counts≤A_ST. Реальный alphabet A=F₃(E,B₂)≤A_ST. Если prefix уже выбран, lex rank contribution текущего t_k равен
+
+    F_k(e,c)−F_k(e−C(k,2)t_k,c−t_k).            (5)
+
+Сумма этих terms даёт bijection на ВСЕ integers0,…,A−1. Exact unranking — binary search по t_k. Кодирование без candidate enumeration; polynomial DP prep.
+
+Для symbolic invariant code интерполируем table F_k на integer rectangle0≤e≤E,0≤c≤B_K Lagrange polynomial P_k(e,c). Подставляем affine prefix functions e(t),c(t) в (5). Получается H_DP(t), polynomial degree O(n²), polynomial-size SLP и polynomial-bit rational coefficients. Он не обязан корректно ранжировать произвольные real t; на всех actual integer histograms (1) и energy выполняются, поэтому H всегда integer и injective.
+
+code/st_energy_dp_code.py проверил ПОЛНУЮ bijection по всем candidate codes приn≤14, плюс fresh real coverage. Приn14 A5460,13bits, preparation11316cells. Полных c(n) сверх14 не вычисляли; candidate counts не выдаются за c.
+
+## Включение в полный real image formula
+
+Подставим exact histogram polynomials τ_k(y) из c-histogram-moment-rank-formula.md. H_DP∘τ — S_n invariant. Пусть Q_x(ε)=∏_A(det_A(x)²+ε). Каждый τ_k(ε/(det²+ε)) имеет numerator T_k/Q. Degree H_DP по τ равен D=O(n²); поэтому
+
+    R_x(ε)=Q_x(ε)^D H_DP(T₃/Q,…,T_n/Q)
+
+полиномиален и имеет polynomial-size circuit, degree O(n⁵). Leading-coefficient selector из c-acceleration.md теперь работает с Q^D, чья leading zero-order Dv при v нулевых triple determinants. Параметр selector v по-прежнему пробегает0..C(n,3), берётся coefficient Dv и сумма нижних; всё real-exact, moving-infinitesimal pathology не вводится.
+
+Следовательно c(n) — число точек finite real image одного existential formula в2n+O(1) координатах, с constant числом polynomial constraints degree poly(n), и AUTOMATIC consecutive integer outputs0≤h<A=exp(O√n). Геометрическая часть остаётся n^{O(n)}, как раньше; полиномиальная подготовка нового code не устраняет её.
+
+Known candidate annihilator теперь имеет особенно простой вид
+
+    F_A(h)=h(h−1)…(h−A+1).
+
+Finite base algebra Q[h]/F_A имеет dimension A=exp(O√n), canonical Newton/binomial basis и быстрые стандартные multipoint operations после подготовки. Не требуется хранить разреженные arbitrary hash values. Однако degree F_A и размер geometry-free code не дают автоматически малого ambient real-Nullstellensatz/SOS certificate. Вычисление REALIZABLE divisor F_A по-прежнему главный полный bottleneck.
+
+Итог: это полный static representation acceleration, асимптотически exp(n^(2/3))→exp(√n) для finite base и exponential→polynomial для coding prep. Overall best exponent n^{O(n)} пока не изменён; нельзя объявлять исходный full count/ratio вопрос закрытым.

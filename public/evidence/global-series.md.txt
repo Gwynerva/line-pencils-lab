@@ -1,0 +1,100 @@
+# Независимый аудит полной all-r производящей функции
+
+1 декабря 2026. structural_review. **FULL PASS формулы с уточнёнными соглашениями.** Формула уже содержалась по слоям r в 2026-11-30/evening/structure.md; суммирование всех r корректно как формальный ряд. Она даёт полный конечный алгоритм, но сама по себе НЕ даёт сравнительно лёгкий полный счёт.
+
+## 1. Точные обозначения и формула
+
+X=b либо c. Для r≥1 положим m_r=max(3,r−1). Пусть a_j≥0, 3≤j<m_r, A=Σa_j≤r, L=r−A. Сортированный capped profile c содержит a_j копий j и L копий m_r. S₀=Σj a_j+Lm_r. Пусть G_X(c) — максимальная сумма Σ_e(|e|−1) по допустимым shared-point скелетам с carrier capacities c; для c требуется clean-realizability выбранных shared points и точные инцидентности, как в structure.md. Тогда
+
+    F_X(z)=Σ_(n≥0)X(n)z^n
+     = 1/(1−z) · [1+
+         Σ_(r≥1) Σ_(a₃,…,a_(m_r−1), Σa≤r)
+          z^(S₀−G_X(c)) / ∏_(i=1)^L(1−z^i)].        (1)
+
+Пустые суммы и произведения понимаются стандартно. Единственный empty profile уже представлен единицей внутри скобок и padding factor1/(1−z); добавлять его второй раз нельзя. Если исходная последовательность начинается n=1, удалить constant coefficient n=0.
+
+В буквальном c_i=min(k_i,r−1) малые r дают capacities0,1,2. Max-gain всё ещё можно определить так, но тогда запись tail weight с минимумом3 уже не совпадает с c. Единообразно безопасная версия — min(k_i,m_r), используемая в (1).
+
+## 2. Доказательство и отсутствие дублей
+
+Каждый богатый профиль — ровно один неубывающий список k₁,…,k_r≥3. Отсечение c_i=min(k_i,m_r) задаёт единственный short multiplicity vector и L. Длинные части равны m_r+δ₁,…,m_r+δ_L с 0≤δ₁≤…≤δ_L. Поэтому их добавленная масса имеет GF ∏_(i≤L)(1−z^i)^(-1). Разные δ и разные short patterns задают разные histograms; labelled permutations не считаются.
+
+Степень каждого носителя в shared-point skeleton не больше r−1: различные shared points на нём используют непересекающиеся непустые наборы других носителей. Поэтому G_X зависит лишь от c. Минимальное число точек N_X(k)=Σk_i−G_X(c), а generic free padding реализует тот же profile при каждом n≥N_X(k), без дырок. Его вклад z^N/(1−z). Это доказывает (1).
+
+Подготовка G для c должна исключать ВСЕ лишние богатые прямые на выбранных shared points. Простая вещественная реализуемость incidence hypergraph без clean condition недостаточна. Private filling после clean skeleton выполняется вне конечного множества запрещённых пересечений/pair-lines и сохраняет полный profile.
+
+## 3. Локальная конечность: исправленная граница
+
+Утверждение N_X(k)≥r ЛОЖНО. Полная циклическая кубическая подгруппа порядка12 имеет19 тройных прямых на12точках, то есть r=19,N≤12.
+
+Верная универсальная граница следует из парного бюджета:
+
+    3r≤Σ_i C(k_i,2)≤C(N_X(k),2),
+    N_X(k)≥ceil((1+sqrt(1+24r))/2).              (2)
+
+Поэтому при извлечении [z^n] нужны лишь r≤floor(C(n,2)/3). Для каждого r число cap patterns конечно, ∏ знаменателей имеет только неотрицательные степени. Кроме того S₀−G≥0, поскольку это число реально созданных точек; потенциально отрицательное crude bound S₀−C(r,2) нельзя использовать вместо этого точного факта. Следовательно сумма (1) локально конечна, отрицательных степеней нет и обмен coefficient extraction с суммами корректен. Точки, не принадлежащие rich carriers, не создают дополнительных counted choices.
+
+Контроль малых r:
+
+    F₀=1/(1−z),
+    F₁=z³/(1−z)²,
+    F₂=z⁵/[(1−z)²(1−z²)],
+    F₃=z⁶/[(1−z)²(1−z²)(1−z³)].
+
+Здесь G₁=0,G₂=1,G₃=3, одинаково для b,c. Пустые short ranges r≤4 дают одну cap pattern; L=r, а не0. При L=0 знаменатель равен1.
+
+## 4. Цена подготовки и вычисления
+
+Скелет кодируется частичным разбиением M=C(r,2) carrier pairs на clique-edge groups: число кандидатов≤Bell(M+1)=exp(O(r²log(r+2))). Число cap patterns exp(O(r)). Для c clean feasibility одного кандидата выражается O(r) real line-coordinate variables, O(r⁶) polynomial constraints ограниченной степени (safe degree6), с малыми целыми коэффициентами. Стандартный existential-real algorithm конечен и требует exp(O(rlog(r+2))) битовых действий на схему, не считая внешнего skeleton enumeration; общий safe bound exp(O(r²log(r+2))). Для b ETR не нужен.
+
+При n заданном r=O(n²); прямой safe общий bound подготовки exp(O(n⁴log(n+2))). После таблицы coefficient extraction — обычный truncated partition DP. Эта верхняя оценка не минимальна и не является lower bound. Она ясно показывает, почему (1) не следует называть practically лёгкой глобальной формулой: exp-таблица G остаётся главным содержательным шагом.
+
+## 5. Max-gain можно убрать синтаксически: точный support/Möbius transform
+
+Пусть S_r — конечный список ВСЕХ labelled pair-linear skeletons; ε_X(E)∈{0,1} отмечает допустимость (для b все1, для c clean ETR). Определим g(E)=Σ_e(|e|−1), d_i(E)=число shared points на carrier i. Для целого g≥1 положим
+
+    H_(X,g)(c)=1−∏_(E∈S_r:g(E)≥g)
+                    (1−ε_X(E)·1_[d(E)≤c]).         (3)
+
+Это Boolean UNION свидетелей, а не сумма их числа. Точное telescoping тождество
+
+    z^(−G_X(c))
+      =1+Σ_(g=1)^M (z^(−g)−z^(−g+1))H_(X,g)(c)   (4)
+
+устраняет max oracle из (1). Раскрытие произведения(3) — включение–исключение по skeleton families. Для непустой family T пересечение eligibility conditions эквивалентно одному componentwise lower bound
+
+    c_i≥max_(E∈T)d_i(E).
+
+Совместная геометрическая реализуемость РАЗНЫХ E∈T НЕ нужна: каждый E есть отдельный альтернативный свидетель существования профиля. Именно max/OR, а не simultaneous realization, является смыслом (3). Коэффициенты(4) телескопируют до одного порога, поэтому witness duplicates устранены точно.
+
+Для b (3)–(4) дают полностью явную конечную sum/product формулу без optimization oracle. Но naive включение–исключение имеет до2^{|S_r|} членов — хуже исходного max scan. Для c ε_X(E) по-прежнему содержит clean-realizability: переименование этих constants не устраняет геометрию.
+
+## 6. Более компактная min-plus/union aggregation, но не scalar closure
+
+Дубли witness families из §5 можно слить по componentwise maximum degree vector. Пусть D∈{0,…,r−1}^r. Вычисляем coefficients μ_(X,g)(D) произведения(3) в идемпотентной алгебре monomials u^D с правилом
+
+    u^D·u^E=u^(componentwise max(D,E)).
+
+Для каждого допустимого E обновляется конечная map D→integer coefficient. Тогда H_(X,g)(c)=Σ_(D≤c)μ_(X,g)(D). Число возможных D≤r^r=exp(O(rlogr)); coefficient bitsize ограничен O(|S_r|). Это EXACT aggregation одинаковых eligibility languages и устраняет дубль всех skeleton witnesses. Для symmetric sorted capacities можно дополнительно использовать orbit/sorted-envelope reductions, но они требуют отдельного доказательства; произвольная сортировка D перед componentwise-max multiplication не сохраняет labelled compatibility и здесь не применяется.
+
+Эта процедура всё ещё читает все clean skeletons и вычисляет их ε. Она не доказывает closed scalar recurrence по n, polynomial table preparation или малый необходимый quotient. Формулы(3)–(4) и idempotent DP являются честным ответом на вопрос об устранении G: max можно заменить finite Boolean-support aggregation, однако главный expensive geometric input остаётся, и никакой доказанной экономии до comparatively easy global count пока нет.
+
+## 7. Root convention малых sharing capacities
+
+Эквивалентная версия root/c-global-recursion использует actual baseline m=max(3,r−1), но sharing capacity длинного carrier равна r−1 даже при r=1,2,3. Это КОРРЕКТНО: c=(0),(1,1),(2,2,2), тогда как baseline actual lengths равны3. Ни один скелет не требует d_i>r−1, поэтому gain тот же, что в §1 с cap m. В этой версии short actual lengths j=3,…,r−2 отсутствуют при r≤4; L=r. Capacity и actual baseline нельзя смешивать в сумме masses.
+
+## 8. Аудит совместного b pair-deletion DP и c ideal/gain-series
+
+Полностью прочитаны b-global-recursion.md и c-global-recursion.md. **FULL PASS** точных переходов/тождеств и заявленной ограниченной области, включая r=0,1.
+
+В b recurrence V(G,c) лексикографическая первая residual pair либо не используется (навсегда удаляется), либо принадлежит единственному clique-node A. Удаление ВСЕХ pairs A и расход capacities ровно1_A дают исчерпывающий child; обратная сборка автоматически pair-linear. |E(G)| строго убывает. Вектор c может содержать0; такие labels не входят в clique branch. Empty graph возвращает0. Следовательно r=0,1 сразу возвращают0, r=2 даёт один возможный shared point. Max-plus считает максимальный gain, не число свидетелей. Canonical edge даёт единственную историю каждого skeleton.
+
+Совместная таблица имеет≤2^M r^r entries, ≤2^r clique branches на entry. Time 2^(M+r)r^(r+O(1)), memory2^M r^(r+O(1)) корректны; при r=0 отдельно one-entry base. После кеширования V_Kr раздача sorted cap weights и truncated tail partition products до n требует лишь exp(O(r))·poly(n,r) арифметики на слой r. Это не отменяет начальную2^(Θ(r²)) подготовку.
+
+Симметрийное улучшение строго допустимо: канонизировать COLORED graph (G,c), где c — vertex color, либо один uncolored canonical G вместе с capacity vectors modulo Aut(G). Для full-table подхода child coordinate permutations должны сохраняться в transport maps. Сортировать capacities независимо от graph недопустимо. Canonical edge rule не обязан быть equivariant: value invariant, поэтому любой transported edge даёт ту же V, а tie-breaking нужен только для определенности реализации. Общая polynomial bound числа orbit states не доказана.
+
+В c gain-series сумма запрещённых excess g есть y^(G+1)/(1−y). H₀=1 поэтому empty profile дает y/(1−y), что необходимо: empty mass0 физически не реализуется при отрицательном n=−g, а для n≥1 эти coefficients никогда не запрашиваются. В r=1 G=0 и short range пуст, weightz³/(1−z); path bound G≥r−1 остаётся верным. Для r=0 нельзя применять фразу actual capacities≥3, но G0≥−1 автоматически; общей формуле это не мешает.
+
+Полный subtraction count по S≤C(n,2) точен: S≤n всегда feasible; S>n forbidden iff G<S−n. Каждый actual sorted profile имеет единственные r,c,S, поэтому никакой witness multiplicity не появляется.
+
+Мономиальный ideal имеет membership iff G≥g ВНУТРИ box; искусственные generators x_i^r находятся вне box и не меняют ответа. При r=0,g=0 empty skeleton даёт generator1 в кольце констант; при r=1 аналогично I₀=(1). Пустые ideals для g>G корректны. Antichain симметричных degree vectors имеет exp(O(r)) orbit types, но это сжатие ANSWER, а не алгоритм его быстрого получения. Counterexample I₁²⊄I₂ точен. Для c pair-deletion abstract recurrence неприменима без состояния совместной геометрии: clean feasibility двух частей нельзя умножать независимо. Основной c файл честно не делает такого заявления.

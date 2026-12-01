@@ -1,0 +1,206 @@
+# Любая фиксированная избыточность богатой массы: partition minus rational correction
+
+30 ноября2026,c_global; идея координатора, полный proof и uniform algorithm ниже. **Статус: доказано; полный независимый аудит b_global и structural_review завершён со статусом PASS, small-overlap усиление также независимо проверено координатором.**
+
+## Теорема: точный ALL-n mass-slice счёт
+
+Пусть X=b либоc. Для профиля богатые ранги k_i≥3 имеют массуS=Σ_i k_i. Зафиксируем ЛЮБОЕ целоеg≥0 иобозначим A_X,g(n) число полных X-профилей наn пунктах сS=n+g. Тогда длякаждогоn≥1 ТОЧНО
+
+    A_X,g(n)=[z^(n+g)]( P_(≥3)(z) − E_X,g(z) ),
+    P_(≥3)(z)=product_(k≥3)(1−z^k)^(-1),
+
+гдеE_X,g —вычислимаярациональнаяфункция сУНИВЕРСАЛЬНЫМзнаменателем
+
+    Q_g(z)=product_(j=1)^g(1−z^j),
+    E_X,g(z)=B_X,g(z)/Q_g(z),     degB_X,g=O(g²).
+
+Дляg=0 имеемE_X,0=0. Геометрия/абстрактнаялинейностьвсегоmass-sliceсодержитсяТОЛЬКОвконечномчислителеB_X,g, которыйвычисляетсяизcapped-kernels не болееg богатыхносителей. Числобогатыхносителей всамомсрезе НЕфиксируется иможетрастисn.
+
+ПодготовкаB_X,g uniformэффективна: 2^{O(g²)} битовыхопераций достаточно (small-overlap усиление раздела8; более грубый Bell-bound раздела4 также верен) спомощьюexistential-realdecision. Послеэтого correctioncoefficients удовлетворяютявнойлинейнойрекурсиипорядкаg(g+1)/2. Нет GTпорога, eventual-ограничения илинеэффективногоMMвхода: формулаALL-n.
+
+## 1. Clean path устраняет все профили сбольшим числом носителей
+
+Пустьr≥g+1, аki≥3 произвольны. Возьмёмg+1 носителей иназначимвыбранныепересечения рёберпутидлиныg. Каждыйегоноситель участвуетнеболее чемвдвухузлах. Остальныеинцидентностидобираютсяprivatepoints доki; прочиеносителиимеюттолькоприватныепункты. Имеетсяровноgдвойныхsharednodes, каждыйснижаетразмеробъединенияна1. Поэтому union=S−g=n.
+
+РеализацияcleanнадR существуетдляЛЮБЫХg: добавляемновыйносительпоследовательно, выбираяегоgenericпересечение спрeдыдущим иизбегаяfiniteforbiddenpencilsчерезoldnodes. Каждыйшагсоздаётровноодинновыйselectedsharednode; лишниеold-newcollineartriplesустраняютсяgenericвыбором. Privatepointsвыбираютсяпослепостроенияскелета, избегаяfiniteнепредписанныхсекущих. Всеki≥3 обеспечиваютнастоящиебогатыеносители, иникакаяинаяrichlineнепоявляется.
+
+Этоодновременноеb/cдоказательство. Следовательно невозможныйmass-sliceпрофильобязаниметьr≤g. Приg=0 всеpartitionпрофилимассыn реализуютсяраздельно.
+
+## 2. Capped gain полностью решает оставшиеся случаи
+
+ПустьG_X(k₁,...,k_r) —максимальнаяsharinggain cleansharedскелета: сумма(|e|−1) повсемsharednodes e⊂{1,...,r}, |e|≥2, парыносителейиспользуютсянеболееодногораза. ВгеометрическомслучаетребуетсяREALcleanrealizability, вабстрактномтолькопарнаялинейность. Минимальныйразмерреализацииравен
+
+    N_X(k)=S−G_X(k).
+
+Послеэтогоможнодобавлятьgenericfreepoints, сохраняябогатыйпрофиль. Поэтомунаn=S−g реализациясуществуетТОЧНОприG_X(k)≥g. Не нужноуметьлокальноудалятьинцидентностиилидоказыватьмонотонностьN_c.
+
+Наодномносителеsharednodesнеболееr−1: каждыйузелиспользуетхотябыодногодругогоносителя, апарыневозобновляются. Значит
+
+    G_X(k)=G_X(c),       c_i=min(k_i,r−1).
+
+Эторавенствоgain, анеclaim exactlength-trimming of a geometry. Дополнительнуюдлинукаждогоносителяреализуемprivatepointsgeneric. Всеunwantedtriplesмеждуsharednodesучтенывcleancondition; privatefillихнесоздаёт.
+
+## 3. Явная рациональная correction
+
+Дляr≥1 положимt=r−1, m_r=max(3,t). Короткиеcappedlengths j=3,...,r−2 задаютсяmultiplicities a_j≥0. Пусть
+
+    L=r−Σ a_j,
+    c=(3^a3,4^a4,...,(r−2)^a_(r−2),t^L).
+
+Приr≤4shortindexrangeпуст; c=t^r, L=r. Вчастностиcapacities0,1,2приr1,2,3 допустимывgainkernel: этоselectedsharingcaps, анефактическиебогатыеранги.
+
+Всеactualshortlengthsравныj, аостальныеLдлин образуютнеупорядоченнуюpartition спартами≥m_r. ИхТОЧНЫЙweightGFравен
+
+    W_(r,a)(z)=z^(Σ j a_j + L m_r) / product_(i=1)^L(1−z^i).
+
+Shortpartsменьшепороговыхlongparts, поэтому никакогомножителяразметокилиpermutationне требуется. Этаформулаучитываеткаждуюactualpartitionровноодинраз.
+
+Приg≥1
+
+    E_X,g(z)=1 + sum_(r=1)^g sum_(a_j≥0, Σa_j≤r)
+                      1_[G_X(c)<g] W_(r,a)(z).
+
+Константа1соответствуетemptypartitionr0, gain0<g; наcoeffz^(n+g)приn≥1она невлияет. Приg0correctionнулевая. Поразделу1 всепрофилиr≥g+1 допустимы; поразделу2 каждоеоставшееклассовоеусловиеТОЧНО. ПоэтомуEсчитаетименноневозможныеpartitionsданноймассы, откудаглавнаяформула.
+
+КаждыйзнаменательWделитQ_g. Егоbaseweightнеболееg max(3,g−1), поэтому
+
+    degB_X,g ≤ g max(3,g−1)+g(g+1)/2.
+
+Этоявнаяuniform O(g²)граница, анеасимптотическийпорогпоn.
+
+## 4. Вычисление finitecapped-kernels и uniform preparation bound
+
+Приr≤g sharednode eиспользуетполнуюкликупарC(e,2), иразныенодыимеютнепересекающиесякликупары. ПеречислимpartitionмножестваP=C(r,2)пар+одногоспециальногосимвола: blockсосимволомозначаетunusedpairs, другиеblocksдолжныбытьполнымикликами. Этоисчерпываетвсескелеты; количествоBell(P+1)=2^{O(r²log(r+2))}.
+
+Длякаждогоскелета проверяютсяcapacitydegrees≤c_i иgainΣ(|e|−1). Вbэтогодостаточно. Вc cleanrealizabilityзадаётсяоднойЭКЗИСТЕНЦИАЛЬНОЙформулойсO(r²)вещественнымипеременными: projectivecoordinatesrcarrierlines и≤Psharedpoints; finitechartchoices нормируютhomogeneouscoordinates. Условияincidence/nonincidence, distinctnodes/lines иnoncollinearityвсехнепредписанныхnode-triplesимеютconstantdegree≤3, coefficientbitsO(1), числоO(r⁶). Неравенстводвухprojectivepoints/lines задаётся OR ненулевыхdegree2crossproductcomponents; sumofsquaresнеиспользуется, поэтомуd≤3 буквальна. Тройкиsharednodes, имеющиеобщийdesignatedcarrier,разрешены; остальныеобязаныбытьнеколлинеарными. Privatefillпослеэтоговсегдавозможенgeneric.
+
+[Первичный авторский источник S.Basu, Theorem2.18](https://www.math.purdue.edu/~sbasu/raag_survey2011_final.pdf) дляодногоexistentialblockбезfreevars даёт s^(v+1)d^O(v) arithmeticoperations иintermediatebitbound τd^O(v). Здесьv=O(r²), s=O(r⁶), d≤3, τ=O(1), такчтовсягеометрическаяпроверкаимеетбитовуюцену2^{O(r²log(r+2))}. Chartchoices2^{O(r²)}входятвэтотжеbound.
+
+Числоcappedpatternsнеболее4^{O(r)}; суммированиеr≤g ичистаяrationalpolynomialarithmeticнеизменяютведущийbound. ПолучаемдоказаннуюuniformподготовкуB_X,g за2^{O(g²log(g+2))}BIT. Эторастущийkernelstate, анеподстановкаg(n)внеравномернуюeventualтеорему.
+
+## 5. Универсальная рекурсия и b−c
+
+ЗапишемQ_g(z)=Σ_(j=0)^D q_jz^j, D=g(g+1)/2, q₀=1, B_X,g(z)=Σb_mz^m. Тогдаcorrectioncoefficients e_X,g(m)=[z^m]E_X,g подчиняютсяТОЧНОдлявсехm≥0:
+
+    e_X,g(m)=b_m−Σ_(j=1)^min(D,m) q_j e_X,g(m−j),
+    e_X,g(m)=0 приm<0.
+
+ПослеdegB праваячастьоднородна. ЭтоявнаяоднаитажерекурсияпорядкаO(g²) дляbиc; различаетсяТОЛЬКОfiniteчислитель.
+
+Partitionalmaintermтакжеeasy: productPкоэффициентысчитаютсяобычнойpartitionDPилиEulerpentagonalrecurrence; геометрическиеконфигурациипередкаждымновымnнестроятся. Correctionrational⇒e_X,g eventuallyquasipolynomial соperiod,делящимlcm(1,...,g), степеньюнеболееg−1. Следовательно
+
+    A_b,g(n)−A_c,g(n)=[z^(n+g)](E_c,g−E_b,g)
+
+само eventuallyquasipolynomial, хотякаждыйA_X,g имеетpartitiongrowthиобычнонеквазиполиномиален. Посколькуc⊂b, этаразностьнеотрицательна.
+
+Доляневозможныхpartitionsвmass-sliceприfixedgстремитсяк0: correctionполиномиален, partitionчислосверхполиномиально. Значитпочтивсеабстрактныепрофилиэтоймассыгеометрическиреализуемы, ноточныеразличияb/cсохраненывfiniteчислителе.
+
+## 6. Полный fixed-width linear-mass strip
+
+ЕслиS≤n, любаяpartitionrichlengthsреализуетсяраздельныминосителями+genericfreepoints. Поэтомудлякаждогоfixedg≥0 числоВСЕХпрофилейсS≤n+gравно
+
+    [z^(n+g)]( P_(≥3)(z)/(1−z)
+               −Σ_(h=1)^g z^(g−h)E_X,h(z) ).
+
+ЭтоещёодинALL-nполныйсчётснеограниченнымчисломносителей; приg0получаетсяпростойнакопленныйpartitioncount. Приfixedgвсягеометриясрезалежитвfinitekernelтаблицахr≤g.
+
+## 7. Область результата
+
+ЭтоuniformмеханизмдляЛЮБОГОg, сматериальновычислимымprepboundиуниверсальнойрекурсией, безGT/MMпорогов. Оннеутверждаетпрактическуюмалость2^{O(g²logg)} и невыдаётбесконечноесуммированиепоgзаполныйбыстрыйалгоритмb(n),c(n). Вполномпрофилеgможетбытьпорядкаn²; вычислениевсехтакихкоррекцийможетбытьогромным.
+
+Формулаустраняетгеометриюмассовогосчётапослеоднойfinitepreparationдляданногоg. ОнаНЕтребуетотложеннойгипотезыN_cmonotonicity, kernelrealizabilityисправленийилинепроверенныхPresburgercriteria.
+
+## 8. Общая small-overlap kernel теорема и prep 2^{O(g²)}
+
+**Структурное утверждение для ЛЮБОГО допустимого профиля.** При excess g≥0 существует представитель с не более g sharedpoints; все прочие richpoints приватны. Более того, можно выбрать представителя, у которого не более g+1 богатых носителей вообще участвуют вsharedpoints. Еслиr≥g+1, берёмуниверсальныйpathраздела1; еслиr≤g, нижеследующееwhole-pointудалениесохраняет не более r≤g участвующихносителей. Это O(g)-размерныйгеометрический overlapkernel, анетолько оценкасложностидляфиксированногоr.
+
+Для данного порогаg нет необходимости вычислять точное максимальноеG накаждомскелете. ЕслиG_X(c)≥g, возьмёмлюбойсвидетель иначнёмдобавлятьегоsharednodes, покаsumgainнестанет≥g. Числовыбранныхnodesнеболееg, потомукаждыйдаётхотябы1gain. УдалениеостальныхselectedsharedPOINTS сохраняетcleanliness; capacitiesтолькоуменьшаются, апотерянныедлинывосстанавливаютсяgenericprivatefill. НовоеunionS−gain≤S−g=n, оставшеечислопунктовдобираетсяgenericfreepoints.
+
+Следовательноthresholddecision G_X(c)≥g имеетсвидетель с≤gsharednodes. Дляr≤g перечисляемℓ≤g subsets e⊂[r], |e|≥2: всего≤(g+1)2^(rg) orderedcandidates, pairlinearity/capacity/gainпроверяютсяконечно. ГеометрическаяформулатеперьимеетO(r+g)=O(g)realvariables, polynomialcountpoly(g), degree≤3. Singlyexponentialexistentialdecision даёт2^{O(glogg)}BITнаодинcandidate, чтопоглощается2^{O(g²)}enumeration.
+
+Сучётомfinitecappatterns иr≤g полныйuniformprepчислителя B_X,g поэтому улучшается до
+
+    2^{O(g²)} BIT.
+
+Это не гипотеза локальногоtrimming: удаляются целыеPOINTSsharedskeleton, ане отдельныеинцидентностиpoint-line. Carrierlinesсохраняются, exactlengthsвосстанавливаютсяprivatefill, иgainпорог, анеравенство, достаточениз-заfreepointpadding. Первый Bell-basedboundраздела4 остаётсяверным более грубым вариантом; новаялемма даёткомпактныйгеометрическийoverlapcertificate размераO(g) длявсехn.
+
+
+Количественный QE-вход: оригинальная работа Basu–Pollack–Roy1996 [DOI10.1145/235809.235813](https://doi.org/10.1145/235809.235813); точная используемая bound проверена по авторскому Theorem2.18 выше. Она нужна только для указанной uniform complexity, ане для ALL-n формулы или small-overlap theorem.
+
+
+
+## 9. Uniform balancing для произвольного excess g
+
+**Следствие для c.** Любой геометрически допустимый профиль сS=n+g≥n иmaxrichrankK имеет вещественного представителя, у которого графF всех пар, уже покрытых богатыми носителями, удовлетворяет
+
+    Δ(F) ≤ max(2K,g²).
+
+Это uniform поg,n утверждение, не подстановкаg(n) внеравномернуюeventualтеорему.
+
+Еслиr≥g+1, pathпредставительраздела1 имеетвкаждомselectedpointнеболее2носителей. Егоuseddegree≤Σ_(carriers throughpoint)(ki−1)≤2K. Privatepointsимеютdegree≤K.
+
+Еслиr≤g, имеетсятакжеПРЯМОЕдоказательствоизданногореальногосвидетеля, безвызоваintervaloracle. СнимемLlongcarrierski≥r−1 иудалимВСЕselectedpointsнаихобъединении; старыеfreepointsвнеВСЕХrichcarriersтакжеможноотбросить. ОставимQиВСЕshortcarrierlines, включаяставшиенизкими/пустымиhelpers. Unionстарыхlongpointsимеетразмерне менееΣ_longki−C(L,2), потомуsharedmultiplicity−1≤C(multiplicity,2), апарыlonglinesневозобновляются. Поэтому |Q|≤n−[Σ_longki−C(L,2)]. НакаждойshortlineудалилосьнеболееLточек, итак
+
+    a_i∈[max(0,ki−L),ki],        ki≤r−2.
+
+CleanlinessQсохраняетсяподудалениемЦЕЛЫХPOINTS. Этоименноточныйгеометрическийшагlongpeeling, нонеhypothesisобудаленииотдельныхинцидентностей.
+
+Приgenericвосстановленииlonglines избегаемВСЕХoldresidualpoints. Накороткомносителевыбираемровноki−a_i≤Lновыхshort-longcrossnodes. Каждаяlonglineполучаетнеболее(r−1)sharedincidences, чтоне превышаетеёki; оставшаясядлина добираетсяprivate. Новыеноды —толькодвойные, ихuseddegree≤2K.
+
+Oldresidualpointлежиттольконаshortcarriers. ЕгоfinaluseddegreeоцениваетсяполнымиORIGINALlengths:
+
+    degree≤Σ_short(ki−1) ≤ r max(0,r−3) ≤ g².
+
+Приr≤4shortcarriersвообщенет (ki≥3), такчтопроблемыотрицательногопромежуточноговыраженияr(r−3)не возникает. Приr≥5последняяоценкабуквальна.
+
+ДобавлениеlongsсоздаётТОЧНОΣ_longki−C(L,2)новыхпунктов: long-longnodesвсеиспользованы, прочиеновыеpointsпринадлежатровнооднойlong. ВместесQэтонеболееnпунктов; добавляемgenericfreepointsдоn. ОнинеповышаютΔ(F). Helpersнеигнорируютсяинегеометрическиобрезаются: uppercapskiи selectivecrossfillсохранены. Поэтому это НЕabstractuncross и НЕлокальнаяincident-trimmingгипотеза.
+
+Вчастности приK=o(n) иg=o(sqrt n) каждыйc-допустимыйпрофильимеетbalancedREALrepresentative сΔ(F)=o(n). Это лишьсуществованиепредставителя; arbitrarytrianglecompletioncomplementgraphнеобъявляетсягеометрическиреализуемым.
+
+
+## 10. Одно запрещённое ядро порождает неограниченную иерархию степеней b−c
+
+ДлякаждогоL≥1 возьмёмr=L+7носителей: семьshortlengthsL+3 иLнеупорядоченныхlonglengths k_j≥L+6. Exactlongpeelingдаётresidualсемьносителей стребованиямиD=3 иupperU=L+3.
+
+Абстрактныйresidualминимум7 достигаетсяFanoплоскостью. ГеометрическийминимумТОЧНО8: на≤7пунктахсемьразличныхлинийс≥3пунктами потребовалибыне менее7·C(3,2)=21пар. На7точкахovershootкакойлибодлиныдо4ужедалбы>21пар; поэтомувсесемьлинийдолжныбытьточными3 ивсепарыдолжныбытьпокрыты. Получаетсянепучковаяrealконфигурациябезordinaryline, противоречащаяSylvester–Gallai. На8пунктахfullcycliccubiccosetH₈имеет7трёхточечныхлиний, поэтомуupperU≥3не мешает иbound8достигается.
+
+Следовательно дляЛЮБЫХlongsizes
+
+ N_b=Σlong k_j−C(L,2)+7,
+ N_c=N_b+1.
+
+Зададимfixedexcess
+
+ g_L=C(L,2)+7L+14=(L²+13L)/2+14.
+
+RichmassS=7(L+3)+Σlongk_j даётn=S−g_L=N_b. ВСЕэтипрофилиабстрактнодопустимыигеометрическиневозможны. Longlengths≥L+6строгоотделеныотshortL+3, поэтомуpartitioncountнеимеетмаркировочныхдублей. ТочнаяGFэтогоПОДСЕМЕЙСТВАgap-профилейпоnравна (этонижнийвклад, анеGFвсейразностиb−c)
+
+ z^n₀ / product_(j=1)^L(1−z^j),
+ n₀=(L²+13L)/2+7.
+
+ОтсюдаприfixedL иn→∞
+
+ A_b,gL(n)−A_c,gL(n)
+   ≥ [z^(n−n₀)] product_(j=1)^L(1−z^j)^(-1)
+   ~ n^(L−1)/(L! (L−1)!).
+
+Посколькуобщаяразностьвfixedgсрезеeventuallyquasipolynomial, еёстепеньнаКАЖДОЙфиксированнойарифметическойпрогрессиидолжнабытьне менееL−1. Такимобразомстепенигеометрическихcorrectionsнеограниченны, дажехотякаждыйfixedgслойимеетявныйрациональныйcorrection. Поg_L≈L²/2 получаемlowerboundΩ(sqrt g) наdegreeвбесконечнойпоследовательностиbudgets.
+
+Этоglobalpropagationтеорема: неулучшениеодногомалогослучая, аодинfiniteunrealizablecore, перенесённыйчерезпроизвольноечислоlongtails. Онаисключаетuniformbounded-degree polynomialcorrectionдлявсехg, ненеисключаетнеограниченнуюkernelrecursionразделов1–8.
+
+
+## 11. Полиномиальный размер арифметического kernel для бесконечного среза
+
+Несмотрянаэкспоненциальнуюгеометрическуюподготовку, самсохранённыйчислительмал. Длякаждогоr числоshortcapmultisetsнеболее4^r, поэтомуобщееpatterncount≤Σ_(r≤g)4^r=2^{O(g)}. ПриприведениикQgкаждыйsummandумножаетсянаproduct_(j=L+1)^g(1−z^j), чьясуммаабсолютныхкоэффициентов≤2^g. Следовательно
+
+    ||B_X,g||₁≤2^{O(g)}.
+
+КаждыйкоэффициентBимеетO(g)бит, степеньO(g²), атотальныйразмерBиуниверсальногоQg —O(g³)бит. Такимобразом ВСЯреальная/абстрактнаягеометрия бесконечногоall-nmass-sliceпослеfiniteprepсжата вПОЛИНОМИАЛЬНОМarithmetickernel, анетребуетсохраненияэкспоненциальнойcapdatabase.
+
+Correctione_X,g(n+g)послеподготовкивычисляетсяизrationalrecurrenceзаpoly(g,log(n+g))битовыхопераций: сначалаотделяемfinitepolynomialpartприdegB≥degQ, затемbinarymatrix/linearrecurrenceexponentiationсorderO(g²). Размерсамогоcorrectioninteger O(glog(n+g)+g)бит, потомуегоcoefficientgrowthполиномиаленстепени≤g−1.
+
+Универсальныйpartitionmaintermне относитсякгеометрическойподготовке. МожноиспользоватьобычнуюEulerrecurrenceдляp(m), затем
+
+    p_(≥3)(m)=p(m)−p(m−1)−p(m−2)+p(m−3),
+
+посколькуP_(≥3)(z)=(1−z)(1−z²)product_(k≥1)(1−z^k)^(-1). Этаобщаяpartitionчастьодинаковадляbиc. Никакойновойконфигурацииприувеличенииnнестроится.

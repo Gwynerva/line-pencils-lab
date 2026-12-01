@@ -1,0 +1,11 @@
+# Line Pencils Lab
+English research on intersection profiles of lines: b(n), c(n), d(n).
+Base URL: https://gwynerva.github.io/line-pencils-lab/
+Read /line-pencils-lab/api/v1/catalog.json for the complete catalog and page bodies.
+Individual records: /line-pencils-lab/api/v1/{sequences|research|sources}/{id}.json
+Original Markdown and LaTeX: /line-pencils-lab/raw/{collection}/{id}.md
+Sequence values: /line-pencils-lab/api/v1/sequences/{b|c|d}.json (values field).
+Proof status and importance are separate. Respect hypotheses and validity ranges.
+Large integer values are decimal strings. Exact values and bounds are distinguished.
+Follow links and backlinks for dependencies and provenance. Download evidence through cited links.
+No authentication, server API or browser execution is required to read the catalog.

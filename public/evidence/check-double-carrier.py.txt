@@ -1,0 +1,99 @@
+"""Small exact checks for the complete-graph capacity and Frobenius count."""
+
+from functools import lru_cache
+from itertools import combinations, combinations_with_replacement
+
+
+def twice_fractional_capacity(bounds):
+    return min(
+        u * (u - 1) + sum(min(2 * d, d + u) for d in bounds[u:])
+        for u in range(len(bounds) + 1)
+    )
+
+
+def graph_spectra(m):
+    edges = list(combinations(range(m), 2))
+    spectra = set()
+    for mask in range(1 << len(edges)):
+        degrees = [0] * m
+        for bit, (a, b) in enumerate(edges):
+            if (mask >> bit) & 1:
+                degrees[a] += 1
+                degrees[b] += 1
+        spectra.add((tuple(sorted(degrees, reverse=True)), mask.bit_count()))
+    return spectra
+
+
+def capacity_check():
+    checks = 0
+    for m in range(6):
+        spectra = graph_spectra(m)
+        for increasing_bounds in combinations_with_replacement(range(m + 2), m):
+            bounds = tuple(reversed(increasing_bounds))
+            exact = max(
+                edges
+                for degrees, edges in spectra
+                if all(degree <= bound for degree, bound in zip(degrees, bounds))
+            )
+            assert exact == twice_fractional_capacity(bounds) // 2, bounds
+            checks += 1
+    return checks
+
+
+def graph_based_count(n):
+    count = 1
+    for m in range(1, 6):
+        spectra = graph_spectra(m)
+        for short_bounds in combinations_with_replacement(range(3, n + 1), m):
+            bounds = tuple(reversed(short_bounds))
+            if sum(bounds) > 2 * n:
+                continue
+            exact = max(
+                edges
+                for degrees, edges in spectra
+                if all(degree <= bound for degree, bound in zip(degrees, bounds))
+            )
+            count += sum(bounds) - exact <= n
+    return count
+
+
+def frobenius_count(n):
+    count = 1
+    for durfee in range(1, 6):
+        @lru_cache(maxsize=None)
+        def visit(index, upper_a, upper_b, area, prefix, maximum):
+            if index == durfee:
+                return 1
+            total = 0
+            for a in range(upper_a):
+                if durfee < 3 and index + 1 == durfee and a < 3 - durfee:
+                    continue
+                for b in range(upper_b):
+                    if durfee < 3 and b != durfee - index - 1:
+                        continue
+                    if durfee >= 3 and index in (1, 2) and b != upper_b - 1:
+                        continue
+                    next_area = area + a + b + 1
+                    next_prefix = prefix + a - b + 1
+                    next_maximum = max(maximum, next_prefix)
+                    if next_area + next_maximum <= 2 * n:
+                        total += visit(
+                            index + 1, a, b, next_area, next_prefix, next_maximum
+                        )
+            return total
+
+        # At most five rows means that the first leg has length at most four.
+        count += visit(0, 2 * n, 5, 0, 0, 0)
+    return count
+
+
+if __name__ == "__main__":
+    checks = capacity_check()
+    counts = []
+    for n in range(21):
+        direct = graph_based_count(n)
+        dynamic = frobenius_count(n)
+        assert direct == dynamic, (n, direct, dynamic)
+        counts.append(dynamic)
+    print(f"capacity bounds checked: {checks}")
+    print(f"counts for n=0..20 with at most five rows: {counts}")

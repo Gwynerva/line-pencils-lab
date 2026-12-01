@@ -1,0 +1,2 @@
+import {readEntries} from '../../scripts/catalog.mjs';
+export function GET(){const root='https://gwynerva.github.io';const urls=['/line-pencils-lab/','/line-pencils-lab/research/','/line-pencils-lab/sources/','/line-pencils-lab/search/','/line-pencils-lab/access/',...readEntries().map(e=>e.url)];return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(url=>`<url><loc>${root}${url}</loc></url>`).join('')}</urlset>`,{headers:{'Content-Type':'application/xml'}});}

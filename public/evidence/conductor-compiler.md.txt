@@ -1,0 +1,102 @@
+# Полиномиальный scalar compiler семейства с экспоненциальным общим полем
+
+Разработано в этом потоке; литературный приоритет не проверен. **Положительныйglobalпримерновогопути:** целоесемействоprofilesнаКАЖДОМn требуетобщейcoordinatebasisdegreeexp(Ω√n), нополныйсчётсемейства,distributionminimumfielddegree иbounded-rootconstructibility считаются заpolynomial(n), БЕЗпостроенияконфигураций. Это доказываетнаконкретнойгеометрии, чтоfield/representationbarriers сами по себе не мешают scalar aggregation. Формула НЕ равна всемуc(n).
+
+## 1. Семейство иconductors
+
+Длякаждогоoddm≥5 положимA_m=max(2m,C(m,2)). ДляL≥0 инеубывающихK_i≥L+A_m берёмhistogram
+
+    h=K₁⋯K_L (L+m)^1 (L+3)^(C(m,2)),
+    n=ΣK_i−C(L,2)+2m.                            (1)
+
+ПриL0этоB_m. Всеprofilesимеютminimumrealresourceровноn иrealizableoverF⊂R ТОЧНОприK_m=Q(ζ_m+ζ_m^(-1))⊂F. Следовательноихminimumpossible number-field degreeточноd_m=φ(m)/2.
+
+Доказательствоминимальностиполностьючисловое: long-union≥ΣK_i−C(L,2); внеегоmaincarrierсохраняет≥mпунктов, аC(m,2)remainingcarriersсохраняют≥3 ииспользуютdistinctpairsвнеmaincarrier. Значитoutside≥2m; наменьшемnэтоневозможно. Притомoutside2mrecoverB_m, иегоcyclotomicfieldнеобходим. UpperconstructionнадK_mотмечаетвсеcrosscontacts; A_m≥C(m,2)обеспечиваетдостаточноslotsнакаждойlongline.
+
+## 2. Нетповторов: recoverconductorизhistogram
+
+SmallestrichrankL+3имеетmultiplicityC(m,2), котораяоднозначноопределяетm. ЗатемL=smallestrank−3. MainrankL+mотделёнотlong-ranksусловиемA_m≥2m. ПоэтомуremainingrankmultisetточноестьK₁,...,K_L. Разныеconductors,разныеL иразныеlong-partitionsнесталкиваются.
+
+ЗапишемK_i=L+A_m+e_i с0≤e₁≤⋯≤e_L. Distinctparts
+
+    p_i=e_i+A_m+i ≥ A_m+1
+
+имеютсуммуn−2m. Полученbijection, включаяemptyL0.
+
+## 3. Exact scalar formula сdegree variable
+
+ПустьG_n(u) — polynomial, гдекоэффициентu^dсчитаетВСЕprofiles(1)birthordern сminimumfielddegreed. Тогда
+
+    G_n(u)=[z^n] Σ_(oddm≥5)
+               z^(2m) u^(φ(m)/2) ∏_(j≥A_m+1)(1+z^j).      (2)
+
+TotalcountсемействаравноG_n(1). Числоprofiles,реализуемых хотябывкаком-тополеdegree≤D,равноΣ_(d≤D)[u^d]G_n(u). Этоunion всехполейboundeddegree, анеcountпроизвольногоконкретногополяF.
+
+ДляgrammarизQ сrootstepsdegree≤B точныйкритерийещёпроще: d_mдолжнобытьB-smooth, тоестьневключатьprime>B. Необходимость — towerdegreeprime-content. Достаточность: Gal(K_m/Q)абелеваипорядкаd_m, значитимеетсяsubfieldtowerспоследовательнымиprime-degrees≤B; всеполяreal, каждоедобавлениереализуетсякорнемполиноматакойстепени. Далееconstruction(1)используеттолькоfieldoperations/genericplacements. Поэтомуточныйgrammarcountравен
+
+    Σ_(d: largestprimefactor(d)≤B) [u^d]G_n(u).    (3)
+
+## 4. Подготовка такжеpolynomial
+
+Дляfixedn членыL≥1требуютA_m+1+2m≤n, поэтомуm=O√n. ЧленL0добавляетлишьодинprofileприn=2m,oddm≥5.
+
+SuffixpartitionDP:
+
+    D_a(s)=[z^s]∏_(j≥a)(1+z^j),
+    D_a(s)=D_(a+1)(s)+D_(a+1)(s−a).
+
+Достаточноодногоrowдлиныn+1; aобрабатываютсяубывающе, sтакжеубывает(0/1partchoice). Приa=A_m+1запоминаемD_a(n−2m)вdegreebinφ(m)/2. Totient/factor computationsпараметров≤nимеютpolynomialcost.
+
+ИтогO(n²)integeradditions, O(n^(5/2)) conservative schoolbookbitcost, O(n^(3/2))bitmemory. КоэффициентыограниченыO(n)distinct-partitioncounts, имеющимиO√nбит. Никакихfieldbases,algebraicrootenumeration,pointcoordinatesилиwitnesshashingнеиспользуется.
+
+## 5. Независимаяпроверка иконкретныймасштаб
+
+Кодexperiments/conductor_profile_compiler.pyпроверенindependentexplicitdistinct-partitionrecursionнаВСЕХn0,...,90 (91casesPASS).
+
+Дляn1000:
+
+    G_1000(1)=13281483814800818401,
+
+полнаяdegree-distributionподготовленаза0.033s,490545bigintadditions. Дляn10000:
+
+    G_10000(1)=1279421244163900371918880060904290433833281789451103339840503689863922332,
+
+полнаяdegree/grammar-distributionподготовленаза3.55s,49905045additionsнаданноймашине. ЭтоВСЁсемейство(1), НЕполноеc(10000).
+
+Любоеодноnumberfield,вмещающееВСЕэтиn10000profiles,имеетdegreeНЕ МЕНЬШЕ
+
+    16534310008748641011302400000,
+
+посколькуужеone-anchorprofilesдляprimesp≤100вынуждаютcompositumK_p. Темнеменееscalarcompilerниодногоbasisэлементаэтогополянестроил.
+
+## 6. Предел иследующийобщийвопрос
+
+Family(1)неявляетсяполнымc-support; егоlogcountимеет√nscale, существенноменьшийархивнойlowerconstantполногоc. Успехздесьопираетсянановыйexactconductor-lawигистограммно-восстановимыйpartitionnormalform. Дляполногоcнуженаналогичныйнелинейныйnormalformвсехhigh-connectedcores, анеобобщениеfieldbasisдоэкспоненциальногоразмера.
+
+## 7. Строгое расширение на все порядки после paritytheorem
+
+`all-parity-minimal-direction-rigidity.md` доказывает (1) и весь field-критерий для **всех m≥4**, включая evenm и степени2. Поэтому расширенное семейство имеет точную формулу
+
+    G_all,n(u)=[z^n] Σ_(m≥4)
+        z^(2m)u^(φ(m)/2)∏_(j≥A_m+1)(1+z^j).       (4)
+
+Все доказательства минимального pointbudget и отсутствия повторов в §§1–4 сохраняются. Ранее напечатанные benchmarks относятся к oddsubfamily (2), не заменяются задним числом.
+
+Новый код `experiments/all_parity_conductor_compiler.py` независимо проверен explicitpartitionrecursion на n0..90. При n1000 расширенное число профилей равно57887314637685456358; при n10000 —6119461669803739528194016868582418146786752974156176229032451448202260989 (около4.02s). Это всё ещё **не полное c(n)**.
+
+Кроме count получена **точная** степень минимального одного поля для всех членов семейства с минимальным порядком ровно n, через новый signgraph theorem (`cyclotomic-compositum-sign-graph.md`). При n10000 эта степень равна8845049074679127916929955407860535267636019200000000000 (183 бита); basis не строится. Ранее была лишь нижняя оценка. Всего57 independentunitgroupenumerations подтвердили graphformula.
+
+## 8. Минимальный порядок и свободное дополнение — разные каталоги
+
+Формулы (2),(4) считают birth order: минимальное число пунктов **ровно n**. Чтобы считать все гистограммы этого каталога, представимые на n пунктах посредством добавления общих пунктов, необходимо взять накопленную сумму:
+
+    G_≤n(u)=[z^n] (1−z)^−1 Σ_(m≥4)
+        z^(2m)u^(φ(m)/2)∏_(a≥A_m+1)(1+z^a).
+
+Доказательство: каждый профиль имеет единственный минимальный порядок r и даёт ровно один профиль на каждом n≥r. Умножение на Σ_(j≥0)z^j учитывает его однократно; новые общие пункты не создают богатых прямых. Здесь t₂ определяется заново полным n.
+
+Один suffix-DP вычисляет обе величины: вместо D_a(n−2m) берётся Σ_(s=1)^(n−2m)D_a(s) для непустых partitions, затем отдельно добавляются все unlifted seeds 4≤m≤floor(n/2). Асимптотика O(n²) сложений сохраняется. Независимый explicitpartitionaudit проверил оба каталога при всех n0..90.
+
+Точные накопленные числа: n1000 —2076062135162095887224; n10000 —680083449721900366543992167559765772744650782842357823579140139412610756448. Обе распределённые по полевым степеням величины при n10000 получены за3.79s.
+
+Для накопленного каталога S={4,…,floor(n/2)}: все его проводники уже присутствуют среди unlifted seeds. Поэтому минимальная степень одного поля для всего накопленного каталога вычисляется тем же signgraph, но **не равна** birth-n degree. При n10000 она имеет6798бит (κ409), при n1000 —663бита (κ58). Точные целые сохранены в JSON. Ни один из двух каталогов не есть полный c(n).

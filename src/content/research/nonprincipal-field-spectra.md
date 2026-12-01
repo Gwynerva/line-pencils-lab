@@ -1,0 +1,21 @@
+---
+id: "nonprincipal-field-spectra"
+title: "A profile need not have one least realization field"
+description: "Distinct field alternatives prevent a single canonical field label."
+created: "2026-12-02"
+updated: "2026-12-02"
+type: "obstruction"
+level: "ordinary"
+sequences: ["c"]
+tags: ["fields", "alternatives", "deduplication"]
+---
+
+Fix $j\ge1$. For sufficiently large k, the profile on $2k+j$ points with
+
+$$t_{k+j}=1,\quad t_3=\binom k2,\quad t_2=(j+1)k$$
+
+is realizable over F exactly when at least one $K_M\subseteq F$ for $k\le M\le k+j$. The eventual threshold depends on the archived Green–Tao inverse-structure input; no effective numerical threshold is asserted.
+
+In particular there are realizations over $K_k$ and $K_{k+1}$, whose intersection is $\mathbb Q$, but no rational realization once k is large. Thus the intersection of realization fields need not realize the histogram. For $k>4j$ beyond the structural threshold, the j+1 fields are pairwise incomparable and give exactly its minimal fields.
+
+The source derives the field criterion from the earlier inverse theorem and a majority-Galois lemma; those dependencies are material. [[source:field-alternatives]]. Field admission is an **OR** of filters here. Replacing it by a compositum **AND**, or summing conductors without deduplication, gives the wrong count. This is an obstruction to a single-field normal form, not to efficient scalar counting.

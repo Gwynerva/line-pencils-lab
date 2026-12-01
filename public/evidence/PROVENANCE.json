@@ -1,0 +1,146 @@
+[
+  {
+    "id": "b-transfer",
+    "original": "2026-12-01/b-acceleration.md",
+    "sha256": "281ad1ae2374538cbf2f752631b1711270dbb2ed464f442f6a68b5cc8509b538",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "c-image",
+    "original": "2026-12-01/c-acceleration.md",
+    "sha256": "a176e814375c2d1b1558d72df5baa1b4e75d12d3cb95028296ad4c31051c4410",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "moments",
+    "original": "2026-12-01/modular-image-rank-acceleration.md",
+    "sha256": "e02c342de6ed2afe882cd841356f90b480e32d90a91b813986e4e5223eab24bc",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "global-series",
+    "original": "2026-12-01/global-gf-independent-review.md",
+    "sha256": "cdfe099a8e64231302569b5fffa21953081efca67f340879bcda1b9fa6d63a9c",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "d-spectrum",
+    "original": "2026-11-28/research-session-report-2026-11-28.md",
+    "sha256": "df55f1a551aacb5448c2ceb484760a7139c393f6bd636164044c38071a89045f",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "generic",
+    "original": "2026-12-01/breakthrough-math/proofs/generic-abscissa-calculus.md",
+    "sha256": "7ac0db4e2f56ac4f224c1b65fca7488a8665eb4943bcf83b55ef3da081ec3581",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "capacity",
+    "original": "2026-12-01/breakthrough-math/proofs/linear-quadratic-capacity.md",
+    "sha256": "afe94026ee935d724fcc2add6ca6d2889683a591aab530404d828b2004ce055a",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "excess",
+    "original": "2026-12-01/breakthrough-math/proofs/constraint-excess-kernel.md",
+    "sha256": "e849c3fe872c43f3f8a81238e9432eee4c0bedaddce08999e15ebb363fd8d0a9",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "carrier-degree",
+    "original": "2026-12-01/breakthrough-math/proofs/profile-forced-carrier-degree.md",
+    "sha256": "f682536fd874149c6a8e17c1d64efb4f644486d2c52b86146f715a185e547896",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "boundary",
+    "original": "2026-11-29/bc-natural-boundary.md",
+    "sha256": "4cfbb308f900d8ae40fd1e6d9da46821dee46e4360a51bc6ab2619189a442a14",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "b-growth",
+    "original": "2026-11-28/b-research-2026-11-28.md",
+    "sha256": "4f2818e9cb6ed91d436360c28d27b8b9781fa177a20f8997147f2f78ae7f7604",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "c-growth",
+    "original": "2026-11-28/c-asymptotic-research-2026-11-28.md",
+    "sha256": "3bd5167d1963ee8806f85c2609eac1f8f371e3133f7423c3ea3106a5ad33a94d",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "low-energy",
+    "original": "2026-11-30/evening/explicit-low-pair-energy-euler-band.md",
+    "sha256": "2a8eb010346ee4bb60fd5fab5332384c43b029f70b350b88014123400d460891",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "c-ratio",
+    "original": "2026-12-01/c-growth-ratio/proved-ratio-results.md",
+    "sha256": "53da2f041959aaac0e365b5f044278e02ff4281f29f0c6e3efc7ac75b406379c",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "c-static-code",
+    "original": "2026-12-01/c-growth-ratio/notes/2026-12-01-1220-static-st-enumerative-image-code.md",
+    "sha256": "3860a8ecb83fab5a6c2094f42827516a027ee5daaace86fb9d45310ea41f0f29",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "c-exact-archive",
+    "original": "2026-11-28/c-exact-research-2026-11-28.md",
+    "sha256": "cd72523bed5a406c33e7f54bf1995994c60e9e87a917e6a7459614d716059ccb",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "terminal",
+    "original": "2026-12-01/autonomous-ideas/proofs/unbounded-pair-dominated-terminal-exact-count.md",
+    "sha256": "086b8e925022094f57458177d577c371e15749317e9dab5163f7f9f2f7c68f55",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "summary",
+    "original": "FORMULAS-SUMMARY-RU.md",
+    "sha256": "673e79547eef3d5196e1a806b8d38c3cbe42286985536a66c986fc4752e83cc9",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "cyclotomic-rigidity",
+    "original": "2026-12-01/breakthrough-math/proofs/all-parity-minimal-direction-rigidity.md",
+    "sha256": "5d50e096d5b5c0e13b0eb41c1eb8d47bad50edb72dcd39b6fcfda422714cc29e",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "cyclotomic-odd-proof",
+    "original": "2026-12-01/breakthrough-math/proofs/profile-forced-cyclotomic-fields.md",
+    "sha256": "00530ed24e6c0bee49568c698aed8439cc09c1c9cb5310fb1a97091e0e993c89",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "conductor-compiler",
+    "original": "2026-12-01/breakthrough-math/proofs/conductor-profile-compiler.md",
+    "sha256": "32bc26f4074ad7d7e1d4f6e088146aa0e0adcd5aafe46fbb2efcd5c0a87ad24b",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "sign-graph",
+    "original": "2026-12-01/breakthrough-math/proofs/cyclotomic-compositum-sign-graph.md",
+    "sha256": "04f3b854c89200afcd8b4f25c00cde899c00a7062e94cbee3c75e23ab9bdd105",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "conductor-closure",
+    "original": "2026-12-01/breakthrough-math/proofs/initial-conductor-closure-law.md",
+    "sha256": "df8b5702aa8fb4e5061994903e8423fecbeb544e63b2735784d96c53b316d956",
+    "license": "Not established; original rights retained. No new license assigned."
+  },
+  {
+    "id": "field-alternatives",
+    "original": "2026-12-01/breakthrough-math/proofs/nonprincipal-field-spectra.md",
+    "sha256": "c091363b5f9de3fa02f7bee168093ecd61b9f9d96b73e7c7fa374495ce1efe9f",
+    "license": "Not established; original rights retained. No new license assigned."
+  }
+]

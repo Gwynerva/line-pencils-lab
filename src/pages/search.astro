@@ -1,0 +1,5 @@
+---
+import Layout from '../layouts/Layout.astro';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+---
+<Layout title="Search"><section class="page-heading"><p class="eyebrow">Across the library</p><h1>Search</h1><p class="lead">Search statements, proofs, source notes, and mathematical notation. Refine by sequence, importance, type, or tag.</p></section><link href={`${base}/pagefind/pagefind-ui.css`} rel="stylesheet"/><div id="search"></div><p id="search-error" hidden>Search could not load. Browse the <a href={`${base}/research/`}>Research Heap</a> or download the <a href={`${base}/api/v1/catalog.json`}>full text catalog</a>.</p><noscript><p>Search needs JavaScript. You can browse all research and sources, or download the full text JSON catalog.</p></noscript><script is:inline define:vars={{base}}>const script=document.createElement('script');script.src=base+'/pagefind/pagefind-ui.js';script.onload=()=>{new PagefindUI({element:'#search',showSubResults:true,showImages:false,baseUrl:base+'/',autofocus:true});};script.onerror=()=>{document.getElementById('search-error').hidden=false;};document.body.appendChild(script);</script></Layout>
