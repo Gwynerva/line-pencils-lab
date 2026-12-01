@@ -1,0 +1,104 @@
+# Экспоненциальная размерность support-faithful Hankel quotient
+
+1 декабря 2026. Автономный поток structural_review. **Доказанная теорема конкретного algebraic-state lower bound.** Не является lower bound вычисления scalar b(n) и не использует неверный перенос NP-hardness на unary count.
+
+## 1. Общий вывод
+
+Для бесконечной последовательности N существуют square-zero clique algebras A_N и положительный функционал λ, суммирующий pair-mask coefficients, такие что
+
+    dim(A_N/Annλ) ≥ exp(c N^(1/8))
+
+при абсолютном c>0. Следовательно даже МИНИМАЛЬНЫЙ exact linear Hankel quotient этого λ не имеет polynomial-size basis для всех N. Выигрыш этой ветки — строго определить предел одной из главных новых программ: малая относительно graph catalogue algebra всё ещё не может быть явно материализована в poly(N) координатах. Нелинейный scalar count, partition DP и иной functional этим не исключены.
+
+## 2. Equality gadget для 3-PARTITION с polynomial числами
+
+Пусть m≥2 чётно, X — все binary strings длиныm и Hamming weightm/2. Для i=1,…,m положим
+
+    R=4m+1,
+    U_i=4(R i²+i), U=U_m,
+    V=2U, L=4V+100, T=100L,
+    B=3T+4L+V.
+
+Для x,y∈X создадим3m items
+
+    a_i(x)=T+U_i+x_i,
+    b_i(y)=T+L+U_i−y_i,
+    c_i=T+3L+V−2U_i.
+
+Все items лежат строго междуB/4 иB/2. Их общая сумма равнаmB+Σx−Σy=mB. Все числа O(m³), положительны.
+
+**Лемма.** Этот экземпляр3-PARTITION разрешим iff x=y.
+
+Каждый item имеет role digit0,1,3 при baseL и lower remainder в[-1,V+1]. В любой triple разность lower sum и V имеет модуль<L. Поэтому суммаB требует role sum4; среди трёх элементов{0,1,3} единственный multiset суммы4 —{0,1,3}. Каждая допустимая triple содержит один a_i, один b_j, один c_k. Ее lower equality:
+
+    U_i+U_j−2U_k+x_i−y_j=0.
+
+Первые три слагаемых кратны4, а bit difference принадлежит{-1,0,1}. Значит x_i=y_j и U_i+U_j=2U_k. После деления4 и reduction moduloR, поскольку |i+j−2k|<R, получаем i+j=2k. Тогда i²+j²=2k², откуда i=j=k. Таким образом единственные допустимые triples —{a_i(x),b_i(y),c_i} с x_i=y_i. Полное разбиение существует ровно при совпадении всех bits. ∎
+
+Эта лемма — не hardness reduction: это явная диагональная family с exponentially many row/column labels, но polynomial-size numeric instance.
+
+## 3. Separable profile lift
+
+Используем полностью доказанную projective-hole transformation из2026-11-29/b-profile-recognition.md, с подробной проверкой Hall completion и rank localisation. Ее published источник — Colbourn–Phelps–Rödl, Theorem4.1, [Block Sizes in Pairwise Balanced Designs](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/6C08378F909F579D157715429990439A/S0008439500068016a.pdf/block_sizes_in_pairwise_balanced_designs.pdf). PRIMARY proof прочитан непосредственно; необходимые small-gap/scaling условия в архивной полной проверке исправлены и явно обеспечены.
+
+Умножим B и все items на S=100(m+1), обозначая масштабированные числа штрихом. Выберем наименьшую степень2 q с k=q+1>2B′, N=q²+q+1. Тогда q=Θ(m⁴), N=Θ(m⁸), и эти параметры НЕ зависят от x,y. Source profile наN points:
+
+* N−m old blocks рангаk;
+* m fillers ранга s=k−B′+6;
+* item ranks a_i′(x),b_i′(y),c_i′.
+
+Обычные пары дополняются доC(N,2). Согласно точному source lemma rich profile осуществим iff исходный3-PARTITION существует, то есть iff x=y. Все inputs удовлетворяют scaling margins и парному бюджету; latter bound не зависит от того, совпалиx,y.
+
+В clique-generated algebra A_N определим monomials
+
+    P_x=C_k^(N−m) C_s^m ·∏_i C_(c_i′)·∏_i C_(a_i′(x)),
+    Q_y=∏_i C_(b_i′(y)).
+
+Общий anchor/filler/c-item factor весь помещен в row monomial. Это законная separable decomposition: row зависит только отx, column толькоотy. Ни один rank не выходит заN; одинаковые ranks, если появились, просто объединяют powers. На деле role offsets и U_i gaps гарантируют раздельность item encodings. Каждый P_x,Q_y ненулевой отдельно, поскольку P_xQ_x соответствует YES profile.
+
+## 4. Диагональный Hankel minor
+
+Для λ=sum pair-mask coefficients все candidate monomials имеют неотрицательные coefficients. Поэтому
+
+    λ(P_x Q_y)=0 приx≠y,
+    λ(P_x Q_x)>0.
+
+Матрица (λ(P_xQ_y))_(x,y∈X) диагональна с положительной диагональю и имеет rank|X|=C(m,m/2). Она является minor bilinear Hankel pairing A_N×A_N→Q. Радикал pairing равенAnnλ; rank всего pairing —dim(A_N/Annλ). Следовательно
+
+    dim(A_N/Annλ)≥C(m,m/2)
+                    ≥2^m/(m+1)=exp(Ω(m))
+                    =exp(Ω(N^(1/8))).
+
+Это не противоречит upper bound exp(O(N^(2/3))). Оно показывает, что надежда materialize этот exact quotient в polynomial(N) basis ложна. Даже отказ восстанавливать исходнуюA_N и переход к минимальному support-faithful λ quotient не снижает размер доpoly(N).
+
+## 5. Более общий предел linear representations
+
+Пусть finite-dimensional linear representation с fixed left/right boundary vectors воспроизводит все λ products кандидатных monomials (не обязательно самуA_N). Ее connection matrix factorizes через dimensiond. Диагональный minor выше требует d≥C(m,m/2). Это lower bound точных LINEAR weighted-automaton realizations данного positive functional. Следующий §7 усиливает этот вывод: для compositional matrix-product representations достаточно правильной zero/nonzero поддержки, точные λ-values не нужны. По-прежнему не исключается вычисление scalar total support без подготовки всех λ-products или всех profile decisions.
+
+## 6. Полная цена и незакрытая цель
+
+Source numbers polynomial(m), поэтому lower bound честно переводится в N^(1/8), а не прячет экспоненту в гигантских ranks. Явная basis/multiplication materialization минимального λ quotient требует exp(Ω(N^(1/8))) scalar entries даже до arithmetic bits. Это препятствие способу подготовки, НЕ scalar function lower bound. Дляpoly(N) полного b-count нужен nonlinear aggregate либо иной sufficiently cheap functional с меньшим connection rank; положительность самойλ не гарантирует такую замену.
+
+Дляc источник abstract projective planes неreal; theorem не переносится на geometric support quotient. Отдельная c-версия требовала бы REAL equality gadgets с profile-level forcing, а не лишь labeled incidence universality.
+
+## 7. Усиление: lower bound НЕ требует точных witness counts
+
+Предыдущий §5 описывал exactλ weighted realizations. На самом деле диагональный gadget даёт более сильную теорему, исправляющую это излишнее ограничение.
+
+Пусть для каждого rankk задана d×d matrix T_k над произвольным полем, а feasibility ВСЕХ candidate profiles наNpoints распознается по
+
+    u (∏_k T_k^(t_k)) v ≠0.
+
+Предполагается корректная monomial composition; в частности commuting generators или фиксированная композиция, согласованная с объединением rank multisets. Тогда строковые и столбцовые products P_x(T),Q_y(T) удовлетворяют
+
+    u P_x(T)Q_y(T)v ≠0 iffx=y.
+
+Соответствующая |X|×|X| matrix диагональна с ненулевой диагональю. С другой стороны она factorizes как rows uP_x(T) и columnsQ_y(T)v через d-dimensional space. Поэтому d≥|X|=exp(Ω(N^(1/8))). Никакого совпадения ненулевых значений с λ(P_xQ_y) не требуется. Достаточен один только верный zero/nonzero profile criterion.
+
+Если output test — сама matrix ∏T_k^t ненулевая, а не fixed scalar boundary, вывод тот же над algebraic closure: все off-diagonal products равны0; для конечного списка ненулевых diagonal matrices можно выбрать общие u,v с uA_xv≠0 для всехx (конечное объединение proper algebraic hypersurfaces не покрывает пространство). Тогда получаем ту же диагональную factorization и d≥|X|.
+
+Аналог действует над Boolean semiring и tropical min-plus при acceptance=существование конечного path. Каждый промежуточный state задает rectangle из row/column labels, которые проходят через него. Диагональный accepted relation размера|X| нельзя покрыть менее|X| monochromatic rectangles, не захватив off-diagonal pair. Поэтому необходимо не меньше|X| states. Это стандартный elementary rectangle argument, полностью доказанный данной одной фразой: rectangle, содержащий две различные diagonal pairs(x,x),(y,y), неизбежно содержит(x,y), что запрещено.
+
+**Итог сильной версии.** Не существует polynomial(N)-state ordinary linear matrix/Boolean automaton/tropical reachability representation, которое compositional по profile monomials и точно сохраняет ВСЮ feasible support. Это уже ограничение ЛЮБОГО scalar-boundary functional такого finite-state типа, а не только дорогих точныхλcounts. Оно отвечает на исходную попытку заменитьλдешевымfunctional внутри polynomial-size compositional representation: такая замена сама по себе невозможна.
+
+Граница: scalar b(N) — всего число accepted monomials, а не recognition всех них посредством одного compositional state. Partition-count алгоритм может обходиться без подобного представления; nonlinear aggregate, determinants не вида matrix-product acceptance, circuits с растущей рабочей памятью, arithmetic recurrences поN данным lower bound не исключены. Дляc исходный gadget не real, поэтому theorem по-прежнему b-specific.

@@ -1,0 +1,56 @@
+# No local Gaussian encoding, even with arbitrarily many physical modes per logical resource edge
+
+1 декабря 2026. Автономный поток; ветка65.
+
+## Intended global payoff and scope
+
+A larger local bond space might bypass the two-state holographic obstruction and give one polynomial Pfaffian contraction. The theorem below excludes ALL injective local encodings into arbitrary finite fermionic mode blocks, whenever they preserve the exact logical edge contraction and make every local signature Gaussian. It is not a lower bound for scalar b(n) and does not exclude nonlocal transforms or non-Gaussian algorithms.
+
+## 1. Rank-two Gaussian support has both local parities
+
+Let psi be any nonzero pure fermionic Gaussian state, split into a block A of modes and its complement B. Suppose its ordinary Schmidt rank across A|B is2. Then its local Schmidt support U_A is invariant under block fermion parity Pi_A, and the restriction Pi_A|U_A has eigenvalues +1 and -1, each once.
+
+Proof. Pure Gaussian states have fixed total parity, so the reduced state on A commutes with Pi_A and its support is invariant. If both support vectors had the same parity, psi would have fixed local parity. All cross-block two-Majorana correlators would then vanish. Gaussian Wick factorization with block-diagonal covariance makes the full density operator a product of its two reduced Gaussian states. Since it is pure, its Schmidt rank would be1, contradiction. Thus a rank-two support has one even and one odd direction.
+
+The Gaussian covariance/Wick identity used here is PRIMARY Bravyi, Lagrangian representation for fermionic linear optics, arxiv:quant-ph/0404180v2, Definition1 and equation(17), PDFp4, directly read:
+https://arxiv.org/pdf/quant-ph/0404180
+The block-product implication follows immediately by factoring the Pfaffians of block-diagonal covariance matrices, so no additional entanglement classification is assumed. The argument applies to arbitrary complex pure-spinor signatures after normalization as state vectors.
+
+## 2. Arbitrary local encoders and edge compatibility
+
+Use the logical clique-packing network from portwise-holographic-parity-obstruction.md. On each incidence edge allow ANY two injective encoders
+
+    E:C^2 -> Fock(V),  F:C^2 -> Fock(V),
+
+with arbitrarily many physical modes in V and arbitrary complex coefficients. The physical contraction pairing is nondegenerate and parity-selfadjoint; standard occupation-basis pairing and ordinary fermionic Bell pairings satisfy this. Require exact preservation of the logical contraction:
+
+    <Ea,Fb>_physical = a^T b   for all a,b in C^2.    (1)
+
+Allow the encoders to vary on EVERY edge and with n. Suppose all encoded clique and resource signatures are nonzero pure Gaussian tensors. Gaussian auxiliary contractions internal to a vertex are allowed, since their nonzero result is still Gaussian.
+
+Each original signature has local Schmidt rank2 at every port (all clique weights nonzero and resource arity>=3). Injectivity of all encoders preserves that rank. Consequently the image of E, respectively F, is exactly the corresponding two-dimensional local Schmidt support. By section1 physical parity restricts to traceless logical involutions
+
+    J=E^(-1) Pi E,   K=F^(-1) Pi F.
+
+Parity-selfadjointness and(1) give
+
+    a^T J^T b=<EJa,Fb>=<Pi Ea,Fb>
+              =<Ea,Pi Fb>=a^T Kb,
+
+so K=J^T on every logical edge.
+
+## 3. Reduction back to the impossible portwise parity basis
+
+Each logical J is diagonalizable with eigenvalues +1,-1. Choose B with J=B Z B^(-1), Z=diag(1,-1). The global parity of each encoded vertex implies that its original logical tensor is an eigenvector of the tensor product of its port involutions.
+
+On the clique side, apply B^(-1) on its logical port; the transformed clique tensor has standard even or odd parity. On the resource side K=B^(-T) Z B^T, so apply B^T; the transformed resource tensor has standard parity as well. These are inverse-transpose changes on the two ends of every edge, exactly preserving logical contraction.
+
+But portwise-holographic-parity-obstruction.md proves that NO collection of independent inverse-transpose GL2 bases can make all clique and resource vertices parity tensors, already using one triangle and resource W_d for d>=3. Contradiction.
+
+Thus the assumed local Gaussian encoding cannot exist for n>=4, for ANY finite physical mode counts, even if those counts grow arbitrarily with n.
+
+## 4. What is, and is not, ruled out
+
+This includes larger local fermionic bond spaces, nonuniform port encoders, invertible logical reparametrizations, and Gaussian auxiliary gadgets contracted inside each vertex. Exact edge compatibility is indispensable: a representation that changes the logical edge pairing or couples distinct resource edges nonlocally is outside the theorem. Mixed-state mixtures, sums of many Gaussian tensors, non-Gaussian vertices and direct scalar-image algorithms are likewise outside it.
+
+The conclusion is a complete obstruction to this local free-fermion substitution family, not a proof of exponential complexity of b(n) or c(n). No full nonexponential count has been obtained; the research objective remains active.

@@ -1,0 +1,128 @@
+# A full-support barrier to positive determinant / Lorentzian aggregation
+
+## Intended global gain
+
+Replace the resource algebra by one globally positive determinant,
+mixed-volume polynomial, or a polynomial number of such terms. These
+need not be local Gaussian tensor encodings: the proposed representation
+may be completely nonlocal and use arbitrarily many auxiliary variables.
+The theorem below excludes ANY positive cover by polynomially many
+M-convex supports in the actual histogram coordinates. In particular it
+excludes this entire positive Lorentzian/stable/nef-volume route under
+the operations stated in Section4. It does NOT prove scalar counting
+hard: the obstruction family itself has a polynomial partition count.
+
+## 1. A universal maximal-incidence real boundary
+
+Take r>=4 generic real carrier lines and select ALL their pairwise
+intersections, then d_i>=0 private points on carrier i. No unintended
+collinear triple occurs for generic lines/private choices. The resulting
+rich lengths are
+
+    k_i=r-1+d_i,
+    n=binom(r,2)+sum_i d_i.
+
+The minimum point count is EXACTLY n, for BOTH b,c: any r carriers of
+the same lengths have union at least
+
+    sum_i k_i-binom(r,2)=n.
+
+Write S=sum_i k_i=n+binom(r,2). All histograms in this family lie on
+the same fixed-r, fixed-S incidence boundary. Histograms are exactly
+partitions of P=n-binom(r,2) into at most r private increments, zeros
+being inserted to reach r. No witness multiplicities enter.
+
+## 2. At most ONE such histogram in any feasible M-convex piece
+
+Let H_X(n) be full rich support for X=b or c. Homogenize histogram
+exponents to ANY common total degree R using padding coordinate0:
+
+    J_X={(R-|h|,h):h in H_X(n)}.
+
+An M-convex set J has the symmetric exchange property: if u_i>v_i,
+some j with u_j<v_j has BOTH u-e_i+e_j and v+e_i-e_j in J.
+
+Suppose an M-convex subset of J_X contained two DISTINCT profiles u,v
+from Section1, with the same r,S. Their padding coordinates are equal.
+Choose a rich coordinate i with u_i>v_i. Any exchange coordinate j is
+another rich rank, j!=i, since the padding coordinates do not differ.
+The exchange preserves rich carrier count r. It changes the rich
+incidence masses to
+
+    S+(j-i) and S-(j-i).
+
+Since i!=j, one is strictly greater than S=n+binom(r,2). But EVERY
+real or abstract r-carrier profile on n points satisfies the universal
+union inequality sum(lengths)<=n+binom(r,2). That exchanged profile
+is impossible. Thus no such M-convex subset can contain two boundary
+profiles. This is a direct exchange proof; no convex-hull saturation
+assumption is needed.
+
+## 3. Exponentially many pieces for every sufficiently large n
+
+Choose r=floor(sqrt(n)) and m=floor(sqrt(n)/8). Then
+P=n-binom(r,2) is at least n/2. For every subset A of{1,...,m}, take
+private increments
+
+    {2a:a in A},  P-sum_(a in A)2a,
+
+and fill all remaining increments by zero. For large n the single
+filler increment is greater than2m, because sum_(a<=m)2a=m(m+1)<=P/2.
+There are at most m+1<=r nonzero increments. The uniquely large filler
+allows recovery of A, so these are2^m DISTINCT real boundary histograms.
+
+Every M-convex feasible piece covers at most one by Section2. Therefore
+ANY cover of the full support J_X by M-convex subsets requires
+
+    number_of_pieces >= 2^(floor(sqrt(n)/8)),          (1)
+
+for BOTH b,c and every sufficiently large n. The constant1/8 was chosen
+only for a clean inequality, not optimized.
+
+## 4. Consequence for positive global algebraic operators
+
+Primary input: Branden--Huh, Lorentzian polynomials, Theorem2.25,
+https://web.math.princeton.edu/~huh/Lorentzian.pdf . Every nonzero
+homogeneous Lorentzian polynomial has M-convex support. Homogeneous
+real-stable polynomials with nonnegative coefficients and volume
+polynomials of nef divisors are included in this class.
+
+Thus suppose a homogenized FULL histogram-support polynomial is a sum
+
+    F_X=sum_(a=1)^q F_a,
+
+where all coefficients of every F_a are nonnegative, every F_a is
+homogeneous Lorentzian in the actual histogram/padding variables, and
+the support of the sum is exactly J_X. Positivity forbids cancellation
+of invalid monomials, so every support(F_a) is a feasible M-convex piece.
+Equation(1) forces q>=exp(Omega(sqrt(n))). One term of arbitrary matrix
+dimension cannot solve the problem, nor can polynomially many terms.
+
+This applies in particular to positive PSD determinant/mixed-discriminant
+ansatzes that produce such a homogeneous stable polynomial, and to
+positive nef intersection/volume representations. Partial derivatives,
+coefficient extraction in auxiliary variables (differentiate and set
+them to zero), and nonnegative coordinate-identification substitutions
+preserve the relevant stable/Lorentzian class. Hence a polynomial number
+of these operations within a term cannot bypass the support obstruction.
+Arbitrary sums need not preserve Lorentzianity; their number is exactly
+what(1) bounds.
+
+## 5. Exact limitations: this is not a scalar impossibility
+
+The complete boundary class of Section1 has the count
+
+    p_{<=r}(n-binom(r,2)),
+
+computed by elementary polynomial partition DP. Thus an easy scalar
+aggregate can require exponentially many positive convex-support
+pieces. The theorem deliberately distinguishes representation size
+from count complexity, and does not import NP-hardness.
+
+The argument assumes actual histogram coordinates, optionally with one
+homogeneous padding variable. Arbitrary weighted monomial substitutions,
+nonpositive cancellations, nonlinear image maps, non-Lorentzian kernels,
+and algorithms that never prepare such a positive support cover are
+OUTSIDE the theorem. A determinant followed by a weighted diagonal or a
+signed inclusion-exclusion may lose M-convexity and is not excluded by
+this result. No full nonexponential scalar algorithm has been obtained.

@@ -1,0 +1,89 @@
+# Arbitrary free rank with torsion C3: exact extremum, spectrum still open here
+
+## Intended global gain
+
+Generalize the complete small-torsion scalar compiler to higher bounded
+torsion, keeping arbitrary free rank. The extremal part closes exactly
+for C3, but an extremal formula is NOT a profile-count formula. The
+missing intermediate-spectrum step is stated explicitly and the branch
+is paused rather than spending time on numerical constants.
+
+## Exact theorem
+
+Let M(a) be the complete torsion-free maximum from the cuspidal theorem.
+For positive a,b,c define
+
+    B(a,b,c)=[q^floor((a+b+c-3)/2)]
+                 (1+...+q^(a-1))(1+...+q^(b-1))(1+...+q^(c-1)),
+
+and put B=0 if any size is zero. Then the maximum number of distinct
+zero-sum triples in n elements of an abelian group whose generated
+torsion subgroup is at most C3 is EXACTLY
+
+    max_(a+b+c=n) {M(a)+M(b)+M(c)+B(a,b,c)}.           (1)
+
+The maximum is attained on ANY fixed smooth real cubic with a chosen
+nontrivial real3-torsion point, and can be evaluated in polynomial time.
+This is an extremum over ALL such patterns, not a witness enumeration.
+
+## Proof
+
+The finite-pattern integer-functional argument from the C2 case works
+for ANY fixed finite torsion group, so compress to Z x C3. Split by
+torsion coordinates into three logarithm/real-parameter sets A0,A1,A2,
+of sizes a,b,c. The only zero-sum color types are000,111,222,and012.
+The internal counts are bounded separately by M(a),M(b),M(c).
+Mixed triples are an antichain in the product of three chains of lengths
+a,b,c. This poset is symmetric-chain/Sperner, so their number is at most
+the central coefficient B(a,b,c). The antichain argument is exactly
+the monotonicity of sums in each ordered component.
+
+All four bounds can be attained SIMULTANEOUSLY. Use an arithmetic
+progression of step1 in each component. An odd-sized progression
+centered at0 attains its internal M; an even-sized progression attains
+its M at centers -1/2,-1/6,+1/6,+1/2. The inner two centers give the
+middle3-subset ranks, and the outer two give the already proved
+canonical maximizers and their reflections.
+
+If the number of even component sizes is0, use all centers0; if it is2,
+use centers+1/6,-1/6 in those components. The total n is odd and the
+mixed rank center is0. If that number is1, use center+1/2 there; if it
+is3, use+1/2,+1/6,-1/6. Then n is even and the mixed rank center is
+at the allowed half-step+1/2. Thus internal and mixed maxima coexist.
+Empty components are immediate. Rescale all parameters by6 to make
+them integers without changing any zero-sum relation.
+
+Finally Z x C3 injects into a fixed real smooth E by(m,j)->mP+jT with
+P infinite order and T order3, preserving exactly all distinct triples.
+This proves equality in(1).
+
+## Full computational cost
+
+The central coefficient can be computed without polynomial expansion:
+write r=floor((a+b+c-3)/2). Inclusion-exclusion gives
+
+    B(a,b,c)=sum_(S subset{a,b,c}) (-1)^|S|
+                 binom(r-sum(S)+2,2),
+
+where a term is zero when r<sum(S). There are eight terms. Thus(1)
+uses O(n^2) choices, constant arithmetic per choice and O(log n)-bit
+numbers. No growing geometric/algebraic preparation is hidden.
+
+## Why this is not yet a complete count
+
+The torsion-free interval0..M(n) is included, but(1) can exceed M(n)
+by more than one. Intermediate values do NOT follow merely from the
+existence of a maximizer or from a maximum over component sizes.
+For instance n=9 admits a non-progression C3 pattern formed from three
+generic free translates of C3 with translate sum zero; it has nine
+triples, whereas the aligned maximal progressions have ten. This
+illustrates that nonmaximal shapes matter. It does NOT prove that every
+corresponding intermediate value exists at arbitrary n.
+
+The prior C2 argument avoided this issue because its excess above M(n)
+was at most one. For C3 the exact support/intermediate-spectrum lemma
+has not been proved here. Numerical periodic patterns for the extremum
+are NOT promoted to a full-count theorem. A further fixed-torsion
+spectrum compiler or equality-case analysis would be needed. Since an
+extremal refinement alone does not remove a global exponential factor,
+this branch is paused and research moves on.

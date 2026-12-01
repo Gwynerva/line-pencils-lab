@@ -1,0 +1,91 @@
+# 118. Affine homogenization of arbitrary local packages; unrestricted carrier counts
+
+## Intended gain
+
+The carrier-count cap r=O(n) in 117 is substantial. Replace one core block per affine function by an ARBITRARY local feasible package. Randomly homogenizing the package pair graphs gives a balanced global core without searching its configurations. This yields complete polynomial counters for new energy/rank regions with arbitrarily many core carriers, as many as Theta(n^2/log n).
+
+## General homogenization lemma
+
+Let 3<=L<=q, q a prime power, N=Lq. Let Q=q^2 local abstract packages be realized on at most L labelled positions (pad by unused positions). Different packages may have different rich histograms and entirely different incidence structures. Let F_i be their used-pair graphs and let E=sum_i |F_i|. There is a global linear-space realization of their histogram SUM on N points such that
+
+    Delta(F) <= 2E/N + C sqrt(q L^2 log(N+2)).          (1)
+
+The constant is absolute, and the bound can be replaced by its minimum with N-1. The global construction requires no compatibility between different local packages.
+
+### Construction and proof
+
+Use the L-column affine-function grid over F_q. Place the Q local packages on the Q distinct affine host functions, in a random permutation. Independently randomly permute the L local labels inside each host. Two distinct hosts share at most one point. Thus blocks from different packages never share a pair; the histogram sum is preserved EXACTLY.
+
+At a fixed grid point u, exactly q hosts pass through it. Its used degree is the sum of their local used degrees at the positions mapped to u; no neighbor is counted twice because host pair resources are disjoint. A uniform local permutation gives mean degree 2|F_i|/L inside package i. Random package placement therefore makes the total mean exactly 2E/N.
+
+Expose the q relevant package labels without replacement, then their independent local permutations. A permutation-label transposition changes the fixed-point statistic or its conditional expectation by at most 2L; a local permutation changes it by at most L. The total martingale square-increment budget is O(qL^2). The exponential bounded-difference estimate and a union bound over N points give (1), with positive probability. The resulting pair graph and histogram certificate are directly checkable. No independence of all global edges is assumed.
+
+For q,L=Theta(sqrt n), the fluctuation in (1) is O(n^(3/4)sqrt(log n))=o(n). Consequently E=o(n^2) implies a balanced representative Delta(F)=o(n), even when the total rich mass or number of carriers is much larger than n.
+
+## A universal local-energy corollary
+
+Use q as the smallest prime >=sqrt n, L=floor(n/q), N=Lq=n-O(sqrt n), and free-pad to n points. Let
+
+    B0=floor(L^(3/2)/16).
+
+The already proved ALL-n low-pair-energy theorem (`explicit-low-pair-energy-euler-band.md`, with independently checked condition 256 B0^2<=L^3) realizes EVERY local histogram of pair energy <=B0 on L points.
+
+Take ANY global ODD non-triple core, with
+
+    each item binom(k,2)<=B0/2,
+    total E<=Q B0/4.                                  (2)
+
+Greedy next-fit energy bin packing splits it into at most Q local packages of energy <=B0. Every completed bin except the last has energy >B0/2, since each item is <=B0/2; hence the number of bins is at most 2E/B0+1<=Q for Q>=2. Realize each package locally, then apply (1). The global energy is O(n^(7/4))=o(n^2), so Delta(F)=o(n).
+
+All core ranks are odd. Their residual parities are fixed in every representative, and the dense-core matching completion theorem therefore attains the universal optimal leaves from 113: odd n gives Euler 0/4/5; even n gives n/2 rounded modulo 3. Every smaller triangle count is attainable. Thus (2) is a COMPLETE numerical support criterion for all triangle extensions of EVERY core in the stated box.
+
+In ordinary exponent language, this covers arbitrary odd-core carrier counts, max rank <=c n^(3/8), and energy <=c' n^(7/4), for suitable absolute constants and all sufficiently large n. This exceeds the old rank-free E=o(n^(3/2)) completion range. The rank cap is essential to the proof and is not dropped.
+
+## A nearly quadratic-energy corollary
+
+Instead use the universal residue-packing local theorem 109. Fix epsilon>0. For sufficiently large L, every local histogram with
+
+    max rank<=L^(1/2-epsilon),
+    E_local<=B0=c L^2/log(L+2)
+
+is feasible, with a fixed sufficiently small c>0. The maximum item energy is o(B0), so the same next-fit partition works for E<=Q B0/4.
+
+It follows that EVERY global ODD core with
+
+    max rank<=L^(1/2-epsilon)=Theta(n^(1/4-epsilon/2)),
+    E<=c' n^2/log(n+2)                                (3)
+
+has the exact full triangle spectrum, without ANY carrier-count cap. Its carrier number may be Theta(n^2/log n). Bound (1) still gives Delta(F)=o(n). This is an entire growing-rank, nearly quadratic-energy completion theorem, not an acceleration for a bounded catalogue.
+
+This second corollary is eventual and inherits the unextracted absolute constant in 109; its support theorem and polynomial count are rigorous, but no all-n numerical CLI threshold is claimed.
+
+## Polynomial aggregate count, no histograms or witnesses
+
+For either corollary choose the stated maximum rank K and energy cutoff B. Compute A_e for ALL odd-core histograms of ranks 5,...,K and energy e<=B by an ordinary unbounded-coin DP with prices binom(k,2). There is no block-count coordinate and no core enumeration. The exact full profile count is
+
+    sum_(e<=B) A_e * [1+(binom(n,2)-e-ell_n(e mod3))/3]. (4)
+
+Every core is feasible and has exactly that complete triple spectrum. Distinct core coordinates never coincide, and each triple multiplicity contributes once. The empty core is included once. The DP costs O(KB) integer additions and O(B) cells, with polynomial-bit counts; all cutoffs above are polynomial in n. This is a genuine polynomial BIT whole-class count.
+
+## Scope
+
+Homogenization (1) works for arbitrary local packages, but the exact triangle optimum uses the odd-core parity condition. No real straight-line realization follows from the finite-field host, and no global b(n) or c(n) formula has been obtained. In particular (3) is a rank-restricted region; it does not contradict the previously proved unrestricted-rank energy thresholds or the forced-hub obstruction. Its value is a new scalable mechanism for whole-family counting and balanced representatives.
+
+## Adaptive host size and deduplication of ALL these certified slices
+
+The homogenization lemma does not require the grid to use all but o(n) points when its target is Delta(F)=o(n). It is enough that N=Lq is between n/3 and n, since free padding does not increase F-degrees. For any L<=sqrt(n/2), put m=floor(n/(2L)) and choose a prime m<q<2m using Bertrand's postulate. Then q>=L, Lq<=n, and Lq>n/2-L>=n/3 for large n. Thus the host size may be optimized over a polynomial-sized list of L,q choices. The fluctuation remains O(sqrt(n L log n))=o(n).
+
+For example the local explicit-energy input gives the tradeoff, up to fixed safe constants,
+
+    max rank<=c L^(3/4), E<=c' n^2/L^(1/2), L<=c''sqrt n.
+
+The local residue input gives max rank<=L^(1/2-epsilon), E<=c' n^2/log(L+2). Constants can be reduced once to keep all statements uniform. These are sufficient regions, not necessary conditions.
+
+Their UNION can be counted WITHOUT double counting. Suppose the selected, proved local-host choices give polynomially many numerical pairs (K_a,B_a), and set
+
+    B_best(k)=max_{a:K_a>=k} B_a.
+
+An odd core belongs to the union exactly when E<=B_best(maxrank). Let D_k(e) count all odd-core histograms of ranks <=k and energy e. The ordinary coin DP computes D_k; D_k(e)-D_(k-2)(e) counts cores of EXACT maximum rank k. Sum these differences over e<=B_best(k), weighted by the same exact triangle-extension number in (4), and include the empty core once. This is polynomial in the maximum polynomial cutoffs and never lists histograms or adds the same core through two hosts.
+
+More generally a carrier-count cap can be included as one extra DP coordinate, permitting the union with 117 to be counted in the same way: membership of the union is tested on the finite numeric state (maxrank,energy,length). This is an exact support-union computation for the whole certified family, not a sum of overlapping witness catalogues. It still does not identify the unclassified global complement.
+

@@ -1,0 +1,19 @@
+# Условная граница compact elimination-polynomial метода
+
+Общийвыигрышпроверки:можнолипослеentropy-optimalcodeполучитьsmallSLPдляодногоunivariatepolynomial,whoseintegerrootscontainALLprofilecodes,азатемпосчитатьих?ПристандартнойShub–Smaleτ-conjectureответотрицателендляdivision-freepolynomial-sizeSLP.
+
+## Exactconditionalstatement
+
+Предположимτ-conjecture: длянекоторогоabsoluteCкаждыйnonzerof in Z[T] имеетнеболее(1+τ(f))^Cdistinctintegerroots;τ—число+,-,*gatesиз1иT. ДлякаждогоnпустьF_n ненулевойintegerpolynomial, которыйvanishesнавсехinjectiveintegercodesrealizableb-илиc-profilesнаnpoints. Допускаютсяadditionalrootsимultiplicities. Тогда
+
+    τ(F_n) >= X(n)^(1/C)-1 >= exp(c sqrt n),
+
+дляX=b,c иlarge n, используяужеархивныйc(n)>=exp(c0sqrt n)иболееcильныйb-growth. Boundне зависитотвыборавалидногоintegercodeилиоттого,удалосьлиcodeподготовитьpolytime.
+
+Первичнаяточнаяформулировкаτ-conjectureпроверенауBürgisser, On defining integers in the counting hierarchy and proving lower bounds in algebraic complexity, ECCC2006/113, §1 formula(1), https://eccc.weizmann.ac.il/report/2006/113/download/ . Теоремаздесь—прямоеусловноеследствиеэтойconjecture, НЕеедоказательство.
+
+ЕслиSLPиспользуетpoly(n)rationalconstantsсpoly(n)битами, иделениеразрешенотольконаconstantdenominators, numerator/denominatorpairconstructionиbinaryconstantconstructionсводятегокconstant-freeSLPpolysizeдляnonzerointegermultipleF_n;такойварианттакжеисключенconditional. Arbitrarydivisionbyvariablepolynomialsилиarbitraryunboundedrealconstantsбезотдельноготеоремногопереходанепокрыты.
+
+## Неscalarlowerbound
+
+Дажеdegree/imagecardinalityможетбытьлегкойбезпостроенияF. ПримерfallingfactorialΠ_{j=1}^D(T-j): числоdistinctintegerrootsровноDизвестносразу, хотясогласноτ-conjectureсамpolynomialтребуетlargecircuitприDsuperpolynomial. Следовательнотеореманеисключаетpolytimeb(n),c(n);онапредписываетискатьdegree-only/elimination-freeaggregation,аненеобоснованнонадеятьсянаcompactrootpolynomialсэкспоненциальномногимиintegerroots.

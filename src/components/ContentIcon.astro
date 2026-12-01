@@ -1,0 +1,7 @@
+---
+import {ChartNoAxesCombined,FlaskConical,BookOpenText,FileText,Globe,Archive} from '@lucide/astro';
+const {kind,sourceType}=Astro.props;
+const sourceIcons={website:Globe,article:FileText,book:BookOpenText,other:Archive};
+const Icon=kind==='sequences'?ChartNoAxesCombined:kind==='research'?FlaskConical:(sourceIcons[sourceType]??Archive);
+---
+<Icon class="content-icon" size={20} stroke-width={1.7} aria-hidden="true"/>

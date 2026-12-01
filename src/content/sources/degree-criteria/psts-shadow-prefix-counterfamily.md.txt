@@ -1,0 +1,51 @@
+# Shadow graphicality plus all elementary prefix cuts do not characterize PSTS degrees
+
+1 декабря 2026. Автономный поток; ветка64.
+
+## Intended global payoff
+
+A complete abstract three-node compiler might reduce to ordinary graphical partitions, with a few extra prefix inequalities. The exact infinite family below refutes the natural strongest elementary version of that rule. A new saturated-subset inequality identifies the missing correlation. This is a barrier for that specific compiler, not a scalar complexity lower bound.
+
+## 1. Proposed rule and its elementary necessity
+
+For a PSTS point-degree sequence d on n vertices with m triples, the shadow graph has degree sequence 2d. Hence sum d=3m and graphicality of 2d are necessary.
+
+For every subset I of k vertices, each triple contributes a=0,1,2 or3 incidences into I. Since a<=1+C(a,2), and every I-pair occurs at most once,
+
+    sum_{i in I} d_i <= m+C(k,2).                   (1)
+
+For a sorted partition it suffices to check its top k entries. The tempting rule was that graphicality of 2d and ALL inequalities(1) might suffice, leading to a Barnes-style numerical compiler.
+
+## 2. Infinite counterfamily
+
+For every integer a>=6 set n=2a+1 and take
+
+    d=(a,a, 3^4, 2^(2a-7), 1^2).
+
+Its sum is6a, so m=2a is integral. It satisfies ALL inequalities(1). For k>=3 the top sum is at most2a+3(k-2), while
+
+    m+C(k,2)=2a+C(k,2),
+
+and C(k,2)-3(k-2)=(k-3)(k-4)/2>=0. For k=1,2 the inequalities are immediate.
+
+The doubled degree sequence 2d is graphical, with an explicit realization. Take two universal vertices u,v, adjacent to each other and every other vertex. Two low vertices have no other neighbors. On the remaining L=2a-3>=9 vertices take a cycle C_L and add a four-cycle on positions0,2,4,6. None of its four edges is a cycle edge when L>=9. These four vertices have internal degree4 and all others internal degree2; after the two universal neighbors their degrees are6 and4. The low vertices have degree2 and u,v have degree2a, exactly 2d. This graph has3m=6a edges, all degrees even.
+
+Nevertheless NO PSTS has degree sequence d. A vertex of degree a=(n-1)/2 covers every other vertex exactly once in its incident triples. Thus each of the two degree-one vertices x,y must lie in a triple with u and also in a triple with v. Since it has only one triple, that triple must be {u,v,x}, respectively {u,v,y}. The pair uv is repeated, contradiction.
+
+This is a hand-checkable infinite certificate. Small MILP checks were used only to discover the missing condition; the final argument is independent of solver output and computes no b/c prefix.
+
+## 3. A general saturated-subset cut
+
+Suppose a PSTS on odd n has k vertices I of saturated degree(n-1)/2. For every outside vertex x all k pairs from x to I must be covered. At most d_x of its triples are available. At least max(0,k-d_x) of them must contain TWO I vertices. Each such triple consumes one distinct I-pair. Therefore
+
+    sum_{x outside I} max(0,k-d_x) <= C(k,2),        (2)
+
+and individually 2d_x>=k. The counterfamily violates(2) at I={u,v}, because each of its two degree-one vertices needs the unique pair uv.
+
+The cut records how outside low degrees compete for the SAME saturated-high pair resource. It is not implied by the shadow degree sequence or the unweighted prefix-pair budget(1). General near-saturated sets need a distribution of missing pairs, not merely their total count.
+
+## 4. Remaining aggregate task
+
+Abstract PSTS degree partitions remain dominance-downclosed by the alternating-link proof, but their boundary is not given by the obvious graphical-plus-prefix inequalities. No complete polynomial preparation/counting theorem is obtained. Adding an unbounded list of increasingly refined cuts without a termination theorem would merely repackage the exponential kernel.
+
+The original scalar functions b(n),c(n) are not shown hard by this counterexample. It only identifies a concrete missing state in the proposed arithmetic compiler; research must move beyond that insufficient rule.

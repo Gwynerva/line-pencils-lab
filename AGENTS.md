@@ -1,11 +1,9 @@
-# Line Pencils Lab contributor instructions
+# Line Pencils Lab
 
-Read [the research and source authoring rules](docs/research-authoring.md) before changing any content. These rules apply to human and agent contributors.
+Before changing content, read [the publication rules](docs/research-authoring.md) and [shared notation](docs/notation.md). The publication rules are mandatory for humans and agents.
 
-- English only in published pages. Original-language evidence may be downloaded with clear provenance.
-- Maintain the three sequence summaries by hand. Do not generate their mathematical claims from the heap.
-- Preserve stable IDs. Use `[[research:id]]` and `[[source:id]]` links for dependencies.
-- Never infer proof status from importance, filename, recency, or an optimistic session summary.
-- Run `npm test`, `npm run build`, and `npm run verify:dist` before delivery.
-- Never publish `.audit/`, scratch work, credentials, or raw session transcripts.
-- Preserve evidence provenance and licenses. Unknown permissions do not authorize relicensing.
+An AI agent MUST NOT publish new or updated research without completing the entire publication pass, including the whole-catalog survey and coordinated updates to every affected page. Passing a build does not waive editorial, mathematical or visual checks. Preparation may happen locally; publish only after the gate is complete.
+
+Keep coverage notes and working material in ignored `.audit/`; never publish a research changelog or session transcripts. Preserve stable IDs, evidence provenance and imported licenses. Do not modify the original research archive or old website.
+
+Run `npm test`, `npm run build` and `npm run verify:dist` before delivery. API details are in [data access](docs/data-access.md).

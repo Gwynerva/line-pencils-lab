@@ -1,0 +1,70 @@
+# 109. Universal residue packing and a much larger polynomial full-support box for b
+
+## Intended gain
+
+Replace exponential configuration search by an explicit arithmetic construction on a whole growing-rank, nearly quadratic-energy region. This is a genuine support theorem plus polynomial exact scalar count for that entire region. It is not the whole b(n), and it does not assert real realizability.
+
+## Exact finite construction
+
+Let k_1>=...>=k_r>=3, K=max k_i, and R_j=#{i:k_i>=j}, 1<=j<=K. Choose DISTINCT primes q_j with q_j>=sqrt(R_j). Make q_j points in column j, labelled by residues modulo q_j. Block i consists of
+
+    (j, i mod q_j), 1<=j<=k_i,                       (1)
+
+where i is indexed from 0, so indices of blocks reaching column j are <R_j.
+
+These blocks have the prescribed sizes and any two meet in at most one point. Indeed if i<i' agree in columns a<b, then q_a q_b divides i'-i. Since R_a>=R_b and both q's are >=sqrt(R_b), their product is >=R_b. But 0<i'-i<R_b, contradiction. Complete all unused point pairs by ordinary lines. Thus (1) is an abstract realization on at most sum_j q_j points, with an explicit linear-space certificate.
+
+This works with arbitrary multiplicities and arbitrary r. No bounded-degree hypothesis, nibble, design-existence threshold or statistical independence is needed.
+
+## Uniform upper bound
+
+There is an absolute C such that the primes can be chosen with
+
+    q_j <= C(sqrt(R_j)+K log(K+2)).
+
+Choose greedily the smallest unused prime above sqrt(R_j). At most K-1 primes have been excluded. The elementary Chebyshev estimates imply that the K-th prime above x is O(x+K log(K+2)), uniformly for x>=1: combine lower pi(y)>=c y/log y and upper pi(x)<=C0 x/log x, taking y a sufficiently large constant multiple of x+K log(K+2), and absorb the finite small range. This is only an absolute existence bound; the actual certificate algorithm uses primality tests and the actual q_j, so requires no unknown cutoff.
+
+Consequently
+
+    N_b(k) <= C sum_(j<=K) sqrt(R_j)+C K^2 log(K+2).   (2)
+
+Writing E=sum_i binom(k_i,2), note
+
+    sum_j j R_j=sum_i k_i(k_i+1)/2 <=2E
+
+because k_i>=3. Cauchy-Schwarz with weights j gives
+
+    sum_j sqrt(R_j) <= sqrt(2E H_K),                  (3)
+
+where H_K=sum_(j<=K)1/j. Therefore
+
+    N_b(k) <= C sqrt(E log(K+2))+C K^2 log(K+2).       (4)
+
+The constant can be enlarged consistently in these displays. This is an upper bound, not an optimal harmonious-coloring formula.
+
+## Whole growing-rank full-support theorem
+
+Fix epsilon>0. There is an absolute c>0 such that, for every sufficiently large n, EVERY histogram with
+
+    max rank K <= n^(1/2-epsilon),
+    pair energy E <= c n^2/log(n+2)                  (5)
+
+is abstractly realizable on exactly n points. Choose c small enough for the first term of (4) to be <=n/2; the second is O(n^(1-2epsilon)log n)=o(n). Add generic free abstract points (all new pairs ordinary) to reach n. This theorem permits arbitrary growing numbers of carriers and all rich ranks in the stated box.
+
+For a completely explicit ALL-n certificate condition, simply compute the greedy primes and test sum_j q_j<=n. This is a finite polynomial-time sufficient test with no asymptotic threshold. The asymptotic box (5) follows from the uniform estimate, but its numerical c is not extracted here.
+
+## Exact polynomial count of the whole box
+
+For a fixed n and any integer cutoffs K,B satisfying the proved universal guarantee, the number of ALL full abstract profiles with max rank<=K and E<=B is
+
+    sum_(e=0)^B [z^e] product_(k=3)^K (1-z^binom(k,2))^(-1).  (6)
+
+There is exactly one ordinary coordinate t2=binom(n,2)-e for each rich histogram; no witnesses are counted and no two rich histograms coincide. An ordinary unbounded-coin DP computes (6) in O(KB) integer additions and O(B) cells. Coefficients have polynomial bit length for the polynomial-sized parameters in (5), so this is a genuine polynomial BIT algorithm for the entire growing region, not merely a fixed-rank/fixed-excess oracle.
+
+When K=floor(n^(1/2-epsilon)) and B=floor(c n^2/log(n+2)), this region reaches much farther in energy than the older rank-free E=O(n^(3/2)) sufficient band, at the price of the rank cap. Neither theorem contains the other. The construction also gives a direct polynomial certificate for any input satisfying the actual prime-sum test.
+
+## Full cost and limits
+
+R_j and all residues are computed from the explicit input list/histogram in polynomial time. The prime search stops below a polynomial in r,K, and trial division alone is polynomial in these numeric parameters; the produced incidence list has sum k_i entries. If desired unused column points can be discarded before padding.
+
+The points in (1) are abstract labels. Simultaneous residue columns do NOT give a straight-line realization, and no c(n) consequence is claimed. Formula (6) covers the entire rank-energy box (5), not the unconstrained global b(n). Outside this box the residue construction can use too many points. In particular it does not solve the conjectured constant-slack region K=o(sqrt(n)), E<=(1-delta)binom(n,2): the sqrt(log K) loss in (4) remains. Do not silently drop it.

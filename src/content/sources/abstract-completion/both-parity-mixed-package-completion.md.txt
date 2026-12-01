@@ -1,0 +1,61 @@
+# 121. Parity-controlled packages for BOTH parities of n
+
+## Intended gain
+
+Complete the parity mechanism of 120 on a whole mixed-rank region, including even n. This requires local packages with ODD used degree at every point, not just random parity. A sparse linear triple-degree lemma gives such packages constructively.
+
+## Lemma 1: sparse linear triple degree sequences
+
+Let nonnegative degrees d_i have sum M divisible by 3, max d_i<=D, and M>=30D^2 (D>=1). Then there is a linear 3-uniform hypergraph with these degrees.
+
+### Elementary proof by switching
+
+Partition the M labelled stubs into triples, allowing repeated vertex labels initially. Minimize the total number of equal-label pairs within triples. If a triple has a repeated label a, choose another triple containing none of its at most three labels. Such a triple exists because at most 3D triples meet those labels and M/3>3D. In the second triple remove a repeated label if one exists, otherwise any label x. Exchange one repeated a in the first triple with this x. The first loop score strictly drops; the second does not rise because a was absent there and, if necessary, a duplicated label was removed. Thus a minimum has no loops.
+
+Among loopless configurations minimize sum over unordered vertex pairs of max(pair multiplicity-1,0). Suppose {a,b} is repeated in a triple E={a,b,c}. Every vertex has at most 2D distinct shadow neighbors. Exclude {a,b,c} and their shadow neighborhoods, at most 6D+3 vertices. At most (6D+3)D triples touch this set. Since M/3>=10D^2>(6D+3)D for D>1 (D=1 has no repeated pair), choose a disjoint triple F={x,y,z} completely outside it. Swap a and x. The four newly introduced cross-pairs xb,xc,ay,az were absent and are distinct. At least the repeated pair ab is removed once, and no new repeated pair or loop is created. The score strictly decreases, contradiction. Hence a linear realization exists.
+
+Every switch preserves the degrees. The scores are integer and polynomially bounded in M,D, and the required edges can be found by search; this is also a polynomial constructive proof.
+
+## Lemma 2: local all-odd-used-degree packages
+
+Let s be even, all prescribed carrier ranks k_i be EVEN and <=D, with even total mass S in [2s,2s+D]. Assume s is sufficiently larger than D^2. Then the carriers have a linear realization on EXACTLY s points such that every point belongs to either ONE or THREE carriers, hence has ODD used-pair degree.
+
+Put t=(S-s)/2 and choose arbitrary 0<=d_i<=k_i with sum 3t=3(S-s)/2. This is possible because S<=3s. The sum is divisible by 3, at least 3s/2, and the maximum is <=D, so Lemma 1 applies for large s/D^2. Use its triples as shared points and add k_i-d_i private points to each carrier. The total point count is t+S-3t=s. Every arity is 1 or 3; since each k_i-1 is odd, every used degree is odd.
+
+There are P=(3s-S)/2=Theta(s) private points. At least P/D carriers have a private point, whereas each carrier has at most 2D shadow neighbors in the triple hypergraph. Therefore for s/D^2 large there are TWO private points on DISTINCT, NONINTERSECTING carriers. Merge those points and make the released local label an unused point. Linearity and every carrier length are preserved. Exactly the merged point and the unused point now have EVEN used degree; all other points keep odd used degree. Their connecting pair is unused. This is a fixed-point-count two-defect variant.
+
+## Whole mixed-core theorem, every sufficiently large n
+
+Use q,L,Q as in 120, but choose L to be the largest EVEN integer <=floor(n/q). Then N=Lq<=n and t=n-N<2q. Let K_e be even with (K_e^2+1)K_e<=L/2, put m0=K_e^2+1 and R_e=floor(Qm0/16). Fix epsilon>0. Consider ALL cores satisfying:
+
+* even ranks <=K_e, even-carrier count m0<=r_e<=R_e;
+* EVEN rich mass S_e>=3n;
+* odd ranks <=L^(1/2-epsilon), and odd-core energy <=Q B0/32, where B0=cL^2/log(L+2) is the local universal residue cap.
+
+Then, for both parities of n, the GLOBAL maximum triangles is floor((binom(n,2)-E_core)/3), and all smaller multiplicities occur. This gives another complete polynomial-countable mixed region with core energy Theta(n^2/log n).
+
+### Odd n
+
+Apply the even-graph packages and optional two-private split from 120. Choosing L even only changes its host size by O(q) padding points, which do not affect the sparse-graph estimate. Mass condition is stronger than needed. The optimal leave is 0,1,2 in the corresponding residues.
+
+### Even n: a parallel class covers all point parities
+
+Now t is EVEN, with 0<=t<2q. Take a single parallel class of q affine hosts; its grid point sets are disjoint and cover all N grid points. Give t/2 of these hosts TWO additional private positions each. They now have even local sizes s_i in {L,L+2}, whose sum is exactly n.
+
+Greedily select q disjoint batches from the even carriers, for host i stopping as soon as its mass reaches 2s_i. Each batch mass lies in [2s_i,2s_i+K_e], hence satisfies Lemma 2. There are enough carriers: total mass consumed is <=2n+qK_e<3n<=S_e for large n. Build the all-odd-used-degree local package on each s_i positions. This special parallel class contributes odd used degree at EVERY grid and padding point.
+
+The remaining even mass is at least n-o(n), hence its carrier count is >=(n-o(n))/K_e>>m0. Batch the remaining carriers into lengths m0,...,2m0-1 and use the even-degree graphical packages from 120. Their number is <=r_e/m0<=Q/16. The odd packages require <=Q/16+1 hosts after reducing constants. Along with the q special hosts, all fit in the Q hosts.
+
+Randomly homogenize the ordinary packages over the Q-q hosts outside the special parallel class. At each grid point exactly q-1 of these hosts pass through it. Their expected total used degree is still 2E_rest/N, since (q-1)/(Q-q)=1/q. The concentration proof of 118 applies with the same O(qL^2) budget. The one special package through each point contributes at most L+1=o(n), and padding points have no other host. Thus Delta(F)=o(n), since E_e=O(Q K_e^4)=O(n^(5/3)) and E_o=O(n^2/log n).
+
+Every point has ODD used degree: one special odd contribution plus even contributions. As n is even, all residual degrees are even. For residual edge count 0 mod3 this attains ordinary leave zero by dense completion.
+
+For residues 1 or 2, replace ONE special package by the two-defect variant in Lemma 2. Exactly two GLOBAL points change to even used degree, so the residual odd set consists of those two points. Their pair remains unused: they are on the same host, no other host contains their pair, and padding positions are private to the host. Dense completion therefore attains leave 1 or 2, the absolute minimum in these residues. This proves the theorem over all representatives.
+
+## Exact polynomial count and no duplicates
+
+For the even core use the unbounded-coin DP with coordinates (number of even blocks,EVEN mass,residue of E modulo 3), retaining also the first E moment. Sum only states m0<=r_e<=R_e and S_e>=3n. Its ranges are polynomial: r_e<=R_e=O(n^(4/3)), S_e<=K_e R_e=O(n^(3/2)), and ranks <=K_e=O(n^(1/6)).
+
+For the odd core use the energy-only coin DP from 118, keeping its three energy-residue counts and moments. The same nine-term convolution as in 120, weighted by 1+floor((binom(n,2)-E_total)/3), gives the COMPLETE full-profile count. Each core splits uniquely into its even and odd coordinates; the parity packages, split/merge choices and hosts are not counted. Thus there are no duplicate numerical histograms.
+
+All state ranges, integer bit lengths and transition counts are polynomial in n. The result is eventual because the local residue and dense completion thresholds are not numerically prepared. No straight-line c-realizability, no unrestricted mixed-core formula, and no full b(n),c(n) algorithm are claimed.

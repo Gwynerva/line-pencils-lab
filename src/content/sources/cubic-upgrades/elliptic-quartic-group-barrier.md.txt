@@ -1,0 +1,32 @@
+# No dense triple spectrum from bounded-degree elliptic quartic replacements
+
+## Общий выигрыш
+
+Проверить новый возможный универсальный geometry mechanism: заменить cubic group model эллиптической нормальной квартой в P3 и спроектировать её из общего центра в P2, чтобы секущие плоскости дали многочисленные quadruplelines. Доказанная ниже теорема исключает весь bounded-degree genus1 group-model route, а не лишь одну неудачную проекцию. Scalar complexity lowerbound отсюда не следует.
+
+## Теорема
+
+Фиксируем D. Пусть E — любая smoothrealellipticcurve, φ:E→P2 — realnonconstantmorphism с degφ*O(1)<=D и irreducibleimage C степени>=4. Пусть Γ⊂E(C) — subgroup finiterankρ, S⊂Γ∩E(R) finite, а P=φ(S) имеет n различных физических точек (можно выбрать по одному lift каждого point). Тогда число straightlines с>=3 distinctpoints P не превосходит
+
+    C_D^(1+ρ) n.
+
+Константа равномерна по E,φ,moduli и n. В частности для finite torsion subsets и torsionphases (rank<=1) это O_D(n), а не quadratic/nearquadratic. Число pure4lines также O_D(n).
+
+## Доказательство
+
+На A=E³ возьмём замыкание collinearitylocus трёх φ-images после удаления physicaldiagonals. Размерность<=2: над любой парой distinctimages третья принадлежит finiteintersection C с её секущей. Степень относительно productWeierstrasspolarization ограничена функциейD: determinantsection имеет multidegree(D,D,D). Число irreduciblecomponents также O_D1.
+
+PRIMARY Gao–Ge–Kühne, The Uniform Mordell–Lang Conjecture, Thm1.1, https://arxiv.org/pdf/2105.15085, даёт cover всех Γ³solutions C_D^(1+3ρ) cosets. Основание можно увеличить, чтобы поглотить3. Нужна и uniformdegree: independentlyread §7.4 proofLemma7.4 pp43–44, lines3457–3481; maximal abeliansubgroups translatinginsideX имеют degreebounded(dimA,degX), и coveringcosets можно увеличить до таких maximalcosets.
+
+Реально-инвариантный 2Dcoset T с хотя бы одной goodrealtriple невозможен. Его realidentitycomponent —2torus. В любом fixedgoodopen сдвинутая N-torsiongrid имеет Ω_T(N²) tags. Координатные physicalimages лежат в трёх множествах размера<=2N. Одна физическая прямая содержит максимум degC distinctCpoints и поэтому не более D³ physicaltriples; multiplicity lifts также boundedD³. Итак имеем Ω_T,D(N²) DISTINCTtripleLINES на трёх копияхC.
+
+PRIMARY Elekes–Szabó, On Triple Lines and Cubic Curves, Thm4.1, https://arxiv.org/pdf/1302.5777 PDFp13, явно допускает НЕобязательноразличныеirreduciblecurves и заключает, что их union — cubic при cn^(2−η) triplelines. Применение к C,C,C противоречит degC>=4. Важна именно thisprimaryhypothesis, а не недоказанный genericwebconverse.
+
+Невещественный 2Dcoset realpoints содержит лишь в intersectionwithconjugate. Это distinctboundeddegreecosets, так что intersection состоит из O_D1 boundeddegreecurves/points. На каждой curve хотя бы одна coordinateprojection непостоянна и имеет boundeddegree; над |S|<=Dn выбранными liftvalues лежит O_D(n) triples. Одномерные coveringcosets обрабатываются тем же projectionargument. Нульмерные дают O_D1. Косеты полностью в physicaldiagonals не дают учитываемых distincttriples. Суммирование завершает theorem.
+
+## Следствия и предел
+
+1. Проекция ellipticnormalquartic E⊂P3 из любого центра, дающая irreduciblequarticimage, не производит t4=n^(1+δ) из bounded-rankfinitegroup tags ни при каких меняющихся модулях. Даже переменная ellipticcurve не снимает bound при Dfixed.
+2. Все предложения «quarticgroup-law четыре суммируются в ноль, значит получаем quadraticfourlines» пропускают дополнительное fixedprojectioncenter constraint. Hyperplanezero-sum вP3 не равен collinearity после arbitraryprojection; theorem количественно закрывает этот пробел.
+3. Уже существующие pure4families t4=n^(2−o1) требуют растущей mapdegree, растущего grouprank, растущего числа curveblocks либо иного groupdimension. Это ограничение метода, не nonexistencequadrupleprofiles.
+4. Можно развивать fixed-q boundeddegreegroupcurve compiler, но эта теорема показывает, что он не охватит все профили при boundedρ,q. Она НЕ даёт полный b/c algorithm и не объявляется решением Erdős101 или scalar complexity.

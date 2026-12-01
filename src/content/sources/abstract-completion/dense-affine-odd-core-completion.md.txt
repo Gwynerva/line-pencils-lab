@@ -1,0 +1,74 @@
+# 113. Growing-rank odd cores at CONSTANT pair density: complete polynomial mass count
+
+## Intended gain
+
+Use the affine normal form to escape the old low-energy completion regime. The aim is a whole growing-rank family with core energy Theta(n^2), arbitrary carrier counts, and ALL triangle extensions, counted without listing histograms. This is a genuine new dense region; it is not the full global b-support.
+
+## Decomposition input
+
+Use the independently verified quantitative theorem in `2026-11-30/evening/dense-core-matching-completion.md`: there are absolute eta>0,n0 such that any used-pair graph F with Delta(F)<=eta n has the exact triangle-packing minimum leave stated there, with maximum-leave degree at most five. Numerical constants are not extracted. This is the ONLY external design input below. Its full original proof/primary audit is in that file and its independent review.
+
+## Theorem
+
+There is an absolute kappa>0 such that, uniformly for large n, prime powers q and integers 5<=K<=q, Kq<=n, EVERY odd non-triple core
+
+    h=(t_5,t_7,...,t_K), sum t_k<=R=floor(kappa q^2),
+
+has EXACTLY the complete abstract triangle spectrum
+
+    0<=t3<=D_n(h)=(binom(n,2)-E(h)-ell_n(E(h) mod3))/3.   (1)
+
+For odd n, ell is 0,4,5 according as binom(n,2)-E is 0,1,2 modulo 3. For even n,
+
+    ell=n/2+((binom(n,2)-E-n/2) mod3).
+
+The statement is about the maximum over ALL representatives of the numerical core. No favorable representative is assumed as input. The core energy is permitted to be Theta(n^2), and K can be Theta(sqrt n).
+
+## Random affine assignment gives a sparse used graph
+
+Use the K-column affine-function blocks from 112, but assign the r core ranks to a uniformly random injection into the q^2 functions. Equivalently randomly permute q^2 rank labels, padding the list by zeros. Truncate each function to its prescribed initial number of columns.
+
+At a fixed point in column j, exactly q affine functions pass through it. Its used-pair degree is therefore the sum over a uniform q-element sample of the fixed population weights
+
+    w_i=(k_i-1)1_(k_i>=j), with zeros for unused functions.
+
+Linearity ensures the weights add without repeated neighbors. Every weight is in [0,K-1], and the expected sum is at most
+
+    r(K-1)/q <= kappa qK <= kappa n.
+
+A bounded-difference martingale bound for sampling without replacement gives
+
+    Prob(degree>2 kappa n)
+       <= exp(-kappa^2 n^2/[2q(K-1)^2]).              (2)
+
+For completeness, expose the q sampled weights one by one. If the population size is L=q^2, the conditional expectation of the final sum after m exposures is the observed sum plus (q-m) times the mean of the remaining population. Its martingale increment is (L-q)/(L-m) times the observed weight minus the previous remaining mean, and has absolute value at most K-1. The usual exponential bounded-increment argument therefore gives (2); independence of the samples is not assumed. Since qK<=n and K<=sqrt n, the exponent is at least c kappa^2 sqrt n. A union bound over the <=n active points tends to zero, uniformly in the core histogram and in q,K. Hence every listed core has some affine realization with Delta(F)<=2 kappa n. Choose 2kappa<eta and kappa<1/10. Free padding points have used degree zero.
+
+This is an existence proof. Repeated random assignment is Las Vegas if one checks the achieved maximum degree; no deterministic derandomization is claimed or needed for the scalar formula.
+
+## Why the displayed maximum is globally exact
+
+Every core rank is ODD. Thus each core contributes an EVEN used degree at every point. If n is odd, every residual degree in G=K_n\F is even, independently of the representative; any triangle leave must be Eulerian, whose smallest sizes in the three edge-count residues are exactly 0,4,5. If n is even, every residual degree is odd, so every leave has at least n/2 edges and the stated modulo-3 rounding is a universal lower bound. These arguments apply to ALL representatives, not only the random affine one.
+
+For the affine sparse representative, the quantitative dense completion theorem attains this lower bound. In the even case its induced odd set is all vertices and G has a perfect matching because its minimum degree exceeds n/2. Deleting any number of triangles from an optimal packing realizes every smaller t3 without changing the non-triple core. This proves (1).
+
+## Entire-class count without profile enumeration
+
+For residue r in {0,1,2}, let A_r count ALL core histograms with block count <=R and E congruent r, and M_r be their first E moment. They are computed by an unbounded-coin DP with coordinates (number of blocks,residue), one coin for each odd k=5,...,K. Its update adds e_k=binom(k,2) to energy:
+
+    A[l,r] += A[l-1,r-e_k],
+    M[l,r] += M[l-1,r-e_k]+e_k A[l-1,r-e_k].
+
+Coin order and ascending l are the standard unique histogram convention. Sum over l<=R. Then the exact count of ALL full profiles in the class, including every triangle multiplicity and the empty non-triple core, is
+
+    (1/3) sum_r { [binom(n,2)-ell_n(r)+3] A_r - M_r }.  (3)
+
+Different non-triple cores never coalesce as full histograms. Within a core every t3 occurs once. Thus (3) counts numerical profiles, not affine assignments, packings or triangle witnesses.
+
+The DP uses O(KR) integer additions and O(R) cells (three residues and their moments). With q<=n/5, R=O(n^2), K<=sqrt n, and polynomial-bit counts, the BIT cost is polynomial. The existence threshold n0 and allowed kappa are not numerically prepared, so (3) is an eventual whole-class theorem, not an already instantiated all-n CLI.
+
+## Scope and limitation
+
+For q~sqrt n, K~sqrt n, r~kappa n, the energy can be a positive constant fraction of n^2. The earlier uniform E=o(n^(3/2)) odd-core theorem does not cover this regime. This new theorem uses the complete affine box and a random assignment to control pair degree directly; it imposes no small total core mass.
+
+It is ABSTRACT only. Affine-function residues over finite fields are not real Euclidean lines. It also does not cover arbitrary mixed even-rank cores, where the residual odd set depends on assignments, nor cores outside the affine carrier-count/rank box. Therefore neither the full b(n) nor c(n) has been solved. The autonomous global count-only search continues.
+

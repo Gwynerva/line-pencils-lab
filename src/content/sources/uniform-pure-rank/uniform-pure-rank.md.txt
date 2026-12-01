@@ -1,0 +1,118 @@
+# Единая square-root оболочка при растущем ранге
+
+**Архивная сверка16:50МСК:** сама uniform square-root bound и growing-palette conclusion УЖЕ ДОКАЗАНЫ30ноября: research-session-report-2026-11-30.md, раздел «Равномерное чистое достраивание для растущих рангов». Здесь независимая подробная перепроверка с trace-basis estimates и uniform constructive bit complexity. Новым all-rank theorem проекта это НЕ считается. Литературный приоритет не проверен.
+
+## 1. Теорема
+
+Существует эффективная абсолютная константа C такая, что для ВСЕХ k≥3,T≥1
+
+    N_c(k^T) ≤ √T exp(C√(k log(k+1) log(T+2))).       (1)
+
+Кроме того real-algebraic witness можно построить детерминированно за polynomial(k,T) битовых операций. Это НЕ polynomial(logT), и степень полинома не заявляется практически малой.
+
+Для произвольного ненулевого профиля h с maxrank K и энергией E=ΣC(k,2)t_k
+
+    N_c(h) ≤ √E exp(C√(K log(K+1) log(E+2))).        (2)
+
+В частности для любого fixed δ>0 при достаточно больших n ВСЕ профили, удовлетворяющие
+
+    E≤n^(2−δ),   K log(K+1)≤c δ² log n,             (3)
+
+реально реализуемы наn пунктах; c>0 — эффективная абсолютная константа. Таким образом здесь K растёт как logn/loglogn, а не фиксируется до предела.
+
+## 2. Хороший интегральный базис
+
+Берём простое 2k<ℓ<4k (Bertrand), D=(ℓ−1)/2, ζ=ζ_ℓ, R=Z[ζ+ζ^(-1)]. Пусть f_j=ζ^j+ζ^(-j), 1≤j≤D. Они образуют Z-базис R: 1=−Σf_j и обычные Chebyshev triangular relations.
+
+Их trace Gram matrix
+
+    G_ij=Tr(f_i f_j)=ℓ δ_ij−2.
+
+Поэтому если |σ(a)|≤H для всех real embeddings, коэффициенты a=Σa_j f_j удовлетворяют
+
+    ℓ a_j=Tr(a f_j)−2Tr(a),   |a_j|≤2H.           (4)
+
+И обратно |a_j|≤L даёт |σ(a)|≤2DL. Важно, что (4) не содержит exponential discriminant loss.
+
+Unit-separated alphabet t_1,...,t_k из unit-slice theorem имеет |σ(t_j)|≤j²≤k² и все t_i−t_j units. Именно это гарантирует, что три выбранных пункта Lorentz ruling дополняются до ровноk выбранных пунктов.
+
+## 3. Количественный shell count
+
+Выберем integer d≥7. В coefficient cube [-L,L]^(dD) число векторов M=(2L+1)^(dD). Значения Q(a)=Σa_i² по(4) имеют coefficient height≤8dD²L², то есть не больше
+
+    (C₀ dD²L²)^D
+
+вариантов. Cauchy–Schwarz даёт столько equal-norm pairs, что после исключения b=±a и pigeonhole по S=Q(a+b), c=Q(a−b) получаем totally-positive S,c и
+
+    T_L ≥ (C₁dD²)^(-3D) L^((2d−6)D).              (5)
+
+Это верно для L≥L₀, где можно взять
+
+    L₀=ceil((C₂dD²)^(1/(d−2))).
+
+Фактор L₀ нужен, чтобы удаление b=±a не уничтожило Cauchy–Schwarz lower bound. Линии (t,a+b+t(a−b)) различны для различных ordered pairs(a,b).
+
+## 4. Sphere count без ложного √d в каждом коэффициенте
+
+Для полученных S,c все conjugates≤16dD²L². Для любого выбранного source-point (t_j,x) отсюда
+
+    Σ_σ Σ_i σ(x_i)² ≤ C₃ dD³ k⁴ L².
+
+Наименьшее собственное значение G равно1. Поэтому coefficient vector x∈Z^(dD) лежит в евклидовом шаре радиуса C₄√(dD) Dk²L.
+
+Элементарная Gaussian bound
+
+    #{z∈Z^m: ||z||≤R} ≤ (C₅(1+R/√m))^m
+
+следует из exp(sR²)(Σ_(a∈Z)exp(−sa²))^m, s=min(1,m/R²). Значит число source-points удовлетворяет
+
+    N_L ≤ k(C₆Dk²L)^(dD).                         (6)
+
+Здесь НЕТ множителя d^(dD/2). Он был бы искусственным следствием замены шара coefficient-box'ом и испортил бы uniform optimization.
+
+## 5. Любая точная T
+
+Пусть A=C₇Dk². Pair budget и(6) дают T_L≤(A L)^(2dD). Для остаткаT≥(8AL₀)^(2dD) возьмём
+
+    L=floor(T^(1/(2dD))/(4A)).
+
+Тогда L≥L₀, T_L≤T/2 и по(5)
+
+    T_L≥exp(−C₈[dDlog(k+1)+Dlog(d+1)]) T^(1−3/d).
+
+Берём floor(T/T_L) copies и повторяем для остатка<T_L≤T/2. Цена каждого шага≤√T·T/T_L; geometric sum сохраняет ту же bound. Остатки ниже threshold заполняем отдельнымиk-lines. Получаем для ВСЕХ d≥7
+
+    log N_c(k^T)
+      ≤ (1/2+3/d)log(T+2)
+         +C₉[d k log(k+1)+klog(d+1)].              (7)
+
+Здесь D<2k, logL₀=O(log(dk)/(d−2)); поэтому small-T threshold также полностью покрыт error term в(7).
+
+Обозначим B=log(T+2), H=klog(k+1). При B≥100H берём d≈√(B/H), d≥7 (изменяя абсолютную константу near threshold). Тогда все error terms в(7)≤C√(HB): в частности klogd≤Ck√(B/H)≤C√(HB). При B<100H используем trivial kT construction; log(kT/√T)≤C√(HB). Это доказывает(1).
+
+## 6. Uniform constructive complexity
+
+В режиме B<100H используем kT отдельных пунктов наT линиях и rank projection. В остальных случаях dD=O(B), L≤T^(1/(2dD)); полное перечисление ordered cube-pairs имеет не больше
+
+    (2L+1)^(2dD)≤T exp(O(dD))=T^O(1)
+
+элементов. Их exact field arithmetic имеет degree D=O(k) и polynomial coefficient height. Equal-norm grouping и popular(S,c) поэтому uniform polynomial(k,T).
+
+Для всех source-points используем coefficient-ball либо содержащий его box: последний может содержать exp(O(dDlogd)) entries и НЕ годится как complexity shortcut. Вместо него перечисляем integer ball через recursive partial squared norm. Число внутренних prefixes≤m times число целых full-vectors в том же ball (каждый prefix продолжается нулями), поэтому enumeration polynomial(output ball size,m). По(6) размер шара≤T^O(1) в выбранном режиме. Фильтруем norm equations точно вR.
+
+Rank-preserving algebraic projection и independent-component sums выполняются методом local-field-projection-amalgam: поля степениD, coordinate bit height polynomial(k,d,logT), никаких composita всех copies. Число greedy stages O(logT), copies≤T. Поэтому вся подготовка, координаты и exact output construction стоят polynomial(k,T). Это не скрывает universal oracle.
+
+## 7. Смешанные профили и growing-rank band
+
+Применяем(1) по рангам и generic direct sum. По Cauchy–Schwarz
+
+    Σ_(k≥3)√t_k
+      ≤√(Σ C(k,2)t_k)√(Σ_(k≥3)1/C(k,2))=√E,
+
+поскольку последняя сумма равна1. Это доказывает(2), включая multiplicity collisions: задаётся один целевой histogram, disjoint-component sum просто складывает его entries, а не считает witnesses.
+
+Из(3) следует logN_c(h)≤(1−δ/2)logn+C√(2c)δlogn. При c достаточно малом это≤(1−δ/4)logn, и добавление generic free points даёт ровноn.
+
+## 8. Что осталось
+
+В полосе(3) ВСЕ pair-energy candidates допустимы, поэтому их число вычисляется обычной weighted-partition DP за polynomial(n), без geometry calls. Но это не весь c(n): dense constant-energy boundary и K≈√n лежат вне(3). Доказанный monochromatic entropy barrier также не позволяет превратить одни pure-seed улучшения в полный scalar count.

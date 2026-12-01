@@ -1,0 +1,117 @@
+# 129. Complete fixed-active kernel resummation with UNBOUNDED helper budgets
+
+## Intended gain
+
+The zero-residual helper family was already summed in `c-growth-ratio/notes/2026-12-01-1109-zero-residual-helper-resummation.md`. Close the next GENERAL level: finitely many positive-demand short carriers, but arbitrarily many zero-demand helpers and arbitrarily many long carriers. The result is an exact all-n polynomial counter for BOTH b and c after finite active-kernel preparation; with an explicit growing active budget the entire preparation is still polynomial.
+
+This is not the whole support: terminal all-short profiles can have unbounded active count.
+
+## Canonical decomposition
+
+For a rich profile with r carriers define
+
+    L=#{k_i>=r-1} (long),
+    helpers: short carriers k_i<=L,
+    active:  short carriers k_i>L.
+
+Write h for helper count and a for active count, so r=L+h+a. For active carrier i put D_i=k_i-L>0. Necessarily
+
+    max(1,3-L)<=D_i<=a+h-2.
+
+For helpers the actual lengths lie in {3,...,L}, whenever a>0 (then a+h>=3 automatically). Active, helper and long actual lengths are separated, so every profile has exactly one such decomposition, without labels or overlap.
+
+The exact long-removal theorem gives
+
+    N_X(profile)=sum_(long j) k_j-binom(L,2)+H_X(D;U;helpers),
+    U_i=L+D_i.                                       (1)
+
+The issue is to evaluate and aggregate the remaining interval/helper kernel WITHOUT enumerating growing helper lists.
+
+## Finite active-skeleton theorem
+
+Fix a>=3, and let m=binom(a,2). There are at most m selected points shared by >=2 active carriers, and each active carrier meets at most a-1 of them. Every minimum residual witness may be taken to lie in the union of active carriers: helper-only points can be removed.
+
+Retain just the shared ACTIVE points. Every remaining selected point belongs to one active carrier and can be added back generically. If the shared skeleton has t points and active incidence counts c_i, its exact completion cost is
+
+    t+sum_i (D_i-c_i)^+
+      =sum_i D_i - [sum_i min(D_i,c_i)-t].             (2)
+
+It is allowed only if c_i<=U_i. All undesignated rich lines of the shared skeleton must be assigned injectively to helpers with sufficient upper capacity. There are at most T=binom(m,2) such lines, and every such line has rank at most a, since it meets any active carrier in at most one point. Generic private filling creates no new undesignated rich line and can avoid all chosen helper lines.
+
+Consequently
+
+    H_X(D;U;helpers)=sum_i D_i-G_X(d,u,b),             (3)
+
+where
+
+    d_i=min(D_i,a-1), u_i=min(U_i,a-1),
+
+and b records helper counts by capped capacity min(k,a), each count saturated at T. For a fixed a these are FINITELY MANY states, independent of L,h,n and the magnitudes of D_i. The gain is between 0 and binom(a,2).
+
+### Why this is exact, including nonhereditary real incidences
+
+In an actual real witness, remove only points that lie on no active line, then extract the geometrically shared active points. This preserves their exact active incidences; no carrier incidence is silently deleted. Any undesignated rich line of this smaller point set was already an actual helper and only loses points, so its helper upper bound remains satisfied. The number of active-private points is at least the quantity in (2), giving the lower bound.
+
+Conversely a realizable shared skeleton with an eligible helper matching can be filled one private point at a time on the active carriers, outside finitely many forbidden intersections and pair-lines. Helper lower demands are zero; unused helpers can be generic empty lines. This gives EXACTLY (2), respects the active upper bounds, and creates no extra rich line. Thus the finite kernel is sufficient as well as necessary. This argument uses point deletion, not an invalid deletion of selected incidences from a fixed real configuration.
+
+For b the same skeleton argument is purely set-theoretic and helpers can be ignored. For c it retains the complete geometry of the shared skeleton, including all parasitic lines and their helper matching.
+
+## Effective uniform preparation
+
+Enumerate all pair-linear families of shared active-node incidences. They are encoded by partial partitions of binom(a,2) pair resources, so their number is 2^(O(a^2 log(a+2))). For c, use a real sign-condition sampler on O(a^2) point/line variables and O(a^6) constant-degree determinant/nonincidence polynomials. Each sign cell gives the complete shared-node rich-line table; test its helper matching and score (2). Standard singly exponential real-algebraic sampling therefore gives the same bit preparation bound
+
+    2^(O(a^2 log(a+2))).                              (4)
+
+Capped active states and saturated helper-budget states number 2^(O(a log(a+2))) and do not change (4). All defining coefficients are small integers. This is a finite executable preparation, not a Manin–Mumford existence catalogue or an unspecified asymptotic threshold.
+
+## Aggregate helpers without listing their histograms
+
+For given L,h, let W_(L,h)(b) count helper multisets of actual lengths 3,...,L with saturated budget state b. Compute all W by an ordinary unbounded-coin DP over actual helper length k, recording only total helper count and the fixed finite saturated budget state. Each helper multiset has ONE coin-order history, so no permutations or helper assignments are counted. The number of budget states is 2^(O(a log(a+2))); h is a numerical DP coordinate, not an enumerated list.
+
+## Aggregate the positive active tails
+
+Enumerate only the active capped multiplicities d=1,...,a-1, whose sum is a. Values below a-1 are exact fixed demands. Let t be the number of saturated active demands, and let D_small be the sum of the fixed demands. The t large demands form an arbitrary SORTED multiset in
+
+    {a-1,...,a+h-2},
+
+a set of h values. Their exact point-weight polynomial is
+
+    z^(t(a-1)) * GaussianBinom(h+t-1,t;z).             (5)
+
+If h=0 this is zero unless t=0. Small demands must also satisfy the elementary lower bound D_i>=3-L. Active upper caps u_i=min(L+D_i,a-1) are known from the cap pattern: saturated demands already saturate u, and unsaturated ones are exact. Therefore G_X in (3) is constant over EVERY active tail counted in (5).
+
+## Exact coefficient formula for the whole a-active family
+
+For a>=3 and L>=1 sum over helper count h, active cap patterns, and finite helper states b. Each term is
+
+    W_(L,h)(b)
+      * z^A * GaussianBinom(h+t-1,t;z)
+      /[(1-z) product_(i=1)^L(1-z^i)],                (6)
+
+where
+
+    A=binom(L,2)+L(a+h)+D_small+t(a-1)-G_X(d,u,b).
+
+Its coefficient at z^n counts exactly the associated profiles on n points. The factors mean, respectively: helper HISTOGRAMS, active SORTED demand tails, sorted long lengths >=r-1, and free padding. The exponent is the exact minimum-point cost (1)–(3). Every original histogram has a unique canonical (L,h,a,cap,b) decomposition; no helper witness, real sign cell or long-carrier labelling is counted.
+
+For L=0, h=0 and r=a. All actual lengths are in {3,...,a-2}; there are finitely many capped patterns, already handled by the same finite kernels, each contributing its padding tail. The a=0 family is the already solved zero-residual class; its exceptional r=1,2,3 terms are kept exactly as in that source. For a=1,2 the residual optimum is elementary (one carrier: D; two carriers: D_1+D_2-1), and the same helper/tail DPs apply with the obvious positive-demand lower bounds. Thus no small-r or singleton helper ambiguity is hidden in (6).
+
+## Complete polynomial coefficient algorithm
+
+For coefficient n, G<=binom(a,2) implies L=O(sqrt(n+a^2)) and, for L>=1, h<=n+O(a^2). Precompute cumulative restricted partition coefficients 1/[(1-z)Q_L(z)] through the required degree. Gaussian binomials in (5) are computed by their standard two-parameter polynomial recurrence, truncated at n+O(a^2). Combine them with W and the finite cap kernels in (6).
+
+After preparation (4), the number of arithmetic operations is
+
+    2^(O(a log(a+2))) * poly(n+a),                    (7)
+
+with a UNIVERSAL polynomial exponent: there is no n^a demand-list enumeration. All coefficients have polynomial bit length in n+a. Summing the disjoint active counts 0<=a<=A gives a complete exact count of the ENTIRE initial-active-budget family, for both abstract and real profiles, without growing configuration catalogues.
+
+In particular, for
+
+    A=O(sqrt(log(n+2)/loglog(n+3))),
+
+the preparation (4) and coefficient computation (7) are BOTH polynomial in n. This is an all-n growing-active-region polynomial BIT algorithm; helper count and original total carrier count are unbounded. It strictly generalizes the zero-active helper resummation, while retaining every real-incidence correlation needed by the residual kernel.
+
+## Limit
+
+The full scalar sequences include profiles with arbitrarily many positive active carriers, notably all-short terminal families. No bound of the above logarithmic size holds universally. Thus this result does not remove the exponential factor from full b(n),c(n), and is not a completion claim. It is a new complete aggregate mechanism for a nontrivial growing class on BOTH sides, including c.

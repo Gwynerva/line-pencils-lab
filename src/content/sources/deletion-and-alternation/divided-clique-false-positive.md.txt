@@ -1,0 +1,82 @@
+# Неканонический flag-detector также теряет pair-memory
+
+Разработано в этом потоке; литературный приоритет не проверен. **Общий вопрос ветви:** можно ли заменить2^C(n,2) pair algebra пространством coinvariants сexp(O(nlogn)) размерностью, сохраняя nonzero criterion дляВСЕХb profiles? Сверкаархива показалапрежнийequivariance barrier; здесьпроверена неэквивариантнаязамена, накоторуюонне распространяется. Она такжеопровергнута, причёмложныйположительныйответ сохраняетсяПОСЛЕcoinvariant quotient.
+
+## 1. Предложенный оператор
+
+ВQ[x₀,...,x_(n−1)] положим
+
+    ∂_ij f=(f−s_ij f)/(x_i−x_j).
+
+ДляB={b₁<⋯<b_k} берёмlongest-word оператор
+
+    D_B=∂_(b₁b₂) · (∂_(b₂b₃)∂_(b₁b₂)) · ... ·
+                       (∂_(b_(k−1)b_k)...∂_(b₁b₂)),
+
+с последовательным применением указанногоbubble-word; reversal словадаёттожеlongest divided difference. ОбозначимD_k=Σ_(|B|=k)D_B, Δ_n=∏_(i<j)(x_i−x_j).
+
+Замена выглядела содержательно: D_BΔ_n=k!Δ_n/Δ_B. Полученное выражение symmetric поB; следующийD_C зануляется при|B∩C|≥2, какитребуетpair-linearity. Вдобавокoperators сохраняютидеалsymmetricpositivepolynomials и действуютнаcoinvariant algebra размерностиn!.
+
+Но послеintervening blocks прежняяsymmetry не сохраняется. Следующийcounterexample показывает, чтовесьpair-memory недостаёт.
+
+## 2. Запрещённый профиль и явное ненулевое значение
+
+На7пунктах профильt4=1,t3=4 невозможен. Вне4-block всего3пункта; каждаяtriple использует≥2изних иразнуюoutsidepair. Парлишь3, atriples4.
+
+Темнеменее
+
+    f=D₄ D₃⁴ Δ₇ ≠0.
+
+ЗдесьD₃ применяетсячетырераза, затемD₄; f degree3. Точныйcertificate:
+
+    L=(∂/∂x₀−∂/∂x₁)
+      (∂/∂x₂−∂/∂x₄)
+      (∂/∂x₃−∂/∂x₅),
+    Lf=−3386880.                                (1)
+
+Длянезависимойперепроверкивосемьsquarefreecoefficients, вorderвыбораодноговariableизпар(0,1),(2,4),(3,5), равны
+
+    000: −2903040     001:  2419200
+    010: −6151680     011:  4216320
+    100:  6773760     101:  −898560
+    110:   138240     111:   898560.
+
+Ихalternating sum даёт(1). Всеcoefficients вычисляютсяконечнойinteger rule:
+
+    ∂_ij(x_i^a x_j^b)
+      =Σ_(r=0)^(a−b−1)x_i^(a−1−r)x_j^(b+r)       (a>b),
+
+а приa<b — negativeаналогсa,b exchanged; приa=b —0. Полный78-term polynomial иотдельныйпроверяющийкод сохраненывexperiments/divided_clique_counterexample.py/json. Поэтомуcertificate не зависитотfloatingpoint, coordinate solver илиheuristiczero test.
+
+## 3. Coinvariant quotient не исправляет ответ
+
+ПустьI — идеалpositive-degreeS₇-invariantpolynomials. ПокажемL(I)=0 наdegree3. Положим
+
+    h(y)=(y₀−y₁)(y₂−y₄)(y₃−y₅).
+
+Длялюбогонепостоянногоhomogeneous symmetricg, g(∂)h сохраняетantisymmetry относительнотрёхdisjointtranspositions, ноимеетdegree<3. Antisymmetric polynomial обязанделитьсявсемитремяlinear differences, поэтомуg(∂)h=0. Черезstandard differential coefficient pairing получаемL(gq)=0 длявсехq необходимойстепени. ЗначитLзануляетI₃.
+
+Из(1)следуетf∉I. Ложноположительныйprofile остаётсяненулевымвcoinvariant algebra, а не только в избыточномpolynomial representation. □
+
+## 4. Ни порядок operators, ни symmetrization не помогают
+
+РассмотримвсеПЯТЬвозможныхпорядководногоD₄ ичетырёхD₃. Пустьa=0,...,4 — числопредшествующихD₃. Значениятого жеL равны
+
+    a:       0          1         2       3        4
+    Lf_a: −10321920 −2903040 −2903040     0     −3386880.
+
+Приa3 другойlinear coefficient functionalL' даёт2419200 итакжезануляетI₃. Егоnonzero weights:
+
+    −[x₆³] −[x₅x₆²] +[x₅²x₆] +[x₅³]
+    +[x₄x₆²] −[x₄x₅²] +[x₃x₆²] −[x₃x₅²]
+    −[x₃x₄x₆] +[x₃x₄x₅].
+
+Прямаяподстановка вgenerators e₁·(degree2monomial),e₂·x_j,e₃ даёт0, поэтомуэтоcertificate вquotient, а неheuristic. Такимобразом ВСЕпятьпорядковдаютfalsepositive дажеinthecoinvariantalgebra.
+
+Исимметризациянепомогает: L(Σ_(a=0)^4 f_a)=−19514880≠0. Делениена5 меняетлишьnormalization. Этоисключаетnatural repairs «выбратьдругойпорядок», «проверитьвсепорядки» и«усреднитьпорядки» именноэтогоoperatorfamily.
+
+## 5. Почему малые успешные тесты вводили в заблуждение
+
+Pure-triple thresholds совпали приn3,...,7, включаяFano(7,7), ноэто не proof. НапримерD₃ commuting сcyclic relabelling имеетorientation-sign(+1) для3-subsets. Δ_n подn-cycle меняетсяна(−1)^(n−1). Поэтомуdegree0 output принечётнойциклическойcharacter запрещён, аdegree1 cyclic-invariant translation-invariantoutput приoddn также0. Так объясняютсянескольконачальныхnilpotencyzeros, невыводяполногоpackingcriterion.
+
+Текущийcounterexample не являетсяlowerbound всехcoinvariant/flag-методов: возможныдругиеoperators,markeddata,nonlinearreadout. Онзакрываетконкретнуюестественнуюnon-equivariant замену, котораяобходилапрежнийcanonicalequivarianceobstruction. Общийb/c алгоритм с меньшимexponent ею не получен; дальнейшийпереборконстантэтойзамены прекращён.

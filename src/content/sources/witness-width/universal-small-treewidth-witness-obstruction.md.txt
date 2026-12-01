@@ -1,0 +1,70 @@
+# No universally small-treewidth witness normal form
+
+## Intended gain
+
+A complete separator/treewidth transfer could remove graph-mask states if every numerical profile admitted a better-arranged witness of logarithmic width. This is false for ALL possible representatives of explicit profile families, not merely for one inconvenient construction. The result concerns a canonical-WITNESS method; it does not lower-bound scalar counting.
+
+## 1. Both abstract and real: forced width Omega(sqrt(n)) for EVERY large n
+
+Let r be the largest integer with C(r,2)<=n and delta=n-C(r,2), so 0<=delta<r. Consider the rich histogram
+
+    h=(r-1)^r.
+
+For r>=4 it is clean-real: take r generic lines, all pair intersections, and delta generic free points. The generic-line skeleton has no extra rich lines; the standard finite nonzero determinant argument proves simultaneous avoidance. It is also abstractly feasible.
+
+Take ANY abstract realization of this SAME histogram on at most n points. At each shared point let ell be the number of rich carriers through it. Let m2 count shared points of arity 2. Different shared points use disjoint carrier pairs. Write
+
+    unused = C(r,2)-m2-sum_(ell>=3) C(ell,2),
+    loss   = sum_(ell>=3) [C(ell,2)-(ell-1)].
+
+The incidence saving is at least r(r-1)-n=C(r,2)-delta (unused/free points can only increase the saving required). Therefore
+
+    unused+loss<=delta.
+
+For ell>=3,
+
+    C(ell,2)<=3*[C(ell,2)-(ell-1)].
+
+Hence
+
+    m2 >= C(r,2)-unused-3loss >= C(r,2)-4delta.
+
+(The sharper 3delta bound is unnecessary.) Construct the graph G on the r carriers whose edges are the arity-2 shared points. It is simple and has C(r,2)-O(r) edges. The carrier-point incidence graph contains its subdivision as a subgraph. Treewidth is minor-monotone and subdivision preserves it. A graph of treewidth t on r vertices has at most t*r edges (eliminate vertices in a tree-decomposition order). Thus
+
+    tw(incidence graph)>=tw(G)>=m2/r>= (r-1)/2-4.
+
+Since r=Theta(sqrt(n)), EVERY representative of this feasible numerical profile has treewidth Omega(sqrt(n)), in BOTH b and c. Relabeling, changing coordinates, changing multiple points, trades or choosing a different realization cannot produce an O(log n)-width witness.
+
+At triangular n=C(r,2), equality in the pair saving forces every shared point to have arity 2 and every pair to occur; the incidence graph is exactly the subdivision of K_r (apart from irrelevant empty vertices), of treewidth r-1.
+
+## 2. Abstract b: forced width Omega(n) in an infinite family
+
+For each prime power q put N=q^2+q+1 and take histogram
+
+    (q+1)^N on N points.
+
+It is realized by PG(2,q). In ANY abstract representative, pair energy equals C(N,2), so every point pair occurs in one block. Each point lies in exactly q+1 blocks. Any block meets all other N-1 blocks, once each, since its q+1 points each belong to q other blocks. Thus EVERY representative is a projective plane of order q, regardless of coordinatization.
+
+Its bipartite incidence matrix B satisfies
+
+    B*B^T=q*I+J.
+
+The incidence graph has 2N vertices, degree d=q+1, eigenvalues +/-d and all other eigenvalues +/-sqrt(q). For any vertex set A with |A|<=N, the elementary spectral estimate gives
+
+    e(A,V\A)>=(d-sqrt(q))*|A|*(1-|A|/(2N)).
+
+If a balanced vertex separator S has size <N/2, choose a union A of its components with N/2<=|A|<=N. All crossing edges meet S, so
+
+    d*|S|>=e(A,V\A)>=(d-sqrt(q))*N/4.
+
+For q>=2 this forces |S|>=N/8. If |S|>=N/2 the same linear lower bound is automatic. A tree decomposition of width t has a balanced separator of at most t+1 vertices, by taking a centroid bag. Therefore
+
+    tw(incidence graph)>=N/8-1.
+
+So even the BEST possible witness graph has LINEAR treewidth for this abstract numerical profile family. It is not a real-plane construction; Sylvester--Gallai excludes a nontrivial pair-saturated real profile, and no c claim is made for this second family.
+
+## 3. Exact scope
+
+A universal normalization to logarithmic treewidth is disproved. A transfer that explicitly retains all binary boundary assignments has exponentially many assignments on these bags. This does NOT prove that every algorithm on a high-treewidth graph is exponential: the uniform profile above is easy to recognize for the supplied prime powers, and some scalar quantities on expanders are trivial. A count-only partition formula could ignore witness graph width altogether.
+
+The theorem therefore redirects the complete search away from hoping that a convenient representative automatically has small separators. It is a method-structure lower bound with ALL-representatives quantifiers, not an NP-to-unary-count transfer and not a scalar impossibility result.

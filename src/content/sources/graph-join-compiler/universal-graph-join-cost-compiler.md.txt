@@ -1,0 +1,137 @@
+# Universal graph-join cost approximation and a polynomial aggregate compiler for all shifted-degree partitions
+
+1 декабря 2026. Автономный поток; ветка62.
+
+## Intended global payoff
+
+Use the new generic-join theorem to aggregate arbitrary numeric profiles, rather than one fixed-defect family. This produces an explicit universal all-profile sufficient bound and an EXACT polynomial count of the entire class certified by that bound, including nongraphical shifted degree sequences. No individual partition, abstract witness, or real geometry is enumerated in the aggregate formula. It is not the full b/c count: dense cores requiring three high nodes per carrier can beat this bound drastically.
+
+## 1. Shifted degrees and one polynomial graph invariant
+
+For an arbitrary rich profile with r carriers of lengths k_i>=3, set
+
+    q_i=k_i-2>=1,    W=sum q_i.
+
+Let M(q) be the maximum number of edges of a SIMPLE graph on r carrier labels with degree at vertex i at most q_i. This is ordinary maximum cardinality degree-cap b-matching, hence polynomial-time computable. Put
+
+    C(q)=W-M(q).
+
+Define N_safe(h) to be the minimum point count among clean realizations in which each carrier contains at most TWO high shared nodes (nodes incident with at least three carriers).
+
+**Theorem.** For every nonempty profile,
+
+    C(q) <= N_safe(h) <= C(q)+ceil(5 sqrt(W)).       (1)
+
+In particular the upper bound applies to the unrestricted real and abstract minima. It is fully uniform, all n and all ranks, with no dense-completion threshold.
+
+## 2. Lower bound inside the safe class
+
+Each carrier has at least k_i-2=q_i low-node incidences. Select exactly q_i of its low incidences for this lower-bound argument. A retained low point lies on one or two carriers; the double points define a simple graph of degrees at most q. There are at most M(q) such double points. The selected low-node union therefore has size at least W-M(q). It is a subset of the original low-node set, proving the lower bound. This incidence selection is used ONLY for an inequality, not as an invalid geometric trimming construction.
+
+## 3. Injective embedding into a Kneser graph
+
+Take an optimal degree-cap graph F with M=M(q) edges. Its degeneracy d satisfies
+
+    d(d+1)/2<=M,  hence d<=sqrt(2M)<=sqrt(W).
+
+Order its r vertices so each vertex has at most d previously colored neighbors. Let w be the smallest integer with C(w,2)>=r, and set v=2d+w. Assign to each vertex i a DISTINCT unordered pair of colors c_i subset[v]. Require disjoint pairs c_i intersection c_j=empty whenever ij is an F-edge.
+
+Greedily, earlier neighbors forbid at most2d colors. At least w colors remain; their C(w,2)>=r pairs outnumber all previously assigned pairs. Thus an unused allowed pair exists. This is a deterministic polynomial-time embedding of F as a subgraph of the Kneser graph KG(v,2), injective on vertices. Also
+
+    v<=2sqrt(W)+sqrt(2r)+2<=ceil(5sqrt(W)),
+
+since r<=W; W=1 is immediate and the displayed estimate is sufficient for W>=2.
+
+## 4. Turn the embedding into an exact real profile
+
+Choose generic rational projective points P_1,...,P_v. The i-th rich carrier is the line joining the two points in c_i. Mark all USED P_colors. Mark also the intersection of carrier i and carrier j for every F-edge ij. The disjoint-color condition ensures this intersection is not a color point. Distinct F-edges give distinct proper double points by the generic-join theorem. No other intersection is marked.
+
+Carrier i now contains two endpoint points plus deg_F(i) double points. Add q_i-deg_F(i) generic private points on it. It then has exactly q_i+2=k_i marked points. Generic-join cleanliness plus generic private fill proves there are no other rich lines. The total is
+
+    used_colors + M + sum(q_i-deg_F(i))
+       <= v + M + W-2M = C(q)+v.
+
+Every carrier has at most two high nodes, so this is a safe realization. The previous theorem supplies a Las Vegas polynomial-time rational coordinate construction, with polynomial-bit coordinates and exact verification. This proves(1).
+
+## 5. Degree deficiency is exactly the ordinary Barnes-Savage slack
+
+Let Delta(q) be the maximum of0 and the Erdos-Gallai deficits
+
+    sum_{i<=j}q_i-j(j-1)-sum_{i>j}min(q_i,j),  1<=j<=r.
+
+Let d_min be the smallest integer at least Delta(q) with d_min congruent W modulo2. Then
+
+    W-2M(q)=d_min.                                  (2)
+
+Proof. Appending D degree-one vertices to the degree sequence q gives a graphical sequence exactly when D>=Delta(q) and W+D is even. For j<=r each Erdos-Gallai inequality shifts by exactly D. For j>r its required bound is no stronger than at j=r (the quadratic expression is decreasing there); the case r=1 is the obvious star. An optimal cap graph can be completed to q by attaching one new leaf for each missing degree, giving d_min<=W-2M. Conversely a graphical q union 1^D, after deleting the D added vertices, leaves a degree-cap graph with original degree deficiency at most D. These inequalities prove(2).
+
+Equivalently, append D ones and apply Nash-Williams corank inequalities. The Durfee size is unchanged for nonempty q, and appending ones increases every cumulative corank by D. Hence d_min is the least parity-compatible nonnegative number at least the Nash-Williams slack.
+
+## 6. Exact aggregate count, no feasible-profile list
+
+Let F(N,k,l,s) be the STANDARD Barnes-Savage count of integer partitions q of N with largest part<=k, length<=l and Nash-Williams slack<=s, for s>=0; use0 when the argument s below is negative. The primary recurrence, all boundary conventions and polynomial bit complexity have been independently audited in this project; source:
+
+Barnes-Savage, A Recurrence for Counting Graphical Partitions, Electronic Journal of Combinatorics2 (1995), R11,
+https://www.combinatorics.org/ojs/index.php/eljc/article/download/v2i1r11/pdf/ .
+
+For fixed n,W define
+
+    v_W=ceil(sqrt(25W)),
+    s(n,W)=2n-2v_W-W.
+
+This s automatically has the same parity as W. Thus (1)-(2) certify exactly those shifted degree partitions q with
+
+    C(q)+v_W <= n  iff  d_min(q)<=s(n,W).
+
+The exact number of ALL rich profiles certified by this numerical rule is
+
+    Cert(n)=1+sum_{W=1}^{2n} F(W,W,W,s(n,W)),          (3)
+
+with terms of negative s equal0. The first term is the empty rich profile. A partition q corresponds bijectively to the rich profile obtained by adding2 to each part. There is NO geometric-witness count and NO collision between different q or W.
+
+Preparing the ordinary four-parameter Barnes-Savage table on parameters O(n), then taking(3), is polynomial(n) arithmetic and bit complexity (a conservative direct bound n^O(1) suffices here). No exp(sqrt(n)) partition enumeration is hidden. Formula(3) counts the ENTIRE certified family, not a random subset of it, and every counted profile is actually clean-realizable on n points.
+
+In the graphical subfamily d_min=0, every q with W/2+ceil(5sqrt(W))<=n is covered. This already contains exponentially many profiles but can be counted through one graphical-partition table. The construction also includes arbitrarily nongraphical q whenever their deficiency budget fits(3).
+
+## 7. Exact boundary of the gain
+
+The formula counts all profiles in its stated criterion class, not all profiles realizable on n points. For a dense pure-triple configuration with r=Theta(n^2), W=r and C(q) approximately r/2, whereas the true N can be Theta(sqrt(r)). Such profiles necessarily exploit three or more high nodes on carriers and are outside the safe-class approximation. Hence adding this polynomial compiler to the earlier dense-cubic/low-excess compilers does NOT yet prove a complete polynomial cover of b/c.
+
+The new result is nevertheless a uniform quantitative replacement for exponentially prepared real kernels over an entire all-rank domain, and its aggregate count includes all preparation. A full solution now needs either a similarly aggregatable compiler for the high-node core, or an exact union/deduplication theorem covering the remaining profiles.
+
+## 8. The whole two-high-node method has a strict GLOBAL entropy ceiling
+
+For ANY safe realization on n points, irrespective of how it was constructed, each carrier has at least k_i-2 low incidences, and each low point contributes at most2. Hence
+
+    W=sum(k_i-2)<=2n.
+
+The map h -> partition(q_i=k_i-2) is injective. Therefore the TOTAL number Safe(n) of all real or abstract profiles admitting ANY safe witness satisfies
+
+    Safe(n)<=sum_{W<=2n}p(W),
+    log Safe(n)<=(2pi/sqrt(3)+o(1))sqrt(n).           (4)
+
+This controls arbitrary graph topology, arbitrary selected double intersections, arbitrary mixed ranks, and every possible safe witness; it is not merely the bound on our sufficient criterion(3).
+
+The project archive independently proves liminf log c(n)/sqrt(n)>6.6275 (see 2026-11-30/archive/root-summary-before-stop.md and its linked lower-bound proofs). This number is an IMPORTED prior result, not a new improvement here. Since 2pi/sqrt3<3.628, equation(4) implies
+
+    Safe(n)/c(n)<=exp(-(2.99+o(1))sqrt(n)).           (5)
+
+The archived log b(n)=0.5sqrt(n)log n+O(sqrt(n)) gives an even larger separation for b. Thus almost every profile in either full sequence REQUIRES a carrier through at least THREE high shared nodes in EVERY realization. The core excluded by the graph-join compiler is not a negligible finite correction; it carries the principal global entropy.
+
+This is a METHOD barrier, not a scalar complexity lower bound. It also does not automatically cover rank-raising/tensor operators that can create a third high node on a carrier. It precisely prevents mistaking the new polynomial safe compiler for a near-complete global solution. The next research mechanism must aggregate genuine three-high-node cores.
+
+## 9. A bounded exceptional high-node core cannot repair the global entropy deficit
+
+Call a carrier BAD if it contains at least three HIGH shared points, with high defined using the FULL rich carrier family. Suppose some realization of a profile h on n points has at most s bad carriers.
+
+The good carriers contribute at most2n to W: each has at least k_i-2 low incidences, and each globally low point is counted at most twice. For the s bad carriers, pairwise intersection is at most1, so their union bound gives sum_bad k_i<=n+C(s,2). Hence
+
+    W(h)<=3n+C(s,2)-2s <=3n+s^2/2.                 (6)
+
+Therefore the TOTAL number of profiles admitting ANY witness with at most s bad carriers is at most
+
+    sum_{W<=3n+s^2/2}p(W).                          (7)
+
+This controls every choice of bad carriers and every realization without separately enumerating either. If s=o(sqrt(n)), the exponent is at most pi sqrt(2n)+o(sqrt(n)), strictly below the archived full c lower exponent6.6275sqrt(n). Thus an exponentially dominant fraction of REAL profiles requires Omega(sqrt(n)) bad carriers in EVERY witness. Adding only a fixed or polylogarithmic exceptional three-high-node core cannot turn the safe compiler into a globally dominant one.
+
+For b, if s=o(sqrt(n)log n), equation(7) has logarithm o(sqrt(n)log n), whereas the full b count has logarithm0.5sqrt(n)log n+O(sqrt(n)). Thus almost all abstract profiles require at least order sqrt(n)log n bad carriers in every witness, in the corresponding fixed-small-constant sense. These are intrinsic witness-complexity statements, not bounds on the number of bits in a possible nonlinear scalar algorithm.

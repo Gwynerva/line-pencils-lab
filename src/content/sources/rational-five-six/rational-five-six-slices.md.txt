@@ -1,0 +1,34 @@
+# Рациональные nearquadratic слои5 и6: независимая версия unit-slice
+
+Разработано в этом потоке; литературный приоритет не проверен. **Теорема:** вывод N_c(k^T)=O_η(T^(1/2+η)) дляk5,6 можно получить полностью надQ, без number-field расширений. Доказательство одновременно проверяет ключевую completion-механику основного all-rank результата другим путём.
+
+## 1. Два явных алфавита
+
+Берём A₅={−2,−1,0,1,2} и A₆=A₅∪{12}. Дляt∈A положим g_t=gcd(2,t), то есть2 для чётныхt и1 для нечётных. Пункты вR^(d+1):
+
+    P_A(S,c)={(t,x): t∈A, x∈g_t Z^d,
+                            ||x||²=S+c t²},      S,c>0.
+
+Это конечные integer-конфигурации. Нормированные evaluation rows
+
+    w_t=(2/g_t,t/g_t)
+
+дляA₅ равны (1,−1),(2,−1),(1,0),(2,1),(1,1); шестой row=(1,6). Для ЛЮБЫХ трёх rows gcd их трёх2×2 determinants равен1. Это проверяется20 малыми integer-тройками (дляA₅ их10); концептуально у первых пяти minors имеют только prime-factors2,3, а новыйrow modulo2,3 избегает всех directions, занятых двумя старымиrows.
+
+По Bezout любые три rows порождаютZ². Поэтому если три evaluations f(t)=u+t v лежат вg_t Z, то U=u/2,V=v целые: normalized evaluations равныw_t·(U,V), и integer linear combinations восстанавливаютU,V. Векторный случай покоординатный.
+
+## 2. Чистота
+
+На nonvertical line с тремя points имеем x=u+t v. Три sphere-равенства заставляют polynomial||u+t v||²−S−ct² тождественно исчезнуть. Row-лемма даётu∈2Z^d,v∈Z^d. Следовательно при любомt∈A величинаu+t v принадлежитg_t Z^d и имеет нужную норму. На прямой ровно|A|=5 либо6 points. Вертикальная line содержится в одном положительном sphere-slice и имеет≤2 points. Иных богатых рангов нет.
+
+## 3. Количество и всеT
+
+Дляa,b∈[-L,L]^d∩Z^d с||a||²=||b||² положимu=2(a+b),v=2(a−b). Тогдаu even,v integer,u·v0. Cauchy–Schwarz даёт≥c_dL^(2d−2) таких ordered pairs; исключениеb=±a не меняет порядок приd>2. Pigeonhole поS=||u||²,c=||v||² (O_d(L⁴) пар значений) даёт≥c'_dL^(2d−6) разных ruling-lines в одномP_A(S,c), тогда как числоpoints≤C_dL^d. Всеsource-coordinates O_d(L), целые.
+
+Exact-target greedy/direct-sum аргумент основного unit-slice файла даёт для каждогоη>0 ВСЕT≥1 с rational witnesses и N≤C_ηT^(1/2+η). Явная bounded-height rank-projection даёт polynomial-bit plane-coordinates; при фиксированнойη построение polynomial-in-T.
+
+## 4. Почему для всех рангов возникло новое поле
+
+В scalar-lattice схеме с primitive evaluation rowsZ², где любые три порождаютZ², rows modulo2 принадлежат трём projective directionsF₂P¹. В одной direction может быть не более двух rows, иначе три не породили быF₂². Поэтому максимум такого алфавита равен6; A₆ его достигает.
+
+Это barrier данного lattice-completion механизма, не максимум всех rational pure-rank конструкций. Unit-разности в cyclotomic integer-ring обходят его: residue fields становятся достаточно большими, и алфавит любогоk строится явно. Тем самым number-field extension в общей теореме даёт конкретную новую возможность, а не просто новую запись старых rational координат.

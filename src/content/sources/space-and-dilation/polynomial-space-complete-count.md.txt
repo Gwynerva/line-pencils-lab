@@ -1,0 +1,24 @@
+# Полиномиальная память полного счёта: точный time–space scope
+
+Общий предполагаемый выигрыш: не хранить ни graph-orbit catalogue, ни всю finite image, ни список feasible histograms. Это достигается для ПАМЯТИ, но не для ВРЕМЕНИ; поэтому не является выполнением задачи polynomial-time.
+
+## Полный polynomial-size c-feasibility encoding
+
+Для каждого unordered triple A Boolean y_A и inverse u_A задают точное событие collinearity determinant d_A=0:
+
+    y_A(y_A-1)=0, y_A d_A=0,
+    (1-y_A)(d_A² u_A-1)=0.
+
+Point distinctness задаётся strict inequalities (x_i-x_j)²+(v_i-v_j)²>0. Для каждой pair ij introduce one-hot Boolean w_ij,k, k=2..n, satisfying Σ_k w_ij,k=1 и Σ_k(k-2)w_ij,k=Σ_l y_ijl. Тогда line through ij имеет ровно k selected points iff w_ij,k=1. Заданный histogram t проверяется linear constraints
+
+    Σ_{i<j} w_ij,k = C(k,2)t_k, k>=3.
+
+Число real variables/constraints O(n³), degree≤6, coefficient bits O(log n). Никаких subset expansions или экспоненциальных dense-polynomial inputs не нужно. Формула точна: каждая физическая k-line считается по своим C(k,2) pairs, а все pairs принадлежат ровно одной геометрической line. t2 определяется pair budget.
+
+Первичный Canny1988 theorem: existential theory of reals in PSPACE. Проверен abstract и statement primary STOC paper: https://people.eecs.berkeley.edu/~jfc/papers/88/Castoc88.pdf ; official Berkeley report https://www2.eecs.berkeley.edu/Pubs/TechRpts/1988/6041.html . Поэтому c-feasibility polynomial space в unary n и polynomial-size histogram. Для b достаточно NP certificate всех rich blocks как subsets [n], общей длины O(n³), с pair-linearity check.
+
+## Счёт без хранимой поддержки
+
+Перечислять один за другим все vectors 0≤t_k≤floor(C(n,2)/C(k,2)), k=3..n, отбрасывать превышающие pair budget, вызывать соответствующий exact feasibility predicate и увеличивать один counter. Enumerator O(n log n) bits; answer counter тоже O(n log n), поскольку даже полный box имеет ≤(n²+1)^n вариантов. Повторно используем polynomial workspace feasibility oracle. Так b(n),c(n) принадлежат FPSPACE (unary n), без одновременного хранения экспоненциальной поддержки.
+
+Время по-прежнему экспоненциально: число кандидатов exp(O(n^(2/3))) при energy-partition enumeration, плюс feasibility costs; PSPACE implementation не обещает polynomial time. Это complete finite algorithm с polynomial SPACE, но не новый ответ на запрос убрать exponential TIME. Дальше нужен способ агрегировать many candidate answers, а не лишь последовательно вычислять их.

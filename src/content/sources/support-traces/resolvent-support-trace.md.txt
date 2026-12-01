@@ -1,0 +1,32 @@
+# One resolvent trace with polynomial bit precision counts the entire support
+
+## Общий выигрыш
+
+Убрать exponential momentorder/Berlekamp–Massey и giant Fermat exponent, сохранив полный exactcount. Вместо fractionalpower взять rational saturation degree1. Это новый конкретный nonlinear aggregate target; full evaluator пока не получен, поэтому fullpolytime theorem НЕ заявляется.
+
+## Exact rounding theorem
+
+Пусть F=(a_h) по D candidatehistograms, a_h∈Z_>=0 — любые конечные положительноfaithfulwitnessweights (дляb canonicalpackingcount, дляc labeledrealizableincidencepatterncounts, НЕ uncountablymanycoordinatewitnesses). Положим ε=1/(8D). Тогда
+
+    Z_ε(F)=Σ_h a_h/(a_h+ε),
+    |suppF|−1/8 < Z_ε(F) <= |suppF|.
+
+Доказательство:приa0 вклад0; приa>=1 ошибка1−a/(a+ε)=ε/(a+ε)<ε. Суммарно<Dε=1/8. Поэтому absoluteapproximationerror<1/8 восстанавливает поддержку nearestinteger rounding. Даже unknownupperboundB наweights не нужен. εимеетO(logD)bits, и каждуюpositive summand можноapproximateuniformly сO(logD) guardbits. Еслиa_h имеютpoly(n)bits иlogDpoly(n), требуемая precision polynomial(n).
+
+В coefficientwise algebra это
+
+    supportcount = nearestinteger Eval_ones[F ⊙ (F+ε·1)^(-1,Hadamard)].
+
+ЭквивалентноD−ε Tr(εI+diagF)^−1. Никакого случайного малогоprime или cancellationassumption нет; formula valid ДЛЯ ВСЕХn и обеихsequences, как толькоFfaithfulподготовлен.
+
+## Почему это не polynomialmomenttrick
+
+Если spectrumF имеетr различныхpositivevalues и ordinarypolynomialg удовлетворяетg(a)=1/(a+ε) наэтихvalues, то polynomial (X+ε)g(X)−1 имеетrразличныхroots. Он неidenticallyzero, следовательнодегg>=r−1. По hadamard-spectrum-lower-bound.md уcanonicalF обоихb/c r>=exp(csqrt(n/logn)) приalllargen. Значит exactresolvent в ordinarymomentbasis требует exponentialdegree. Rationalinverse какprimitive обходит этотdegreebound, но его EFFECTIVEevaluation не следует из малогоSLPsyntax.
+
+Обычная linearalgebra для diagF имеетdimensionD и exponentialcost. Genericfinitecircuitshortcut тоже не достаточен: ранее small-hadamard-spectrum-preparation-barrier.md свёл #DNF кsupportcount приweights<=polynomialnumberterms. Следовательно нельзя объявить polynomialtraceevaluation только из positivity, spectralgap1 иpolynomialbitprecision. Это genericbarrier, не unaryb/chardness.
+
+## Что именно осталось для полного успеха
+
+Достаточно построить polynomial(n)-time complete-host-specific evaluator ОДНОГО scalarZ_ε сerror<1/8 — необязательно materializeF, solveallhistmembership илиcomputeentirespectrum. Все прежние exponential-state lowerbounds, основанные на запросахккаждому monomial, такого scalaroracle не исключают. Это sharper aggregate target, чем подготовка multiplicationtable A_n или entireimageGram.
+
+Пока такой evaluator не найден. Formaloneinverseexpression не считается fullcomplexityspeedup. Работа продолжается в сторону algebraic identities/integrablecompletehost structure, способных вычислить именно этот trace.

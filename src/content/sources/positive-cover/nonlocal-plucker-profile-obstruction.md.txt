@@ -1,0 +1,77 @@
+# Even a nonlocal fixed-charge Slater/KP encoding has the wrong full support
+
+## Intended global gain
+
+Try a genuinely nonlocal determinant/fermionic construction, avoiding the
+portwise Gaussian barriers proved earlier. A decomposable wedge can encode
+all partitions at once by its Plucker coordinates; the ambient matrix need
+not have any pair-resource interpretation. If its nonzero coordinates were
+exactly the feasible profiles, a small matrix could replace the full resource
+algebra. The natural Maya-diagram encoding is impossible already at the
+level of support, for BOTH sequences and every n>=6.
+
+## Exact theorem
+
+Encode a rich histogram by the integer partition lambda with one part k-2
+for each rich line of size k>=3. Pad lambda by zeros to R parts, R>=4, and
+encode it by the R-subset
+
+    I(lambda)={lambda_(R+1-i)+i : 1<=i<=R}.
+
+Take a rectangle of width at least n-2 and height R. There is NO matrix
+over ANY field whose nonzero maximal minors, indexed by these R-subsets,
+are exactly the b(n)-feasible profiles in this rectangle. The same holds
+with c(n) in place of b(n). Matrix entries may depend arbitrarily on n,
+and the matrix need not be local, positive, real, or uniformly constructed.
+
+## Proof
+
+Use the two actually real profiles
+
+    lambda=(n-2)       and       mu=(1,1,1,1).
+
+The first consists of n collinear points, with its one n-point line. The
+second consists of four 3-point lines: take four generic real lines and
+their six pair intersections; no unintended rich line occurs, and append
+generic points if n>6. Both are therefore feasible for BOTH categories.
+
+For R=4 their subsets are
+
+    A={1,2,3,n+2},       B={2,3,4,5}.
+
+Choose a=1 in A\B. Neither A-a+4 nor A-a+5 is feasible: the corresponding
+partition still has largest part n-2 and has additional positive parts.
+It would prescribe an n-point line together with another rich line, which
+is impossible on n distinct points even abstractly (two lines may share
+at most one point).
+
+For general R>=4 the same calculation is shifted: A={1,...,R-1,R+n-2},
+mu has its last four entries equal to1, choose a=R-3, and B\A={R,R+1}.
+Each attempted exchange still retains the n-point carrier and creates
+at least one other rich carrier. Thus no basis exchange is possible.
+
+Nonzero maximal minors of a matrix always satisfy basis exchange. Indeed,
+the corresponding column subsets are bases of a vector space. Given bases
+A,B and a in A\B, express the columns of B in the A basis. If every
+column in B\A had zero coefficient in the a direction, B could not span
+that direction (the common columns do not supply it). Hence some b in
+B\A has nonzero coefficient, and A-a+b is a basis. This elementary
+linear-algebra proof works over every field, including characteristic2.
+The contradiction proves the theorem.
+
+## Consequences and precise limits
+
+This rules out a SINGLE fixed-charge decomposable fermionic state, or
+KP/Plucker-coordinate tau function, as an exact full support representation
+in the standard partition/Maya encoding. It does not merely rule out a
+particular choice of local vertex tensors. Signed and complex amplitudes
+cannot help, because basis exchange concerns only zero versus nonzero.
+
+It does NOT exclude arbitrary nonlinear re-encodings of profiles, sums of
+Slater states, a nondecomposable fermionic state, or a BCS state followed
+by non-Gaussian particle-number projection. Fixed-cardinality coefficients
+of a general BCS state need not themselves form a matroid; no contrary
+claim is made. It also does NOT exclude a polynomial algorithm that counts
+profiles without representing their support by minors. The two-profile
+argument is an infinite-n operator obstruction, not a scalar hardness
+argument, and it yields no lower bound for arbitrary arithmetic circuits.

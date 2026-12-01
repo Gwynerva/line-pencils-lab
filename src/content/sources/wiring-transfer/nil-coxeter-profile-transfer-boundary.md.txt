@@ -1,0 +1,66 @@
+# Nil-Coxeter transfer for pseudoline histograms: exact operator and failed descent compression
+
+## Общий выигрыш
+
+Найти representationtheoretictransferвместо2^(n²)pairgraphs:straightlinearrangementможносметатьвертикальнойпрямой,каждыйk-foldvertexразворачиваетkconsecutivewires. Этодаётfiniteoperatorвnil-CoxeteralgebraS_n. Еслионзамыкалсявмалойcommutativedescentalgebraиprofile-levelstretchabilityбыланеобходимой,могполучитьсяполныйбыстрыйc-count. Нижеоператорточендляwiringmodels,нообеупрощённыегипотезынеобоснованы/опровергнуты.
+
+## Exact positive transfer
+
+Вnil-Coxeteralgebraсbasisu_w,w∈S_n,productu_wu_v=u_(wv)приlengthadditive,иначе0. ПустьD_k=Σ_I u_(w0^I),суммаlongestreversalsвсехconsecutivepositionintervalsдлиныk. Тогда
+
+    Z_n(y)=[u_w0] (1−D2−Σ_(k=3)^n y_kD_k)^−1.   (1)
+
+Рядконечен:каждыйпереходувеличиваетinversionlengthминимум1,максимумM=binom(n,2). Егоsupport—histogramsвсехlengthadditiveblock-reversalwiringsequencesidentity→w0. Каждыйrealarrangementпопадаетвэтотsupportпослеgenericprojectivechartиsweep:intersectionverticesимеютразныеабсциссы,ak-foldpointменяетместамиconsecutiveascendingblockk,allpaircrossingsровноодинраз. Обратноwiringsequenceдаётpseudolinearrangement,ноНЕавтоматическиstraightlinearrangement.
+
+Поэтому(1)доказанполныйsupersetдляc,неравенствоc(n)=|suppZ_n|. NonstretchableINCIDENCEpatternсампосебенеопровергаетprofileequality(другойstraightpatternможетиметьтотжеhistogram);такоепрофильноетождествоздесьнедоказаноинеиспользуется.
+
+## 1. D2,D3 некоммутируют
+
+Приn4,rightmultiplicationconvention,commutatorD2D3−D3D2имеетnonzero coefficient+1наpermutation(4,2,1,3) (в0-indexвычислении(3,1,0,2)). Прямойsymbolicnil-Coxeterproductтакжедаётcoefficients−1на(3,2,4,1),+1на(2,4,3,1),−1на(4,1,3,2). Приn>4appendfixedtailсохраняетэтиterms. СледовательнопредлагаемыйtransferНЕлежитвcommutativesubalgebra,порожденнойDk;нельзязаменитьorderedsequenceчисломразмеровfactorialexpбезadditionalrelations. Это НЕ доказательствооботсутствиивсехnoncommutativecharacterexpansions.
+
+## 2. Даже(inversionlength,descentset) не sufficientSUPPORTstate
+
+На5wiresвозьмём
+
+    p=(1,3,5,2,4), q=(2,3,4,1,5).
+
+Обамеютlength3иединственныйdescentвposition3.Осталось7paircrossings.
+
+Изpвозможноcompletionдвумяtripleverticesиоднимordinary:
+
+    (1,3,5,2,4) --reverse1..3-->(5,3,1,2,4)
+      --reverse3..5-->(5,3,4,2,1)
+      --swap2..3-->(5,4,3,2,1).
+
+Изqвозможноcompletionоднимquadruplevertexиоднимordinary:
+
+    (2,3,4,1,5) --swap4..5-->(2,3,4,5,1)
+      --reverse1..4-->(5,4,3,2,1).
+
+НОpнеимеетquadruple+ordinarycompletion:нетascending4block,апослекаждогоизтрёхвозможныхascendingadjacentswapsтакогоблокатоженет. qнеимеетtwo-triples+ordinarycompletion:единственныйinitialascending3block2,3,4послеreversalоставляет(4,3,2,1,5),гденельзяполучитьещёascending3дажеединственнымordinaryswap;еслиordinaryидётпервым,двевозможностиубиваютвсеascending3,атретьядает(2,3,4,5,1),гдепослелюбого3-reversalвторого3blockнет. Этоисчерпываетmoveordersпосколькуenergy3+3+1=7.
+
+СледовательнобудущиеHISTOGRAMLANGUAGESразличны,анепростоwitnesscounts. Длявсехn>=5поместимdescendingprefixn,n−1,...,6передp/q. Всеcrosspairsпрефикс/хвостиprefixinternalужеперевернуты,ниодинlength-increasingblockнепересечётграницу;tailfuturelanguagesостаютсятеже. Значитcounterбесконечный,аn5symboliccheckлишьпроверяетобщиймеханизм.
+
+## Стоимость и вывод
+
+Полныйoperatorимеетn!states,positiveBooleanhistogramtransferвозможен,ноэтоn^{Θ(n)}механизм,несполиномиальный. Descentclasscompressionнеполнадажееслидобавитьlength. Straightnessостаётсяотдельнойпроблемой;patternnonstretchabilityнельзяошибочноподменятьprofileNO. ПоэтомуэтаконкретнаяrepresentationrouteНЕдалаfullcacceleration;главнаяцельостаётсяactive.
+
+## 3. Topscalartrace не делает factororder несущественным
+
+Операторынекоммутируют,ноэтогосамогонедостаточно:topfunctionalмогбыубитьcommutators. Проверенисключёнболееузкийscalarshortcut. Приn5,
+
+    [u_w0]D3 D2 D3 D2³ =0,
+    [u_w0]D3² D2⁴ =4,
+    [u_w0]D3 D2² D3 D2² =8.
+
+ВездеSAMEfactorhistogram(two3,four2),норазныедажеzero/nonzerovalues. Этиравенстваполученыexactnil-Coxetermultiplication,неfloatingenumerationprofilecounts. Cyclicinvarianceсуществует(θ:w↦w0ww0сохраняетDk),нополнойперестановочнойсимметриифакторовнет.
+
+## 4. Даже«дляsupportдостаточносгруппироватьвсеDkпоразмерам»ЛОЖНО
+
+Наn6реальныйпрофиль3⁴существует:4genericcarrierlinesи6ихpaircrosspointsдают4triplelines,ordinarycount3. Но
+
+    D3³·1=0  вnil-CoxeterS6,
+
+тоестьневозможнодажетри3-reversalsПОДРЯДизidentity,анетолькочетыре. Самодостаточнаяпроверка:mirrorпозволяетпервыйinterval123или234. После123state321456;единственныевторыеascending3intervalsдают325416или321654,иобауженесодержатascending3. После234state143256;единственныйвторой3interval256даёт143652,гдетоженетascending3. Mirrorcaseсимметричны. ПоэтомуsortedwordD3⁴D2³имеетtopcoefficient0,несмотрянаrealfeasibilitysamehistogram. OrdinaryintersectionsнельзяпростоотложитьвконецдажеВЧИСТОМrank3slice.
+
+Этоstrictaggregate-supportcounter,анепросторазличиеweightedstates. Полныйinverse(1)долженсуммироватьразныеfactorordersилииспользоватьновоедоказанноетождество,анесортировкуразмеров. Символическийprefixexperimentиспользовалсядляпоискаcounter,послечегоданполныйручнойproof.

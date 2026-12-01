@@ -1,0 +1,93 @@
+# 123. A scalable mixed-core theorem controlled by EVEN mass, not carrier count
+
+## Intended gain
+
+Replace the restrictive cubic degree condition D^3<<local size by the natural quadratic condition D^2<<local size. This raises the even-rank range from n^(1/6) to n^(1/4), removes the even-carrier-count state, and permits the governing even mass to range from n^epsilon to superlinear size. The entire coupled slice still has an exact polynomial scalar counter.
+
+## Lemma A: a sharp elementary sufficient graphical condition
+
+Any nonnegative degree list with even sum S and max degree <=D is graphical if S>=D(D+1). For Erdos–Gallai at h<=D, if its inequality failed, write T for the top-h sum. Since min(d_i,h)>=(h/D)d_i,
+
+    T>h(h-1)+(h/D)(S-T).
+
+Using T<=hD gives S<D(D+1), contradiction. At h>D the clique term suffices. Zero degrees may be ignored. This is a sufficient condition, not a characterization.
+
+Thus an EVEN-rank list can be batched by MASS H=D(D+1), not by D^2 carriers. Greedy batches of mass [H,H+D], with the final remainder appended, have mass <=2H+D and are graphical. Their pair-node realizations use <=H+D/2 local points, have every used degree even, and have a spare local label when H<<L.
+
+## Lemma B: local odd-parity packages under D^2<=s/10000
+
+Let s,S be even, all prescribed ranks be EVEN in [4,D],
+
+    s<=S<=2.9s, D^2<=s/10000.
+
+There is a linear realization on exactly s local points, all of arity 1 or 3, hence all with odd used degree. It has the two-even-defect variant of 121.
+
+Put M=3(S-s)/2, lambda=M/S in [0,1]. Choose integers 0<=d_i<=ceil(lambda k_i)<=k_i with sum M. Such a choice exists because the upper capacities sum to at least lambda S=M. Their maximum D' is <=lambda D+1.
+
+If M>=120, then
+
+    30(D')^2<=60lambda^2 D^2+60
+                 <=(60/10000)lambda s+60
+                 <=0.006M+60<=M.
+
+The linear triple-degree switching lemma 121 applies with D', giving the required shared triple points. If M<120, there are at least S/D>=s/D>=10000D carriers, hence M distinct carriers are available; put one stub on each and group them into disjoint triples. M=0 means no shared triples. Private filling gives exactly s points in all cases.
+
+Private count P=(3s-S)/2>=0.05s. Thus at least P/D>=500D carriers have a private point, whereas each has at most 2D shadow neighbors. Two private points on nonintersecting carriers exist. Merging them and freeing one label produces exactly two even-degree local points with a free pair. This proves the claimed defect variant. All constants here are explicit and local; no asymptotic graph theorem is used.
+
+## Whole mixed-core class, every large n
+
+Fix 0<a<1 and epsilon>0. For a core let S be its EVEN rich mass and sigma=min(S,n). Restrict S>=n^a. For each such S define
+
+    q = smallest prime >=sqrt(sigma),
+    L = largest even integer <=sigma/(2q), Q=q^2,
+    D = largest even integer with D^2<=L/10000,
+    H=D(D+1).
+
+Consider ALL cores satisfying:
+
+* every EVEN rank is <=D;
+* S<=QH/8;
+* every ODD non-triple rank is <=K_o=floor(L^(1/2-epsilon));
+* ODD-core energy <=Q B0/128, B0=cL^2/log(L+2) from the universal local residue theorem.
+
+For all sufficiently large n, their complete triangle spectrum has the same exact leave as 122:
+
+    n odd: ell=e mod3;
+    n even, S>=n: ell=e mod3;
+    n even, S<n: ell=(n-S)/2+((e-(n-S)/2) mod3),
+
+where e=binom(n,2)-E_core. Every triangle number from zero to (e-ell)/3 is feasible, and no larger number is feasible in ANY representative.
+
+For S<=n the mass upper bound S<=QH/8 is automatic for large n, since Q>=S and H tends to infinity. Thus the theorem covers EVERY even histogram of mass S in [n^a,n] with the stated rank cap, not a bounded number of even carriers. The odd-core carrier count is unrestricted.
+
+## Proof of global support criterion
+
+Use exactly the parallel-class parity mechanisms of 122, with Lemmas A and B replacing its two local lemmas. All necessary changes are recorded explicitly here.
+
+For odd n, batch the entire even list by mass H. Its total mass exceeds H for large n because S>=sigma and H=O(sqrt(sigma)), so the possible final remainder can be appended. There are <=S/H+1<=Q/8+1 graphical packages, each using <=H+D/2<<L points and having even used degree pointwise. Odd packages need <=Q/64+1 hosts. Homogenization fits them into Q hosts and yields Delta(F)=o(n). Use a split pair-node to make a free two-point parity defect for residues 1 or 2. Hence leave e mod3 is optimal.
+
+For even n with S<n, balance the even carriers into q bins of even masses S_i differing by at most D. They satisfy S_i>=S/q-D>=L. Make these carriers private in their bins, on S_i positions, and place the q bins on one parallel class (L grid positions plus private extras). They cover exactly S points; the odd packages occupy only their grid subset. The residual odd set consists of the n-S free points and induces a complete graph. The matching size is (n-S)/2, and the universal parity bound |T|>=n-S proves global optimality after rounding modulo 3.
+
+For even n with n<=S<=2.5n, sigma=n. Choose balanced even target point counts s_i=n/q+O(D) with L<=s_i<=S_i and sum n, exactly as justified in 122. Then S_i/s_i<=2.5+o(1)<2.9 and D^2<=L/10000<=s_i/10000. Lemma B gives one all-odd-used-degree special package per parallel host, covering all n points. Ordinary odd packages contribute even degree. Use the defect variant to make a free two-point residual odd set when e=1 or 2 modulo 3. This attains the absolute minimum leave.
+
+For even n with S>2.5n, choose balanced even targets near n/q and greedily take special masses [2s_i,2s_i+D]. Their sum is <=2n+qD<2.25n, leaving at least n/4 even mass. Batch that remainder by H using Lemma A. The mass cap gives at most Q/8+1 ordinary even packages, so the hosts still fit. All special packages satisfy Lemma B; the two-point defect gives the same optimum.
+
+In every case E_even<=DS/2<=DQH/16=O(sigma^(7/4)) and E_odd=O(sigma^2/log sigma). On the grid N=Lq=Theta(sigma), homogenization gives
+
+    Delta(F)<=O(sigma^(3/4)+sigma/log sigma)
+                  +O(sigma^(3/4)sqrt(log sigma))+O(D)=o(n),
+
+uniformly for n^a<=sigma<=n. Extra private positions of special packages have degree <=3D. Therefore the independently verified quantitative dense-completion theorem applies on the TOTAL n points, even when the grid occupies only a vanishing fraction of them. The universal parity lower bounds and explicit free two-point defects make the maxima global over all representatives.
+
+## Polynomial aggregate algorithm
+
+Loop over EVEN mass S in its polynomial range. The stated cap implies S=O(n^(3/2)) when S>n; the safe range S<=n^2 also suffices. For each S compute its numerical q,L,D,H,K_o,B0 and discard it if the cap fails.
+
+For the even histograms of EXACT mass S and ranks <=D, an ordinary coin DP on (mass,E residue modulo 3), with first E moments, gives A_e(S,r),M_e(S,r). NO carrier-count coordinate or histogram list is required. For the odd core use its energy coin DP to get A_o(s),M_o(s) below the stated cap. Repeating these polynomial DPs for polynomially many S is still polynomial BIT time.
+
+Use the nine-term moment convolution of 122 with the displayed ell(S,r+s). Each core has exactly one actual S and a unique even/odd split, so it is counted once even though many package decompositions could realize it. Every allowed triangle multiplicity contributes once, and the ordinary coordinate is forced.
+
+## Limits
+
+The ranks are capped relative to sigma: even rank O(sigma^(1/4)) and odd rank sigma^(1/4-epsilon/2). No theorem for larger ranks, negligible even mass, all-odd unrestricted cores, or real c(n) is asserted. The local residue constant and global dense-decomposition threshold remain unextracted, so the theorem is eventual rather than an already prepared universal CLI. The full scalar goal remains open.
+

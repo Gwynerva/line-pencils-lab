@@ -1,0 +1,83 @@
+# Finite-base batching и точная slope/hyperbolic нормальная форма
+
+1 декабря 2026. Статус: доказанные структурные переходы; строгого улучшения общего running time n^{O(n)} НЕ получено. Это продолжение c-acceleration.md, не решение full fast c(n).
+
+## 1. Что даёт и чего не даёт semisimple candidate base
+
+Пусть F_C(h)=Π_(a∈C_n)(h−H(a)) — известный squarefree candidate polynomial, A=|C_n|=exp(O(n^(2/3))), B=Q[h]/(F_C). Все roots целые и различны, поэтому B≅Q^A. Lagrange idempotents e_a дают явный CRT isomorphism.
+
+Для polynomial equations J над B и любой fixed geometry-degree bound d:
+
+* ideal equalities и certificate coefficient linear algebra разбиваются покомпонентно;
+* SOS над B эквивалентен SOS в каждой компоненте;
+* PSD moment constraints над B эквивалентны A независимым real PSD blocks.
+
+Доказательство SOS: любой B-SOS даёт coordinatewise SOS; обратно отдельные component certificates собираются с e_a, поскольку e_a²=e_a. Geometry-degree при сборке равен максимуму component degrees, но не уменьшается. CRT overhead polynomial по A и размеру coefficient arrays.
+
+Следовательно batching над B может разделять подготовку и arithmetic, но semisimplicity сама по себе НЕ даёт меньшего uniform SOS order или geometric feasibility bound. Обещание poly(A) только из finite image было бы необоснованным. Для ускорения нужен именно специальный incidence/displacement input.
+
+## 2. Полная slope нормальная форма
+
+Любой finite real point set можно affine-преобразовать так, что все x_i различны и все slopes
+
+    s_ij=(y_i−y_j)/(x_i−x_j)
+
+имеют |s_ij|<1/4. Сначала выбираем x-направление, не перпендикулярное ни одной из конечного числа пар, затем сжимаем y-направление положительным множителем. Богатые профили сохраняются.
+
+Теперь возьмём произвольный symmetric real array S=(s_ij)_(i<j), |s_ij|<1/4. Построим M=C(n,2) на 2n matrix L(S), строка ij которого задаёт linear equation
+
+    s_ij x_i−s_ij x_j−y_i+y_j=0.                (1)
+
+Пусть l_ij=(e_i−e_j,0) — functional x_i−x_j.
+
+**Теорема exact slope feasibility.** S является slope array n различных real точек с distinct x ТОЧНО если для каждой пары i<j
+
+    rank [L(S);l_ij]=rank L(S)+1.               (2)
+
+Необходимость: real kernel vector (x,y) имеет l_ij≠0, поэтому l_ij не в row span. Достаточность: (2) означает, что каждая hyperplane {l_ij=0} является proper subspace ker L. Конечное объединение proper real linear subspaces не покрывает ker L; выбираем vector вне всех. Он даёт distinct x_i и (1), следовательно ровно заданные slopes. Никакой nonlinear feasibility в x,y после S не остаётся. □
+
+Проверка (2) и восстановление REAL координат требуют только polynomial(n) linear algebra для заданного S (с exact-field oracle либо algebraic input). Все profiles охвачены, включая arbitrary ranks и все degeneracies. Превращение этого критерия в свободный поиск по Θ(n²) entries S НЕ объявляется ускорением.
+
+## 3. Один real-rooted polynomial кодирует весь multiplicity spectrum
+
+Положим
+
+    F_S(z)=Π_(i=1)^n Π_(j≠i)(z−3i−s_ij),  degree m=n(n−1).
+
+Все roots REAL. Root intervals (3i−1/4,3i+1/4) попарно не пересекаются. Если S удовлетворяет (2), то богатая прямая с j точками даёт ровно j различных roots F_S multiplicity j−1 — по одному в каждом соответствующем point block. Ordinary line даёт два simple roots. Разные parallel lines могут иметь равные unshifted slopes, но shifts 3i разделяют их roots, так что счёт остаётся точным.
+
+Для r≥0 обозначим
+
+    g_r=degree gcd(F_S,F'_S,…,F_S^(r)), g_0=m.
+
+Если root имеет multiplicity q, он даёт max(q−r,0) в g_r. Поэтому число roots multiplicity ровно q равно g_(q−1)−2g_q+g_(q+1), и
+
+    t_j=[g_(j−2)−2g_(j−1)+g_j]/j, j=2,…,n.    (3)
+
+Здесь g_(n−1)=g_n=0, поскольку maximum root multiplicity n−1. gcd degrees вычисляются exact Euclidean/subresultant алгоритмами. Благодаря real-rootedness squarefree factors также real-rooted; Hermite trace forms имеют PSD Gram interpretation, так что multiplicity/rank data можно считывать без выбора complex-root branches.
+
+Итак полное c(n) есть число РАЗЛИЧНЫХ векторов (3), получаемых при всех |S|<1/4, удовлетворяющих (2). Это точный complete coverage criterion с polynomial-time проверки одного slope state и histogram extraction. Не заявляется управляемое число slope rank-strata или быстрый count их image.
+
+## 4. Primary algebraic structure slope variety и точный предел materialization
+
+Это не новая неопознанная variety. Jeremy L. Martin, PRIMARY Theorem1.1 в «The Slopes Determined by n Points in the Plane», https://jeremymartinmath.github.io/papers/slopes.pdf , доказывает: Zariski closure complete-graph slope locus имеет prime Cohen–Macaulay ideal, Gröbner basis из wheel-tree polynomials, dimension 2n−3 и degree
+
+    δ_n=(2n−5)!!=(2n−4)!/[2^(n−2)(n−2)!]=exp(Θ(n log n)).
+
+Эти утверждения относятся к algebraic closure, а actual distinct-point real locus дополнительно требует guard (2). Подмена guard одним принадлежанием slope variety не обоснована.
+
+**Доказанное ограничение конкретного метода.** Generic zero-dimensional linear section этой slope variety имеет coordinate algebra dimension δ_n. Любой алгоритм, явно материализующий полный standard-monomial basis такой section algebra или multiplication matrices этого размера, уже имеет output size exp(Θ(n log n)). Поэтому через ЭТУ полную intermediate algebra нельзя получить 2^{O(n)}poly(A) явный algorithm, поскольку poly(A)=exp(O(n^(2/3))).
+
+Это НЕ lower bound вычисления c(n), не lower bound circuit representations и не запрет иным algebraic transfers. Напротив, small image quotient dimension≤A показывает, что успешный быстрый метод обязан извлекать multiplicity-image quotient ДО materialization полной slope-section algebra.
+
+## 5. Итог попытки и конкретный оставшийся узел
+
+Finite-base SOS не снижает geometry-degree автоматически. Найдена exact slope feasibility linear algebra + one-hyperbolic-polynomial multiplicity extraction, полностью охватывающая c(n). Но count различных multiplicity spectra на actual slope locus пока не сжат до poly(A) или 2^{O(n)}poly(A).
+
+Конкретная следующая задача: image quotient по gcd-degree ranks (3) на determinantal slope locus (2), без формирования полной slope variety section algebra. Даже Cohen–Macaulay/Hilbert structure slope closure сам по себе не даёт этот count: его degree exp(Θ(n log n)) существенно больше candidate image bound exp(O(n^(2/3))). Требуется доказанное раннее quotient construction, а не новый terminal ETR call.
+
+### Конструктивное восстановление и необходимость всех pair guards
+
+Пусть b_0,…,b_(d−1) — exact basis ker L. Рассмотрим vector v(t)=Σ_(k=0)^(d−1)t^k b_k. Для каждой пары l_ij(v(t)) — nonzero polynomial degree≤d−1 благодаря (2). Поэтому среди integers0,…,C(n,2)(d−1) найдётся t, при котором все l_ij≠0. Его можно найти exact проверкой. Это даёт polynomial(n) field-operation reconstruction точек; при algebraic/rational S сохраняется соответствующее exact field, а bit bound зависит от heights входного S и Gaussian elimination.
+
+Одного rank L≤2n−3 недостаточно. Уже n=3, s_12=s_13=0,s_23=1/8 даёт rank L=3, но equations требуют y_1=y_2=y_3 и x_2=x_3; actual distinct-x realization невозможна. При этом S лежит в slope closure: точки (0,0),(1,0),(1+ε,ε/8) при ε→0 имеют slopes→(0,0,1/8). Поэтому closure ideal/tree-polynomials действительно обязаны дополняться rank guards; это проверка семантики полной нормальной формы, не новый computational lower bound.

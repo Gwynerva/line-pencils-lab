@@ -1,0 +1,33 @@
+# Determinantal resource weights: exactness and full-pair multiplicity
+
+## Общий выигрыш
+
+Попытка убрать squarezero maskalgebra через один determinantal positivefunctional: determinant должен убивать повтор пары и не обращаться в нуль на valid packing. Ниже такой functional строится точно, затем доказывается, почему обычная Cauchy–Binet compression теряет blockcorrelation и почему НИКАКОЙ resource-only linearfunctional не устраняет fullpair multiplicity.
+
+## Vandermonde-square construction
+
+Нумеруем M=binom(n,2) ресурсов различными целыми a_e=1,...,M. Для multiset E=(e1,...,eq) всех рёбер выбранных cliqueblocks положим
+
+    W(E)=det[Σ_l a_(e_l)^(i+j)]_(0<=i,j<q).
+
+Если q0, determinant1. Приq>0 это det(VV^T),V_(i,l)=a_(e_l)^i. Поэтому W(E)=Π_(l<r)(a_(e_l)−a_(e_r))². Он неотрицателен, положителен РОВНО при distinctresources, нуль при любом повторе. Таким образом сумма W по всем choicescliques с prescribedhist поддерживает в точности abstractb-feasibility.
+
+Для ОДНОГО фиксированного выбора W считается за polynomial(q,logM) BIT; размеры intermediate integers polynomial(M). Это корректный resource distinctness detector без 2^M-bit mask. Однако суммирование по correlatedcliqueblocks остаётся.
+
+## Почему sum-before-determinant неверно
+
+Каждый clique A задаёт PSDmatrix B_A=Σ_(e⊂A)v_ev_e^T. Матрица Σ_(|A|=k)B_A=binom(n−2,k−2)Σ_e v_ev_e^T имеет rankM уже для одного допустимого размераk. Если подменить correlatedchoiceclique на эту усреднённую матрицу, tensorpower разрешает выбирать независимую clique для КАЖДОГО edgeoccurrence. Напримерn5,h3³: усреднённый rank>=9, но три pairdisjointtriples на5points невозможны (ordinaryleave1edge, а allordinaryvertexdegrees обязаны быть чётными). Значит determinantafteraveraging даёт falseYES. Cauchy–Binet factorization работает для independentlychosenresources, не для wholecliqueblocks.
+
+## Универсальная topdegree identity
+
+Пусть R=Q[z_e]/(z_e²), C3=Σ_triangle z_triangle, M divisible3, t=M/3. Тогда
+
+    C3^t = t! · STS_lab(n) · z_allpairs.
+
+Каждый ненулевой degreeMterm — orderedtriangledecomposition полного K_n; иных resource monomials degreeM нет. Поэтому ДЛЯ ЛЮБОГО linearfunctional λ:R→F
+
+    λ(C3^t)=t!·STS_lab(n)·λ(z_allpairs).
+
+Если λ faithfullynonzero на положительных packingmonomials, λ(z_allpairs)≠0. Ни Vandermondeweights, ни resourcefactorization, ни energydependentweight не могут устранить multiplicity всех STS: все fullpair witnesses имеют ОДИН usedresource monomial. В characteristiczero точное вычисление λ(C3^t) при knownnonzeroλ(z_allpairs) автоматически даёт exact labeledSTS count делением. Это алгебраическая identity, НЕ утверждение #P-hardness unarySTS(n), НЕ lowerbound scalarb(n).
+
+Чтобы λ' действительно избегал witnesscount, он должен либо быть nonlinear/idempotent по coefficientvalues, либо различать WHOLEpackings до их слияния в resource monomial и снабжать их доказанным isolation/cancellation rule. Последнее не даётся одной resource-only determinant. Новый fullalgorithm отсюда не получен; branch закрывается этим точным obstruction, а поиск продолжается вне linear resourcefunctionals.

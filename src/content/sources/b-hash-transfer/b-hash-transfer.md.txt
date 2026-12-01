@@ -1,0 +1,25 @@
+# Independent full audit: Boolean perfect-hash profile bitsets
+
+1 December 2026, b_global. **FULL PASS** for b_hashed_bitset_count.py, including its candidate hash construction, exact residual graph quotient and Boolean transfer. No additional small-n run is needed for this proof audit.
+
+## Perfect additive code on every relevant histogram
+
+The candidate generator lists all nonnegative histograms of triangular pair energy≤M=C(n,2), exactly once. For every pair of distinct candidates, choose the last nonzero coordinate of their difference. At step j, previous weights are fixed, later differences are zero, and equality of their additive codes forbids at most one integer value of w_j. The greedy smallest nonnegative un-forbidden value therefore separates all such pairs after the final step. The explicit code-uniqueness assertion is consistent with the proof; it is not the sole justification.
+
+Every rich packing on a residual point graph G uses≤M pairs, so its histogram is in the GLOBAL candidate list. If a disjoint k-clique is appended, the resulting histogram still uses≤M pairs, not merely an unconstrained formal vector. Thus additive hash shifts remain inside the domain on which injectivity is guaranteed. There is no illicit assumption that an additive perfect hash is injective on arbitrary integer vectors.
+
+## Boolean recurrence and symmetry
+
+The empty graph has support bitset one, representing the empty histogram at code zero. Canonical edge deletion either leaves that pair ordinary or chooses its unique containing rich clique. On supports, the arithmetic sum becomes bitwise OR and a rank-k monomial multiplication becomes an exact left shift by w_k. Multiple witnesses for one histogram set the same bit; they do not produce carries or positive witness coefficients.
+
+Triangle-free edges cannot belong to any rich clique and can be removed immediately. ExactGraphRegistry merges only isomorphic residual graphs and transports histogram support unchanged. Bucket keys do not stand in for isomorphism tests. Therefore memo reuse is exact. Each recursive step removes at least one edge, proving termination for every finite n.
+
+Consequently root.bit_count() is exactly b(n), with all ranks included and no unresolved kernel, prime choice, moment order or witness count query.
+
+## Complexity and storage scope
+
+Let D be the candidate count. There are≤D² forbidden pair-differences, each greedy weight≤D², and total rich block count≤M/3. Hence the largest hash value is≤D²M/3 and the bitset length is exp(O(n^(2/3))) times a polynomial factor. Candidate hash preparation itself explicitly stores candidate vectors and pair-differences; that cost cannot be omitted from a benchmark.
+
+The method stores no dictionary of feasible histogram vectors and no individual witnesses. It DOES store the feasible profile SUPPORT as bits, indexed by candidate-injective hash values. Therefore descriptions such as “no profile dictionary” are exact, whereas “no support/profile information stored” would be false.
+
+The full residual graph orbit catalogue can still be quadratic-exponential; the TD(3,q) lower bound for the forward orbit formulation is discussed separately in b-subquadratic-exponent.md. This Boolean replacement removes the need to prepare exact λ witness moments (including exact design counts), but no subquadratic graph-state bound follows automatically.

@@ -1,0 +1,43 @@
+# 107. No fixed-degree algebraic-bulk normal form for the full real support
+
+## Intended gain
+
+Determine whether the recent complete cubic-grid image compilers can be made global simply by replacing cubics by a finite collection of arbitrary bounded-degree algebraic carriers and allowing a subpower number of exceptional points. A negative answer would require a genuinely different geometric mechanism, rather than a better torsion or parameter algorithm.
+
+## Primary input and overlap status
+
+Elekes–Szabo, *On triple lines and cubic curves — the orchard problem revisited*, arXiv:1302.5777, Theorems 4.1 and 4.3, PDF pp. 13–15, https://arxiv.org/pdf/1302.5777 . Theorem 4.3 ALREADY proves the geometric statement behind this corollary: many quadruple lines on a fixed-degree reducible algebraic curve force long straight-line components. Thus no claim that this geometric theorem is new is made. The consequence below is an ALL-REPRESENTATIVES support/normal-form obstruction, combined with the archived pure-four shell construction.
+
+The archived session theorem `2026-11-29/c-pure-four-shells.md` gives, for every fixed rho>0 and every sufficiently large n, a real PURE-4 profile with t4=floor(n^(2-rho)), and more generally all smaller counts. These are exact histograms: no triple lines and no rank >=5.
+
+## Theorem
+
+Fix a degree D and epsilon>0. There are infinitely many, indeed all sufficiently large n admit, real profiles on n points such that NO representative can have all but n^(1-epsilon) of its points on ANY real algebraic curve of degree at most D. The curve may vary with n and with the representative; it may be reducible or singular, and its coefficients are unrestricted real numbers.
+
+The profiles can be chosen PURE rank 4. Consequently no fixed number of fixed-degree arbitrary curves, with n^(1-epsilon) unrestricted outliers, covers the complete real histogram support. This statement concerns every realization of the selected numeric profiles, not one awkward choice of coordinates.
+
+## Proof
+
+From the primary theorem, for fixed D there is eta_D>0 such that, for all sufficiently large n, any n-point set on a degree-D curve with no five collinear determines fewer than n^(2-eta_D) quadruple lines. To see the direct use of Theorem 4.3, set its c=1 and reduce eta if necessary to <1/2. If the threshold were met it would force four line components each containing c_D n^(1-eta_D) selected points, contradicting the maximum line size 4. The thresholds and eta depend only on D, not on the curve coefficients. A projective finite set can first be put in an affine chart by a generic projective change without changing any collinearity.
+
+Now suppose P is a representative of a pure-4 profile and A is a set of a outliers with P\A on a degree-D curve. Quadruple lines not containing an outlier number at most n^(2-eta_D). Through each outlier there are at most (n-1)/3 quadruple lines, because different such lines use disjoint triples of other points. Hence
+
+    t4(P) <= n^(2-eta_D) + a(n-1)/3.                 (1)
+
+In particular a<=n^(1-epsilon) gives t4(P)=O_D(n^(2-delta)), where delta=min(eta_D,epsilon)>0.
+
+Choose rho=delta/2. The archived shell theorem supplies pure-4 profiles with t4=floor(n^(2-rho)) for every sufficiently large n. Their quadruple count exceeds the right side of (1). Thus no representative has the proposed bounded-degree bulk. A union of q curves of degrees <=d is a curve of degree <=qd, so the fixed-q consequence follows as well.
+
+## Quantitative all-representatives statement
+
+More generally, any pure-4 profile with t4=n^(2-o(1)) forces
+
+    a >= 3(t4-n^(2-eta_D))/(n-1) = n^(1-o(1))
+
+outside EVERY degree-D curve. Here the exact lower bound (1) is the statement; the final asymptotic only describes a sequence of available near-quadratic pure-4 profiles. This does not claim that a positive fraction of all points must be outside: n/log(n), for example, is still n^(1-o(1)).
+
+## Complexity implication and limits
+
+A whole-class compiler which uses a fixed-dimensional degree-D curve family plus one independent coordinate pair for each outlier cannot have uniformly bounded or polylogarithmic parameter count for all real profiles: this family needs n^(1-o(1)) outlier points in every representative. This identifies a concrete geometric reason that the fixed-cubic/fixed-q image formulas are incomplete.
+
+It is NOT a lower bound for arbitrary image algorithms, and still less for the scalar c(n). Structured outliers might themselves admit a different compact description; degree growing with n is also not excluded. No polynomial-time impossibility is claimed. The global count-only problem remains open, and work must move to a representation which does not assume this normal form.

@@ -1,0 +1,77 @@
+# 120. Mixed-rank dense-energy completion on odd n via parity-controlled packages
+
+## Intended gain
+
+The all-odd restriction in 118 is structural. Remove it on an entire growing mixed-rank region by forcing EVEN-rank packages themselves to have pointwise even used degree, with an optional two-point parity defect. The resulting exact full triangle spectrum still admits a polynomial aggregate count without profiles.
+
+## Parameters and theorem
+
+Let n be ODD and sufficiently large. Choose q the smallest prime >=sqrt n, L=floor(n/q), Q=q^2, so N=Lq<=n and N=Theta(n). Let K_e be an even integer with
+
+    (K_e^2+1)K_e <=L/2,
+
+for example the largest even integer <=(L/8)^(1/3) for large L. Put m0=K_e^2+1. Let R_e=floor(Q m0/8).
+
+Consider ALL non-triple cores with:
+
+* EVEN ranks 4,...,K_e, with total number r_e in [m0,R_e];
+* ODD ranks 5,...,K_o, where K_o<=L^(1/2-epsilon);
+* total ODD-core energy E_o<=Q B0/16, with B0=c L^2/log(L+2) from the local residue-packing theorem 109.
+
+Then, uniformly for large odd n, the GLOBAL maximum number of triangles for EACH such numerical core is
+
+    floor((binom(n,2)-E_e-E_o)/3),                    (1)
+
+and every smaller nonnegative t3 is attainable. Thus the optimal ordinary leave is simply the residual pair count modulo 3. No assumption on a favorable representative is made.
+
+This permits K_e=Theta(n^(1/6)), K_o=n^(1/4-epsilon/2) up to constants, r_e as large as Theta(n^(4/3)), and total core energy Theta(n^2/log n). It is a whole mixed-rank family, not a bounded number of even carriers.
+
+## Elementary graphical batching of the even ranks
+
+Any positive EVEN degree list of length m>=K_e^2+1 and maximum degree <=K_e is graphical. To check Erdos–Gallai, for h<=K_e its right side is at least
+
+    h(h-1)+(m-h) >=m+h^2-2h >=K_e^2 >=h K_e,
+
+and for h>K_e the clique term h(h-1) alone bounds the left side. The degree sum is even. This proves the claim without a graph-existence oracle.
+
+Partition the even carriers into batches of sizes between m0 and 2m0-1: use floor(r_e/m0) batches and distribute the remainder. There are at most Q/8 batches. Each batch therefore has a simple carrier graph with exactly the prescribed degrees. Make one local selected point per graph edge. Its EVEN carriers have the desired lengths and every selected point belongs to exactly TWO even carriers. Its used-pair degree at that point is (k_i-1)+(k_j-1), which is EVEN. Unused local positions also have even degree zero.
+
+The number of selected points is at most m0 K_e<=L/2, so each batch fits on L local labels and has spare positions. This is a linear abstract package. Its pair energy is the sum of its block energies.
+
+## Odd packages and balanced global realization
+
+Use the local residue theorem to split the odd core by next-fit energy into <=Q/8+1 packages of energy <=B0. The maximum item energy is o(B0), so it is <=B0/2 for large L. The odd-core energy bound ensures the stated package count. Every odd package is locally feasible on L points and has even used degree at every point because all its ranks are odd.
+
+Together the even and odd packages use fewer than Q affine hosts. Apply the homogenization lemma 118. Total even energy is at most
+
+    E_e<=R_e binom(K_e,2)=O(Q K_e^4)=O(n^(5/3))=o(n^2),
+
+and E_o=O(n^2/log n)=o(n^2). Hence the resulting global pair graph has Delta(F)=o(n). All its degrees are EVEN, since each local package has this pointwise property.
+
+For residual edge count e=binom(n,2)-E_e-E_o congruent 0, the residual graph has even degrees (n is odd). The dense completion theorem decomposes it completely, attaining leave zero.
+
+## The optional two-point defect, residues 1 and 2
+
+Choose any even package; it exists since r_e>=m0. Its carrier graph has an edge ij, giving a local point shared by exactly two even carriers. Split this point into two private points, one on each carrier, using one of the spare local labels. Every carrier length and every block energy is preserved; linearity is preserved. Exactly these two points now have ODD used degree, and their pair is unused. All other local degrees remain even.
+
+Homogenize using this modified package. Globally exactly two points have odd used degree: other hosts contribute even degree at every point. Their connecting pair stays unused because both lie in the same host, and no other affine host contains their pair. The homogenization degree estimate is unchanged; every local graph still has maximum degree <=L-1.
+
+As n is odd, the residual odd set consists exactly of these two points joined by a free edge. Its minimum T-join size is 1. The dense matching-completion theorem therefore attains ordinary leave 1 if e=1 mod3 and leave 2 if e=2 mod3. These are the absolute minimum possible edge counts in their residues. Together with the residue-0 construction this proves (1), over ALL representatives. Deleting triangles gives the full lower interval.
+
+## Exact polynomial aggregate count
+
+Compute for the even core, by an unbounded-coin DP on (block count,residue modulo3), its three counts A_e[r] and first energy moments M_e[r], summing block counts m0<=l<=R_e. Coins are the even ranks 4,...,K_e, with energy shift binom(k,2). There is no need to track the whole energy or list cores: the block-count/rank bounds already bound E_e.
+
+Compute A_o[s],M_o[s] for all odd cores of energy <=Q B0/16 by the usual energy coin DP (ranks 5,...,K_o). Empty odd core is included once. Then the exact count of ALL full profiles in the theorem is
+
+    (1/3) sum_(r,s=0)^2 {
+      [binom(n,2)-((binom(n,2)-r-s) mod3)+3] A_e[r]A_o[s]
+      -M_e[r]A_o[s]-A_e[r]M_o[s] }.
+
+Even and odd rank coordinates uniquely determine the core; triangle counts range independently from zero to (1). Thus no two hosts, graph realizations, decompositions or parity choices create duplicate histograms in this sum.
+
+The DPs use O(K_e R_e + K_o Q B0) integer additions, polynomial memory and polynomial-bit counts. All parameters are polynomial in n. This is a proved polynomial BIT whole-family count; its eventual threshold inherits the non-numeric constant in local residue packing and dense completion.
+
+## Limits
+
+The theorem is for odd n and the stated rank/count conditions. It does NOT prove that every mixed core of small maximum rank admits the same leave, and does not apply to real c(n). The local parity construction is essential, not a random-parity heuristic. The full scalar b(n),c(n) problem remains open.

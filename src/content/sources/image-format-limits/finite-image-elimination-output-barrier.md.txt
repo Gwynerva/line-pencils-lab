@@ -1,0 +1,42 @@
+# Complete finite-image elimination has an unavoidable exponential output
+
+## Intended gain
+
+Determine whether the new leading-epsilon/parametric/low-dimensional image operators could ever yield a polynomial full scalar count merely by a clever sparse univariate QE output. They cannot if the entire finite image is materialized in a quantifier-free real-polynomial formula. This closes the whole format, including signed polynomials and arbitrary Boolean combinations, rather than just a particular QE implementation.
+
+## Unconditional output theorem
+
+Let S be a finite subset of [0,infinity), |S|=D. Suppose a quantifier-free formula in ONE REAL variable h, using polynomial equalities/inequalities and arbitrary Boolean operations, defines S exactly. Delete identically zero atoms, and let T be the SUM of the numbers of NONZERO MONOMIAL TERMS of all remaining input polynomials (counting a polynomial once only strengthens the lower bound). Then
+
+    T >= D-1.                                                   (1)
+
+There is no degree bound, coefficient sign condition, locality condition, or field-genericity assumption. Coefficients may be arbitrary real algebraic constants, provided the formula has the stated polynomial-atom format.
+
+## Proof
+
+Every positive isolated point s in S must be a root of at least one polynomial appearing in the formula. Otherwise all those polynomial signs are constant in some neighborhood of s, hence the formula is locally constant and cannot define an isolated point.
+
+A nonzero real polynomial with t nonzero monomials has at most t-1 DISTINCT POSITIVE real roots by Descartes' rule of signs (multiplicity can only strengthen this upper bound). Taking the union over all input polynomials yields at most the sum of their t-1 values, which is at most T. There are at least D-1 positive points because only one point may be zero. This proves (1).
+
+The dense version is even simpler: D-1<=sum degrees. The sparse version shows that hiding huge degrees in binary exponents does not remove the output cost. Signed coefficients and complicated Boolean combinations do not evade the root bound.
+
+## Application to the COMPLETE b/c image operators
+
+Every rich histogram has a distinct NONNEGATIVE integer mixed-radix code. Thus D=b(n) or c(n), respectively. The proved full-sequence bounds give
+
+    c(n)>=exp(c*sqrt(n)),
+    b(n)>=exp(c'*sqrt(n)*log(n))
+
+for some positive constants and sufficiently large n (the stronger established asymptotics may be used, but are unnecessary). Therefore ANY sparse-polynomial quantifier-free description of the COMPLETE code image already has exponential output length. An explicit real-root list, interval list, dense annihilator or sparse-polynomial QE result cannot be prepared in polynomial time, even if a better parametrization reduces the input variable count.
+
+This applies to the complete leading-epsilon finite-image operator, not only to a sign-pattern enumeration. It also applies to a UNION of polynomially many separately materialized model images: after deduplication the final exact image still has D isolated positive codes. A complete cover by low-parameter models with polynomial degree has its separate sign-pattern entropy obstruction, as noted in masked-parametric-histogram-image-operator.md.
+
+## What the theorem does NOT say
+
+The scalar answer D has only polynomially many bits. Computing that integer need not output S. An arithmetic circuit for a high-degree polynomial can be exponentially smaller than its sparse expansion; the theorem does not lower-bound such circuits or the cost of obtaining ONLY their root count. Integer/floor predicates, a succinct rank oracle, implicit polynomial circuits, short rational generating functions, an aggregate partition recurrence, or a method that never constructs the image are outside the format proved here. Proving a scalar b/c lower bound would require a genuinely different argument.
+
+For example a set of all subset-sum codes may contain 2^m isolated positive points, but its cardinality can be trivially 2^m if uniqueness is known. Exponential image size is therefore a FORMAT barrier, not evidence against a polynomial scalar count.
+
+## Consequence for the autonomous search
+
+Do not keep optimizing complete univariate QE materialization hoping for a polynomial final algorithm. The masked operator remains useful for complete structured families and subexponential exponents. The next viable full step must be COUNT-ONLY, retaining a succinct object whose cardinality is accessible without expanding all isolated codes. No such full object for b(n),c(n) has yet been obtained.

@@ -1,0 +1,46 @@
+# 131. Every higher-rich-line extremum is an exact helper-kernel specialization
+
+## Intended gain
+
+Identify what the reservoir method would need beyond demand three, in a way that covers ALL demands d and retains the distinction between a special-profile oracle and the scalar sequences. The reduction is exact and polynomially sized; no impossibility or scalar hardness is inferred.
+
+## General equivalence
+
+Let R_(X,d)(q) be the maximum number of distinct lines containing AT LEAST d selected points in any abstract/real q-point configuration. Fix q>=3, 3<=d<=q, m>=1, and h=binom(q,2). Consider the interval/helper residual problem with:
+
+* m active carriers of lower demand d and upper q+d;
+* h zero-demand helpers, each of upper capacity q;
+* no undesignated rich line.
+
+Then
+
+    H_X(d^m;upper q+d;helpers q^h)<=q
+        iff R_(X,d)(q)>=m.                           (1)
+
+The forward direction is immediate from the m distinct active d-rich lines; pad to q points if necessary. Conversely choose any q-point witness with at least m d-rich lines, designate m of them as active, and assign EVERY other rich line to a different helper. There are at most binom(q,2)/3 rich lines in total, so h suffices; every line contains at most q points, so all upper bounds hold. No line or selected incidence is deleted. This gives a valid residual witness on q points.
+
+## A canonical full-profile realization of (1)
+
+Take L=q long carriers, h helpers of actual rich length q, and m active short carriers of actual length q+d. Put r=L+h+m, and let every long length be r-1. For q>=3, h is large enough that q+d<r-1 (the few boundary cases can be checked directly or take q>=4).
+
+Exact long removal gives the equivalence
+
+    this full profile is X-realizable on
+       n=binom(L,2)+L(h+m)+q points
+    iff R_(X,d)(q)>=m.                               (2)
+
+Long lower capacities r-1 can restore all residual helper/active deficits generically; helpers satisfy q<=L. The target n and the three rank/multiplicity entries are polynomial in q+m. Thus the higher-rich-line extremal functions are genuine exact kernels of the full configuration mechanism, not analogies.
+
+For b, R_(b,d)(q) equals the usual maximum d-uniform pair packing number: every at-least-d block can be trimmed abstractly to d points without creating a repeated pair, and all unused pairs become ordinary. For c that incidence trimming is NOT valid, and R_(c,d) permits other ranks as well.
+
+## Important rank-four distinction
+
+R_(c,4)(q) is NOT the pure4 extremum from the earlier obstruction. It allows all other rich ranks. Its order is Theta(q^2): ordinary integer grids give quadratically many at-least-four-rich lines, while the pair bound gives O(q^2). The possible pure4 density question remains different and is not settled by such grids.
+
+For completeness the grid lower order needs no delicate number theory. In an M by M integer grid, choose Theta(M^2) primitive direction vectors with coordinates <=M/10 and maximum coordinate >=M/100. There are Theta(M^2) such primitive vectors (union-bound non-coprime pairs by sum_(d>=2)1/d^2<1, then remove the tiny lower square). Each direction has Theta(M^2) starting four-term segments, and each rich line carries only O(1) such starts because the direction's maximum coordinate is Theta(M). Hence there are Theta(M^4) distinct four-rich lines, with q=M^2 points. These lines can also contain three, five or more selected points, which is exactly why this is not a pure4 construction.
+
+## Consequence and scope
+
+A complete helper-kernel criterion at all growing demands would compute these extremal functions via (1) or (2). The explicit demand-three reservoir formula 130 uses the special fact that the GLOBAL rich-line maximum is known and attained by pure3 witnesses. For d>=4 no corresponding exact scalar extremal oracle has been proved in this autonomous stream, so extending the same argument is a real missing step.
+
+This is NOT a reduction to the single values b(n) or c(n): (2) queries the feasibility of a specified profile, not the total number of all profiles. It is not a polynomial-time lower bound and does not permit stopping the scalar search. A count-only algorithm might avoid these kernels entirely.

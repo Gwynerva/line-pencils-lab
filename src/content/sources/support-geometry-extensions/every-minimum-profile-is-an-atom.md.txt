@@ -1,0 +1,42 @@
+# Every minimum-cost profile is an atom of the point-cost semigroup
+
+Общийпредполагаемыйвыигрыш:получитьEuler/plethysticформулучерезменьшийклассindecomposableprofiles. ExacttheoremдляОБОИХb,cпоказывает,чтоприобычномdisjoint-unioncostэтоткласснепрощеисходного.
+
+ПустьS_X={(n,h):hреализуетсянаnpoints},X=bилиc,асложение(n,h)+(m,g)=(n+m,h+g)индуцируетсяgenericdisjointunion. ОбозначимN_X(h)minimumpointcost.
+
+## Strict subadditivity
+
+Длялюбыхnonemptyh,g
+
+    N_X(h+g) <= N_X(h)+N_X(g)-1.
+
+Дляbвозьмемminimumrealizationsипооднойpointвкаждом,отождествимих. Междуразнымикомпонентамиblocksмогуттеперьпересекатьсятольковэтойpoint,линейностьсохранена,profileсложился. ДляcпоместимвыбранныеpointsвoriginиприменимквторойконфигурацииgenericGL2-map,fixingorigin. Никакиедругиеpointcoincidences,coincidentcarriersилиcross-componentcollineartriplesнеforced:любаяноваяpointнеoriginдвижетсяпоopenorbit,алиниячерездвеновыеpointsдвижетсясвободновсвоёмorigin/nonoriginтипе. Конечныененулевыеdeterminantconditionsможноодновременноизбежать. Старыеrichhistogramsсохраняются,общаяpointпосчитанаодинраз.
+
+## Exact atom classification
+
+АтомыadditivesemigroupS_X—ровно
+
+    (1,emptyprofile),
+    (N_X(h),h) для ВСЕХ nonempty feasible h.
+
+Boundaryelementнеразложим:еслиh=h1+h2собоимиnonempty,тоn1+n2>=N(h1)+N(h2)>N(h). Еслиодинprofileempty,nontrivialdecompositionсодержитположительныйfreepointcostивынудилбыhнаменьшемчислеpoints,тоженевозможно. Converselyеслиn>N(h),то(n,h)=(n-1,h)+(1,empty);а(n,empty)приn>1такжеразложим.
+
+Поэтомудлякаждогоn>=1числоВСЕХатомовсpointcost<=nТОЧНОРАВНОX(n). StagecountатомовatnестьX(n)-X(n-1)+1[n=1]. ЭтоНЕформальныеEulerinverseexponentsOGF:semigroupимеетотношенияинесвободен,такчтоEulerproductпоэтимatomcountsнеравенoriginalprofileGF.
+
+## Consequence
+
+Listingindecomposablegeometric/abstractcostatomsневозможносчитатьменьшимподготовительнымклассом:онвбиекциисовсемsupportнаminimumcostboundary. Этостроже,чемпросто«semigroupнеfinitelygenerated». НезависимаяshortformulaдляCUMULATIVEatomcountбылабыужеисходнойX(n),аненовымрешением. Иныеоперации(gluingсcostn-1,rankraising)имеютдругуюalgebraинеисключеныэтимрезультатом.
+
+## Даже нормировка n-1 (one-point gluing) не дает малого b-atom catalogue
+
+Рассмотримnormalizedcostmonoid(n-1,h),гдеоперацияреализуетсяonepointgluing. ЕслиprofileпопарнонасыщенE(h)=C(n,2),тоегоminimumcostnэлементнеразложимитак:еслиn=n1+n2-1,nonemptyh1,h2,то
+
+    E(h)=E(h1)+E(h2)<=C(n1,2)+C(n2,2)
+        =C(n,2)-(n1-1)(n2-1)<C(n,2).
+
+Противоречие. ЭтоприменимокоВСЕМpair-saturatedprofiles,независимоотихпредставителя.
+
+Такихb-profilesкакминимумexp(csqrt(n)logn)длякаждогоsufficientlylargen≡1,3mod6. Краткаяconstruction:выбратьq=2^aсN=q²+q+1<=n,максимальноевозможное,такчтоq=Θ√n. ВPG(2,q)имеетсяNlines. ЛюбойmultisetнеболееNoddblockranksиз[5,εq]вresidueclasses1,3mod6назначимdistinctPGline;shrinkкаждуюлиниюдоэтойдлины. Pairlinearityсохранена,usedpointdegree<=εq(q+1)<=2εn. Всеuseddegreesчетные,каждаяblockenergydivisible3. Наnpoints(includingfreepoints)остатокGtridivisibleиdensity/codegrees1-O(ε). ДляsufficientlysmallfixedεpublishedKeevashCountingDesignsTheorem2.1даетполноеtriangledecomposition (uniformepsilonversionтакжепроверенав2026-11-30/evening/dense-core-matching-completion.md). Получаемpair-saturatedprofileсзаданнымnon3core.
+
+ЧислоranktypesJ=Θε(q),числоmultisetsдоNравноC(N+J,J),log=Θε(qlogq)=Θε(√nlogn). Разныеcoresдаютразныеcompletedprofiles. Значитдаженормализованныйpointgluingmonoidимеетexpмногоboundaryatoms;простойпереходотdisjointunionкone-pointgluingнеобходиткаталоговуюсложностьb. ЭтоНЕутверждениеогеометрическихc-атомах:real noncollinear pair-saturatedprofilesисключаютсяSylvester–Gallai (all-collinear singletonprofile—исключение),иконструкцияиспользуетfinitefieldPGтолькоabstractly.
+

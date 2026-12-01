@@ -1,0 +1,27 @@
+# All graded symmetries of the squarezero resource algebra
+
+## Общий выигрыш
+
+Попытка увеличить дискретную Sn-symmetry до GL/O/U symmetry, чтобы применить Schur–Weyl decomposition, matrixintegrals или lowdimensionalcontinuousharmonicintegration и тем самым полностью избежать graphorbit catalogues. Ниже intrinsicclassification показывает, что внутри ЭТОЙточной gradedalgebra такого enlarginglinearcoordinatechange нет.
+
+## Теорема
+
+Пусть F имеет characteristic!=2, R=F[z1,...,zM]/(z1²,...,zM²), usualgradingdegzi1. Тогда
+
+    Aut_gr(R)=(F×)^M ⋊ S_M.
+
+Доказательство:дляv=Σa_i z_i∈R1 условиеv²0 эквивалентно a_i a_j0длявсехi<j, поскольку squarefreedegree2monomials линейнонезависимы и2!=0. Значит coneofdegree1squarezeroelements есть unionMcoordinateaxes. Gradedautomorphism должен переставлять эти axes, следовательно zi↦c_i z_(σi), c_i!=0. Обратно, такие maps очевидно automorphisms.
+
+В частности connectedcomponentofidentity — только diagonal torus. Нет continuousrotationmixing двух разныхpairresources; conjugation O(n) наedgevariables ∧²F^n не действует gradedautomorphisms R при нетривиальном смешивании. Непосредственная замена resourcevariables наgenericlinearcombinations меняет distinctpair criterion. Characteristic2exception существенен:там v²0автоматически,но sign/paritycancellation уже не поддерживает positivewitnessfaithfulness.
+
+## Уточнение для complete-host cliqueoperator
+
+Если требуется одновременно сохранить каждое C_k=Σ_(|A|=k)z_(pairsA), то разрешенная subgroup ещё меньше. Дляn>=5 combinatorialpart permutationpairresources,сохраняющая trianglemonomials, inducedvertexpermutation: дваK_n edges имеютcommonendpoint iffвходятвнекоторуюtriangle. Это восстанавливает linegraph L(K_n), чьи starsmaxcliques size n−1 различимы от trianglecliques size3 приn>=5 (n5 stars4). Поэтому восстановление stars даёт Sn. Diagonal weights могут оставаться лишь specialphaseconstraints, но не смешивают ресурсы. Таким образом естественная vertexSnsymmetry combinatoriallyмаксимальна среди permutations, сохраняющих C3.
+
+## Scope
+
+Это не запрещает другой algebra, nonlinearquotient, deformedrepresentation или aggregateintegral с доказанным faithfulprojection. Оно запрещает конкретный простой способ: получить exactfullcount из обычного GL/O(n) invariantmatrixmodel линейным переименованием текущих nilpotentresources. Scalar b/c complexity lowerbound отсюда не следует. Новый algorithm не получен; branch закрывается точным structuralbarrier.
+
+## Усиление: у C3 вообще нет connected graded symmetry (char0)
+
+В characteristic0 stabilizerC3 в Aut_grR имеет zerodimensionalidentitycomponent дляn>=5. Достаточно проверить infinitesimaldiagonalweights u_ij:каждаяtriangleдаётu_ij+u_jk+u_ki0. Обозначивu12=a,u13=b,получаемu23=−a−b;длякаждогоk>=4 lineartripleequationsдаютu1k=−a−b,u2k=b,u3k=a. Дляразличныхk,l>=4 triangleequationsс1,2,3даютu_kl=2(a+b)=−2b=−2a. Отсюдаa=b и3a0,тоестьa=b0;всеостальныеweights0. Поскольку permutationpartконечна, connectedstabilizerтривиален. Это ещёстроже: у complete-hosttrianglegenerator нет evencontinuousdiagonalfreedom, ане толькоmixingrotations. Применяетсяк ambientgradedautomorphisms,некаким-либо абстрактнымавтоморфизмам generatedsmallquotient.

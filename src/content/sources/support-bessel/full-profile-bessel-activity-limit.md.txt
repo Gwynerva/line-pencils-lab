@@ -1,0 +1,63 @@
+# 126. Universal Bessel scaling for the FULL b/c profile partition functions
+
+## Intended gain
+
+A zero-free partition-function algorithm could count support without listing it, as happens in other combinatorial models. Determine the ACTUAL global small-activity analytic behavior for both full profile sets, rather than a generic-hardness analogy. The answer gives a universal limit and a precise obstruction to the simplest Taylor-at-zero acceleration.
+
+## Exact global objects
+
+Let X_r(n) count ALL b-profiles (respectively ALL c-profiles) on n points with exactly r rich lines, and set
+
+    Z_(X,n)(t)=sum_r X_r(n)t^r.
+
+Thus Z_(b,n)(1)=b(n), Z_(c,n)(1)=c(n). The sum is finite, r<=binom(n,2)/3. There are no witness multiplicities.
+
+Use the already independently verified fixed-r theorem in `2026-11-30/evening/structure.md`: for every FIXED r,
+
+    X_r(n)=n^r/(r!)^2+O_r(n^(r-1)),                  (1)
+
+for BOTH sequences. No uniformity in r is assumed below.
+
+## Global theorem
+
+Locally uniformly for complex z,
+
+    Z_(X,n)(z/n) -> B(z)=sum_(r>=0) z^r/(r!)^2
+                         =I_0(2sqrt(z)).             (2)
+
+The square root is only notation: B is the entire function defined by its series. The limit is the SAME for the full abstract and real supports.
+
+Let beta>0 be the modulus of its first zero, equivalently beta=j_(0,1)^2/4, where j_(0,1) is the first positive zero of J_0. Then the nearest complex zero rho of either full polynomial satisfies
+
+    n min_(Z_(X,n)(rho)=0) |rho| -> beta,             (3)
+
+and a zero has n rho -> -beta. Numerically beta is about 1.4458, but no numerical value is used in the proof.
+
+## Proof of local uniform convergence — no hidden growing-r theorem
+
+A rich histogram with r lines is a nonnegative vector on the n-2 rank coordinates 3,...,n. Therefore, for either support,
+
+    X_r(n)<=binom(r+n-3,n-3).
+
+For |z|<=R and n sufficiently large,
+
+    sum_r X_r(n)(2R/n)^r
+       <=(1-2R/n)^(-(n-2))<=exp(4R).
+
+It follows that the tail with r>m at |z|<=R is <=2^(-m)exp(4R), UNIFORMLY in n. For each fixed finite m, equation (1) gives coefficientwise convergence to sum_(r<=m) z^r/(r!)^2. First choose m, then n; the uniform tail proves (2). This argument never extrapolates the fixed-r asymptotic to growing r.
+
+The zeros of B are the simple negative numbers -j_(0,k)^2/4, a classical consequence of the Bessel equation/Sturm theory. On every closed disk of radius <beta, B has no zero and uniform convergence keeps Z_(X,n)(z/n) nonzero. On a small circle around -beta, Rouche's theorem supplies a zero converging to -beta. These two statements give (3).
+
+## Probabilistic interpretation, support only
+
+For fixed real z>0, sample a NUMERICAL feasible profile with probability proportional to (z/n)^(number of rich lines). Its rich-line count converges in law to
+
+    Prob(R=r)=z^r/[(r!)^2 B(z)].
+
+Thus abstract and geometric support have the same complete dilute-activity law despite their very different total counts at activity 1. This is not a statement about random witnesses or random coordinates.
+
+## Exact algorithmic consequence and limitation
+
+For all large n the power series of log Z_(X,n)(t) about t=0 has radius asymptotic to beta/n. Therefore its direct Taylor series cannot converge at t=1. A fixed zero-free disk around zero reaching unit activity is impossible for the ACTUAL full scalar support polynomials, not merely for an arbitrary compact family.
+
+This rejects that specific complete-count acceleration. It does NOT reject analytic continuation through several disks, another activity variable, a zero-free positive-axis tube, nonlinear partition recurrences or polynomial-time scalar counting in general. No algorithm of that strength is obtained here. The full b(n),c(n) goal is still open.

@@ -1,0 +1,139 @@
+# COMPLETE pure-triple spectrum on an irreducible real cuspidal cubic
+
+## Intended global gain
+
+Replace a growing geometric point-set enumeration by an exact scalar
+terminal oracle on an ENTIRE cubic group type. The standard cuspidal
+model has a complete all-n answer, including every attainable and
+unattainable triple multiplicity, not just a density construction. This
+does not solve the full pure-triple spectrum on arbitrary real sets,
+let alone mixed-rank c(n). The extremal upper bound uses a classical
+Sperner theorem; no claim of new priority for that theorem is made.
+
+## Theorem
+
+For n>=0 let M(n)=0 for n<3; otherwise put m=floor(n/2) and
+
+    M(2m)=m(m-1)/2,
+    M(2m+1)=ceil(m^2/2).                              (1)
+
+The rich profiles of n points on an irreducible real cuspidal cubic are
+EXACTLY
+
+    {3^T : 0<=T<=M(n)}.                              (2)
+
+Ordinary multiplicity is binom(n,2)-3T. Thus this whole model has
+M(n)+1 profiles, with a closed period-four quasipolynomial count, and
+membership/attainment is one explicit integer inequality. A rational
+configuration for any such(n,T) can be constructed in polynomial time
+with O(log(n+2))-bit coordinates, after the polynomial-grid refinement
+in Section5.
+
+## 1. Additive parameter and an antichain upper bound
+
+Use the cubic y=x^3 with smooth real points p(t)=(t,t^3). For distinct
+t_1,t_2,t_3, its collinearity determinant is the Vandermonde product
+times(t_1+t_2+t_3). Therefore triple lines correspond exactly to
+three-element zero-sum subsets of a set of n distinct real numbers.
+
+Sort the parameters a_1<...<a_n. Order index triples(i,j,k) componentwise.
+Two distinct comparable triples have strictly increasing real sums, so
+the zero-sum triples form an ANTICHAIN of this3-subset Gale poset. The
+map(i,j,k)->(i-1,j-2,k-3) identifies the poset with partitions in a
+3 by(n-3) rectangle, ordered by Ferrers inclusion.
+
+Primary input: Stanley, Weyl Groups, the Hard Lefschetz Theorem, and the
+Sperner Property(1980), Theorem3.1 and Section4, printedpp172--175:
+https://math.mit.edu/~rstan/pubs/pubfiles/42.pdf . This rectangle poset
+is rank-unimodal and Sperner, so its width is its middle rank size.
+Consequently the maximum zero-sum triple count is bounded by the
+largest coefficient of the Gaussian binomial[n choose3]_q.
+
+## 2. Evaluate that middle rank exactly
+
+Its rank is i+j+k-6. For n=2m take the central index sum3m+1; for
+n=2m+1 the central index sum is3m+3. Let W_even(m),W_odd(m) be the
+respective numbers of index triples.
+
+For even n, triples using neither index1 nor2m shift down by1 to the
+central triples for2m-2. Those using1 or2m contribute
+
+    floor((m+1)/2)+floor(m/2)-1=m-1,
+
+where the unique double-counted triple is(1,m,2m). Hence
+W_even(m)-W_even(m-1)=m-1, and W_even(1)=0, giving binom(m,2).
+
+For odd n, the same interior shift gives2m-1. Triples using1 or2m+1
+contribute2floor((m+1)/2)-1: again subtract the uniquely double-counted
+(1,m+1,2m+1). Starting at W_odd(0)=0 gives ceil(m^2/2).
+These are exactly(1), so Section1 proves the required upper bound.
+
+## 3. Fixed canonical maximizers
+
+Let A_(2m+1)={-m,...,m} and A_(2m)={-m,...,m-1}. Define
+
+    f(m)=#{1<=i<j:i+j<=m}=floor((m-1)^2/4).
+
+For the odd interval, the zero-containing triples contribute m, and
+the two signs of positive Schur triples contribute2f(m). Thus its count
+is m+2f(m)=ceil(m^2/2).
+For the even interval the corresponding count is
+
+    (m-1)+f(m)+f(m-1)=binom(m,2).
+
+Thus these integer intervals achieve the exact upper bounds.
+
+## 4. Every intermediate integer occurs, not just the maximum
+
+Proceed by induction on n. All T<=M(n-1) are attained using an
+(n-1)-element set from the induction hypothesis, plus a new positive
+number greater than twice every old absolute value. No new zero-sum
+triple is created.
+
+For M(n-1)<T<=M(n), start instead with the FIXED interval A_(n-1).
+
+If n=2m+1, append a positive integer b>=m. At b=m the new zero-sum
+triples count1+floor((m-1)/2), accounting for pair(0,-m) and distinct
+negative pairs. As b increases from m to2m, the distinct-pair count
+runs through EVERY integer down to zero, dropping only by one at a
+time (some values repeat). Its initial value equals M(n)-M(n-1).
+
+If n=2m, append a negative integer-b, b>=m, to A_(2m-1). The positive
+pair sums i+j=b,1<=i<j<=m-1, run through every count from
+floor((m-1)/2)=M(n)-M(n-1) down to zero as b increases. Again every
+needed increment occurs. Choose b for increment T-M(n-1).
+
+This establishes ALL integers in(2). It is important that the previous
+set is the fixed canonical maximizer only in the top-band case; for
+the lower range use the inductive witness and a huge inactive point.
+There is no invalid assumption that arbitrary witnesses admit arbitrary
+one-point increments.
+
+## 5. Singular point, real form, and full cost
+
+The projective closure yz^2=x^3 has its cusp at[0:1:0]. Any line through
+the cusp has intersection multiplicity at least2 there, so contains
+at most one other distinct point of the cubic. Adding the cusp creates
+no triple. A set containing it is governed by M(n-1)<=M(n), so it
+does not enlarge the spectrum. No line contains four distinct cubic
+points. Projective equivalence transfers the statement to any real
+irreducible cuspidal plane cubic; change affine chart if necessary.
+
+Implementation: ../cuspidal_triple_spectrum.py. Construction uses O(n)
+inductive steps and elementary pair-sum searches, hence polynomial
+operations. Refine inactive padding as follows: avoid the existing
+values and the negatives of all distinct pair sums, at most
+binom(n-1,2)+n-1 forbidden integers. Some positive integer at most
+binom(n-1,2)+n is free. Choose it instead of the huge positive point;
+this creates no new zero-sum triple. All canonical coordinates are
+O(n), so every final parameter is bounded by O(n^2), and the cubic
+point coordinates have O(log(n+2)) bits. The
+counter M(n)+1 uses only O(log n)-bit arithmetic. A structural all-model
+selftest checked438 parameter pairs(n,T) through n22, including every
+T in its proved interval and independent central-rank counts. This
+audits the entire construction mechanism, not a full c(n) prefix.
+
+The global real pure-triple maximum is asymptotically n^2/6, larger
+than this model's n^2/8. Noncuspidal and noncubic configurations remain
+essential. Thus the exact terminal oracle closes one infinite geometric
+class but does not remove the exponential global c preparation.

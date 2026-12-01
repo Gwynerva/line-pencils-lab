@@ -1,0 +1,65 @@
+# Two polynomial-data noncancellation schemes for the full profile image
+
+## Общий выигрыш
+
+Подготовить faithfulmodularoperator без exactBell-size integerwitnesscounts и без exponentallymany independentcliqueweights. Это два fullscope constructions. Они уменьшают modularbitcost и обеспечивают genericnoncancellation, но НЕ устраняют exponential packing/imagepreparation. Ни один результат не считается выполнением principalpolytimegoal.
+
+## A. Quantitatively safe random primes, preserving all vertex symmetries
+
+Пусть F=Σ_h a_h Y^h — canonicalunorderedpacking GF дляb (или labeledrealizableincidencepattern GF дляc),0<=a_h<=B, не болееD candidatehistograms. Пустьτ=max(1,ceil(log2B)), U=Dτ. Выберем poweroftwoR>=max(64,(64U)²,H_range+1), гдеH_range — максимальный integerhistcode, если он нуженmomentbackend. Выберем PRIMEp равномерно среди[R,2R]. Тогда
+
+    Pr[p делит хотябыодинpositive a_h] <=1/8.
+
+Доказательство:у каждогоpositiveintegera<=B не болееτ distinctprimefactors; всегоbadprimes<=Dτ=U. Primary Rosser–Schoenfeld1962, printedp69 eqs(3.5),(3.6), https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf:π(x)>x/logx приx>=17 иπ(x)<1.25506x/logx приx>1. Отсюда приR>=64
+
+    π(2R)−π(R)>=R/(4logR).
+
+ФункцияR/logR возрастает; приR>=(64U)² нижняяоценка>= (64U)²/[8log(64U)] >=8U, используяlog(64U)<=8U. Поэтомуbadfraction<=1/8.
+
+Uniformprime получается independentuniformintegertrials вinterval с exactpolynomialtime primalitytest; conditionedonprime distributionuniform. ExpectedtrialsO(logR), bitlength
+
+    logp=O(logD+logτ+log(H_range+2)).
+
+Не утверждается deterministicpolytimefirstprime. Нельзя заменить выбор на arbitrarysmallprime безprobabilitybound.
+
+На goodprime всеprofileweightsненулевые. Fermat/Hadamard илиBMmomentbackend возвращает EXACTb/c, а наbadprime числооставшихсяprofiles — lowerbound,еслиp>D иcodesdistinct. Здесьp>D автоматически. Максимумtindependentruns даётone-sidedMonteCarlocount сfailure<=8^(−t). Это НЕ LasVegas: бездополнительногосертификатаbadprimeнельзяраспознать.
+
+ДляB=Bell(M),τ=O(n²logn),D=exp(O(n2/3)) илиновогоentropy-tailD,полеимеетO(logD+logn+logH_range)bitsвместоO(n²logn) deterministicBellprime. ЕслиHperfectlinearhashrangepoly(n,D), bitsO(logD+logn). СохраняютсявсеSnorbits:никакихlabel-dependentweightsнепоявляется. Graph/kernelstate exponentialfactor остаётся.
+
+## B. Polynomial triple-incidence fingerprints
+
+Нумеруем T=binom(n,3) pointtriples и вводимindependentξ_A. КаждойcandidatecliqueB размераk>=3 дадим weight
+
+    w(B)=Π_(A⊂B,|A|=3) ξ_A.
+
+ДляunorderedlinearcliquepackingP productweightsравенsquarefreemonomialвТОЧНОмножествевсехcollineartriples данногоincidencepattern. Разныеpackingsдаютразныемономы:triple-setоднозначновосстанавливаеткаждыйrichblockкакmaximalcliqueв3-uniformcollinearityhypergraph (двеrichlinesимеютнеболееоднойобщейточки). СледовательнодляКАЖДОГОfeasiblehistogramh polynomialf_h(ξ)=Σ_(patternsPofh) w(P) ненулевойнадЛЮБЫМполем:всемономыdistinctсcoefficient1. Totaldegree<=T.
+
+Выбрать independentuniform ξ_A∈F_p сp>2DT. Schwartz–Zippel+unionboundподают
+
+    Pr[всеположительныеprofilefibresосталисьненулевыми]>=1/2.
+
+SeedsizeTlogp=poly(n), fieldbitsO(logD+logn); w(B)считаетсяpoly(k)fieldoperations. НЕТexponentiallistcliqueweights, НЕТпредположенияоnondivisibilitySTS counts. Дляc familypatternsограничиваетсяrealizability, ноalgebraicargumentостаётсядословно; этонеалгоритмпроверкиреальности.
+
+### Важное symmetry limitation
+
+Произвольные ξ_A зависятотPOINTLABELS. Обычная fixed-evaluation canonicalgraphorbitDP НЕможеттеперьсклеиватьisomorphicresourcegraphs:перестановкаграфаменяетassignmentξ. Нужно использоватьlabeledDP, symbolictransportвсехweightparameters илиновыйequivariantbackend. Наивноеигнорированиеэтогодаётневерныйalgorithm. ПоэтомуschemeBсампосебенезаявляетсяускорениемexistingorbitcode, хотядаётпервыйпростойpolynomial-datafaithfulfingerprintforallpatterns. SchemeAэтойпроблемынеимеет.
+
+## Итог fullcost
+
+SchemeA — usablefullMonteCarlomodularacceleration, экономящийfieldbitsвУЖЕполныхrecursions. SchemeB — usableweightedlabeledoperatorбезexactwitnessmultiplicity/cancellation. Обаимеютдоказаннуюполнотуcoverageиоднонаправленнуювероятностьошибки; preprocessingполиномиален. Но mainpacking/geometryimagepreparation остаётсяэкспоненциальной. Principalgoalнеcomplete,следующаяидеядолжнаубратьименноэтотstatefactor.
+
+## C. Детерминированный canonical-path fingerprint, СОХРАНЯЮЩИЙ orbitDP
+
+Можно избежать limitationB, есливеситсянеphysicalpacking,аканоническийcomputationpath exactsupportDAG. Пустьstate — exactcanonicalresourcegraphG, переходskip илиselectedcliqueA, massстрогоуменьшается; pathlength<=M. КаждомуПЕРЕХОДУдадимuniqueintegerID∈[1,T0], T0=2^(M+n+3), кодируяcanonicaledgemask,cliquesubset/tag. ДажеparalleltransitionsксамомужеchildдолжныиметьразныеIDs; нельзясначалаагрегироватьихmultiplicity.
+
+Положим B0=M*T0^M+1 и
+
+    w(e)=Σ_(j=0)^M ID(e)^j B0^j.
+
+ДляpathP егоweightW(P)=Σ_ew(e) кодируетpower-sums multisetofIDs безcarry,посколькукаждыйdigit<=M T0^M<B0. Power-sumsorders0..Mопределяютmultiset<=MчиселпоNewtonidentities. ВacyclicDAGedge-setpathопределяетегоorder,следовательноВСЕразныеpathsимеютРАЗНЫЕW(P). Bitlengthw(e)=O(M²logT0)=O(M³),т.е.polynomial(n),каждыйtransitionweightготовитсяpoly(n).
+
+Заменяемtransitionfactorна t^w(e). Длякаждогоfeasiblehist coefficient — суммаРАЗЛИЧНЫХt-monomialsсcoefficient1,значитненулевойнадЛЮБЫМполем. MaxdegreeH0<=MΣ_(j=0)^M T0^j B0^j, logH0=O(M³). Primep>max(H_range,2D H0)иuniformrandomt∈Fpдаютsimultaneousfaithfulnessспровалом<=1/2поSchwartz–Zippel.
+
+ЗдесьvertexorbitmergeКОРРЕКТЕН:весзависиттолькоотcanonicalDAGtransition,анеотexternalpointlabels; новыйweightedpathGFпреднамеренноНЕобъявляетсяisomorphisminvariantphysicalwitnessweight. Егоsupportточновтотже,чтоуисходнойcanonicalrecurrence,посколькукаждыйpathдаётfeasiblepackingиполныйpathcoverageужеproofrecurrence. Weightdataполиномиальны,никаких2^nindependentcliquevariablesилипредварительногоexactSTS countнет.
+
+ЭтоusableuniversalfaithfulfunctionalдляУЖЕполногоorbitDAG,ноfieldbitsO(n6)хужеschemeAиcurrentBellbound. Непредставляетсякакperformanceimprovement. Главноеstructuralсодержание:genericnoncancellationсpolynomial-dataweightsсовместимасexactorbitquotient,еслиfingerprintидентифицируетcanonicalpaths,анеphysicalpointlabels. Mainexponentialnumberofstatesпо-прежнемунеустранено.

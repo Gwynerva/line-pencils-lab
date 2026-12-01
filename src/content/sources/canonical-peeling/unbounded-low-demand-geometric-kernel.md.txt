@@ -1,0 +1,94 @@
+# 141. Exact geometric elimination of UNBOUNDED demand-1,2 carriers
+
+## Intended gain
+
+The positive-demand terminal count can be huge solely because of many demands 1 and 2. Bound only the number a of demands AT LEAST THREE, retain arbitrarily many lower demands, and aggregate all large high-demand sizes by TWO scalar moments. This gives a stronger complete all-n polynomial class compiler than 137; no false incidence trimming is used.
+
+## Model and exact removal of ones
+
+Let a high active carriers have lower demands D_i>=3 and upper bounds U_i>=D_i. In addition there are p demand-2 carriers, all with the common upper U_2>=2, some demand-1 carriers with their own upper capacities, and zero-demand helper slots. Every rich line must be designated. The common U_2 is exactly the situation after canonical peeling, since all current lower demands 2 have original upper H+2.
+
+Demand-1 carriers can be converted EXACTLY to helper slots of their upper capacities, provided a nonempty selected point set is required when they are the only positive demands. In one direction simply forget their positive designation. Conversely assign them to eligible side-rich lines when needed; every unused demand-1 carrier is a fresh generic line through one selected point. This meets lower 1 and any upper >=1 without creating an extra rich line. Thus they affect only the finite helper budget and the empty/nonempty condition.
+
+## Normal form with high-active shared nodes and generic remaining points
+
+For a fixed high-active shared skeleton S let c_i be its exact active incidence counts. Require c_i<=U_i. Put
+
+    r_i=max(D_i,c_i),
+    q_0=|S|+sum_i(r_i-c_i),
+    E_S=sum_i binom(r_i,2)+sum_(side rich lines ell)binom(ell,2).      (1)
+
+Side lines are the rich lines of S other than the high active carriers. First add private high-active points generically until each has exactly r_i points. All other q-q_0 selected points can be generic OFF the high actives. This creates no new rich line, so the total number of ordinary lines is EXACTLY
+
+    binom(q,2)-E_S.                                                  (2)
+
+Let v_max(S) be the largest number of side-rich lines that can be assigned injectively to the p demand-2 slots (upper U_2), while every remaining side-rich line is matched to an eligible helper. If there is no such matching discard the skeleton. At most min(p,T_a) demand-2 slots are used this way. Every remaining demand-2 carrier must be a distinct ordinary line, and every ordinary line fits its upper bound.
+
+For this skeleton the exact minimum is therefore
+
+    max(q_0, rho(E_S+p-v_max(S))),                                  (3)
+
+where rho(w)=min{q:binom(q,2)>=w}. When there are no high actives, the exact answer is max(rho(p),[any demand 1 or 2 exists]); generic points attain it. If there are high actives, nonemptiness is automatic.
+
+### Why the normal form is NECESSARY as well as sufficient
+
+Start with ANY witness on q points. Retain the points shared by at least two high actives, with all their exact high incidences. On each high carrier retain only the necessary private points to reach max(D_i,c_i); move all other points to generic off-carrier positions. Move retained high-private points generically ON their unique high carrier. These are actual point movements in a new witness, not deletion of one selected incidence while pretending the geometry is fixed.
+
+High lower/upper requirements are preserved. No new side-rich line is created. Every old side-rich line either keeps or decreases its rank, so its original helper/demand-2 slot remains eligible while it still has rank >=3. A demand-2 slot whose former rich line disappears can be reassigned to an ordinary line.
+
+There are enough ordinary lines for this reassignment. At fixed q their number equals binom(q,2) minus the rich pair prices. Those prices only decrease. Each disappeared side-rich line releases at least three ordinary-pair units, and hence at least one new ordinary-line slot; surviving lowered rich lines also cannot reduce this supply. Original ordinary demand-2 carriers need only distinct ordinary lines, not their old geometric positions. Thus ALL demand-2 labels can be reassigned after the point movements. Unused demand-1/helper slots are placed generically.
+
+The resulting witness has the form (1)--(2), on the same q points. Its side-line matching uses at most v_max slots, so (3) is a lower bound for the old witness. Conversely the generic construction and the matching directly attain (3). Minimizing over all geometrically realizable shared skeletons proves the formula.
+
+## A FINITE kernel with only mass and pair-energy as unbounded statistics
+
+There are at most binom(a,2) shared high-active nodes; their incidence upper bounds need only min(U_i,a-1). Every side-rich line has rank at most a, and there are at most T_a=binom(binom(a,2),2). Helper capacity types can therefore be capped at a and their counts at T_a. The demand-2 upper is capped at a, and p enters the matching only through min(p,T_a).
+
+Write S_D=sum_i D_i and E_D=sum_i binom(D_i,2). For each finite skeleton state, (1) has the form
+
+    q_0=S_D-g,
+    E_S=E_D+delta,
+
+where g depends only on the capped lower demands min(D_i,a-1), and delta is a finite integer: active overshoot occurs only when D_i<a-1, and all side nodes/ranks are finite. Combine delta with -v_max to obtain a finite Pareto set of pairs (g,kappa). The exact FULL residual minimum is
+
+    min_(g,kappa in prepared finite set)
+        max(S_D-g, rho(E_D+p+kappa)).                              (4)
+
+The helper and cap parameters choose the finite set; p outside the finite matching cap remains the single numerical argument shown. One may bound 0<=g<=binom(a,2) and |kappa| by a fixed polynomial in a. In particular only polynomially many distinct numerical pairs need be retained PER capped state, although preparing them still requires geometry.
+
+The REAL atlas and physical-node subset enumeration 138 prepare ALL these finite fronts in 2^(O(a^2)) bit operations: for each selected subset its entire side-rank table and matching are known. This is a genuine two-moment closure at bounded high-active count; it does not assert an unbounded-moment closure for arbitrary profiles.
+
+For b, exact abstract incidence trimming gives the simpler old identity N=max(N_high,rho(E_D+p),nonempty). Its bounded-high-active gain preparation can use the earlier 2^(O(a^2 log(a+2))) abstract skeleton bound.
+
+## Polynomial scalar count of the ENTIRE iterated bounded-HIGH-terminal class
+
+Use the SAME deterministic peeling chain and interval/helper states as 137. Change only terminal acceptance: retain every terminal having at most G demands >=3, with UNBOUNDED numbers of demands 1 and 2. The total terminal active count is unrestricted.
+
+At a terminal the p_1 and p_2 multiplicities are numerical coordinates; p_1+p_2+a=r. Demand-1 slots are added to the finite helper budget at original capacity H+1. Demand-2 slots have common upper H+2. Keep the same saturated offset e=min(H,G), which suffices for all new capped capacities.
+
+To aggregate the a<=G high demands, enumerate only their capped small-value pattern. Values >=G-1 form a sorted tail, aggregated by an ordinary unbounded-coin DP tracking tail count, S_D and E_D. The allowed current-demand interval supplies the coin range. Its histories count multisets once. There is NO n^G enumeration of actual tail values.
+
+For degree-n coefficients, (4) implies S_D<=n+binom(G,2), and pair disjointness implies E_D<=binom(n,2). Both DP ranges are polynomial in n+G. For each numerical state evaluate the minimum in (4) ONCE and add its histogram multiplicity at that exponent. Different geometric fronts attaining the same minimum are not counted multiple times.
+
+All preceding long/dying/surviving transitions retain their unique numerical decomposition. Hence the final padding/coefficient formula of 137 counts the ENTIRE class exactly, for every n. Its costs are
+
+    c: 2^(O(G^2)) + 2^(O(G log(G+2)))*poly(n+G) BIT,
+    b: 2^(O(G^2 log(G+2))) + 2^(O(G log(G+2)))*poly(n+G) BIT,        (5)
+
+with a UNIVERSAL polynomial exponent. Thus G=O(sqrt(log n)) is an all-n polynomial regime for c, and G=O(sqrt(log n/loglog n)) for b. This includes arbitrarily many terminal demand-2 carriers and arbitrarily large individual high demands; it is stronger than bounding the total terminal count in 137.
+
+The faster reservoir capacity DP 138 must NOT automatically be used for (4): even if all side lines are allowed, their pair prices affect the ordinary-line supply in (2). The general side-rank enumeration is retained in the c bound (5).
+
+## Outcome and limitation
+
+This is a new exact kernel and aggregate compiler, not a proof of full polynomial b,c. Arbitrarily many terminal demands >=3 remain outside the bounded-high class; pure3 profiles already have this property. Generic-family hardness is not transferred to the scalars. No unspecified GT cutoff is used in this positive theorem.
+
+## Final audit and structural check
+
+Negative-gain skeletons can be discarded in (4): their kappa is nonnegative, because every side-rich line costs at least three pairs while assigning it to a demand-2 slot saves only one such slot. Active overshoot energy is also nonnegative. They are therefore dominated by the empty shared skeleton (g,kappa)=(0,0). This justifies retaining 0<=g<=binom(a,2) in the finite fronts.
+
+`check_unbounded_low_demand_kernel.py` exhaustively checks 160 actual exact rational point subsets with two high exact triple carriers, including a deliberate noncarrier triple. All 44 kernel identities over demand-2 upper 2/3, helper count 0/1 and varying demand-2 multiplicity PASS. The example verifies the ordinary-line reassignment mechanism; it is not a scalar sequence-prefix benchmark.
+
+FULL personal proof audit: physically moving high-private/extraneous points never creates a new side-rich line under generic choices; rich pair prices only decrease at fixed q. Retaining surviving side assignments and reassigning the lost demand-2 labels is valid by the resulting ordinary-line count. High active labels cannot be reused as demand-2 slots and are excluded from the side matching. Demand-1 labels become helpers only with the explicit nonempty condition. Two-moment DP ranges and offset saturation retain every geometric cap relevant to the finite front. No global moment closure or insufficient-reservoir shortcut is being asserted.
+
+The kernel theorem also allows DIFFERENT upper bounds on demand-2 carriers: keep a second saturated capacity histogram for those slots, together with their unsaturated total count p. Maximize the number v assigned to side-rich lines in the joint matching. Every remaining slot can still use an ordinary line of rank 2, so the same proof and formula apply. Canonical peeling needs only the common-upper special case, but the normal-form lemma is not restricted to it.

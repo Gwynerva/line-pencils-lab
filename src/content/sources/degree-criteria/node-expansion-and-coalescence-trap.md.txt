@@ -1,0 +1,70 @@
+# Unit expansion of all loopless abstract witnesses, and a real pure-coalescence trap of unbounded approximation ratio
+
+1 декабря 2026. Автономный поток; ветка67.
+
+## Intended global payoff
+
+An exact node-count valuation could be easy if all witnesses could be improved monotonically by merging points. We prove two complementary full-scope statements: private-free abstract used-node counts have NO internal gaps above their minimum; nevertheless pure point coalescence from a perfectly valid REAL witness can be trapped at a point count larger than the exact optimum by an unbounded square-root factor. Thus a monotone greedy geometric merge rule cannot prepare the global valuation.
+
+## 1. Every nonmaximal loopless abstract witness admits a +1 node expansion
+
+Fix a loopless linear hypergraph on carrier labels, with total incidence S and N nodes/hyperedges. If N<floor(S/2), it can be replaced by another loopless linear hypergraph with the SAME labeled carrier degrees and exactly N+1 nodes.
+
+First, if any node has arity ell>=4, split its carrier set into two disjoint parts of sizes at least2. All newly used pairs were already internal to the old node, so linearity remains valid. The degree sequence is unchanged and the node count increases1.
+
+It remains that all nodes have size2 or3. Nonmaximality implies at least TWO triple nodes. If two triples intersect, write them {a,b,c},{a,d,e}; replace them by the three pair nodes {a,b},{a,c},{d,e}. Degrees are unchanged and only formerly used pairs occur, so this is a valid +1 expansion.
+
+Otherwise all triple nodes are pairwise disjoint. Pick {a,b,c},{d,e,f}. If the cross pair ad is unused, replace the two triples by {a,d},{b,c},{e,f}; this is valid and adds1 node. If ad is already a pair node, remove that node as well and replace all three by {a,b},{a,c},{d,e},{d,f}, again preserving every degree and adding1 node. The cross pair cannot belong to another triple, since all triple nodes are disjoint. These cases are exhaustive.
+
+Therefore, for EVERY feasible private-free abstract degree profile q, the possible numbers of USED nodes form the complete interval
+
+    [N_min^loop(q), floor(S/2)] intersect Z.           (1)
+
+The expansion reaches the graph / graph-plus-one-triple normal form in exactly floor(S/2)-N steps. Each step is polynomial-time from the current witness. This is a stronger statement than free-point padding: no private node or unused point is introduced.
+
+It does not determine the LEFT endpoint in(1). The global optimization remains there. In real geometry the combinatorial replacements are not automatically realizable, so(1) is asserted only for b-incidence witnesses.
+
+## 2. A source witness on which NO pure merge is legal
+
+Take r>=3 real concurrent rich carriers through one point O. Put exactly two generic private points on each carrier. The full point set has
+
+    N_source=2r+1,
+    histogram 3^r,
+
+with no extra rich lines by finite generic avoidance.
+
+A profile-preserving pure merge of two or more current points is impossible, even abstractly. Merging two points from the same carrier lowers its length. Merging private points from different carriers creates a second common point for those two carriers, since they already share O. Merging O with any other point again lowers a carrier length. The same argument excludes any larger merge group: it either repeats a carrier or contains points from two distinct carriers whose pair is already exhausted at O.
+
+Thus the witness is an absolute local fixed point of ALL pure point-merge arities, not merely a bounded-size move.
+
+## 3. Infinite family with an EXACT much smaller real optimum
+
+Let N be any sufficiently large odd multiple of3. A full closed cyclic coset H_N on a smooth real cubic, containing the three flexes, has exactly
+
+    r=B(N)+1=(N^2-3N+6)/6
+
+triple lines and no line with four points. Its pure3 profile is realized on N points. Moreover its rich pair mass is
+
+    3r=C(N-1,2)+2,
+
+so the elementary pair budget forces at least N points in ANY abstract or real realization of this profile. Therefore
+
+    N_b(3^r)=N_c(3^r)=N.                             (2)
+
+For this SAME profile the concurrent-pencil source of section2 uses
+
+    N_source=2r+1=(N^2-3N+9)/3.
+
+Its ratio to the exact optimum is
+
+    N_source/N = N/3-1+3/N -> infinity,
+
+of order sqrt(N_source). Hence a pure coalescence-only rule can fail to approximate the minimum by ANY fixed factor, even on real pure-triple profiles and even though an exact optimal real witness is known uniformly.
+
+A greedy rule that merges one private point from each carrier into one giant concurrence can create precisely this trap: it spends every carrier-pair resource at a very inefficient high-order node. Recovering a better configuration requires splitting/rearrangement, not another pure merge.
+
+## 4. Complexity implication and limitation
+
+The unit-expansion theorem gives a complete polynomial-length path UPWARD in the node-count valuation. It gives no polynomial method for finding the left endpoint. The infinite real trap proves that monotone point-merging does not suffice, independently of any NP-hardness assumption. It does NOT prove that full scalar b(n),c(n) are hard, nor that algorithms using coordinated splits/trades or direct aggregate arithmetic must be exponential.
+
+The global research must therefore retain nonmonotone resource reallocation or bypass witnesses altogether. The result is a structural diagnosis of a whole algorithm family, not a new numerical small case.

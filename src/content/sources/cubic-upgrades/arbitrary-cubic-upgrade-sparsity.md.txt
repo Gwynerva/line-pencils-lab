@@ -1,0 +1,98 @@
+# Quadratic cost of upgrading a positive fraction of ANY smooth-cubic triple lines
+
+## Общий выигрыш
+
+Устранить ограничение «старый cubicblock — torsioncoset/finitefixedrank» и проверить универсальную геометрическую ветку: можно ли взять ПРОИЗВОЛЬНОЕтройно-богатоемножествонаsmoothcubic и дешёво повыситьположительнуюдолюегоtriplelinesдоquadruples,создавновыйdensepure4механизм? Доказываетсяquadraticlowercost для ВСЕХтакихстарыхмножеств,сравномерностьюпоcurve/moduli. Это широкая методическая теорема; fullscalarpolytimealgorithm из неё не следует.
+
+## 1. Теорема
+
+Для каждого δ>0 существуют κ(δ)>0,a0(δ) со следующим свойством. Пусть E — любаяsmoothrealplanecubic, A⊂E(R),|A|=a>=a0, B⊂RP2\E(R),|B|=b. ПустьU(A,B) — числоразличныхstraightlines,содержащихТРИразличныхточкиAихотябыоднуточкуB. Тогда
+
+    U(A,B)>=δa²  ==>  b>=κ(δ)a².               (1)
+
+Эквивалентно, U(A,B)=o(a²) равномерно,еслиb=o(a²). Не требуетсяниtorsion,ниboundedgrouprankA,ниupperboundmaxrank(A∪B). A можетвыбиратьсяпроизвольноимодулиEмогутменяться.
+
+## 2. Additive extraction, С СОХРАНЕНИЕМ markededges
+
+Выбираемrealflexкакorigin;триразличныхEpointsколлинеарныiffx+y+z0. ПустьG⊂A×Aсостоитизorderedpairs(x,y),чьятретьяточкаz=−x−yлежитвA,всетриразличны,аихlineвстречаетB. Тогда|G|=6U>=6δa², аrestrictedsumsetA+_G A⊂−Aимеетsize<=a.
+
+PRIMARY Chan–Lewenstein, Clustered Integer3SUM viaAdditiveCombinatorics, arXiv1502.05204, Theorem2.1, PDFp6, https://arxiv.org/pdf/1502.05204, применимкЛЮБОМУabeliangroup. Ондаёт A',A''⊂A с |A'+A''|<=Kδ a и
+
+    |G∩(A'×A'')|>=cδ a²,
+
+гдеKδ,cδзависяттолькоотδ. КРИТИЧНО:этоименнопервичнаяgraphversionс сохранениемΩδ(a²)ИСХОДНЫХedges;обычнаяenergyBSGбезэтогопунктаздесьнедостаточна. Вparticularобасетаимеютsize>=cδa.
+
+RuzsatriangleдаётsmallA'−A',standardRuzsasum/differenceinequalityдаёт|A'+A'|<=K'δ|A'|. PRIMARY Green–Ruzsa, Freiman'sTheorem inanArbitraryAbelianGroup, Thm1.1, https://arxiv.org/pdf/math/0505198, помещаетA'вfinitecosetprogressionH+v0+[L1]v1+...+[Ld]vd с d=dδ<∞. H finite(прогрессияfinite),поэтомуsubgroupgeneratedbyA'имеетrank<=d+1.
+
+Ruzsacoveringlemmaиз|A'+A''|<=Kδaи|A'|>=cδaдаётA''⊂X+(A'−A')длянекоторогоfiniteX⊂A'',|X|<=K''δ. Следовательно A'∪A''лежитвsubgroupΓ⊂E(R)rankRδ<∞. Длякаждогоmarkededge(x,y)третьяточка−x−yтожеΓ. Значит какминимум(cδ/6)a²ИСХОДНЫХUPGRADEDtriplelinesцеликомлежитнаA∩Γ.
+
+## 3. Uniform external secant lemma
+
+Ранее независимо проверенная в проекте consequence GGK:дляsmoothrealplanecubicE,finite-rankΓ⊂E(R)rankρ,любаяO∉EлежитнеболеечемC^(1+ρ)straightlinesчерезТРИразличныхточкиΓ,сабсолютнымC. Напомнимproof,чтобынеиспользоватьtorsionтольковерсию:
+
+РассматриваемвE²boundeddegreecurveR_Oпар(x,y),длякоторыхx,y,z=−x−yразличныиколлинеарнысO. Physicaldiagonalsудаленыдозамыкания. UMLPRIMARYGao–Ge–KühneThm1.1и§7.4Lemma7.4 (https://arxiv.org/pdf/2105.15085)даютC^(1+2ρ)boundeddegreecosetscover.
+
+Positive-dimensionalrealcosetневозможен. Наегоrealellipticparametercurve трикоординатныегомоморфизмаx,y,z имеютrealderivativesα,β,−α−β. Всетринепостоянны:еслиоднаточкапостояннаQ,всеlinesпроходилибычерезOиQ,тобымножествоxбылофиксированоfiniteE∩OQ. ProjectionEfromOимеетdegree3,аееcompositionсx,y,zоднаитажерациональнаяmap. Поэтомуdegx=degy=degz,чтонадrealellipticisogeniesтребует |α|=|β|=|α+β|. Этоневозможнодляnonzerorealα,β. Невещественныекосетыдаютrealpointsлишьвboundeddegreeintersectionwithconjugate. ИтакrealΓ²pointsR_OfiniteuniformCρ. ЭтоlemmaдляALLfinite-rankgroups,анеisolatedtorsionclaim.
+
+## 4. Заключение и sharpordercost
+
+КаждаяизΩδ(a²)extractedupgradedlinesсодержитpointB. КаждыйO∈BобслуживаетнеболееC^(1+Rδ)такихлиний. Следовательно
+
+    b>= (cδ/6) C^(−1−Rδ) a²,
+
+чтодаёт(1). UniformityпоEследуетизuniformUMLdegreebound, аadditiveextractionconstantsне зависятотambientgroup.
+
+Порядокa²точендляэтойоперации:еслиAимеетΘ(a²)triplelines,можнодобавитьОДИНgenericnewpointнакаждуювыбраннуюline,избегаявсехнепредписанныхmixedtriplesконечнымgenericchoice. Тогдакаждаястановитсяquadruple,расходΘ(a²). Теоремапоказывает,чтоболеедешёвоевмасштабеположительнойдолиневозможно,дажеприarbitraryhigh-rankA.
+
+## 5. Profile consequence и оставшийсяглобальныйпробел
+
+ЕслиP=A∪Bиb=o(a²),топочтивсе(вabsoluteo(a²)смысле)internaltriplelinesAостаютсяEXACTtriplelinesP. Поэтомуsetmaxrank4сt3(P)0неможетсодержатьsmoothcubicblockAсδa²internaltriples,есливнеcurveлишьo(a²)точек. Длялинейногоcubiccluster a=Θ|P|условиеавтоматически.
+
+Эторасширяетfinite-rankcubicupgradebarrierнапроизвольныеoldcubicsets. НОне доказываетQ4(n)=o(n²):непоказано,чтопроизвольныйdensepure4setсодержиттакойtriple-densesmoothcubiccluster. Это именно оставшийсяinversegeometryшаг, родственныйсильнымElekes–Szabó inverseconjectures. НельзяподменятьегоужеизвестнымfixedcurveESTheorem4.3,которыйпредполагаетВСЁмножествонаboundeddegreecurve.
+
+Нетчисленноpreparedκ(δ):GGKконстантыздесьexistentialuniform. Никакогоготовогоexactkerneloracleилиscalarpolytimecountнеполучено. Теоремацелойгеометрическойветки доказана,послечегопоискfullaggregatealgorithmпродолжается.
+
+## 6. Более сильная removal-form: ONE bounded-rank subgroup captures почтивсе triples
+
+Длякаждогоε>0существуетRε<∞такой,чтодляЛЮБОГОfiniteA⊂E(R)найдётсяONEsubgroupΓrank<=Rε,содержащаявсепунктывсех,кромеεa²,internaltriplelinesA. Здесьнеутверждается,чтовнеΓмалоточексамогоA;остатокможетбытьбольшим,ноtriple-sparse.
+
+Доказательство:запускаемPRIMARYThm2.1итеративнонаremaininggoodedgegraphВСЕХzero-sumdistincttriplesA. Покаedges>=εa²,извлекаемrectangleAi×BiсΩε(a²)remainingedgesиsmallfullsumset. Удаляемпокрытыеedges. Не болееOε1stepsоставляет<εa²pairs. ВсеAi∪Biпомещаютсявbounded-rankΓiкакв§2. Группа,порождённаяконечнымчисломΓi,имеетrankRε. ЛюбаяcoveredtripleимеетдваслагаемыхвΓi,атретьюточку−x−yтожеΓi. Непокрытыетройныелиниицеликомдаютremainingpairs;их<=εa². ЭтотакжеdirectconsequenceBSGdecompositionCor2.2,ноiterationсThm2.1явносохраняетнужныеlowerboundsнаsizes.
+
+Отсюда длялюбыхA,BполучаемALL-ninequality
+
+    U(A,B) <= εa² + C^(1+Rε)b.                 (2)
+
+Она сильнееоднойфиксированнойδформулировки(1)иобъясняетструктуру:ВСЯвозможнаяquadraticupgradeплотностьсосредоточиласьбывfinite-rankgroup,гдепрямойreal-MMsecantboundеёзапрещаетприsubquadraticexternalbudget.
+
+## 7. Количественное logarithmicsaving (неconstantoptimization)
+
+Всеadditiverankboundsполиномиальныпо1/ε. Действительно,Thm2.1даёт|Ai+Bi|=O(ε^−5 a),|Ai|,|Bi|=Ω(ε²a). Ruzsaдаёт|Ai−Ai|/|Ai|=O(ε^−14),затем|Ai+Ai|/|Ai|=O(ε^−42). Green–RuzsaдаётrankO(ε^−168 log(2/ε)),coveringBiдобавляетO(ε^−7)generators,числоитерацийO(ε^−2). СледовательноRε<=C ε^−qдлянекоторогоabsoluteintegerq (напримерлюбойдостаточнобольшойq;егооптимизациянецель).
+
+В(2)выберемε=L^(−1/(2q)), L=log(2+a²/b). ПриL→∞ranktermлогарифмически<=C sqrtL,такчтоC^(1+Rε)b<=a²exp(−L/2)дляlargenratio. УвеличивabsoluteconstantдляboundedL,получаемдлянекоторогоabsoluteη>0
+
+    U(A,B) <= C' a² / [log(2+a²/b)]^η, b>=1. (3)
+
+Приb0U0. ЧисленныеconstantsнеподготовленыизGGK;этоuniformquantitativetheorem,НЕreadypracticaltest. ЕгоscopeширеboundeddegreecurveTheoremES:точкиBмогутлежатьгдеугодноипоихчислуплатитсялинейныйrankcontrolledterm. Ононеутверждаетpower-savinga^(2−η)дляb=Oa;полученlogarithmicsaving.
+
+## 8. Почему smooth нельзя молча заменить на cuspidal: explicitrank-one counter
+
+Наcuspidalcubic C:Y=X³ существуетoffcurvepointO=(0,−6),черезкоторыйпроходитБЕСКОНЕЧНОмногоdistincttrisecantsсрациональнымипараметрамиX. ПоэтомудляadditivegroupnormalizationΓ=Q(rank1)uniformexternalsecantlemmaЛОЖНА.
+
+Действительно,rationalpairsx,yс
+
+    xy(x+y)=6
+
+даюттриразличныхrootsx,y,z=−x−yодногокубическогополинома t³−m t+6,тоестьтриточки(t,t³)наlineY=mX−6черезO. Криваяxy(x+y)6birationalэквивалентнаsmoothMordellcurve
+
+    V²=U³+576,
+    U=−24/(x+y), V=24(x−y)/(x+y).
+
+РациональнаяточкаP=(−8,−8)соответствует(x,y)=(1,2). Онаinfiniteorder:2P=(160,2024), а
+
+    x(4P)=2557120/64009
+
+нецелое. ПоLutz–Nagell rationaltorsionpointsintegralshortWeierstrasscurveимеютintegralcoordinates,значитPнеtorsion. БесконечномногоkPдаютбесконечномногоrationaltriples;finitecollisionconditionsx=y,x=z,y=zисключаютлишьfinitepoints. Однаlineдаётнеболее6упорядоченныхpairs,такчтолинийтожеinfinite.
+
+ДлялюбогоNвыбираемNтакихlines;ихrootsetsпопарнонепересекаются(двеlinesчерезOнельзяпересечьещёвpointC),получаем3NrationaloldpointsиNtrisecantsчерезОДИНO. УмноживвсепараметрынаобщийdenominatorL,сохраняемfixedcurveY=X³,переносяOв(0,−6L³),апараметрыстановятсяinteger. ТакимобразомнетдажеuniformboundдляfinitelygeneratedadditiveΓ=Zrank1,когдаexternalcenterменяется.
+
+ЭтоНЕcountermainquadraticcosttheorem(уNlinesтолькоa3N,U~a,анедоляa²). Оноточнообъясняет,почемуегоproofчерезboundedrankΓдействуетдляsmoothellipticgroups,анепереноситсяавтоматическинаcuspidaladditivegroup. NodalcompactmultiplicativecaseможетпотребоватьотдельныйtoricUMLinput;здесьоннеутверждается.

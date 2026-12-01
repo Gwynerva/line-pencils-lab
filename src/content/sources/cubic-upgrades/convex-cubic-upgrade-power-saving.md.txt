@@ -1,0 +1,101 @@
+# Power-saving sparse upgrades on every irreducible real cubic
+
+1 декабря 2026. Автономный поток; ветка59.
+
+## Intended global payoff and status
+
+Replace the finite-rank/UML step of arbitrary-cubic-upgrade-sparsity.md by quantitative real convexity. This gives a POWER saving when only linearly many external points are available, works also for nodal and cuspidal irreducible cubics, and explains why the cuspidal finite-rank counter does not invalidate density sparsity. It is a theorem about an entire geometric mechanism, not a full scalar b/c algorithm.
+
+There are absolute C>0 and eta>0 such that, for ANY irreducible real plane cubic E, ANY finite A subset E(R), |A|=a, and ANY B subset RP2 outside E, |B|=b, the number U of distinct lines through three distinct A-points that meet B satisfies
+
+    U <= C a^2 min(1, (b/a^(4/3))^eta).              (1)
+
+In particular b=O(a) implies U=O(a^(2-eta/3)). Constants are uniform over all real cubic moduli and external point positions. This is weaker than the smooth quadratic-cost theorem at some larger b scales, but gives a stronger quantitative saving for b=O(a), without Manin-Mumford or uniform Mordell-Lang. A safe eta=1/100 is sufficient from the polynomial exponents below; no effort is spent optimizing it.
+
+## 1. Convex intersection lemma with a LARGE ambient translation set
+
+Suppose X subset P, f(X) subset Q, where f is strictly convex or concave on an interval, |P|,|Q|>=c a, and |P+P|,|Q+Q|<=K a. Then
+
+    |X| <= C c^(-2/3) K^(4/3) a^(2/3),              (2)
+
+with the trivial small-set alternative absorbed by enlarging C,c powers.
+
+Use the PRIMARY Elekes-Nathanson-Ruzsa, Convexity and Sumsets, Theorem1 and Corollary3.1, PDF pp.2-4, directly read:
+https://www.theoryofnumbers.com/melnathanson/pdfs/nath1999-95.pdf
+For a convex graph S={(x,f(x)):x in X}, its translates by T=P x Q form a pseudoline family. Their union has at least c0 min(|X||T|, |X|^(3/2)|T|^(1/2)) points and is contained in (X+P) x (f(X)+Q). If |T|>=|X|, substitute |T|>=c^2 a^2 and the K^2 a^2 upper bound, giving (2). If |T|<|X|, then a is bounded in terms of c because |X|<=a; the same bound after a harmless larger c power follows trivially.
+
+The extra power gain over applying convex sumset growth only to X is important: the translation sets P,Q may be MUCH larger than X.
+
+## 2. Uniform convex branch lemma for cubic secant correspondences
+
+Choose a real flex as the origin on the smooth part of E. Its real group has at most two components, with additive parameters R or R/Z on each component (logarithmic parameters for a real nodal multiplicative group). Delete the singular point if present: it belongs to no line with two other distinct E-points, by cubic intersection multiplicity.
+
+For every O outside E, consider the pairs (x,y) of distinct smooth points whose joining line passes O. After splitting components and parameter cuts, their group-parameter relation is a union of ABSOLUTELY BOUNDEDLY MANY graphs
+
+    v=f(u)
+
+on intervals, each strictly convex or strictly concave, plus boundedly many exceptional points. The bound is uniform E,O.
+
+Here are the two ingredients, including why the curvature cannot vanish identically.
+
+(a) The normalization of the off-diagonal secant correspondence has uniformly bounded algebraic degree and genus: it is cut out in E x E by equality of the degree3 projection from O. The ratios of the two invariant differentials on each component are rational functions of uniformly bounded degree. Their derivatives are rational functions of uniformly bounded degree as well. In Weierstrass charts this is explicit from dX/du=2Y, dY/du=3X^2+a, and implicit Jacobian minors of the fixed-degree correspondence; finitely many projective charts suffice. Therefore poles, vertical critical points and nonidentically-zero curvature zeros have uniformly bounded number, by Bezout. For nodal/cuspidal normalizations the same statement follows from fixed-degree rational parametrizations and invariant differentials dt/t or dt. Cutting at these points and at group-coordinate period cuts gives the asserted bounded number of convex arcs, UNLESS a component has constant differential ratio.
+
+(b) Such a constant-ratio component is impossible off E. For smooth E, a constant invariant tangent direction makes the algebraic curve in E x E a translate of a one-dimensional abelian subgroup: lift to the universal cover, where the curve is a straight line; its compact algebraic image forces a closed complex subtorus. Its real form, up to an isogeny cover, is x=[m]P+t, y=[n]P+s, with m,n integers, since End_R(E)=Z. The third line intersection is z=-x-y. Equality of the three projections to P1 gives
+
+    3m^2=3n^2=3(m+n)^2,
+
+which has no solution with all three maps nonconstant. A constant coordinate would force the other projection constant and is impossible for a curve. This rules out constant curvature on a real branch.
+
+For nodal E, a constant logarithmic tangent direction in an algebraic curve gives a multiplicative coset (equivalently its defining polynomial has all monomial exponents on one affine line). The analogous maps t^m,t^n,t^(-m-n) give |m|=|n|=|m+n|, equally impossible.
+
+For cuspidal E use the explicit real parametrization (t,t^3). A finite external O=(u,v) has projection (t^3-v)/(t-u); its off-diagonal pair equation is
+
+    ts(t+s)-u(t^2+ts+s^2)+v=0.                       (3)
+
+This cubic has no real line component unless v=u^3, that is, unless O lies on E. Indeed a nonconstant affine relation s=at+c has leading coefficient a(1+a), so a=-1; substitution then forces c=-u and v=u^3. Constant/vertical components likewise force O on E. Thus every real smooth branch has nonidentically-zero curvature. An infinite external point gives the quadratic t^2+ts+s^2=constant, whose real arcs are strictly curved. Direct implicit differentiation in (3) bounds the number of curvature zeros by Bezout as in(a).
+
+These arguments are elementary geometry of fixed-degree curves; no ineffective arithmetic uniformity theorem is being hidden in the branch bound.
+
+## 3. Small-doubling subsets have few secants through one external point
+
+Let P,Q be two finite subsets of the real cubic group, each of size at least c a, with group sumsets P+P,Q+Q of size at most K a. In each real group component choose ordinary additive-coordinate lifts. In a compact component, the Euclidean lift sumset has size at most twice its group sumset, since sums lie in an interval of length2. Splitting the at most two parity components costs only an absolute factor, and components that are too small may be handled separately by using their own sizes or discarding them at the dense-edge extraction step below.
+
+Apply (2) to each convex branch from section2. It follows that the number of pairs (x,y) in P x Q on a secant through ANY O outside E is at most
+
+    C c^(-C0) K^(4/3) a^(2/3),                      (4)
+
+for some absolute C0; bounded exceptional points and tiny branches are absorbed. For the later use, select fixed parity components carrying the retained dense edge subset first; then both component sizes are bounded below by the retained-edge density times a, so no small-component issue remains.
+
+## 4. BSG keeps the ACTUAL upgraded edges, with polynomial losses
+
+Put alpha=6U/a^2, so 0<=alpha<=1. Mark ordered pairs (x,y) of distinct A-points whose third point -x-y lies in A and whose line meets B. There are exactly6U marked pairs and their restricted sums belong to -A.
+
+Use PRIMARY Chan-Lewenstein, arxiv1502.05204, Theorem2.1, PDF p.6:
+https://arxiv.org/pdf/1502.05204
+It gives P,Q subset A with
+
+    |P|,|Q| >= c alpha^2 a,
+    |P+Q| <= C alpha^(-5) a,
+    number of ORIGINAL marked pairs in P x Q >= c alpha^2 a^2.
+
+The retained-edge clause is essential. Ordinary unmarked BSG would not prove this result. If necessary choose one of the at most four real-component pairs supporting a fixed fraction of these marked edges; both selected components still have size >=c alpha^2 a, and their sumset only decreases.
+
+Ruzsa triangle and the sum-difference inequality give
+
+    |P-P| <= |P+Q|^2/|Q| <= C alpha^(-12) a,
+    |P+P| <= |P-P|^3/|P|^2 <= C alpha^(-40) a,
+
+and the same for Q. These standard elementary additive inequalities hold in every abelian group, including torsion groups. Thus (4), with c=c0 alpha^2 and K=C0 alpha^(-40), bounds each external point's retained pairs by C alpha^(-C1) a^(2/3), where one may safely take C1=90. Tiny a relative to alpha is absorbed in this conservative exponent.
+
+The b points of B cover all retained marked pairs. Therefore
+
+    c alpha^2 a^2 <= C b alpha^(-90) a^(2/3),
+    alpha^92 <= C b/a^(4/3).
+
+This proves(1), for example after weakening the exponent to eta=1/100 and enlarging C. No rank or torsion assumption on A was used.
+
+## 5. Scope and remaining global gap
+
+The cuspidal construction with infinitely many rational trisecants through one external point, recorded in arbitrary-cubic-upgrade-sparsity.md section8, is consistent with(4): those finite root sets do not have uniformly bounded additive doubling. We have repaired the FAILED finite-rank step by using density and convexity instead.
+
+This bounds a whole geometric operation, uniformly over all irreducible cubic types. It does NOT prove that arbitrary dense pure-four configurations contain a large cubic cluster, nor produce the full b/c scalar polynomial algorithm. A route to full c would still require an inverse theorem for general configurations or an aggregate count that bypasses it. The global goal remains active.

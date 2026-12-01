@@ -1,0 +1,149 @@
+# Real hypertree defect profiles: exact minimum cost and an exponentially large but polynomially countable Young antichain
+
+1 декабря 2026. Автономный поток; ветка58.
+
+## Intended global payoff
+
+The new Young-resonance compiler reduces full counts to minimal seed diagrams. An explicit seed list might still be avoidable if whole antichains admit a partition formula. The theorem below gives a complete such class. It ALSO shows that the REAL Young seed antichains can be exponentially large; the previous displayed lower bound in young-resonance-ideals.md concerned only b. Crucially this is NOT a scalar lower bound: our entire exponentially large class is counted by an ordinary partition DP.
+
+## 1. Universal defect inequality
+
+Let r designated rich carriers have sizes k_i<=r-1. Set
+
+    M=C(r,2),   D=sum_i(r-1-k_i).
+
+For any abstract or real realization, let shared nodes have multiplicities ell>=2, let a_i be the number of shared nodes on carrier i, let U be the number of carrier pairs not covered by shared nodes, and let G=sum_nodes(ell-1). Pair linearity gives
+
+    H=M-G = U + sum_nodes C(ell-1,2),
+    r(r-1)-sum_i a_i = 2U + sum_nodes ell(ell-2).
+
+Since a_i<=k_i and ell(ell-2)<=3 C(ell-1,2) for ell>=3,
+
+    D <= 3H,    G <= M-ceil(D/3).                    (1)
+
+Private points and free padding do not invalidate this bound. Therefore
+
+    N_X(k) >= sum_i k_i - M + ceil(D/3), X=b,c.       (2)
+
+Equality can occur when all pairs are covered and every non-double node is triple, with the carrier deficits exactly their triple-node incidence degrees.
+
+## 2. Every positive ternary hypertree degree sequence is realizable
+
+Fix m>=1, r=2m+1. Every positive integer sequence d_1,...,d_r with sum d_i=3m is the degree sequence of a linear 3-uniform hypertree with m hyperedges.
+
+Elementary proof: for m>=2 there is a vertex of degree>=2, and there are at least m+2 degree-one vertices, since sum(d_i-1)=m-1. Remove two degree-one vertices and decrement any degree>=2 vertex. The resulting positive sequence has 2(m-1)+1 entries and sum 3(m-1). Induct, then attach the removed two vertices by one hyperedge at the decremented vertex. The incidence bipartite graph remains a tree. For m=1 use one triple.
+
+## 3. Clean real realization of every hypertree concurrence pattern
+
+Realize a root triple by three concurrent generic carrier lines. Attach a new hypertree edge by selecting a fresh generic point p on its already existing parent carrier and adding two new lines through p.
+
+The first new line is generic among lines meeting the parent at a fresh point; it avoids all old carrier intersections. The second new line is generic in the pencil through p. Select ALL pairwise carrier intersections throughout.
+
+No unintended collinear triple of selected points is forced. For one new line L, all new selected points lie on L, so any triple with at least two genuinely new points is on the intended carrier L. A triple with one new point L intersection B and two old points q,s is forbidden by excluding L through B intersection(qs), unless qs=B, which is an intended old carrier. In the pencil case, such a forbidden condition could hold for every L through p only if B intersection(qs)=p; then either B contains p and L intersection B is the already selected old point p, or qs=B is intended. Thus all genuinely unintended conditions exclude only finitely many lines in the pencil. Old selected points other than p are avoided. This proves induction, including intermediate designated carriers that temporarily have fewer than three selected points.
+
+At the end exactly the prescribed m triple concurrence nodes occur; every other carrier pair meets at a distinct double node. There are
+
+    N=M-2m
+
+selected points, and carrier i contains exactly
+
+    k_i=r-1-d_i
+
+selected points. No extra rich line occurs. The construction uses actual real lines and generic choices, not a representability assumption about arbitrary linear hypergraphs.
+
+## 4. Exact minimum, all degree partitions, and scalar count
+
+Assume m>=4. Then d_i<=m, hence k_i>=m>=4. All designated carriers are genuinely rich. Here D=3m and
+
+    S=sum k_i=r(r-1)-3m.
+
+The construction and (2) give the EXACT common minimum
+
+    N_b(k)=N_c(k)=M-2m=2m^2-m.                       (3)
+
+Sorted positive d sequences with length 2m+1 and sum 3m are in bijection with partitions of m-1: subtract1 from every entry and drop zeros. Distinct partitions yield distinct sorted k sequences. Thus for EVERY m>=4 there are exactly
+
+    p(m-1)
+
+profiles in this defined hypertree-defect class, all with the SAME r,S,N and exact minimum (3).
+
+Classes for different m are disjoint because they have different numbers of rich carriers. Therefore the exact number of profiles from this entire class on at most n points is
+
+    sum_{m>=4, 2m^2-m<=n} p(m-1).                    (4)
+
+Padding by generic points gives the same count among n-point profiles. Ordinary partition DP computes (4) in polynomial(n) bit time; one does not enumerate its exponentially many profiles or any carrier arrangement. This is a genuine aggregate calculation of the whole defined growing-rank family, NOT a full b/c algorithm.
+
+## 5. Real Young seed antichains are exponentially large
+
+Use the stabilized saving s_X(h)=w(h)-N_X^o(h), w=sum(k-2), from young-resonance-ideals.md. Our clean realization has N=M-2m>r for m>=4. It has an ordinary pair: otherwise its rich blocks would form a complete pair-design, whose incidence-matrix Fisher inequality forces r>=N. Thus N_X^o=N_X=N.
+
+All profiles above have
+
+    w=4m^2-5m-2,
+    j=w-N=2m^2-4m-2.                               (5)
+
+An immediate Young predecessor lowers one k_i by1; no carrier disappears because k_i>=4. Its carrier count remains r, total deficit becomes D'=3m+1, and S'=S-1. By (2), its minimum is at least
+
+    S-1-M+(m+1)=N.
+
+Consequently its stabilized saving is at most w-1-N=j-1. Every profile in the family is therefore a MINIMAL generator of the Young-resonance ideal at level j, for BOTH b and c.
+
+Since p(m-1)=exp(Theta(sqrt(m))) and j=Theta(m^2), infinitely many REAL levels have at least
+
+    exp(Omega(j^(1/4)))
+
+minimal seed diagrams. This proves that a literal list of all real Young seeds cannot be polynomial-size in j. It does NOT prove that their total count or their compressed descriptions are hard: equation(4) is an explicit counterexample to that inference.
+
+## 6. Status relative to the global objective
+
+This gives a full exact compressed class, a sharp minimum-cost formula for all its degree partitions, and a real analogue of the seed-list size barrier. The whole b(n),c(n) contain many other concurrence hypergraphs with cycles and higher multiplicities. No proof reduces those to this hypertree class or gives a polynomial union/deduplication formula across them. Thus the global nonexponential objective remains unachieved, and work continues.
+
+## 7. Stronger compressed class: suspension of EVERY simple-graph degree partition
+
+The hypertree construction is not the limit of the same proof. Let G be ANY simple graph on H hub labels, with m>=4 edges and degrees d_1,...,d_H (zeros allowed). Put r=H+m and form the deficit multiset
+
+    (d_1,...,d_H, 1 repeated m times).
+
+Choose H generic hub carrier lines. For each graph edge ij add ONE generic leaf carrier through the existing intersection of hub carriers i,j. Previously added leaves are chosen not to pass any other prescribed hub intersection. The pencil-extension proof in section3 shows that this gives a clean real arrangement whose ONLY triple concurrence groups are {hub i,hub j,leaf ij}. All other carrier intersections are double.
+
+Thus every simple-graph degree sequence, however cyclic its underlying graph, has a clean geometric representative after this one-leaf-per-edge suspension. It does NOT claim all three-uniform concurrence systems are clean realizable: the designated leaves are essential.
+
+All capacities satisfy k_i=r-1-d_i>=r-H=m>=4 on hubs and k_leaf=r-2. Total defect is again D=3m. Hence (1)-(2) prove the exact formula
+
+    N_b=N_c=C(r,2)-2m.                              (6)
+
+These are also minimal Young seeds by the same D -> D+1 argument. There is NO need to choose or count individual graphs; only their sorted degree lists matter.
+
+Let g(H,m) be the number of graphical degree partitions of 2m with at most H parts and maxpart<=H-1, with zeros padded to H. Then EXACTLY g(H,m) distinct profiles occur for fixed H,m. Indeed the profile determines r and S, hence m=(r(r-1)-S)/3, then H=r-m; subtracting m entries1 from its deficit multiset uniquely recovers the hub degree partition. Consequently different parameter pairs do not double count.
+
+The full suspended-graph class on n points has exact count
+
+    sum_{H>=1,m>=4, m<=C(H,2), C(H+m,2)-2m<=n} g(H,m).  (7)
+
+Every term has r=H+m=O(sqrt(n)+1): since m<=r-1, C(r,2)-2m>=C(r,2)-2(r-1). Thus only polynomially many parameter pairs are required.
+
+The graphical-partition numbers g(H,m) are computed by the polynomial Barnes-Savage corank recurrence, NOT by enumerating partitions or graphs. The primary source is Barnes-Savage, A Recurrence for Counting Graphical Partitions, Electronic Journal of Combinatorics2 (1995), R11, https://www.combinatorics.org/ojs/index.php/eljc/article/download/v2i1r11/pdf/ ; its exact recurrence and polynomial arithmetic/bit implementation were independently audited earlier in this project, see 2026-11-30/evening/mixed-core-polynomial-mass.md section4. Restrict its mass to2m, length toH and largest part toH-1. Hence (7) is polynomial(n) bit time, including preparation.
+
+This produces a complete geometrically clean aggregate class with unbounded carrier count, unbounded ranks, arbitrary graph topology before suspension, and excess S-n of order n. It lies far outside the old fixed-excess strip. It still does not cover kernels without designated degree-one leaves, so it is not a full b/c algorithm.
+
+## 8. Necessary warning: enough degree-one deficits do NOT make the graphical compiler complete
+
+The natural conjecture was: if a loss-optimal ternary concurrence system with m nodes has at least m carriers of deficit1, delete m of those entries; perhaps the remaining degree list is always graphical. This is FALSE even for a clean REAL system and even when all remaining degrees are positive and at most H-1.
+
+Take six hub carriers with two generic triple pencil points, on hub triples {0,1,2} and {3,4,5}. Add one leaf carrier through each of the six hub pair intersections
+
+    03,04,05,13,14,15.
+
+Also add TWO leaf carriers through a fresh point on hub0, and TWO through a fresh point on hub1. All additions use the clean generic-pencil lemma. The full arrangement has r=16 carriers and exactly m=10 triple concurrence nodes, all other intersections double. Its deficit list is
+
+    5^2, 3^3, 1^11.
+
+Indeed hub degrees are (5,5,1,3,3,3), and there are ten leaf carriers of degree1. The corresponding REAL rich profile is
+
+    10^2, 12^3, 14^11,
+
+with S=210, N_min=C(16,2)-20=100, and loss H=10. Removing m=10 degree-one entries leaves (5,5,3,3,3,1) on six hubs. This is NOT graphical: Erdos-Gallai at k=2 gives 10>2+2+2+2+1=9.
+
+The initial two pencils can be chosen clean with all their intersections: in affine coordinates the cross intersections form a generic Cartesian3x3 grid, together with the two infinity directions; its non-row/column triple determinants impose only proper algebraic conditions. Subsequent generic-pencil extensions preserve cleanliness as proved above.
+
+Thus the full class (7) is an exact polynomially counted SUBCLASS, not an unproved characterization of all optimal deficit profiles with many leaves. The search for this counter was a symbolic structural test of the proposed graphification rule, not a computation of new b/c prefixes. The displayed finite geometry and inequality are a complete certificate.

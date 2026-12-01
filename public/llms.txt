@@ -9,3 +9,7 @@ Proof status and importance are separate. Respect hypotheses and validity ranges
 Large integer values are decimal strings. Exact values and bounds are distinguished.
 Follow links and backlinks for dependencies and provenance. Download evidence through cited links.
 No authentication, server API or browser execution is required to read the catalog.
+
+Research module assets: use each record's assets and downloads arrays. Their URLs live under /line-pencils-lab/research/{id}/{asset-path}. Relative links in raw Markdown are relative to the research page/module, not the raw-export URL.
+
+Every record has files: module-relative filenames, direct URLs and byte sizes, including index.md. All text is UTF-8. Supporting files appear automatically in the page Files sidebar.

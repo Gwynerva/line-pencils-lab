@@ -1,0 +1,72 @@
+# 140. A polynomial-degree single-Casimir projector for ALL pair-resource collisions
+
+## Intended gain
+
+Replace the 2^binom(n,2) pair-mask algebra by one scalar collision statistic with polynomial range. The resulting EXACT full operator has a polynomial-dimensional cyclic Krylov space. The crucial issue is preparing its moments, not its dimension; this is made explicit rather than promoted to a false polynomial algorithm.
+
+## The truncated ordinary source
+
+Write M=binom(n,2), e_k=binom(k,2). Introduce ordinary edge variables x_e and an energy marker z. Work modulo z^(M+1), and form
+
+    F(x,y,z)=product_(A subset[n],|A|>=3)
+                 (1+y_(|A|)*z^e_(|A|)*product_(e subset A)x_e).       (1)
+
+The product chooses an UNORDERED family of distinct clique blocks. Repeated choice of the same block is unnecessary for any feasible packing. The energy truncation is ESSENTIAL: it is not valid to bound collisions polynomially in the untruncated source, where exponentially many blocks could be selected.
+
+For a source monomial let d_e be the number of selected cliques containing edge e. Its energy E=sum_e d_e<=M. Put
+
+    C(d)=sum_e binom(d_e,2),       0<=C(d)<=L=binom(M,2).              (2)
+
+Pair disjointness is EXACTLY C(d)=0: all terms in the sum are nonnegative integers. Thus a single polynomial-range statistic detects ALL collisions simultaneously.
+
+## A polynomial-degree exact spectral projector
+
+Let E_e=x_e*partial/partial x_e and define the differential operator
+
+    D=sum_e (E_e^2-E_e)/2.
+
+It acts diagonally on a source monomial, with eigenvalue C(d). Consequently
+
+    P_0(D)=product_(j=1)^L (1-D/j)                                 (3)
+
+annihilates exactly all colliding monomials, and fixes the pair-disjoint ones. For L=0 take P_0=1. The full labelled-packing witness polynomial is exactly
+
+    W_n(y,z)=[P_0(D)F(x,y,z)]_(all x_e=1), modulo z^(M+1).           (4)
+
+All coefficients after (4) are nonnegative integers, even though (3) uses signed rational coefficients. Their positive support is precisely the complete abstract profile support; unassigned pairs are ordinary lines and free vertices require no extra choice. No edge-mask state occurs in the FORMAL operator (3).
+
+Its degree L=O(n^4) is polynomial. Since the operator's spectrum on F is contained in {0,...,L}, the cyclic span of
+
+    F,D F,...,D^L F
+
+has dimension at most L+1. This bound holds for the entire multivariate source, not for one prescribed rank list.
+
+## The first collision moment really is compact
+
+At x=1 the source collapses to
+
+    F_0=product_(k=3)^n (1+y_k*z^e_k)^binom(n,k).
+
+Let q_k=y_k*z^e_k/(1+y_k*z^e_k) and
+
+    A_j=sum_(k=3)^n binom(n-2,k-2)*q_k^j.
+
+Then the exact first moment is
+
+    [D F]_(x=1)= F_0 * M*(A_1^2-A_2)/2.                          (5)
+
+Proof: for each edge the source factorization makes its load the sum of independent Bernoulli indicators with formal success weights q_k. The second factorial moment counts ordered distinct selected cliques. Summing the identical expression over M edges gives (5). This is an algebraic identity of truncated rational expressions; all denominators have constant coefficient one.
+
+Thus merely saying that ordinary edge variables are unavoidable would be too strong: at least low collision moments do compress exactly.
+
+## Why polynomial Krylov dimension has NOT removed exponential time
+
+To evaluate (4) one needs all moments mu_j=[D^j F]_(x=1), j<=L, with their profile information. No polynomial algorithm to prepare them has been proved. Repeated automatic differentiation is not a polynomial bound: it creates correlations of many DIFFERENT edge resources. Moment j involves edge-overlap configurations on up to 2j vertices, and the known orbit method again exposes graph types. The scalar C and its range do not determine the increment when another clique is added.
+
+In general, polynomial-range integer energy does not make a moment or support-image problem easy: the graph-sign MaxCut construction 98/134 already has a polynomial-range energy and a single interval image, but its generic-family image cardinality is hard. This is only an explanation of the missing preparation, not a transfer of generic hardness to the present fixed source.
+
+Also (4) counts WITNESSES before taking support. At n=1 or 3 modulo6, the coefficient of y_3^(M/3) z^M is the labelled Steiner triple system count. This is exactly the expensive multiplicity that the original scalar objective was meant to avoid. No #P-hardness of that unary count is asserted, but selecting a different name for the projector does not eliminate the multiplicity problem.
+
+## Outcome and full cost
+
+Equations (1)--(5) are a new exact global collision-filter construction with polynomial spectral range. If its entire multivariate moment sequence admitted a cheap preparation, it could replace the pair-mask filter. Presently the cost of those moments, and then the distinct-support extraction, remains uncontrolled; the known finite implementations are exponential. It is not a proven full acceleration and not a lower bound against some different nonlinear scalar algorithm.

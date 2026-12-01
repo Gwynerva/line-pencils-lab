@@ -1,0 +1,49 @@
+# Root-polynomial compression: малое пространство не замыкает переход
+
+Разработано в этом потоке; литературный приоритет не проверен. **Проверяемаяглобальнаяидея:** кодироватьavailablepairgraphG полиномомP_G=∏_(ij∈G)(x_i−x_j). Всеонилежатвпространствеpolynomialdegree≤C(n,2), размерностиexp(O(nlogn)) вместографового2^C(n,2). Еслиclique-deletiontransitionлинеенпоэтомуобразу, получилсябыфундаментальныйsubquadraticexponent. ОнНЕлинеен, длялюбоговыбораформулылинейногооператораданногоembedding.
+
+## 1. Polynomial counteridentity
+
+На4pointlabelsположим
+
+    a=x₁−x₂, b=x₂−x₃, c=x₁−x₃=a+b,
+    d=x₁−x₄, e=x₂−x₄.
+
+Рассмотримavailablegraphs
+
+    G₁={12,14,24}      — triangle124;
+    G₂={23,14,24}      — path3−2−4−1;
+    G₃={13,14,24}      — path3−1−4−2.
+
+Имеемточнуюlinearidentity
+
+    P_G₁+P_G₂−P_G₃=ade+bde−cde=0.               (1)
+
+ЕслибылинейныйT₃ выполнялcorrecttriangle-deletion
+
+    T₃P_G=Σ_(triangleB⊂G)P_(G\pairs(B)),
+
+тообраз(1)равнялсябы1+0−0=1,противоречие.
+
+ЭтоНЕfailureодногоконкретногоdivided-differenceformula: НИКАКОЙlinearoperatorнаданномpolynomialimageнеподходит.
+
+## 2. Reciprocal poles не помогают
+
+ДляR_G=1/P_G возьмёмдругиеgraphs
+
+    F₁={12,23,14,24}, F₂={12,13,14,24},
+    F₃={13,23,14,24}.
+
+Изc=a+b имеем
+
+    R_F₁−R_F₂−R_F₃=0.
+
+Triangle-deletionдалбы1/b−1/c−0≠0. Поэтомупопыткавыделятьavailablecliqueчерезмаксимальныйполюснадcollisiondiagonalтакженеприводиткlinearclosedtransferнапространствеrationalfunctions. Partial-fractionidentitiesтеряютpair-membershipcorrelations.
+
+## 3. Точныйscope
+
+Всеavailablegraphsнеобходимыканоническомуpoint-pairrecursion, которыйпозволяетудалятьordinarypairs; отinitialcompletegraphлюбойGполучаетсятакимудалением. Поэтомуэтаcompressionнепереноситегоlineargraphtransition.
+
+ЭтоНЕдоказательство, чтонельзяработатьсменьшимprofile-generatedsubspace,добавитьдругиеboundaryobservablesилииспользоватьnonlinearoperators. Вчастностиrestrictтолькокшэдоуgraphsотrichblocks — дополнительноеусловие, и(1)самопосебеегонеопровергает. Scalarb/ccomplexityнеограниченаэтимcounterexample.
+
+Вывод: exp(O(nlogn))-size polynomialambientspace действительносуществует, ноconditionaledgefactorremovalнеявляетсяоперациейнадегоlinearspan. Подменятьfactorizationкаждогоgraphполиномиальнымsumstatesнельзябезновогоclosuretheorem.

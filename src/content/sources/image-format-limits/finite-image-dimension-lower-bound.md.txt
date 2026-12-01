@@ -1,0 +1,50 @@
+# Unconditional dimension bound for polynomial-degree finite-image formulas
+
+## Общий выигрыш
+
+Проверить, может ли полная imageformula b/c стать polynomialtime простым уменьшением числа existential realvariables до fixed/polylog(n), сохраняя polynomial input degree. Ответ отрицателен уже из entropy, без complexity conjectures. Это REPRESENTATION bound, НЕ lowerbound scalar arithmetic algorithm.
+
+## 1. Самодостаточный all-n exponential family
+
+Для каждого достаточно большого n выберем even m=Θ(sqrt(n)) с
+
+    B_m=binom(m+2,2)+m(m+1)+m/2 <=n.
+
+Положим r=m+2,D=n−B_m. Для каждого binaryword x∈{0,1}^m весаm/2 возьмём privatecounts
+
+    d_0=0, d_*=D, d_i=2i+x_i (1<=i<=m).
+
+r genericreal lines имеют binom(r,2) различных paircrosspoints, без посторонних коллинеарных троек отмеченных points; на i-ю line добавим d_i genericprivatepoints. Полный размер ровноn, richranks k_i=r−1+d_i. Все k_i>=3. Профиль однозначно восстанавливает privatecountmultiset, затем вычитает известные entries0,D и по непересекающимся парам{2i,2i+1} восстанавливаетx. Даже coincidenceD с некоторымd_i не мешает multiset subtraction. Поэтому
+
+    b(n)>=c(n)>=binom(m,m/2)>=exp(csqrt(n)).
+
+Genericconstruction законна: сначала последовательно выбираем носители вне конечных forbiddenpencils/lines, затем privatepoints вне конечных pairlines. Это all-n lowerbound, а не лишь подпоследовательность.
+
+## 2. Finite-image dimension theorem
+
+Пусть для каждого n полный scalarX(n)∈{b(n),c(n)} представлен как мощность конечного image
+
+    I_n={h∈R: ∃u∈R^k  Φ_n(u,h)},
+
+где Φ quantifierfreeBooleancombination не болееs(n) polynomialpredicates degree<=d(n). Если s,d<=n^A для fixedA, то
+
+    k(n)=Ω(sqrt(n)/log(n)).
+
+Предполагаемk<=n^B, иначе заключение автоматически. Действительно S_n={(u,h):Φ_n} имеет b0(S_n)<=(C s(k+1)d)^(k+1), primary Gabrielov–Vorobjov bound в Basu surveyThm3.1, https://www.math.purdue.edu/~sbasu/raag_survey2011_final.pdf (p17). На каждой connectedcomponent S_n continuousprojectionh постоянна, поскольку imagefinite. Значит
+
+    X(n)=|I_n|<=b0(S_n)<=exp(O((k+1)logn)).
+
+Сравнение с§1 даёт bound. Integercoeffbitheight не может обойти его: topological bound не зависит от heights. Число атомовs означает distinctinputpolynomials; если giantcircuit разворачивается в exponentialdegree, условиеdegreepoly нарушено и theorem не применяется.
+
+Если дополнительно использовать уже архивный stronger logb(n)=Θ(sqrt(n)logn), получаетсяk=Ω(sqrt(n)) дляb; selfcontained weakerbound выше достаточно для общего запрета.
+
+## 3. Точный scope
+
+Невозможно представить весь finiteimage polynomial-degree existentialformula сO(1) илиpolylog(n)realvariables. Поэтому такой прямой путь кpolytime genericQE закрыт. Однако:
+
+* formula с expdegree не исключена (её coefficient/SLP preparation надо отдельно оплачивать);
+* equalityX=χ(S) с signedcancellation не является finite-image representation и данным argument не ограничена;
+* determinant/Hilbertseries/recursiveaggregate count без материализации image не исключены;
+* примерS={0,1}^k имеет2^kcomponents, но cardinality2^k считается заpolynomial(k)BIT, поэтому даже k>=Ωsqrt(n)/logn НЕ доказывает никакой scalar time lowerbound.
+
+Полная задача остаётся открытой; нужен algorithm, способный считать очень много imagecomponents агрегированно, а не уменьшать их до polynomialnumber посредством lowdimensionalpolynomialgeometry.

@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "point_subsets": 160,
+  "kernel_identities": 44,
+  "includes_noncarrier_rich_lines": true,
+  "scope": "actual finite configurations, exact side matching and ordinary-line supply; not scalar prefix"
+}

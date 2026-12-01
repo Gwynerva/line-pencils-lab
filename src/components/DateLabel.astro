@@ -1,0 +1,6 @@
+---
+import {dateKey,absoluteDate} from '../lib/dates.mjs';
+const {value}=Astro.props;
+const key=dateKey(value);const full=absoluteDate(value);
+---
+<time datetime={key} title={`${full} (${key})`} data-relative-date={key}>{full}</time>

@@ -1,0 +1,33 @@
+# Lefschetz symmetry: polynomial linear closure, exponential product closure
+
+## Общий выигрыш
+
+Использовать hard-Lefschetz/sl2 структуру squarezeroalgebra H*((P1)^M), чтобы заменить resourcegraphcatalogue polynomial-dimensional harmonicmodule. Линейная часть действительно polynomialsize; доказано, что multiplicativeclosure неизбежно выходит из неё. Это точная граница данного метода, не scalaralgorithm lowerbound.
+
+## 1. sl2 closure одного counter мала
+
+На R=Q[z_e]/(z_e²), basisz_F, зададим L multiplicationbyC2=Σz_e и loweringD(z_F)=Σ_(e∈F)z_(F\e). Вместе сH=[D,L] они дают usualtensorpower sl2representation. Важно:D — LINEAR loweringoperator, НЕ derivation quotientalgebra.
+
+R decomposes intoirreducibles highestweights0..M (matchingparity). Любой homogeneousvectorv имеет фиксированныйweight; в каждом irreducibletype егоprojection лежит в one-dimensionalweightspace⊗multiplicityspace и определяет ОДИНmultiplicityvector. Поэтому sl2-submodulegeneratedv содержит не более одной copy каждого irreducibletype и имеет dimension<=Σ_(j=0)^M(j+1)=O(M²). Для n−1 generatorsC2,...,Cn весь LINEARsl2closure имеет dimensionO(nM²)=poly(n), независимо от hugeRdimension2^M.
+
+Это реальная structuralcompression, но не algebra closure.
+
+## 2. Независимость disjointcliqueprofiles
+
+Для каждого integerpartitionh=(k1,...,kr) числаn наparts>=3 возьмёмv_h=ΠCki и usedgraphG_h=⊔Kki наnvertices. Егоmonomialz_Gh имеет positivecoefficientвv_h.
+
+Если v_g имееттакойжеresource-degreeE_h и содержитz_Gh, каждаяclique егоpacking лежитвнутриоднойcomponentG_h (clique>=3неперескакиваетdisconnectedcomponents). ЕслиcomponentKkiиспользуетсяоднимfullsizeblock, онасовпадаетсoriginalpart. Иначевсеblocksвнейстрогоменьшеki. Сравнениеsortedparts поlexorderпоказываетg<=lex h, сравенствомтолькоприg=h. Следовательнокоэффициентнаяматрица(v_g,z_Gh), groupedbyenergy иlexorder, triangularсnonzero diagonal.
+
+Отсюда monomialsv_h ЛИНЕЙНОНЕЗАВИСИМЫ и
+
+    dim Q[C3,...,Cn]>=p_(>=3)(n)=exp(Ωsqrt(n)).
+
+Простейший lowerbound p_(>=3)(n) получается ordinarypartitionasymptotic (илиbinarydistinctparts construction сpaddingpart>=3). Поэтому вся polynomialsl2linearclosure §1 не может содержать algebraofallproducts приlarge n.
+
+## 3. Где ломается proposed transfer
+
+L(ab)=Lab, тогдакак(L a)b+a(L b)=2Lab. D также не derivation: приa=b=z_e имеемab0,D(ab)0,ноD(a)b+aD(b)=2z_e. Поэтому multiplication не sl2-intertwiner tensorproductсобычнымcoproduct; Clebsch–Gordan decomposition толькоlinearclosure не вычисляетproducts. При добавлении productintertwiners появляютсяновыеmultiplicitydirections, которыхв§1ненаблюдалось.
+
+Стандартный positivecoefficientGram можно написать через complement/Hodgeinvolution вsl2representation, но preparationvectorsproductsпо-прежнемунеустранена. Поэтому «polynomialmanysl2types» НЕ означаетpolynomialfullcount. Успешныйscalartracealgorithm могбы избегатьmaterializingproductspace, и этимargumentоннеисключается.
+
+**Более короткая проверка §2:**для рассматриваемыхg,h обаS_g=S_h=n. Еслиz_Ghпоявилсявv_g,packingиспользуетВСЕnverticesG_h, аtotalblockincidences=n. Значиткаждаяvertexвходитровноводинblock,тоблокипопарновершиннонепересекаются. ТогдаcomponentsG_hсовпадаютсэтимиблоками иg=h. КоэффициентнаяматрицанаpartitionmassnдажеDIAGONAL,анетолькотреугольная. Этоустраняетнеобходимостьлюбойнеточнойmajorizationаргументации.

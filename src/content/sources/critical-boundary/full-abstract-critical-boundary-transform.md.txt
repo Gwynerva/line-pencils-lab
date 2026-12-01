@@ -1,0 +1,76 @@
+# 136. FULL b(n) as polynomially many critical-boundary moments
+
+## Intended gain
+
+Replace the entire pair-resource graph algebra by an aggregate on critical NUMERICAL profiles. There are only O(n^2) relevant (minimum rank,carrier count) categories. An exact identity follows from the strongly stable monomial structure. The identity is global and has no witness multiplicities; its remaining preparation is identified explicitly. It does NOT yet give a polynomial full algorithm.
+
+The stable-ideal decomposition used below is classical; its full-profile specialization and the critical-moment cutoff are derived here directly, without invoking a resolution computation.
+
+## Strong stability of the abstract support ideal
+
+Fix n>=3. In Q[y_3,...,y_n], let I_n contain exactly the monomials whose rich profiles are NOT abstractly realizable on n points. Dropping a rich block or shrinking it to a smaller rich size preserves abstract realizability: remove the corresponding incidences, discard nothing necessary, and complete all unassigned pairs as ordinary lines. This is an ABSTRACT operation; it is not asserted geometrically.
+
+Thus I_n is a monomial ideal. Order variables x_1=y_n,x_2=y_(n-1),...,x_(n-2)=y_3. Replacing x_j in an infeasible monomial by x_i with i<j increases a block rank and preserves infeasibility. Hence I_n is strongly stable. It is artinian, since a profile with more than binom(n,2)/3 rich blocks is impossible.
+
+Let G_n be its finite set of minimal monomial generators. A profile h lies in G_n iff h is NO but dropping ONE occurrence of its SMALLEST block makes it YES. Indeed dropping any larger block leaves a coordinatewise smaller rank multiset than dropping the smallest, so that every other one-block deletion is then YES as well.
+
+## Disjoint decomposition, with proof
+
+For a strongly stable ideal in d variables, every monomial m in I has a UNIQUE expression
+
+    m=u*v, u in G(I), and every variable of v has index >=maxindex(u).   (1)
+
+Sort the variables of m in increasing index order and take the shortest initial prefix u that enters I. If deleting any other variable from u still left a monomial in I, strong stability could replace its last variable by the deleted earlier variable, putting the shorter initial prefix in I. This contradicts the choice of u. Hence u is minimal. The residual variables have index at least its last index. Conversely a representation as in (1) must use exactly this first entering prefix: no proper initial prefix of a minimal generator belongs to I. This proves existence and uniqueness, including tied indices.
+
+The ordinary activity polynomial of ALL attainable abstract rich profiles is
+
+    Z_(b,n)(t)=sum_(h feasible) t^(number of rich blocks).
+
+For u with r blocks and minimum rank k, maxindex(u)=n-k+1 and d=n-2. The disjoint decomposition therefore gives the exact rational identity
+
+    Z_(b,n)(t)
+      = 1/(1-t)^(n-2)
+        -sum_(k=3)^n B_(n,k)(t)/(1-t)^(k-2),               (2)
+
+where B_(n,k)(t)=sum_(u in G_n,minrank(u)=k)t^r. These are counts of NUMERICAL minimal-NO profiles, not minimal witnesses or graph types. All apparent poles in (2) cancel because Z is a polynomial.
+
+## The scalar formula and a sublinear moment cutoff
+
+Expand at q=1-t=0. Taking the constant term of (2) gives
+
+    b(n)=sum_(k=3)^n (-1)^(k-3)
+              sum_r binom(r,k-2) *g_(n,k,r),              (3)
+
+where g is the number of minimal-NO profiles in that category. Equivalently the k term is (-1)^(k-3) B_(n,k)^(k-2)(1)/(k-2)!.
+
+For a minimal-NO profile in that category, its r-1 block parent is feasible and all parent ranks are at least k. Thus
+
+    (r-1)*binom(k,2)<=binom(n,2).                          (4)
+
+A nonzero weight in (3) additionally requires r>=k-2. Consequently only k satisfying
+
+    (k-3)*binom(k,2)<=binom(n,2)                           (5)
+
+can contribute. In particular k=O(n^(2/3)); large-minimum-rank critical profiles cancel out of the scalar count automatically. Also r<=1+floor(binom(n,2)/binom(k,2)). Summing these bounds over k shows that only O(n^2) category counts are needed, not an exponentially large histogram or graph table.
+
+After those O(n^2) integers are prepared, (3) is polynomial-time in n, including bit arithmetic. Each integer has polynomial bit length because it counts bounded rank multisets. No prime, numerical interpolation, or witness-count functional is used.
+
+For n<3 take b(n)=1 separately. Ranks greater than n are omitted from the polynomial ring because they are individually impossible; no generator representing them is needed to describe attainable profiles.
+
+## The exact remaining cost — this is NOT yet an acceleration theorem
+
+The preparation of g_(n,k,r) has not been made polynomial. Minimality is a one-deletion condition on numerical profiles, but the NO side is still a nonexistence statement. Enumerating all generators is exponential in general, as proved by the earlier minimal-forbidden-family construction 93.
+
+Moreover the k=3 term already retains the full triangle-completion optimization aggregate. For every attainable non3 core h, let T_max(h) be its maximum abstract triangle extension. Then h*3^(T_max+1) is the unique minimal-NO profile over this core with minimum rank 3. Therefore
+
+    B_(n,3)'(1)=sum_(non3 cores h)
+                       [T_max(h)+1+number of blocks in h]
+                  =b(n)+sum_(non3 cores h)number of blocks in h.        (6)
+
+Equation (6) makes the missing information explicit. Merely declaring the critical table to have polynomially many categories does not make its preparation cheap; otherwise it would circularly solve the same T_max mass aggregate.
+
+The equivalent identity B_(n,k)=Z_(minrank>=k+1)-(1-t)Z_(minrank>=k) further shows why no additional scalar closure has been obtained for free. It is a useful exact transfer between activity and boundary moments, but not a recurrence determined by earlier n alone.
+
+## Scope and next step
+
+This gives a full-support signed boundary formula and a precise O(n^2) target table for b(n), avoiding witness multiplicity conceptually. A successful new method could compute these critical counts directly, but none has been proved here. The real c-support is not a divisibility downset (its pure3 spectrum has gaps), so (2) must not be transferred to c. No scalar hardness or impossibility follows from the failure to prepare the boundary table.

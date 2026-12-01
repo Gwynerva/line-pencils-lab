@@ -1,0 +1,209 @@
+# A real2-isogeny creates entire positive families of concurrent torsion chords
+
+## Intended global gain
+
+Try to make the dual vertex construction into a clean full-profile operator:
+start with a torsion grid of carrier-dual points on a cubic and select the
+carrier intersections. A tempting simplification is to treat off-curve
+concurrence of three torsion chords as finitely many exceptional coincidences,
+by analogy with the previously proved tangent-concurrency theorem. That
+simplification is FALSE. There is a universal2-isogeny mechanism, producing
+quadratically many additional rich lines and a new cubic core.
+
+This is also a constructive route toward a recursive incidence compiler:
+the new core is an explicit quotient cubic, rather than an unexplained
+collection of accidental triples. The full compiler is not proved here.
+
+## 1. Explicit positive real coset
+
+Let E be a smooth real plane cubic with all four2-torsion points real.
+Choose different nonzero T,T' in E[2](R). For generic P,Q in E(R) set
+
+    A1=P, A2=Q, A3=T'-P-Q,       Bi=Ai+T.
+
+The three chords Ai Bi are concurrent. The six endpoints are generically
+distinct and their common center is generically OUTSIDE E. In particular
+there are infinitely many such configurations with ALL endpoints torsion
+on ONE fixed smooth real cubic. One may even put Q=2P; apart from finitely
+many P, this gives a one-dimensional real torsion coset of examples.
+
+### Elementary Desargues proof
+
+The A triangle is nondegenerate because sum Ai=T'!=0. The B triangle is
+nondegenerate because sum Bi=T'+3T=T'+T!=0. For i!=j their corresponding
+sides meet at
+
+    Sij=-Ai-Aj=-Bi-Bj,
+
+since2T=0. These three points are distinct when the endpoints are distinct,
+and
+
+    S12+S13+S23=-2(A1+A2+A3)=-2T'=0.
+
+They are therefore collinear. The converse of Desargues gives concurrence
+of A1B1,A2B2,A3B3. All points and lines are real under the stated choices.
+
+To check externality, if the center O lay on E and were not an endpoint,
+all three chords would have third point O, so2Ai=-O-T for all i. Their
+six endpoints would then be six distinct solutions of the degree4 map[2],
+impossible. If O is an endpoint of one pair, the OTHER two pairs still
+have the same doubled Ai. Thus pairwise distinct2Ai suffice to exclude
+O in E. They hold on a nonempty open subset of the parameter coset.
+For Q=2P they fail, and endpoint collisions occur, only in finitely many
+equations [a]P=constant with nonzero fixed a. Real torsion points of
+arbitrarily large order avoid this finite exceptional set.
+
+## 2. The chord-point locus is another smooth cubic
+
+There is a stronger intrinsic description. For any nonzero2-torsion T
+over a characteristic-zero field define
+
+    f_T:E -> (P2)^*,       P -> chord(P,P+T).
+
+It is a morphism: P and P+T never coincide. Its coordinate cross-products
+are basepoint-free sections of L tensor tau_T^*L, where L=O_E(3O), a line
+bundle of degree6. It is invariant under P->P+T, so factors through
+
+    pi:E -> E'=E/<T>,       deg pi=2.
+
+The induced map E'->(P2)^* has a degree3 pullback of O(1). Its image cannot
+be a line: otherwise all chords would pass through one fixed center O;
+the resulting map P->OP is projection of E from O, of degree3 if O is
+outside E and2 if O is on E, contradicting the degree6 pullback just
+computed. Therefore the image has degree3 and the induced map has degree1.
+An irreducible singular plane cubic has rational normalization, whereas
+E' has genus1. Hence the image is a SMOOTH plane cubic and the map is an
+embedding of E'. This is the quotient2-isogeny, in an embedding whose
+chosen group origin need not be a flex.
+
+Let T* be the nonzero point of ker(hat pi) in E'[2]. Equivalently choose
+T' in E[2]\{0,T} and put T*=pi(T'); this is independent of which of the
+two possible T' is used. Then for three distinct T-orbits,
+
+    f_T(A1),f_T(A2),f_T(A3) collinear
+      iff pi(A1+A2+A3)=T*.                             (1)
+
+To prove the shift, a degree3 embedding of E' has a fixed divisor-sum
+class beta for all line sections. The Desargues construction above, over
+the algebraic closure, gives line sections for a generic triple with
+sum Ai=T', so beta=pi(T')=T*. The ordinary Abel rule then proves (1)
+for every distinct triple. Under duality, collinearity in (1) is the
+concurrence of the three original chords.
+
+If E has only one real component, the two extra T' need not be real,
+and this particular real positive family need not be present. The real
+two-component hypothesis in Section1 is intentional and essential to
+the displayed all-real construction.
+
+### Explicit rational formula
+
+Put E in the form y^2=x^3+a x^2+b x with T=(0,0), b!=0 and
+a^2!=4b. For a generic P=(x,y), translation gives
+
+    P+T=(b/x,-b y/x^2),
+    f_T(P)=[y(x^2+b): -x(x^2-b): -2bxy].
+
+The image cubic, in chord coordinates[A:B:C], has the explicit equation
+
+    C^3-b A^2 C+ab B^2 C-2b^2 A B^2=0.                (2)
+
+The rational formula extends at its apparent exceptional points by the
+global morphism already proved. Substitution in (2), modulo the equation
+of E, is identically zero; the identity was checked independently by exact
+polynomial reduction. It is also compatible with the standard quotient
+coordinates X=x+a+b/x, Y=y(1-b/x^2), giving f_T=[X(X-a):-Y:-2bX].
+
+An independent exact rational sample is stored in
+`two-isogeny-chord-example.json`: E:y^2=x^3-36x, T=(0,0),T'=(6,0),
+P=(12,36),Q=2P,A3=T'-3P. All six endpoints are distinct; exact cross
+products give the external affine center
+
+    (-223344/21961, -428904/109805).
+
+The original curve equation at that center is nonzero. This sample
+checks the identity with infinite-order points; the all-torsion conclusion
+comes from the parameter-coset proof, not from mislabeling the sample.
+
+## 3. Quadratically many new carriers in the full vertex model
+
+Let H subset E(R) be a finite subgroup containing all four real2-torsion
+points, N=|H|, and fix nonzero T in H[2]. The chord-point set f_T(H) has
+M=N/2 distinct points on the quotient cubic, corresponding to U=pi(H).
+Its collinearity condition is sum u_i=T*, with T* in U[2]. Therefore its
+number of distinct collinear triples is EXACTLY
+
+    (M^2-3M+2 gcd(M,3))/6.                             (3)
+
+Indeed there are M^2 ordered triples with prescribed sum, M solutions for
+each specified repeated pair, and gcd(M,3) solutions of3u=T*. The last
+equation has that many solutions because u=T* is one solution.
+
+Dualize H into N carrier lines and select ALL their intersection points.
+The M chord-points f_T(H) are among these selected vertices. Each triple
+in (3) gives a rich line in the selected-vertex point set. At most N of
+those lines are original carriers: an original carrier corresponds to a
+center in H on the dual cubic, and a line meets the quotient cubic in at
+most3 points, so gives at most one triple. Consequently this full vertex
+model contains at least
+
+    (M^2-3M+2 gcd(M,3))/6 - N = N^2/24-O(N)
+
+ADDITIONAL rich carriers, beyond the original N lines. Extra intersections
+from other chord classes may increase their ranks; we do NOT claim they
+are all exactly3-point lines. Nor do we add counts from the three choices
+of T without checking overlap.
+
+Thus the rule 'all selected vertices lie richly only on the designated
+original carriers' fails by a QUADRATIC number of carriers in this whole
+infinite family. This is a profile-level failure of that proposed operator,
+not an isolated nonstretchable incidence example.
+
+## 4. Why this is useful and what remains
+
+### Complete fixed-difference dichotomy
+
+For every NONZERO T with2T!=0, the same chord map f_T has irreducible
+image of degree6, not3. To see birationality, if f_T(P)=f_T(Q) with P!=Q,
+the four endpoints P,P+T,Q,Q+T must comprise at most three points of E.
+Consequently Q=P+T or P-T. Then P,P+T,P+2T are collinear, imposing
+3P+3T=0, which has only finitely many solutions in characteristic zero.
+The generic degree is1 and the basepoint-free line bundle has degree6.
+
+Apply the already proved bounded-degree elliptic-image theorem of branch42
+(`elliptic-quartic-group-barrier.md`, whose statement covers every image
+degree>=4, not only quartics). For any finite torsion grid H, the number
+of rich lines among f_T(H) is O(|H|), uniformly in E,T,H, whenever2T!=0.
+The theorem uses the primary Elekes--Szabo Theorem4.1 and uniform
+Mordell--Lang with bounded coset degrees; it is not being reproved or
+claimed newly discovered here.
+
+For2T=0 the exact answer is sharper. With U=pi(H), the collinearity shift
+T* belongs to U iff H contains a2-torsion point other than0,T, equivalently
+all four2-torsion points. If it does NOT, there are NO three collinear
+points in f_T(H), since the sum of three members of U lies in U. If it
+does, formula (3) gives the exact quadratic count. Thus among ALL nonzero
+fixed-difference chord classes, a quadratic torsion triple spectrum occurs
+precisely through the2-isogeny classes and a full2-torsion source group;
+all other classes satisfy the uniform linear bound.
+
+This dichotomy does not bound concurrences whose three chords have
+DIFFERENT differences. Those cross-class relations are exactly the
+remaining information needed by a complete dual-vertex compiler.
+
+The correct generated object contains a quotient cubic for each relevant
+real2-torsion direction. Its points and triple incidences are governed by
+an exact group law and2-isogeny, so they can be handled as structured
+cores. This identifies a concrete mechanism that a full real profile
+recursion must preserve, instead of treating all chord concurrences as
+independent finite exceptions.
+
+There is no conflict with the earlier tangent-coset theorem: none of the
+three chords in the generic construction is a tangent. There is no conflict
+with the uniform bounded torsion-secant theorem for ONE fixed external
+center either: here the common centers vary; a single center in this
+family sees only finitely many chords.
+
+A classification of ALL real positive chord-concurrency cosets, and the
+intersections between these quotient-cubic cores and the remaining chord
+classes, is still needed before claiming an exact full vertex-profile
+compiler. No polynomial algorithm for full b(n),c(n) is obtained here.

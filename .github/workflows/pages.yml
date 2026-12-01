@@ -19,7 +19,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: python public/evidence/check-core-formulas.py
+      - run: python src/content/sources/core-check/check-core-formulas.py
       - run: npm test
       - run: npm run build
       - run: npm run verify:dist

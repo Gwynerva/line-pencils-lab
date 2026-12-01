@@ -1,0 +1,75 @@
+# Exponential lower bound for ordinary positive clique preparation
+
+## Intended global gain
+
+Before multiplying in the square-zero pair-resource algebra, prepare the
+all-clique generators by a polynomial-size ordinary positive arithmetic
+circuit. This would avoid enumerating vertex subsets while preserving the
+exact resource dependence. Such preparation is impossible, even allowing
+arbitrary nonlocal circuits. The essential qualification is ORDINARY
+multiplication; native nilpotent multiplication remains outside the proof.
+
+## Theorem
+
+Let N=2m and
+
+    C_m(z)=sum_(A subset [2m], |A|=m) product_(e in binomial(A,2)) z_e.
+
+Every arithmetic circuit with nonnegative real constants, ordinary addition
+and ordinary multiplication computing C_m has size at least 1.5^m up to a
+constant factor. The same lower bound applies if its positive coefficients
+are replaced by arbitrary strictly positive coefficients on the same support.
+
+## Proof: a correlation-polytope face
+
+The Newton polytope P is the convex hull of edge-incidence vectors of
+m-cliques in K_(2m). Pair its2m vertices as {i0,i1}, i=1,...,m. The
+nonnegative functional sum_i x_(i0,i1) defines a face on which a selected
+m-set contains no whole pair. It therefore contains EXACTLY one vertex
+from each pair. Write its choices as bits b_i.
+
+On this face the edge coordinate x_(i1,j1) is b_i b_j. The bit b_i itself
+is the linear projection (1/(m-1)) sum_(v!=i1)x_(i1,v), for m>=2.
+Thus a projection of this face is precisely the correlation polytope
+
+    COR_m=conv{(b_i,b_i b_j): b in {0,1}^m}.
+
+Kaibel--Weltge, *A short proof that the extension complexity of the
+correlation polytope grows exponentially*, Theorem1, proves
+xc(COR_m)>=1.5^m. Primary source: https://arxiv.org/abs/1307.3543 .
+Taking a face and then a projection cannot increase extension complexity,
+so xc(P)>=1.5^m.
+
+For clarity, the standard link from a monotone arithmetic circuit to a
+small extended formulation can be proved directly. Replace each positive
+sum gate by a flow split and each product gate by duplication of incoming
+flow to BOTH children. Give the output flow1 and require flow conservation
+at every internal gate. At an input variable z_e, total incoming flow is
+its exponent coordinate. At a positive constant input it contributes no
+exponent. These constraints use O(circuit size) variables/inequalities.
+
+Every proof tree of the circuit gives such a feasible flow. Conversely any
+feasible flow is a convex combination of proof-tree flows: unfold the finite
+DAG, splitting choices at a sum gate according to its outgoing-flow ratios.
+Products retain both children. Expected occurrence counts equal the original
+flows by acyclicity. Hence the projected feasible flow polytope is exactly
+the convex hull of exponent vectors of output monomials, i.e. the Newton
+polytope. Constants equal to0 and dead gates are removed first. Consequently
+xc(P)=O(circuit size), proving the lower bound.
+
+## Exact boundary of the result
+
+This excludes preparing the full resource-polynomial generator in an
+ordinary monotone circuit of polynomial size, regardless of symmetry,
+locality, matrix order, or internal factoring strategy. It is not a
+lower bound for evaluating C_m at z_e=1: that value is just binomial(2m,m).
+It is not a scalar b(n) or c(n) lower bound.
+
+Most importantly, it does NOT apply to circuits computed NATIVELY modulo
+z_e^2=0. There product gates delete colliding-resource monomials rather
+than taking an ordinary Minkowski sum of Newton supports. Lifting such a
+circuit to the ordinary polynomial ring introduces extra monomials, so
+the extended-formulation argument no longer represents the desired
+polytope. Any claimed extension to native nilpotent circuits would need
+a new proof. A successful full acceleration could exploit precisely this
+loophole or signed cancellation, instead of ordinary positive preparation.

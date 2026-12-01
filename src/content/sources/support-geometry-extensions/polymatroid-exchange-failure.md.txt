@@ -1,0 +1,34 @@
+# Бесконечное нарушение polymatroid exchange для histogram support
+
+1 декабря 2026. Автономный поток structural_review. Доказанное препятствие конкретному общему LP/discrete-polymatroid методу; не scalar complexity lower bound.
+
+## Цель ветки
+
+Если все абстрактные feasible histogram vectors на n points образовали integer polymatroid, их support имел бы submodular exchange structure; это могло бы дать короткую полную counting formulation. Ниже exchange опровергнут на бесконечной последовательности n, с геометрически осуществимыми исходными профилями.
+
+## Минимальный блок
+
+На6points возможны a=3⁴ и b=3¹4¹. Первый — четыре тройные прямые dual complete quadrilateral; абстрактно четыре carriers со всеми шестью pair nodes. Второй —4точки на одной линии и3точки на другой с одним общим пунктом (всего6).
+
+Но 3²4¹ на6points невозможен даже абстрактно. Вне4-block имеется только2points. Каждый triple block должен содержать минимум2points вне4-block, поскольку пересечение с ним≤1. Следовательно обе triples содержали бы одну и ту же внешнюю pair, что запрещено.
+
+Имеем |a|=4>|b|=2, но единственная координата, где a превосходит b, — число triples; прибавление ей1 к b дает невозможный profile. Это нарушает augmentation axiom integer polymatroid:
+
+    |a|>|b| ⇒ существуетi: a_i>b_i, b+e_i feasible.
+
+## Неограниченная последовательность через точный long lift
+
+Для каждого L≥1 выберем integer K≥L+4 и L одинаковых long carriers размераK. Положим
+
+    B=LK−C(L,2),  n_L=B+6.
+
+Рассмотрим histograms
+
+    a_L=K^L,(L+3)^4,
+    b_L=K^L,(L+3)^1,(L+4)^1.
+
+Чтобы не было совпадения rank coordinates, можно взять K≥L+6. Long carriers имеют достаточно capacities для всех long-long и short-long crossings. Exact long-removal formula даёт minimum cost B+N(original short profile). Поэтому a_L,b_L реализуются на n_L; generic long extension исходных clean real конфигураций также даёт c-real witnesses. Но b_L+e_(L+3) имел бы residual3²4¹ на6points и невозможен абстрактно. Carrier totals |a_L|=L+4>|b_L|=L+2; их единственная increasing coordinate — rankL+3. Exchange снова нарушен.
+
+Нижняя long-removal bound не требует geometry: long union имеет≥Bpoints; каждый short carrier теряет≤Lpoints на long union, поэтому оставшиеся demands не меньше3 или4. Удаление/trimming внеunion даёт исходную residual linear pattern. Верх достигается отдельными long-long crossings и short-long private crossings, затем private filling; clean generic construction существовала в ранее проверенных long-extension lemmas.
+
+При K=L+6 получаем n_L=(L²+13L)/2+6→∞. Таким образом failure не является артефактом отдельного малого n. Никакая theorem о support как integer polymatroid во всех rank coordinates не может служить универсальным замыканием b или c. Более сложные polymatroid intersections/projections этим не исключены; их counting complexity отдельно не доказана.

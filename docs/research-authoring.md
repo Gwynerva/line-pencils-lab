@@ -1,29 +1,61 @@
-# Research and source authoring
+# Publishing research and sources
 
-## One useful result per page
+## Mandatory publication pass
 
-Search the existing library and its dependencies before adding a result. A research page must offer an independently valuable theorem, lemma, conjecture, algorithm, observation, or obstruction. Explain the problem it resolves and the consequence it enables. Merge small improvements and equivalent statements into the existing canonical page. Do not publish session reports, failed attempts without a useful obstruction, duplicate derivations, or artificially fragmented lemmas.
+An AI agent MUST complete **every step** before publishing an addition, update, merger or deletion. Small edits and batch imports follow the same gate; no step may be waived.
 
-Keep statements concise. Include exact hypotheses, quantifiers, parameter ranges, and definitions needed to read the result. Give a proof or a precise evidence reference. Explain limitations without claiming more than has been established. A conjecture is not a theorem; a finite computation is not a universal proof; a special-class compiler does not count the entire sequence. Importance (`fundamental`, `ordinary`, `auxiliary`) is independent of proof status.
+1. **Survey the whole catalog.** Read these rules and [shared notation](notation.md). Review every research title, description, sequence, tag, link, backlink and cited source. Search the full text for related statements and equivalent terminology.
+2. **Choose a canonical home.** Each research page must be independently useful. Merge incremental additions and duplicates into an existing page. Cite a wholly external result directly; create research only for an independent contribution, explaining its difference.
+3. **Check the mathematics.** Read affected proofs and dependencies. Verify hypotheses, ranges, base cases, tables and evidence. Resolve conflicts by proof and checks, not recency. Distinguish theorems, conjectures and observations; a limitation of one method is not a general complexity bound.
+4. **Update all affected material together.** Include related research, summaries, sources, data and indirect dependencies. Before deletion or merger, inspect every citing page and search for the old ID, URL, title and equivalent claims. Repair references and proof dependencies before removal.
+5. **Edit the English.** Proofread titles, descriptions, bodies and captions for grammar, spelling, punctuation and clarity. Use professional, self-contained prose containing only information relevant to the mathematical question. Remove unrelated dates, agent/model/task names, session narratives and other operational debris. Preserve genuine bibliographic attribution.
+6. **Inspect the rendered mathematics and visuals.** Apply the blocking checks below; a successful parser is insufficient.
+7. **Verify the implementation.** Run relevant exact checks, `npm test`, `npm run build` and `npm run verify:dist`. Check metadata, citations, anchors, exports, files, search and filters. State reproduction limits and provide code or certificates for expensive computations.
+8. **Review the final whole catalog.** Confirm consistent notation, current summaries, no duplicate results and no broken dependencies. Record coverage, decisions and checks privately in `.audit/`. Publish only when all failures are resolved; do not create a public revision log.
 
-Use the smallest useful structure: statement; why it matters; proof or justification; scope and limitations; references. Add a diagram or runnable code only when it clarifies or verifies the claim. Avoid prose that repeats the statement or records the conversation that led to it.
+## Content modules and metadata
 
-## Metadata and updates
+Every page lives in `src/content/<collection>/<id>/index.md`, where collection is `research`, `sequences` or `sources`. Keep **all substantive content and supporting files inside these modules**; only site service assets, such as the logo and banner, belong elsewhere. Shared evidence belongs to a cited source module, without duplicate copies.
 
-Each research Markdown file uses `id`, `title`, `description`, `type`, `level`, `sequences`, `tags`, `created`, `updated`. IDs are lowercase hyphenated ASCII and permanent. Quote ISO dates. `sequences` contains any applicable subset of `b`, `c`, `d`; use topical tags too. Preserve creation dates when merging; update `updated` only for substantive changes. Do not add a changelog or retain superseded versions inside a page.
+The folder name must match its permanent lowercase-hyphenated `id`. Common metadata: `id`, `title`, `description`, `created`, `updated`. Use quoted ISO dates; preserve creation dates and change `updated` for substantive revisions. Titles and descriptions must immediately explain the subject and result to an outside reader. Titles contain no LaTeX or complex formula; simple labels such as `b(n)` are allowed. Optional `seoTitle` defaults to `title`.
 
-Sequence files have the same common metadata and `values`: either `{n: 10, exact: "106"}` or `{n: 13, lower: "...", upper: "..."}`. Values are decimal strings, never floating point. Each table needs nearby citations and a clear description of which values were independently verified.
+Additional fields:
 
-## Sources and evidence
+| Collection | Fields |
+| --- | --- |
+| Research | `type`: theorem, lemma, conjecture, algorithm, observation or obstruction; `level`: fundamental, ordinary or auxiliary; `sequences`; topical `tags`. Importance does not certify proof. |
+| Sequences | `id`: b, c or d; `values` containing exact decimal strings or separate lower/upper strings. Keep the mathematical summary manually edited; its latest 30 fundamental entries are generated by update date and stable ID. |
+| Sources | `sourceType`: website, article, book or other; precise `locator`; `authors` and `url` when known. A paper hosted online is still an article. |
 
-Use `[[source:id]]` or `[[source:id#anchor]]` for citations; use `[[research:id]]` for internal dependencies. The build supplies titles and backlinks. Source records require common metadata and `locator`, with `url` and `authors` when available. Specify theorem/page/section/version, not just a homepage. List only sources actually cited in the library. Source pages describe what is used, not a duplicate of the work.
+Use UTF-8 for all text. Preserve native binary formats and imported attribution/licenses; do not assign the Lab license to imported work. Source pages describe only material actually cited, with a precise theorem/page/section locator.
 
-A result already fully contained in a source belongs in a citation, not a new research page. A genuinely new application or extension must explain the difference and cite the predecessor. Check priority before describing a result as new.
+## Structure, links and files
 
-Prefer original papers, exact proofs and certificates. Reviews and summaries identify claims but do not override the proof. Resolve contradictions by checking hypotheses and evidence, not by choosing the newest file. Record unresolved candidates in the private audit workspace, never silently promote them to established facts.
+State the result, why it matters, its justification and limitations. Use subheadings:
 
-Copy only the evidence needed for accepted results into `public/evidence/`, with original filename, source location, author/attribution, and license status documented. Do not assign this repository's license to imported material. If redistribution permission is unknown, prefer a public upstream reference or a newly written proof and record that decision.
+- Theorems, lemmas and obstructions: separate **Statement** and **Proof**.
+- Algorithms: **Statement**, **Method** and **Correctness**, with full preparation and execution costs.
+- Conjectures: **Statement** and **Evidence and motivation**. Observations: **Statement** and **Evidence**.
 
-## Completion
+Use `[[research:id]]` and `[[source:id#anchor]]` for citations; titles and backlinks are generated. Use relative paths for local images and files, staying inside the module. Every supporting file automatically appears in **Files** and the API; do not declare a separate download list. Keep scratch work and obsolete copies outside published modules.
 
-Run content validation, mathematical checks relevant to changed claims, the static build, and exported-data/link checks. Inspect formulas and narrow-screen layout. Keep the public library readable; coverage accounting belongs in `.audit/`, which is ignored by Git and absent from published files.
+## Blocking visual checks
+
+**Every formula must actually render as mathematics.** A KaTeX error, red error text, visible parse failure, missing formula or unintended raw LaTeX MUST reject publication. Inspect the built page; resolve the error and recheck before publishing. Automated validation must also fail on rendered math errors.
+
+Write display-math `$$` delimiters on separate lines; use `$...$` for inline math. Verify all new or changed notation against the whole Lab. Large formulas must fit a standard **800-pixel content width without horizontal scrolling**. Split or align equations and introduce intermediate definitions; do not shrink them to illegibility. Check mobile layout too.
+
+**Visually inspect every diagram and image on its actual page**, checking mathematical meaning, arrows, labels, clipping, spacing, contrast and readable text. Correct an unreadable, cluttered or misleading image to a clear, attractive version before publication. Inspect both selected site themes and desktop/mobile sizes.
+
+SVG images and Mermaid use one drawing with the shared CSS palette, changing with the selected theme; do not create duplicate light/dark versions. Prefer `currentColor` or Lab color variables for SVG. Local SVG Markdown images are inlined and literal paints are mapped to the palette. Bitmap plots must remain readable in both themes. Supply meaningful alternative text and captions.
+
+Use fenced `mermaid` blocks with `accTitle` and `accDescr`. Flowcharts and sequence diagrams support `$$...$$` mathematical labels ([syntax](https://mermaid.js.org/config/math.html)):
+
+```mermaid
+flowchart TD
+    accTitle: A mathematical implication
+    accDescr: A positive number has a positive square.
+    A["$$x>0$$"] --> B["$$x^2>0$$"]
+```
+
+The diagram source remains available without JavaScript.

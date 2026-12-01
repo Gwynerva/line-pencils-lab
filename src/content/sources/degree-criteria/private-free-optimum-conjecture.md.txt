@@ -1,0 +1,74 @@
+# Private-free optimum: a normalization conjecture, not a theorem
+
+## Intended global gain
+
+The full point-cost valuation might admit a simpler degree-partition compiler
+if private points could always be eliminated whenever the parity-free
+Erdos--Gallai inequalities hold. This would preserve the objective that the
+unrestricted-degree theorem loses. It would still NOT by itself count all
+profiles, and no polynomial global algorithm is asserted.
+
+## Precise unresolved statement
+
+Let q be a positive integer carrier-degree vector satisfying all EG
+inequalities without a parity condition. Let N(q) be the smallest number of
+nodes in a linear hypergraph of carrier degrees q, allowing singleton nodes.
+Let N_0(q) impose that every node has arity at least two. Is N_0(q)=N(q)?
+
+The unrestricted-degree theorem proves N_0(q)<=floor(sum(q)/2), but does not
+compare its minimum to N(q). That distinction must not be erased.
+
+## Valid local reductions
+
+Choose a minimum-node realization, then minimize its singleton count.
+Write F for its graph of arity-two nodes. If a carrier i has a singleton:
+
+1. It belongs to NO node A of arity at least three. Otherwise replace A and
+   singleton{i} by two nodes containing i and a nonempty partition of A\{i}.
+   This preserves both node count and degrees, decreases singleton count,
+   and uses only pairs already in A.
+2. For any high node A not containing i, let B=A intersect N_F(i).
+   If B is empty, insert i into A and remove its singleton, contradicting
+   minimum node count.
+3. If 2<=|B|<=|A|-1, replace A and singleton{i} by B and
+   {i} union (A\B). Both new nodes have arity at least two. All their pairs
+   are either old A-pairs or unused i-to-(A\B) pairs. This decreases the
+   singleton count without changing node count, again impossible.
+4. If B={j}, replace A and singleton{i} by
+   (A\{j}) union {i} and singleton{j}. This slides a singleton token from i
+   to j, preserving node count and singleton count. If j belonged to a
+   second high node, reduction1 now eliminates a singleton. If i had two
+   singleton nodes, one remains at i, now on a high node, with the same
+   consequence. Thus a slideable i has exactly one singleton and the token
+   can only land at a carrier losing its sole high node.
+
+Consequently, in a lexicographic optimum every singleton carrier meets
+each high node in either EXACTLY ONE or ALL of its members via F. The
+one-neighbor case yields a genuine token-sliding system. A proof that EG
+forces an augmenting slide/absorption has NOT been obtained.
+
+## Structural probes and their limited meaning
+
+Exact MILPs compare minimum node count with/without singletons; pair use is
+at most one, all carrier degrees are equalities, every nonsingleton subset
+is a binary variable, singleton multiplicities are integral. Only solver
+status0 is accepted. These probes test the normalization conjecture, not a
+b/c numerical prefix.
+
+All sorted positive vectors with entries below r and parity-free EG gave:
+r=4:10 comparisons; r=5:34; r=6:121; r=7:436. No counterexample.
+Rich-only vectors 3<=q_i<=r-1 gave r=5:5, r=6:23, r=7:98,
+r=8:400; random rich samples gave further r=9 and r=10 comparisons,
+including85 solved r=10 instances. No counterexample. These results are
+NOT a proof, even for the asymptotic normalization question.
+
+Reproducible small-positive-vector probe:
+../private_free_optimum_probe.py.
+
+## Why this branch is paused
+
+The token-sliding augmentation theorem remains missing. Even a positive
+answer would leave the minimum loopless node count uncomputed; the
+node-expansion interval theorem only supplies its upper endpoint. Thus
+there is presently no justified removal of an exponential factor. Record
+the exact unresolved lemma and move to another global aggregation route.

@@ -1,0 +1,25 @@
+# 105. Why polynomial-bit universal isolation does not solve support counting
+
+## Intended gain
+
+Replace exact witness counts (which include all Steiner triple systems) by a unique leading witness, so that a small-characteristic algebra might be sufficient. This tests a full-scope tropical escape from the large-positive-functional bottleneck.
+
+## Positive isolation fact
+
+For n labelled points let p_1,...,p_n be integer tags and give each clique A the ADDITIVE cost w(A)=product_(i in A) p_i. A packing P has cost F_P(p)=sum_(A in P) product_(i in A)p_i. Distinct packings have distinct multilinear polynomials F_P, since their clique monomials differ. Every degree is at most n.
+
+There are at most Bell(M) packings, M=binom(n,2), by encoding each used clique as a block of pair resources and unused pairs as distinguished singletons. Therefore, choosing the p_i independently from {1,...,R}, with R>n Bell(M)^2/epsilon, makes ALL packing costs distinct simultaneously with probability at least 1-epsilon, by the elementary polynomial zero bound and a union bound. Each p_i needs only O(n^2 log n+log(1/epsilon)) bits. Every cost and every sum of costs has polynomial bit length.
+
+This is a universal isolation construction with n parameters, not exponentially many independent clique tags. It is an existence/Monte-Carlo statement. Checking its simultaneous success by enumerating packings would defeat its purpose, so no Las Vegas or deterministic version is claimed.
+
+## Exact limitation
+
+Multiplicative witness weighting by product_A w(A) does NOT isolate packings: it depends only on the carrier-incidence degree of each point, and all labelled Steiner triple systems have the same weight. The useful construction is ADDITIVE cost, or equivalently the exponent of an auxiliary variable t.
+
+In the corresponding formal t-series, the leading coefficient within every nonempty profile fiber is 1 on the good isolation event. This removes cancellation over every characteristic, including 2. But constructing that leading exponent is precisely a minimum-cost clique-packing problem with the prescribed histogram. No cheap functional evaluation has been established. With all costs zero, the same tropical calculation is simply the already known Boolean support problem. A tropical reformulation alone therefore removes witness multiplicities but not the exponential state/preparation cost.
+
+Furthermore a linear probe of the profile code H and the minimum cost can expose only a lower convex hull, potentially hiding feasible profiles. Parabolic lifting makes every profile a vertex but produces exponentially many vertices; counting them without materializing the hull is the original unresolved scalar-image problem.
+
+## Full cost/status
+
+Tag preparation is polynomial-bit and polynomial-time. The exact support transfer still uses the full pair-resource algebra or an equivalent unresolved optimization oracle. Thus this does not improve the proved exponential TIME bound and is not retained as a global solution. It identifies exactly where a determinant/Pfaffian formula would have to enter: it must compute these minimum-cost packing fibers, not merely prevent arithmetic cancellation.

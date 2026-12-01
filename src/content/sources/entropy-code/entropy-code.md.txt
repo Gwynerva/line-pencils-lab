@@ -1,0 +1,99 @@
+# Polynomial-preparation entropy-optimal histogram code
+
+1 декабря 2026. Автономный поток. Общий предполагаемый выигрыш: заменить exponential candidate-perfect-hash preparation и диапазон exp(O(n^(2/3))) явным polynomial-size code для ВСЕХ geometric profiles. Получается диапазон exp(O(sqrt n)), оптимальный по порядку log range, и polynomial(n) preparation. Это ускоряет representation/image-rank formulas, но QE остаётся n^{O(n)}; основной polynomial-time goal НЕ закрыт.
+
+## 1. Явный полный incidence envelope для c
+
+Пусть r_k число selected-point lines с >=k points, k>=3. Соединяем consecutivepoints накаждой изэтихlines. Получаем simple planar-drawn graph наnvertices с e>=r_k(k-1) edges и crossingnumber<=C(r_k,2). Crossing lemma
+
+    cr(G)>=e³/(64n²), e>=4n,
+
+выводитсясамостоятельно: удалитьпоодномуedgeнаcrossing, planar inequality даетcr>=e-3n; randomvertexsubset сp=4n/e даетp⁴cr>=p²e-3pn, откуда указаннаяformula. Multiplecrossings perturbдляподсчётапопарамнеувеличиваетверхC(r_k,2); markedpoints—vertices, а неcrossings.
+
+Еслиr_k(k-1)<4n, имеемr_k<4n/(k-1). Иначеприменениеcrossinglemmaдаетr_k<=32n²/(k-1)³. Поэтомуuniversalintegerbound
+
+    r_k <= T_c(n,k)=floor(4n/(k-1)+32n²/(k-1)³).
+
+Взятьdyadicbands I_j=[2^j,2^{j+1})∩[3,n], начинаяпервойнепустойband. Дляbandснижнимactual endpointk_j, длинойl_j, обязаноΣ_{k in I_j}t_k<=T_j=T_c(n,k_j). Положим
+
+    D_c(n)=product_j C(T_j+l_j,l_j).
+
+Тогдавсеc-profiles лежатвэтомproductofweak-compositiondomains. ИхчислоD_c=exp(O(sqrt n)). Доказательствоentropy: dyadic scale k~sqrt(n)2^a. Дляa<=0 length O(sqrt n 2^a), T/length=O(2^{-4a}), logbinomial<=O(sqrt n 2^a(1+|a|)); дляa>=0 T=O(sqrt n 2^{-a}), length/T=O(2^{2a}), logbinomial<=O(sqrt n 2^{-a}(1+a)). Обаgeometricseriesконвергируют; крайниеконстантныеbandsO(logn)поглощаются. НикакойunknownSTconstantнеиспользуется.
+
+## 2. Аналогичный exact envelope для b
+
+Дляr blocks размера>=k, независимоtrimmedдоk, point-incidencedegreesd_v дают
+
+    (rk)²/n <= Σd_v² <= rk+r(r-1).
+
+Приk²>n отсюдаr<=floor(n(k-1)/(k²-n)). В частностиk>=2sqrt n impliesr<=2n/k. Дляlowranks3<=k<ceil(2sqrt n) достаточнообщегосчетчикаΣt_k<=floor(C(n,2)/3). Дляhigherdyadicbands беремT_j=floor(2n/k_j). Lowbandcompositionsдаютexp(O(sqrt n log n)), highbandsexp(O(sqrt n)). Получаемexplicitproductcandidateenvelope D_b=exp(O(sqrt n log n)). BoundприменимкоВСЕМactualresidualpackingsнаnpoints, ненужнаихграфоваяистория.
+
+## 3. Polynomial-size injective code, безcandidateenumeration
+
+Дляоднойbandсorderedcounts t_1,...,t_l иΣt<=T положим
+
+    a_i=i+Σ_{j<=i}t_j,
+    rho(t)=Σ_{i=1}^l C(a_i-1,i).
+
+Этоcolexrankl-subset{a_1<...<a_l}в[1,T+l], тоестьbijectiondomain→[0,C(T+l,l)-1]. Длянаглядностиslack=T-Σtнеявен; stars-and-barsbijectionполная. Uniqueness/rangeследуютизcombinatorialnumbersystem, илииндукциипомаксимальномуэлементуиidentityΣ_{a=i-1}^{A-1}C(a,i-1)=C(A,i).
+
+Смешавrho_j порациональноцелымradicesB_j=C(T_j+l_j,l_j), получаем
+
+    H_X(t)=rho_1+B_1 rho_2+B_1B_2 rho_3+... .
+
+НаВСЕХX-profilescodeцелыйиinjective, 0<=H_X<D_X. Каждаяrhoполиномстепениl сrationalcoefficients (binomialpolynomial); SLPsizeO(l²), denominatorheightO(l logl). Всеradicesвычисляютсяpoly(n)битовымиоперациями; ихобщаябитоваядлинаO(sqrt n) дляc иO(sqrt n log n)дляb. СледовательноHимеетpolynomial(n)-size arithmeticcircuit иpolynomial(n)-bit coefficients/preparation. Никакихexp(D)илиD²candidatepairsнеперечисляется.
+
+Важноеотличиеотlinearperfecthash: codeНЕadditiveпоhistogram. ПоэтомуегоНЕЛЬЗЯбезновогопереходаподставитьвb-bitsetshiftsилиbinomialmomenttransfer. Преимуществонаиболееясновcfinite-imageoperator, которомуadditivityненужна.
+
+## 4. Подстановка в полный geometric finite-image operator
+
+ИспользуемexactBooleantripleindicators y_A иполиномы M_l=Σ_{|S|=l}1[collinearS]. Компактно
+
+    M_l = (1/C(l,2)) Σ_pairs e_{l-2}(y_pair,third),
+    t_k = Σ_{l>=k}(-1)^(l-k) C(l,k) M_l.
+
+Всеt_kимеютSLPpolysize, totaldegree<=n-2 иindividualdegree<=1вкаждомy_A. CodeH_c(t(y))имеетtotaldegreeO(n²), individualy-degree<=n.
+
+Дляdeterminantsd_A(pointcoords) зададим
+
+    y_A(eps)=eps/(d_A²+eps),
+    Q(eps)=product_A(d_A²+eps)^n,
+    R(eps)=Q(eps) H_c(t(y(eps))).
+
+R—полином, посколькуindividualy-degree<=n. Можностроитьdivision-freeSLPбезэкспоненциальногомultilinearization: сначаластарыеcompactnumerators t_k=P_k/Q_0 дляQ_0=product_A(d_A²+eps), затемкаждыйbinomialfactorprefix имеетnumeratorlinearcombinationP_k+integerQ_0; умножаемнеболееnтакихfactorsидополняемдоQ_0^n.
+
+Дляrealpointconfigurationпустьv числоzerodeterminants. Qимеетfirstnonzerocoefficientq_{nv}>0, всеcoefficientsнеотрицательны. ТогдаR/Q→H_c(actualprofile), откудаr_{nv}/q_{nv}=H_c(profile). Firstnonzeroindexвыбираетсятойжеsingleinteger-selector/Lagrangeformula, чтоc-acceleration.md; selectorrange0..n*C(n,3). ПолучаетсяEXACTone-freevariableimageformulaс2n+1quantifiedrealvariables, fiveconstraints, degreeO(n^4), coefficientheightpoly(n). Всеcodesцелые0..D_c-1. Numberofimagepoints=#profilesбезсчётаwitnesses.
+
+ПолнаяdenseQEбитоваястоимостьпо-прежнему n^{O(n)}: conversionpolySLPвdenseinputможетстоитьn^{O(n)}, иoneblockQEтожеn^{O(n)}. Однакоexplicitprepofcodeбылexp(O(n^(2/3)))дляlinearperfecthash, здесьpoly(n), аmoment/image-rankразмертеперьexp(O(sqrt n)). Посколькуизархиваc(n)>=exp(csqrt n), orderlograngeасимптотическиоптимален. Этоgenuineglobalrepresentationimprovement, НОНЕполноеубираниеэкспонентывruntime.
+
+## 5. Более точный универсальный DP-rank code с polynomial preparation
+
+Bandcodeвышеудобенформулой,нопереоцениваеткандидаты. МожноиспользоватьВСЕpair-energy/Johnson/STtailcapsодновременно,сохранитьpolynomialpreparationиполучитькодровнорядомнеобходимогоenvelope.
+
+ПоложимM=C(n,2),R=floor(M/3),w_k=C(k,2). Дляbвозьмемcap_b(k)=floor(M/w_k),дополнительноминимумсfloor(n(k-1)/(k²-n))приk²>n. Дляcвозьмемcap_c(k)=min(floor(M/w_k),T_c(n,k)). ДоменC_XсостоитизintegerhistogramsсΣw_k t_k<=M икаждымtailΣ_{j>=k}t_j<=cap_X(k). ВсеactualX-profilesвC_X. ЕгоразмерD_X<=bandbound,тоестьexp(O√n)дляc,exp(O√nlogn)дляb.
+
+DynamicstateF(k,e,u)считаетcompletionsрангов3..kприужеиспользованныхuверхнихcarriersиremainingenergye. Recurrence
+
+    F(2,e,u)=1,
+    F(k,e,u)=Σ_{a=0}^{min(floor(e/w_k),cap(k)-u)}
+                  F(k-1,e-w_k*a,u+a).
+
+Negativeupperboundдает0. Statesk<=n,0<=e<=M,0<=u<=R:poly(n),safeO(n5); transitionssafeO(n7). TableentriesимеютO(√nlogn)bits. D_X=F(n,M,0)вычисляетсяpolynomialtime,чтоНЕсчитаетactualsupport,атольконеобходимыйenvelope.
+
+Предвычислимprefixbranchtable
+
+    P_k(e,u,b)=Σ_{0<=a<b,a<=min(floor(e/w_k),cap(k)-u)}
+                     F(k-1,e-w_k*a,u+a),
+
+для0<=b<=R_k+1,R_k=floor(M/w_k). Descendinglexicographicrankvalidhistogramравен
+
+    H_X(t)=Σ_{k=n,...,3} P_k(M-Σ_{j>k}w_jt_j,
+                             Σ_{j>k}t_j, t_k).
+
+ЭтоbijectionC_X→{0,...,D_X-1}:обычныйrankкорневогоконечногоorderedDPtree. Decodeвыполняетсятемижебранчтаблицами;времявсегдаpoly(n),никакойcandidateenumerationненужен.
+
+### Polynomial extension
+
+КаждуюfiniteP_k-tableинтерполируемотдельнопотрёмintegerargumentsнаgrid[0,M]×[0,R]×[0,R_k+1]. Tensor-productLagrangeinterpolationдаетrationalpolynomialdegree<=M+R+R_k+1=O(n²), polynomial-sizeSLPиполиномиальнуюбитовуювысотуcoefficients (denominators—factorialsO(n²),аtablevaluesbitlengthO√nlogn). Подставляяlinearformsвt,получаемполиномиальныйcodeH_XtotaldegreeO(n²),exactнаВСЕХcandidatehistograms. Дляactualgeometrichistogramsзатемt=t(y)даетtotaldegreeO(n³),individualy-degreeO(n²). БеремQ_0^L,L=M+2R+1. Fullε-leadingimageoperatorсноваexact,nowselectorrangeL*C(n,3)=O(n5),degreeO(n5),2n+1quantvarsипятьconstraints. DenseQEполнаястоимостьостаетсяn^{O(n)}.
+
+Этонепросто«несколькобитменьше»:linearperfecthashраньшетребовалявныйexpчислакандидатовипарразностей;здесьразмеризображениянеобходимогоenvelopeиinjectiveintegercodeготовятсяPOLYNOMIALTIME. Ноactualc-supportdegree-onlyaggregationпокаотдельныйнезакрытыйшаг.

@@ -1,0 +1,102 @@
+# Полный полиномиальный MASS: все смешанные ядра S≤n и все тройки
+
+30 ноября 2026, b_global. **Полный независимый аудит structural_review PASS**, включая исходную primaryрекурсию, новые структурные леммы и исполняемый код. Общий вывод: весь ранее закрытый класс смешанных ядер массы≤n допускает массовый счёт без перечисления partitions. Требуется не инцидентный граф и не факторный oracle для каждого профиля, а распределение одного Barnes–Savage corank со взвешенной рекурсией конечной размерности.
+
+## 1. Считаемый полный класс
+
+Фиксированы n,m; ядро h состоит из ВСЕХ нетройных богатых рангов k≥4, maxk≤m, S(h)≤n. Считаются ВСЕ полные b-профили, получаемые добавлением любого допустимого числа троек; t₂ определяется парным бюджетом. Пустое ядро включено. При n≥n₀ и 2m≤ηn (константы dense-completion theorem) mixed-core-graph-splitting-completion.md даёт точный максимум троек для каждого ядра. Ниже этот максимум массово суммируется без перечисления ядер. Для фиксированного κ<η/2 разрешено m=floor(κn), то есть растут и ранги, и число носителей.
+
+Для нечётного n профильный остаток зависит от partition q=(q₁≥...≥q_r) ЧЁТНЫХ рангов≥4. Пишем S_e=Σq_i, E_e=Σbinom(q_i,2). Оставшиеся нечётные ранги≥5 независимо образуют partition массы≤n−S_e. Их места и приватные точки не влияют на matching-инвариант нечётного n. Чётный n рассматривается отдельно в §6.
+
+## 2. Закрытая формула a_* через capacity deficiency
+
+Пусть q непуста, все q_i положительны, S_e чётна. M — максимальное число рёбер простого графа J на r метках с d_J(i)≤q_i; A₀=S_e/2−M. Для J определим residuals p_i=q_i−d_J(i). Тогда для НЕgraphical q
+
+a_*(q)=max(A₀,q₁−r+1).                                  (1)
+
+Если q graphical, empty-T ветка допустима, а минимум по непустой T равен1. Таким образом универсальная формула непустого минимума — max(1,A₀,q₁−r+1).
+
+Доказательство нижней границы: Σp/2≥A₀ и p₁≥q₁−r+1. Для верхней выберем maximum-cardinality J и положим A=max(A₀,q₁−r+1), предполагая A₀≥1. Если p_i>A, то d_J(i)<r−1, и есть nonneighbor j. Так как i ненасыщен, j насыщен, иначе добавление ij увеличило бы M. Поскольку q_j>0, j имеет соседа k. Заменяем jk на ij: p_i уменьшается на1, p_k растёт на1, число рёбер не меняется. Из Σp=2A₀ и p_i>A≥A₀ следует p_k≤A₀−1≤A−1. Значит сумма превышений Σ(p_i−A)_+ строго убывает, не создавая другого превышения. После конечного числа шагов maxp≤A, а Σp/2=A₀. Если A₀=0, q graphical; удаление любого ребра из его реализации даёт два residual1, то есть a=1.
+
+Здесь maximum-cardinality J действительно нужен для определения M; это другой аргумент, чем inclusionwise-maximal J в O(K+g) балансировке. Формула (1) устраняет профильный (g,f)-factor oracle, но сама по себе ещё не является массовым алгоритмом.
+
+## 3. Deficiency — именно Barnes–Savage slack
+
+Для partition q обозначим d её Durfee size, q' сопряжённую partition и
+
+δ(q)=max(0, max_(1≤j≤d) [j−Σ_(i=1)^j(q'_i−q_i)]).
+
+Тогда
+
+A₀=ceil(δ(q)/2).                                         (2)
+
+Доказательство. Пусть Δ — максимум0 и всех Erdős–Gallai нарушений q: q₁+...+q_k−k(k−1)−Σ_(i>k)min(k,q_i). Для любого графа с degrees≤q его суммарный deficit D≥Δ: usual EG inequality для фактических степеней даёт это после добавления deficit на левой стороне, а уменьшение правой стороны лишь усиливает оценку.
+
+Пусть D — наименьшее ЧЁТНОЕ число≥Δ. Последовательность (q,1^D) graphical. Для k≤r её EG inequalities эквивалентны нарушениям≤D. Для k=r+j>r условие следует из S_e≤r(r−1)+D, поскольку дополнительная разность равна j(3−2r−j)≤0 при r≥1,j≥1. Сумма степеней чётна. Удалив D degree1vertices из реализации, получаем carriergraph deficit≤D. Нижняя граница и чётность делают D минимальным, следовательно 2A₀=D.
+
+Теперь применим Nash–Williams criterion к (q,1^D). Durfee size не меняется; добавленные единицы увеличивают только q'_1 на D. Все prefix antirank sums возрастают на D. Поэтому наименьшее чётное D, делающее augmentedsequence graphical, равно наименьшему чётному≥δ(q). Это даёт (2); отдельное равенство сырых Δ и δ здесь не требуется.
+
+В частности, graphical iff δ=0. Это связывает общий профильный matching-инвариант с конкретным slackparameter первичной рекурсии, а не только с её названием.
+
+## 4. Паритетная шестимерная Barnes–Savage рекурсия
+
+Первичный источник: [Barnes–Savage, A Recurrence for Counting Graphical Partitions, 1995](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v2i1r11/pdf/), Lemmas3–5/Theorem1, PDF pp.4–6, прочитан непосредственно. Старый авторский mirror eliza.csc.ncsu.edu может перенаправлять на другую страницу; ссылка заменена на официальный journalPDF по замечанию независимого reviewer. Используется first-row/column bijection и Nash–Williams slack. Следующее ограничение однородной чётности и энергетический вес доказываются здесь.
+
+Пусть F_v(N,k,l,s) — пара из трёх counts и трёх first-E moments для partitions λ массыN, maxpart≤k, length≤l, все части≥v и≡v mod2, δ(λ)≤s. Достаточно v∈{1,2,3,4}. Энергия E(λ)=Σbinom(λ_i,2); counts группируются по E modulo3. Сложение и вычитание покомпонентны. Shift_w переводит residue e в e+w и moment J в J+wC.
+
+Границы: отрицательные N,k,l,s дают0; при N=0 и остальных неотрицательных аргументах F=(1,0); при N>0,k<v или l=0 даёт0. Можно ограничить k,l≤N и s≤N, поскольку δ(λ)≤N. Нормируем k до наибольшего числа≤k той же чётности, что v. Для N>0,l≥1,k≥v положим
+
+N'=N−k−l+1,   s'=s+l−k−1,   w=N'+binom(k,2).
+
+Тогда
+
+F_v(N,k,l,s)=F_v(N,k−2,l,s)+F_v(N,k,l−1,s)−F_v(N,k−2,l−1,s)
+             +Shift_w H,                                 (3)
+
+где при v≥2
+
+H=F_(v−1)(N',k−1,l−1,s')−F_(v−1)(N',k−1,l−2,s'),
+
+а при v=1
+
+H=F_2(N',k−1,l−1,s').
+
+Доказательство. Inclusion–exclusion выделяет partitions с exactmax k и exactlength l. Удаляем первую строку и первый столбец Ferrers diagram. Если v≥2, все l−1 нижних строк остаются положительными, каждая часть уменьшается на1, поэтому child имеет EXACTlength l−1 и противоположную чётность с minpart v−1. Если v=1, исходные единицы исчезают, а остальные нечётные части становятся чётными≥2; число исчезнувших единиц однозначно восстанавливается из l и childlength. Поэтому child имеет length≤l−1. Эти случаи исчерпывают все partitions и являются bijections.
+
+Первое NW inequality даёт s'≥0, остальные переходят в childslack s' (точно как в primary first-row/column argument). Наконец λ=(k,μ_i+1,1,...,1), откуда
+
+E(λ)=binom(k,2)+Σ[binom(μ_i,2)+μ_i]=E(μ)+binom(k,2)+N'.
+
+Энергетический сдвиг не зависит от числа исчезнувших единиц. Поэтому достаточно шести агрегатов, а не ещё одной координаты с энергиёй≤n². Parity restriction не теряется и не заменяется unrestricted graphical-count formula.
+
+## 5. Полный MASS для нечётного n
+
+Из F₄ берём конечные разности по k (шаг2), l (шаг1) и s (шаг1). Это даёт exact S_e, exact largest even q₁=k, exact number r=l, exact δ=s вместе с counts/E moments по residues. Для δ=0 назначаем graphicalflag; его оптимальный leave равен e mod3, поскольку минимум empty Eulerian leave и непустого a=1 равен этому остатку. Для δ>0 назначаем
+
+a=max(ceil(δ/2),k−r+1),    leave=a+((e−a) mod3).
+
+Точный oddcoin DP для частей5,7,...,m даёт counts и E-moments всех oddpartitions массы≤n−S_e. Пустая oddpartition включена. Для пары независимых каталогов moments перемножаются по правилу
+
+(C,J)·(D,L)=(CD,JD+CL), residues складываются modulo3.
+
+Суммарный coreenergy E определяет e=binom(n,2)−E. Для каждого resulting residue-класса с агрегатами (A,M) вклад всех t₃ равен [A(3+binom(n,2)−leave)−M]/3. Все возможные corehistograms учитываются ровно один раз: even/odd разложение единственно, exact-statistic finite differences не маркируют реализации.
+
+Пустая evenpartition обрабатывается отдельно: здесь T пусто и leave=0,4,5 при e mod3=0,1,2. Нельзя присвоить ей fictitious a=1 или включить повторно в F₄ exactpositive-length cells.
+
+## 6. Чётный n
+
+Здесь mixed-core-graph-splitting-completion.md даёт ещё более простой профильный invariant. Пусть r=#evenparts, S_e их масса, K_o — largestoddpart (0 для пустой). При t₀=n−S_e>0
+
+a=max(t₀/2,K_o−r),   leave=a+((e−a) mod3).
+
+Если t₀=0, S_odd=0 и leave=e mod3 (непустое evenядро; исключённый giant-single-block случай невозможен при dense rankcutoff). Поэтому NWslack вообще не нужен. Coin DP evenparts4,6,...,m с координатами (mass,#parts,Eresidue,E moment) и oddcoin DP с largestoddpart дают все агрегаты. Largestoddpart exact получается разностью двух соседних oddcoin-cutoff таблиц. После суммирования oddmass≤n−S_e применяем тот же вклад [A(3+binom(n,2)−leave)−M]/3.
+
+## 7. Сложность и граница
+
+Таблица (3) имеет O(n⁴) состояний (N,k,l,s), четыре значения v, шесть целых весов; каждое состояние требует O(1) арифметических операций и умножения на O(n²) scalar. Все необходимые finite differences и oddmass convolutions добавляют O(n⁴) действий. Для чётного n достаточно O(n³), но общий uniform bound O(n⁴) подходит обеим чётностям.
+
+Длина counts и moments O(sqrt n+log n). В финальном combine перемножаются ДВА partitioncounts этой длины, поэтому для текущей прямой bigintреализации безопасная школьная BITоценка O(n⁵), naive memory O(n⁴) целых. Более сильная O(n^(9/2)log n) относится к ТЕОРЕТИЧЕСКОМУ CRTварианту, не реализованному здесь: по известной exp(O(sqrt n)) границе выбираем O(sqrt n/logn) primes поO(logn) бит, повторяем recurrence moduloкаждого и восстанавливаем итог. O(n⁴) modularoperations с elementaryO(log²n) multiplication дают заявленную CRTоценку; finalCRT reconstruction её не увеличивает. Этот приём описан уже в primary Barnes–Savage, concludingremarks. Это polynomial massive count целого полного класса с растущими ranks/r, не exp(sqrt n) enumeration и не тест каждого профиля. Плотный порог остаётся тем же нечисленным n₀; первичная partition recurrence all-n, а интерпретация как всех triangleextensions требует n≥n₀,2m≤ηn.
+
+Это не весь b(n): ядра S>n не охвачены. Не заявляется geometricc trianglecompletion. NP-hard promisedprofileoptimization из других файлов использует положительный excess S−n, поэтому противоречия нет.
+
+Исполняемая реализация: mixed_core_polynomial_mass.py. Проверка check_mixed_core_polynomial_mass.py: PASS3560 независимых weighted-parity/NW/closed-a/MASS identities; при этой проверке заполнено81707Fstates. Малые входы проверяют алгебраические тождества, а не заявляют численный densecutoff или новый рекорд значений b(n). Независимый FULLaudit: mixed-polynomial-mass-independent-review.md.

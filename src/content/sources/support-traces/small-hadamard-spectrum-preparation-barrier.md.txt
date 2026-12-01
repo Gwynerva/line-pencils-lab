@@ -1,0 +1,19 @@
+# Polynomial Hadamard spectrum alone does not make aggregate evaluation easy
+
+Общийвыигрыш:отделитьразмерформальнойалгебрыотполнойстоимостиееподготовки. Этоточныйgeneraloperatorcounterexample,НЕhardnessb(n),c(n).
+
+ДляDNFφсTtermsвmBooleanvariablesзададимpositivearithmeticcircuit
+
+    Fφ(x_1,y_1,...,x_m,y_m)
+      = Σ_terms [product_forcedliteral z_i]
+                   [product_free i (x_i+y_i)],
+
+гдеz_i=x_iдляtrue,y_iдляfalse. SizeO(mT),degreeм,коэффициентыassignmentmonomialsM_a=Π_i(x_iилиy_i)равнычислуterms,удовлетворенныхa:
+
+    coefficient a_a∈{0,1,...,T}.
+
+Henceone-generatorHadamardalgebradimension<=T+1POLYNOMIAL. Primep>Tможновзятьpolynomialsize,Hadamard–FermatpowerимеетO(logT)formalsteps. Ноегоevaluationatallonesравно#satisfyingassignmentsDNF. ЕслиэтаaggregateevaluationполиномиальновычисляетсяпоЛЮБОМУpositivecircuit,то#3SATполиномиален:для3CNFψnegation¬ψесть3DNFpoly-size,и#SATψ=2^m-#SAT(¬ψ). Этоgeneric#P-obstruction,аненеусловныйlowerbound.
+
+Дажеpolycoefficient spectrum не позволяетподготовитьнеобходимыеtraces/momentsавтоматически. Σ_a a_a^r—суммапоr-tuplestermsихcommonassignmentcounts;числокомбинацийT^rрастетэкспоненциально,когдаr~T. Classicalinclusionexclusion#DNF—тотжесамыйbarrier. Abstractmultiplicationtableалгебрывизвестномeigenvaluebasis0..Tтривиальна,норазложениеinitialvectorиtracefunctionalсодержитcountsassignmentsatкаждомзначении,тоестьисходнуюзадачу.
+
+Применениекнашемупоиску:дажееслиинойλ'сделаетcoefficientsb/cboundedpoly(n),нужноОТДЕЛЬНОдоказатьpolynomialpreparationandevalfunctional. LargeSncomplete-hostsymmetryможетбытьтакимдополнительнымресурсом,норазмерспектрасампосебенедостаточен. ВсеисточникиDNFимеютarbitraryinputformula;никакойредукциивunaryb(n)/c(n)здесьнет.

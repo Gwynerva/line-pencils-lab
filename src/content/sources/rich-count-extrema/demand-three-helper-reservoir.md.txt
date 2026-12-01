@@ -1,0 +1,71 @@
+# 130. Unbounded positive demand-3 kernels close with a helper reservoir
+
+## Intended gain
+
+129 bounds the NUMBER of positive demands. Close a qualitatively different whole family where that number grows arbitrarily, by showing that enough zero-demand helpers turn an exact-spectrum question into a maximum-rich-line question. This is a new positive c mechanism, not a finite active catalogue.
+
+## Global maximum rich-line counts
+
+Let R_X(q) be the maximum TOTAL number of rich lines of an X-profile on q points. For real configurations, 128 proves for all sufficiently large q
+
+    R_c(q)=floor(q(q-3)/6)+1,
+
+attained by a PURE3 full cubic coset. For abstract configurations R_b(q) is exactly the maximum triple-packing count (attained by a pure3 profile):
+
+    q odd, q=1,3 mod6: q(q-1)/6;
+    q odd, q=5 mod6: [q(q-1)-8]/6;
+    q even: floor(q(q-2)/6).
+
+The pure3 attainment is the standard maximum-triangle-packing theorem already used in the archive. To see that other ranks cannot increase the maximum, write M-3r=t2+sum_(k>=4)(binom(k,2)-3)t_k. For odd q this gives r<=floor(M/3); in residue q=5 mod6, equality would require effective leave 1, impossible with a higher rank (cost>=3) or an Eulerian pure3 leave. For even q, odd ordinary-degree points are at least q-S_even, so t2>=(q-S_even)/2. Substitution gives effective leave >=q/2, since every even-rank contribution binom(k,2)-3-k/2 is nonnegative, and every odd higher-rank contribution is nonnegative. Hence r<=floor((M-q/2)/3), attained by pure3 packings. These are FULL rank-unrestricted maxima.
+
+Put q_X(m)=min{q:R_X(q)>=m}. The inverse uses a finite search or binary search on quadratic floor formulas for large m. In particular q_b(m)<=q_c(m), and R_X(q_X)-m<q_X for large m.
+
+## Exact residual theorem
+
+Consider partial active demands consisting of p entries 1 and m entries 3, with m>=1. Every helper has upper capacity at least 3. If
+
+    h>=q_c(m),                                      (1)
+
+then for X=b,c the residual minimum point count is EXACTLY
+
+    H_X(1^p,3^m;upper bounds;h helpers)=q_X(m),        (2)
+
+provided active upper bounds are at least their demands (in the original long-removal setting they are L+1,L+3). For c this is an eventual large-m statement because its extremal formula has an unprepared finite threshold; it is not asserted from the displayed quadratic at small exceptional q.
+
+### Proof
+
+Every witness has at least m distinct rich designated lines, hence has at least q_X(m) points by definition of the GLOBAL rank-unrestricted maximum. For attainment take a pure3 maximum witness on q_X(m) points. Designate any m of its R_X(q_X) triple lines as the demand-3 active lines. Assign all remaining rich lines to helpers; there are fewer than q_X<=q_c(m)<=h, and every such line has rank 3. Add p distinct generic designated lines through an old point, each containing exactly one selected point. Unused helpers are generic empty lines.
+
+All upper bounds are respected: demand-3 active lines have exactly 3 points and demand-1 lines exactly 1. No extra rich line remains undesignated. Thus (2) is exact. This proof retains the whole incidence table of the chosen extremal witness; it does not pretend that rich-line deletion is hereditary in real geometry. The reservoir labels the unwanted rich lines instead of deleting them.
+
+## Complete original-profile family and exact aggregate formula
+
+Fix 0<eta<1 and count profiles on n points with canonical decomposition:
+
+* L>=3 long carriers;
+* helpers of actual lengths 3,...,L, number h;
+* p active short carriers of actual rank L+1;
+* m active short carriers of actual rank L+3;
+* m>=ceil(n^eta), h>=q_c(m).
+
+Put s=p+m+h, r=L+s. The active short condition L+3<r-1 is automatic for large m. Exact long removal and (2) give
+
+    N_X=sum_long k_j-binom(L,2)+q_X(m).
+
+Therefore the EXACT count of the ENTIRE stated X-family is
+
+    sum_(L,p,m,h admissible)
+       binom(L+h-3,h)
+       * P_L(n-binom(L,2)-L(p+m+h)-q_X(m)),           (3)
+
+where P_L(t)=[z^t]1/[(1-z)product_(j=1)^L(1-z^j)] and is zero for t<0.
+
+The helper binomial counts actual helper HISTOGRAMS, not assignments. The two active multiplicities are the numerical p,m. The long partition factor counts sorted long lengths >=r-1 and free point padding. Canonical rank separation makes the decomposition unique, so (3) has no cross-L/helper/active duplication. No geometric witnesses enter the count.
+
+All summation ranges are polynomial in n: L=O(sqrt n), p+m+h<=n/L, and m,h,p<=n. The restricted partition table P_L is polynomial-time precomputed. A crude four-loop implementation of (3) is polynomial BIT time, with polynomial-bit counts. The same proof gives a direct formula with the sharper reservoir condition h>=R_X(q_X(m))-m; condition (1) was chosen to define one common sufficient family for both models.
+
+For every sufficiently large n, m>=n^eta guarantees that the real quadratic extremal formula is valid uniformly. The threshold is not numerically prepared, so this is an eventual complete family algorithm, not a ready all-small-n table. The number of positive active carriers m+p is UNBOUNDED, unlike 129. The helper reservoir is essential; with insufficient helpers the exact pure3 spectrum reappears and is not solved here.
+
+## Scope
+
+This closes a whole positive demand-3 reservoir slice for both b and c, with no bounded active count, bounded total carrier count or configuration enumeration. It generalizes the zero-demand helper base by a different mechanism: extremal rich-line witnesses plus labels for every extra rich line. Demands >=4, insufficient helper budgets and general mixed residual demands are not covered. The full scalar goal remains open.

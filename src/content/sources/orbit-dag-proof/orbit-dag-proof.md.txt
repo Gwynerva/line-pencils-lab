@@ -1,0 +1,69 @@
+# Полный b: попытка снизить quadratic exponent и строгая граница orbit-DAG
+
+1 декабря 2026, b_global. **FULL PASS structural_review для новой TD(3,q) lower bound и design-count specialization; общий subquadratic-exponent алгоритм пока не получен.** Это не lower bound для scalar b(n) и не NP-hardness агрегированного count.
+
+## 1. Почему малая candidate table сама не даёт малого recognition
+
+Все rich histograms с pair energy≤C(n,2) образуют weighted-partition набор мощности A_n=exp(O(n^(2/3))). Если для каждого histogram существовал бы exact recognition за2^(O(n log n)) битовых операций, перечисление candidates и суммирование YES действительно дало бы полный b(n) с subquadratic exponent. Однако нынешние resource algorithms не дают такого recognition bound: их point-pair state имеет C(n,2) Boolean координат, а carrier state может иметь ещё больше ресурсов.
+
+Ссылка на fixed-dimension integer programming не устраняет эту проблему. Прямая incidence formulation имеет n*r binary variables и pair-linearity constraints; число r достигаетΘ(n²). Альтернативная block-subset formulation имеет2^n candidate variables иΘ(n²) pair constraints. Ни одна из них не является ILP фиксированной или O(n)-размерности. Поэтому bound2^(O(n log n)) нельзя получить простой подстановкой n в параметр fixed-dimension ILP theorem.
+
+## 2. Экспоненциально много достижимых shadows уже у одних троек
+
+**Теорема.** Полный forward used-pair graph DAG, даже после идеального факторизования по всем point permutations, содержит2^(Ω(n²)) состояний. Это верно уже для состояний, порождённых только rank-three blocks.
+
+Доказательство. Пусть n=3q. Разобьём points на X={x_i}, Y={y_j}, Z={z_k}, i,j,k∈Z/qZ. Для каждой пары(i,j) зададим triangle
+
+    A_ij={x_i,y_j,z_(i+j)}.
+
+Эти q² triangles попарно edge-disjoint. XY edge однозначно задаёт i,j. XZ edge однозначно задаёт j=k−i, а YZ edge — i=k−j; следовательно никакая пара points не повторяется в двух triangles.
+
+Для КАЖДОГО subset F⊆(Z/qZ)² можно вставить ровно triangles A_ij, (i,j)∈F. Полученный used graph G_F достижим в полном forward DAG. При F≠F' отличаются XY edges, поэтому G_F≠G_F'. Есть2^(q²) различных labelled states.
+
+Одна point-isomorphism class содержит не более(3q)! labelled graphs. Поэтому число достижимых орбит не меньше
+
+    2^(q²)/(3q)! = 2^(n²/9−O(n log n)).
+
+Для произвольного n берём q=floor(n/3) и добавляем isolates; тот же вывод2^(Ω(n²)). Никаких finite-field предположений нет: cyclic addition работает при любом q. ∎
+
+Следовательно алгоритм, явно посещающий ВСЕ достижимые used-pair graph orbits, не может иметь2^(o(n²)) worst-case time или state complexity. Более быстрый graph isomorphism, удаление factorial labellings или ускорение arithmetic в каждой вершине сами по себе эту границу не преодолевают.
+
+## 3. Смысл нижней оценки и её точная граница
+
+Все построенные свидетели имеют только один rich rank. Их гистограммы определяются единственным числом |F|; на всём семействе имеется лишь q²+1 различных profiles. Поэтому lower bound в§2 отражает ИЗБЫТОЧНОСТЬ graph-resource language, а не необходимую информационную сложность ответа. Она прямо показывает, что дальнейшее уменьшение exponent требует агрегировать графы, которые НЕ изоморфны, но эквивалентны для нужного profile image/moment observable.
+
+Это не доказывает невозможности нужного observable quotient. Более того на данном специальном TD семействе его generating polynomial тривиален: independent triangle choices дают(1+y₃)^(q²), а support count=q²+1. Полный алгоритм должен уметь обнаруживать/использовать подобные совместные формы без предположения, что все прочие witnesses ограничены этим семейством.
+
+Нельзя заменить весь полный packing polynomial произведением этой TD-формы: существуют другие клик-упаковки на тех же points, в том числе с другими ranks, и разные такие семейства имеют пересекающиеся profile images. Support-union требует точной дедупликации, а ordinary polynomial addition считает witness multiplicity. Root Hankel/image transform снимает multiplicity, но пока не даёт малой preparation circuit для всех этих семейств одновременно.
+
+## 4. Литературные входы, которые не замыкают полный recognition
+
+Первично проверенный Feldmann–Issac–Rai, [Weighted Edge Clique Partition, IPEC2020](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.IPEC.2020.17), даёт2^(O(k^(3/2)log k)) poly(N) для unweighted edge clique partition, где k — число cliques В РЕШЕНИИ, а не число host points. В нашем полном rich profile k может бытьΘ(n²); обычные uncovered pairs также требуют отдельного учёта. Нельзя подставить host n вместо k. Теорема не обещает prescribed clique-order multiset и не даёт автоматически нужный full b recognition.
+
+Опубликованные fixed-degeneracy packing theorems также не являются uniform growing-rank recognition: у clique K_s degeneracy=s−1. Старые sufficient bands и fixed-rank арифметические классы сохраняются как точные shortcuts, но их объединение без описания complement не завершает полный алгоритм.
+
+## 5. Текущее состояние
+
+Получена строгая теорема, объясняющая, почему измеренный orbit speedup не превращается автоматически в subquadratic exponent. Ни2^(O(n log n)) алгоритм всех prescribed clique profiles, ни иной полный2^(o(n²)) transfer в этой ветке пока не доказаны. Не следует переименовывать resource table в ILP, moment circuit или profile oracle и объявлять это уменьшением его размерности.
+
+## 6. Малая clique algebra и точное уточнение degenerate Gram
+
+В R=Q[z_e]/(z_e²), M=C(n,2), положим C_k=Σ_(|A|=k) z_(pairsA), A_n=Q[C₃,…,C_n]. Число spanning monomials с weighted degree≤M не больше candidate bound D=exp(O(n^(2/3))), так что dim A_n≤D. Это реальное глобальное algebraic closure, не требует отдельных graph orbits.
+
+Функционал λ посылает каждый squarefree pair monomial в1. Его Gram λ(uv) на A_n может быть вырожден: при всех n≥4 элементы C_n и C_(n−1) уничтожают каждый positive generator, поскольку complement K_n−K_(n−1) есть triangle-free star. Значит ненулевой C_(n−1)−n C_n принадлежит radical. Этот пример запрещает считать rank Gram равным dim A_n.
+
+Но он НЕ запрещает использовать Gram для SUPPORT. Structural_review доказал корректный обход, независимо проверенный b_global: I=Ann(λ)={a:∀b∈A_n,λ(ab)=0} — ideal. Quotient Q=A_n/I имеет nondegenerate induced pairing и dim≤D. Любой candidate monomial m=∏C_k^t_k имеет неотрицательные coefficients; поэтому m≠0⇒λ(m)>0⇒m∉I (уже test b=1). Следовательно все feasibility/zero decisions сохраняются в Q, хотя dim A_n не восстанавливается. Нельзя объявлять предыдущий radical counter препятствием этому quotient.
+
+Если выбрана monomial basis b_i quotient, Gram G_ij=λ(b_i b_j) невырожден. Multiplication by C_k получается решением линейных систем с right-hand sides λ(b_j C_k b_i). Таким образом polynomial-in-D число ТОЧНЫХ λ queries и small linear algebra достаточно для полного multiplication table Q и support тестов. Реальный неизвестный вход — дешёвая подготовка этих λ queries; малость dimension не равносильна готовому алгоритму oracle.
+
+## 7. Что именно считают λ queries
+
+Для t=(t_k), λ(∏C_k^t_k) равно числу labelled linear packings этой histogram, умноженному на ∏t_k!: степени генераторов размечают порядок выбранных блоков каждого ранга. На no-pair-repeat terms повторение одного блока автоматически зануляется. Это число witnesses, не число profiles.
+
+В частности при admissible n≡1,3 mod6 и t=C(n,2)/3,
+
+    λ(C₃^t)=t! · #Steiner triple systems на point set[n].
+
+Поэтому general fast functional preparation должна уметь вычислять полные exact labelled design counts, даже когда соответствующий profile feasibility criterion уже прост. Это не lower bound и не доказательство отсутствия subquadratic algorithm: scalar sequence counting на unary n нельзя объявить #P-hard без отдельной редукции. Но это точное specialization, которое не позволяет подменить λ query простым max-triplepacking threshold.
+
+Нового способа вычислять все необходимые λ queries за2^(O(n log n)) без quadratic-resource expansion в этой ветке пока не получено.

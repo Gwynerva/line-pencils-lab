@@ -1,0 +1,56 @@
+# Degree smoothing does not yield a positive GL representation
+
+## Intended global gain
+
+The abstract PSTS degree partitions form a dominance ideal, by the proved
+alternating-link smoothing theorem. A possible global compiler is to
+replace all resource states by one polynomial GL representation, using
+Schur characters and highest weights. This would require the relevant
+degree enumerator, or its idempotent support version, to be Schur-positive.
+That requirement already fails uniformly with exactly TWO triples.
+
+## Exact calculation for every n>=6
+
+Let V_(n,2)(x) sum x^(point-degree-vector) over all labeled partial Steiner
+triple systems with exactly two blocks on n vertices. Two blocks are
+either disjoint or meet in one point. No other intersection is legal.
+
+For a fixed degree vector of type (2,1,1,1,1,0,...), the repeated point is
+fixed, and its four degree-one points can be split into two unordered
+pairs in exactly3 ways. For type (1,1,1,1,1,1,0,...), the six points can
+be split into two unordered triples in exactly10 ways. Therefore
+
+    V_(n,2) = 3 m_(2,1^4) + 10 m_(1^6).
+
+The only partitions dominated by (2,1^4) are itself and (1^6). The hook
+tableau count gives
+
+    s_(2,1^4) = m_(2,1^4) + 5 m_(1^6),
+    s_(1^6) = m_(1^6).
+
+Thus, for EVERY n>=6,
+
+    V_(n,2) = 3 s_(2,1^4) - 5 s_(1^6).              (1)
+
+The Boolean degree-vector support polynomial is likewise
+
+    B_(n,2) = m_(2,1^4)+m_(1^6)
+            = s_(2,1^4)-4 s_(1^6).                 (2)
+
+In particular neither is the character of a finite-dimensional polynomial
+GL_n representation in characteristic zero: such characters are sums of
+Schur functions with nonnegative integral multiplicities.
+
+## Consequence and scope
+
+The fact that lowering moves preserve feasibility is weaker than the
+existence of a crystal/positive-character structure. It cannot justify a
+Schur-positive global state compiler. This also applies after witness
+weights have been Booleanized: negative multiplicity in(2) remains.
+
+The two-triple degree-partition COUNT is of course just2, independent of
+n>=6. This is another explicit easy aggregate with a failed positive
+representation. Virtual characters, different bases, operators with
+cancellations, a non-linear compiler, and the original scalar b/c counts
+are NOT ruled out. No new numerical sequence prefix was computed; the
+calculation proves a uniform symbolic obstruction.

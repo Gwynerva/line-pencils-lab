@@ -1,0 +1,66 @@
+# Бесконечные lattice holes b-support: convex counting не замыкается
+
+Общий предполагаемый выигрыш: заменить feasible profile support integer points одного convex body/polytope и применять точное lattice-point aggregation. Для полного b-support это невозможно даже после разрешения произвольных linear inequalities: существуют integer midpoints двух feasible histograms, которые infeasible.
+
+## Девятиточечный seed, доказательство без перебора
+
+На9points profile U=3^12 существует: affine plane AG(2,3), twelve3-point lines.
+
+Profile V=3^6 4^2 существует. Наpoints0..8 возьмем4-blocks {0,1,2,3},{0,4,5,6} иtriples
+
+    {7,1,4},{7,2,5},{7,3,6},
+    {8,1,5},{8,2,6},{8,3,4}.
+
+Все block pairs пересекаются не более чем в однойpoint. Ordinarypairs остаются ровно6. Этиendpointprofiles НЕ заявляютсяreal.
+
+Их integer midpoint W=3^9 4 существует как integer vector, но НЕ реализуется abstractly на9points. Pairbudget требуетt2=36-27-6=3. На oddn любаяpoint has even totalincidentpairdegree8. Все tripleblocks используютeven2 degree, единственный4-block odd3 degree. Поэтому каждаяиз его4points имеет ODD ordinarydegree, а всеoutsidepoints EVEN ordinarydegree. Кроме того4points не соединены ordinaryedge, поскольку всеихпары уже заняты4-block. Значитeach из4points требует distinct ordinaryedge кoutside, откудаt2>=4, contradiction3.
+
+## Exact long lift дает бесконечную family
+
+Пусть L>=1,K>=L+11 иB=LK-C(L,2),n=B+9. Определим
+
+    U_L=K^L (L+3)^12,
+    V_L=K^L (L+3)^6 (L+4)^2,
+    W_L=K^L (L+3)^9 (L+4).
+
+Здесь W_L=(U_L+V_L)/2 покоординатно, включаяordinarycoordinate, поскольку pairenergylinear.
+
+Общая exact long-removal lemma для этихprofiles:
+
+    N_b(K^L,(L+d_i)_i)=B+N_b((d_i)_i),
+
+еслиK>=L-1+числоshortcarriers. Нижняяграница: unionlongs содержит>=Bpoints; каждыйshort теряетприудаленииunion не болееLpoints, поэтому outside содержит trimmedlinearp_profile(d_i). Верхняя: взятьminimumoutside realization(d_i), добавитьalllong-long иlong-short sharedpoints поодной накаждуюпару, всеdistinct; каждыйlong используетL-1+r_short<=Knodes, остатокprivatefill. ПолучаетсяexactunionB+N_b(d). Этоabstractconstruction, никакаянепровереннаяrealizabilityнеиспользуется.
+
+СледовательноU_L,V_L feasible наn, W_L infeasible. K=L+11 дает бесконечнуюпоследовательностьn~L²/2. Этоне small-n observation: universal inversepeeling переносит один parityhole на arbitrarilylargeranks иn.
+
+## Следствие и границы
+
+Ни convex hull, ни любое convex relaxation с integer-point exactness не описывает всюb-support в исходных histogramcoordinates. Support count требует genuine holes/corrections. Arbitrary nonlinear lift, union ofpolyhedra, higher-dimensional projection и scalar algorithm этимнеисключаются. Дляc latticeholes известныужевpure3coordinateизinfiniteorchardgaps, ноприведенныйb-seed неreal и неприменяетсякакcconstruction.
+
+Research verification check_support_convexity.py обнаружилпервыйmidpointhole наn9; все формулировкивыше затемдоказанывручную и не зависятотprefix computation.
+
+## Усиление: lattice holes даже при FIXED r и FIXED pair energy
+
+Предыдущий9pointcounterимеетразныйrуendpoints. ДляпрограммыодномерногоHilbertpolynomialэтонедостаточно:можнобылоhopethatкаждыйfixedrслойintegerconvex. ТеперьполученаinfinitecounterfamilyвОДНОМслое.
+
+Пустьn≡1,3mod6sufficientlylarge,M=C(n,2),t=(M-63)/3. Определим
+
+    U=3^t 5^6,
+    V=3^(t+2) 4^2 7^2,
+    W=3^(t+1) 4^1 5^3 7^1.
+
+W=(U+V)/2покоординатно. ВСЕтриprofilesимеютr=t+6иrichpairenergyE=3t+60=M-3. Следовательноordinarycoordinateукаждогоравен3.
+
+### U feasible
+
+Разместим6disjoint5-blocksна30points. Всеuseddegreesчетные,max4. Оставимordinarytriangleна3freepoints. Графостальныхuncoveredpairsимеетallevenvertexdegrees,edgecountM-60-3=M-63divisible3,minimumn-O(1). KeevashCountingDesignsTheorem2.1даетполноеtriangledecompositionдляlarge n;числоtrianglesровноt.
+
+### V feasible
+
+Два4-blocksпустьпересекаютсяровноводнойpoint,а2seven-blocksдизъюнктныиимеждусобой,иот4-blockunion. ПустьA,B—две3pointразностиквадруплей. ВGuncoveredpairsG[A,B]=K3,3;оставимordinaryperfectmatchingмеждуA,B. ЭтоT-joinдляровно6odd-degreepointsG,теперьостатокtridivisible,егоedgecountM-54-3=M-57,minimumn-O(1). Theorem2.1даетt+2triples. ЗначитVfeasible.
+
+### W impossible, универсально
+
+WимеетединственныйEVENrichblock4;остальныеranks3,5,7odd. Приoddnordinarygraphимеетodddegreesровнона4pointsэтогоblock. Ordinaryedgesмеждунимиотсутствуют,посколькувсеихпарыиспользованы4-block. Значиткаждаяpointнуждаетсявordinaryedgeкoutside,чтотождает>=4ordinaryedges. Ноpairbudgetоставляет3. Contradictionне зависитотвыборавсехостальныхincidences.
+
+Итакfixed-r,b-fixed-pair-energyfeasiblesupportНЕlattice-convexдлябесконечногомножестваn. СтандартнаяdegreeHilbert-layerсамаимеетgenuineholes;нельзяприменятьweightpolytope/Ehrhartбезcorrection. ЭтонепротиворечитполиномиальномуподсчетуспециальныхфиксированныхранговчерезполнуюPresburger/degree-correctionтеорему:такиеалгоритмымогутучитыватьпаритетныедыри,анетолькоconvexhull.

@@ -1,0 +1,48 @@
+# GL-stable exterior relaxation creates false packings
+
+1 декабря2026. Общийпредполагаемыйвыигрыш:заменитьSn-squarezeroedgealgebraнаGL(V)-stableexteriorfunctor,применитьSchur/plethysm/quiverrepresentationtheoryиобойтиgraphorbits. Точнаяnaturalrelaxationужеимеетfalsepositives; никакихscalarcomplexityвыводовизэтогонет.
+
+## Candidate polynomial-time criterion
+
+Дляprofilek_1,...,k_rнаnpointsположимV=R^n. Еслисуществуетcoordinatepair-packing,тоUk=span{e_v:vвblockk}имеютdimUi=kiиsubspacesΛ²Ui⊂Λ²Vпопарносовместновdirectsum:каждаяedgebasisvectorиспользуетсянеболеераза. Следовательнонеобходимок
+
+    exists Ui⊂V, dimUi=ki, with direct sum_i Λ²Ui ⊂ Λ²V.
+
+ЭтоэквивалентноненулевостиwedgeproductbasesΛ²Ui. GenericUiможноtestслучайнымlinearalgebra,размерmatrixpoly(n,r). Надеждабыла,чтоGLsymmetrizationcoordinatecliquecountersсохранитnonzeroиоткроетplethysticcount.
+
+## Explicitfalsepositive n5, profile3³
+
+ВозьмемV=R^5,
+
+    U1=span(e1,e2,e3),
+    U2=span(e3,e4,e5),
+    U3=span(e1+e4,e2,e5).
+
+Λ²U1иΛ²U2имеютcoordinatebases12,13,23и34,35,45. Moduloих6dimspan,wedge-basisΛ²U3дает
+
+    (e1+e4)∧e2 -> -24,
+    (e1+e4)∧e5 -> 15,
+    e2∧e5 ->25,
+
+триindependentquotientvectors. Hence directsumdimension9существуетвΛ²R5dimension10.
+
+Но3³на5abstractpointsневозможно. Девятьrichpairsоставляютровнооднуordinaryedge. Приoddn5каждыйpointимеетevenpairdegree4,triplesвносятeven2,такчтоordinarygraphдолжениметьallevenvertexdegrees. Oneedgeэтоневозможно. ПоэтомуnaturalGL/exteriorcriterionстрогорелаксируетb-supportужедлятрехtriangles;дляcтакжеfalsepositive.
+
+## Infinitefamilies, а не isolated n
+
+ВозьмемL>=1,K>=L+2,B=LK-C(L,2),n=B+5. Exactlongpeelingпоказываетabstractinfeasibilityprofile
+
+    K^L (L+3)^3,
+
+посколькуегоoutsideprofile3³требует>=6points. ПриэтомGLcriterionреализуем:
+
+* стартуемсseedV5иU1,U2,U3выше;
+* добавляемindependentbasisnodeкаждойlong-longпаре,каждойlong-shortпареиprivatefillerкаждоголонга;
+* longsubspace—spanегоnodes, dimK;
+* shortsubspace—seedUi⊕spanегоLcrossnodes, dimL+3.
+
+ЧислоambientbasisnodesровноB+5. ВсеΛ²longspaces—coordinateиedge-disjoint. Каждыйadditionalshortwedgeсодержитлибоuniquecrossnodeсseedvector,либопарудвухcrossnodes,непринадлежащуюниодномулонгу/другомушорту. Поэтомуониindependentмеждусобойисseed9dimspan. AllΛ²blocksвdirectsum,хотяabstractprofileinfeasibleдлявсехL.
+
+## Mechanismfailure
+
+Square-zeroedgeidealнеGLstable: (z12+z13)²=2z12z13,хотяz12²=z13²=0. GLrelaxationразрешаетnoncoordinateblocksubspaces,чьиwedgevectorsсмесьразныхpairresources;linearindependenceненавязываетфизическуюcommonpointincidence. DoublingGrassmannvariablesубираетsigncancellation,ноневосстанавливаетcoordinategeometry. Такчтодешевыйgeneric-exteriorfunctionalненулевойнаподлиннонулевыхprofilemonomials. Дляполногоcountэтотзаменительневалиден. ИныеGLfunctorsсдополнительнымиcoordinateconstraintsэтимнеисключаются,ноименноэтиconstraintsвозвращаютресурснуюсложность.

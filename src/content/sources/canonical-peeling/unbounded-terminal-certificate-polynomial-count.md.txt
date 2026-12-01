@@ -1,0 +1,82 @@
+# 142. A polynomial all-n counter with UNBOUNDED terminal rank and carrier count
+
+## Intended gain
+
+Remove the bounded-terminal parameter altogether for a complete constructive certificate class. The private-high/ordinary-low normal form of 141 is sufficient WITHOUT ANY bound on the number of high demands. Its terminal cost depends only on mass, pair energy and the number of demand-2 carriers, all coin-DP statistics. The canonical interval transducer therefore sums its entire inverse-peeling closure in polynomial time, with exact histogram deduplication.
+
+This counts a rigorously defined feasible SUBCLASS of both sequences, not all b,c. It does not assert that the certificate is an optimal realization.
+
+## A uniform clean terminal certificate
+
+For any terminal positive-demand list D, let
+
+    p_1=#entries 1, p_2=#entries 2,
+    S=sum_(D_i>=3)D_i, E=sum_(D_i>=3)binom(D_i,2),
+    Q(D)=max(S,rho(E+p_2),[D nonempty]).                     (1)
+
+There is a clean REAL interval witness on Q(D) points with every positive designated length EXACTLY D_i, and no undesignated rich line. Place the high carriers in general position and choose their S private points generically, creating exactly those rich lines. Add Q-S generic points. There are exactly binom(Q,2)-E ordinary lines, at least p_2; designate any p_2 of them as the demand-2 lines. Choose every demand-1 line generically through a selected point. Old helper lines may all be generic empty lines.
+
+All upper bounds inherited from the original profile are at least the exact current demands. Thus the construction is valid in every interval/helper state. It is also an abstract witness.
+
+For a pure 1,2 terminal, (1) is the EXACT minimum. For an arbitrary terminal it may be a strict overestimate; e.g. D=3^7 has Q=21 while the actual minima are 7 and 8.
+
+## One canonical birth certificate per original profile
+
+Run the numerical peeling chain of 133/137 to its terminal D. Let C be its accumulated long cost, the sum of removed current demands minus binom(L,2) at each step. Define
+
+    B_cert(k)=C+Q(D).                                      (2)
+
+Readd all removed long lines generically, using the exact interval long-removal construction. It extends the clean terminal certificate to the EXACT original rich histogram on B_cert points, even when many helper carriers died at intermediate steps. Thus N_c(k)<=B_cert(k), and also N_b(k)<=B_cert(k).
+
+Count
+
+    d(n)=#{original rich histograms k:B_cert(k)<=n}.          (3)
+
+This is the COMPLETE stated certificate class at n. The class definition does not substitute B_cert for the true minimum. Every counted profile is feasible for both b,c; true feasible profiles with a larger certificate are omitted honestly.
+
+## Polynomial terminal aggregate
+
+For every finite terminal interval [a,v], compute the high-demand coin DP
+
+    A_(a,v)(h,S,E)
+      =#{multisets of h entries k in [max(3,a),v],
+             sum k=S, sum binom(k,2)=E}.
+
+Coin values are processed in increasing order and multiplicities are unbounded, giving one history per multiset. For degree-n coefficients retain only S<=n, E<=binom(n,2), h<=n/3. These bounds are necessary for (1)<=n and lose no counted certificate.
+
+For a terminal length r, sum the DP multiplicities over numerical p_1,p_2,h with p_1+p_2+h=r; require p_1=0 if 1 is outside [a,v] and p_2=0 if 2 is outside it. Put each contribution at exponent max(S,rho(E+p_2),[r>0]). This prepares the entire terminal polynomial WITHOUT enumerating profiles and WITHOUT any maximum-rank or high-carrier parameter.
+
+All coordinates have polynomial range: h,S=O(n), E=O(n^2), r,p_1,p_2=O(n^2). All intervals have endpoints at most n. The terminal computation is consequently polynomial in n, including all intervals and lengths.
+
+## Exact interval transfer and scalar deduplication
+
+Use the recurrence (1) of 133 for all interval states, replacing the accepted-terminal polynomial by the certificate terminal polynomial above. No geometric helper state is needed because the terminal witness uses every demand exactly and leaves helpers empty. Long factors are truncated Gaussian binomials and dying multisets have their exact binomial coefficient; all branches decrease r.
+
+Then
+
+    d(n)=[z^n](1-z)^(-1)
+          sum_(r=0)^floor(binom(n,2)/3) F_cert_(r,3,n)(z).   (4)
+
+The proof of unique long/dying/surviving decomposition is unchanged. Every original histogram has one chain and one certificate, regardless of how many choices of private points or ordinary pair lines realize it. The padding tail is counted once. All cost exponents are nonnegative, so degree truncation is exact.
+
+There are O(n^4) interval states, polynomially many numerical terminal/mass/energy states and polynomial array convolutions. A loose O(n^16) integer-arithmetic bound, with polynomial-bit operands, suffices. No finite-kernel preparation, no eventual threshold and no exponential partition enumeration remains. This is a genuine all-n polynomial algorithm for the ENTIRE certificate class with unbounded terminal high demands and count.
+
+## Combining certificates without repeated profiles
+
+The same compiler can take the MINIMUM of (1) and any other exact or sufficient terminal cost whose numerical aggregate is available. For example, use the constant clean six-carrier table, and the bounded-high-active exact fronts 141 when applicable. Partition the numerical DP states by the applicable case, evaluate ONE minimum certificate, and add its histogram multiplicity once. This counts the UNION of the resulting constructive classes, not the sum of their potentially overlapping witnesses or profile lists.
+
+This provides an exact route for combining future seed mechanisms into a complete scalar certificate counter. It does not make an arbitrary collection of terminal oracles cheap.
+
+## Full-goal limitation
+
+There is no proof that B_cert=N_b or N_c in general, and the pure3 example shows it is false. Even after adjoining the finitely prepared fronts, arbitrary large high-active terminals remain. Thus (4) is a new complete polynomial subclass counter, not a formula for the full scalar sequences. The unrestricted mathematical objective remains open at the session deadline.
+
+## Final proof audit and quantitative incompleteness
+
+For the combined version using 141, retain the finite offset/helper-budget states of 137. The private certificate is independent of them, but the competing exact bounded-high front is not. Taking one minimum in that augmented state is essential; summing the separate class counts would double-count.
+
+The plain certificate class (3) satisfies S_original<=4n. If no peeling occurred, all original rich demands are high and (1) gives S_original<=n. Otherwise the canonical bookkeeping gives S_original<=2C+sum D_terminal, while the accumulated long cost obeys C>=number of terminal demands. Hence S_original<=4C+S_HIGH<=4(C+Q)<=4n. Consequently log d(n)<=pi*sqrt(8n/3)+o(sqrt(n)), strictly below the established full-c lower constant. Thus the complement is exponentially large, not an innocuous remainder. This quantitative coverage check prevents treating the unbounded-terminal polynomial counter as a solution of full c(n).
+
+FULL personal audit: all original ranks are cut at n because the constructed certificate has at least that many points; empty terminals and n<3 contribute exactly the empty profile. The high-coin DP range S<=n,E<=binom(n,2) follows from Q<=n, and h<=n/3 is necessary. Values 1 and 2 have separate multiplicity coordinates, so no artificial ordering of indistinguishable lines is counted. Gaussian long factors and dying multiplicities retain their unique original-multiset reconstruction. Degree truncation cannot lose a later negative shift because all long and seed costs are nonnegative. The O(n^16) arithmetic bound is deliberately loose and includes all interval terminal tables, not only one selected seed.
+
+Independent structural verification: `check_unbounded_terminal_certificate.py` compares the actual high-mass/energy COIN terminal aggregate and its full interval recurrence against a separately traced certificate for every bounded sorted list in 288 interval states (23,601 lists). All identities PASS. This checks the new unbounded-terminal aggregate itself, rather than importing a known scalar sequence prefix.

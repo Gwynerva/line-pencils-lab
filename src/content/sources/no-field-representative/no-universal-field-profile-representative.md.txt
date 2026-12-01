@@ -1,0 +1,26 @@
+# No universal finite-field representative, even at profile level
+
+Общийпредполагаемыйвыигрыш:ускоритьполныйb-countдоn^{O(n)}илилучше,заменивabstractPBDссуществованиемlow-dimensionallinearrepresentationнаднекоторымполем. Важно,чтонадоконтрпримерPROFILE,аненеrepresentablelabeledmatroid. Такойконтрпримеризвестенpublished,иегодостаточнодляinfinitefamily.
+
+## Primary profile obstruction
+
+Kühne–Szemberg–Tutaj-Gasińska, Line arrangements with many triple points, Rend. Circ. Mat. Palermo73(2024),2501–2512,TheoremB(ii):overANYfieldне существует13linesс25или26triplepoints. Primaryfulltextпроверен: https://link.springer.com/article/10.1007/s12215-024-01047-x . СтатьяявноопределяетT3(s)какmaximumwithoutrestrictiononunderlyingfield. Поэтомуpointdualprofile3^26на13pointsнеимеетrepresentationнинадоднимполем,дажееслиразрешитьзаменувсегоincidencetypeдругимстемжеhistogram.
+
+Приэтомabstractprofile3^26существуетexplicitly. НаZ13беремвсе13translatesкаждойизtriples{0,1,4},{0,2,7}. Orderednonzerodifferencesпервойtriplesдают±1,±3,±4;второй±2,±5,±7. Эторазбиениевсех12nonzeroresidues,такчтокаждаяpairпокрытаровнораз. ПолучаетсяSTS13.
+
+## Infinite inverse-peeling lift
+
+ДляL>=1,K>=L+25положим
+
+    B=LK-C(L,2), n=B+13,
+    h_L=K^L (L+3)^26.
+
+Abstractconstruction:взять13pointSTSseed,добавитьLlongcarriers,alllong-longиlong-shortcontactsdistinct,потомprivatefillкаждоголонга. Longdegree=L-1+26=L+25<=K. ИспользованыровноB+13points.
+
+Supposeh_LlinearlyrepresentableoverANYfield. УдалимвсеpointsunionLlonglines;unionсодержит>=Bpoints,такчтоoutside<=13. EachshortlineтеряетнеболееLpoints,значитсодержит>=3outsidepoints. Двадцатьшестьтакихlinesпотребляютне менее26*C(3,2)=78distinctoutsidepairs;13pointsимеютровно78pairs. HenceoutsideEXACT13points,eachshortlineEXACT3,всепарыcovered. Этоfieldrepresentation3^26на13points,противоречащееprimarytheorem. СледовательноfamilyНЕимеетrepresentativeнадЛЮБЫМполем.
+
+ПриK=L+25 имеемn~L²/2,maxrankΘ√n,такчтопрепятствиепереноситсянаarbitrarilylargeorders,анеограниченоисключительнымsmalln.
+
+## Exactscope
+
+Этоисключаетуниверсальныйfinite-/arbitrary-fieldshortcutдляbнауровнеprofile,непростоlabelledmatroid. ОноНЕисключаетshortcombinatorialcertificates,nonlinearalgebraoverhyperfields,илиscalarb-countбезпостроенияrepresentatives. Самfinitefieldcaseможетбытьполезнымширокимsubclass,нополнотуемуобъявлятьнельзя.

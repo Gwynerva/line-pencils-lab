@@ -1,0 +1,68 @@
+Дата записи: 2026-12-01 11:41:38 UTC
+
+# Минимальные Young-threshold kernels не имеют приватных точек: линейная масса и точный shrinking-band transfer
+
+## Общий вывод
+
+Полная defect filtration note1130 имеет намного меньшие минимальные kernels, чем прямоугольная cap bound: их point count и total incidence mass линейны по defect level g. Это даёт prep exp(O(g logg)), а не exp(O(g²)), и точный support self-reduction для ВСЕГО reduced-mass band w≤n+G. Но shrinkable range экспоненциально мал относительно полного c. Следовательно ниже есть строгий полный band transfer и точная граница его возможности, а не полный быстрый c algorithm.
+
+## Теорема: private-free kernel для каждого минимального basis vector
+
+Пусть g≥0, μ∈B_g — минимальный Young profile с r носителями, δ(μ)≥g, T=g+2r. Тогда μ имеет реального представителя, в котором
+
+    все points лежат хотя бы на2 rich carriers,
+    все rich carriers содержат≥3 выбранных points,
+    q≤T,
+    total rich incidence mass S≤2g+5r−2.        (1)
+
+Доказательство. Возьмём любой оптимальный real witness μ и последовательно сохраняем shared points, пока gain γ=Σ_p(deg(p)−1) не достигнет T. Это возможно, поскольку G_c≥T. При остановке
+
+    T≤γ≤T+r−2, number saved nodes q≤T.
+
+Сохранённые nodes не создают новых коллинеарностей при удалении остальных points. Если d_i — их число на carrier i, generic private fill до k'_i=max(3,d_i) даёт меньший Young profile μ'≤μ с тем же shared gainγ и δ≥g. По минимальности μ'=μ.
+
+Теперь допустим d_i≤2. Тогда k_i=3 и на carrier i добавлено3−d_i PRIVATE points. Удалим их и саму i-ю rich line: на ней останется≤2 points, поэтому она действительно перестаёт быть rich. Все остальные carrier lengths неизменны, побочных rich lines deletion не создаёт. Новый witness имеет r−1 carriers и gain γ−d_i. Его normalized defect
+
+    γ−d_i−2(r−1)≥γ−2r≥g.
+
+Это строго меньший Young profile, противоречие. Следовательно все d_i≥3, k_i=d_i, приватных points НЕТ. Весь witness состоит из q сохранённых nodes. Наконец S=γ+q≤(T+r−2)+T=2g+5r−2. □
+
+Это point deletion/private fill с сохранением всех carriers до последнего обоснованного удаления конкретной3-line; не ошибочная общая hereditary carrier-deletion гипотеза.
+
+## Линейные bounds и preparation
+
+Пусть R_g=T_m, где m — первое≥4 с T_m−m≥g, как в note1130. Тогда R_g=g+O(√(g+1)), r≤R_g. Из (1)
+
+    q≤g+2R_g=3g+O(√(g+1)),
+    |μ|=S−2r≤2g+3R_g=5g+O(√(g+1)).           (2)
+
+Поэтому candidate Young shapes всего p(O(g+1))=exp(O(√(g+1))), а не все partitions в O(g)×O(g) rectangle.
+
+Для каждого candidate threshold witness имеет total shared incidence O(g+1). Все его node-carrier incidence lists перечисляются за exp(O(g log(g+2))): суммарно O(g) записей с labels≤O(g). Для каждого списка pair-linearity, degrees и gain проверяются целыми числами. Real clean realization выражается bounded-degree ∃R formula в O(g+1) variables (carrier coefficients+node coordinates), O(g³) polynomial conditions. Стандартная singly-exponential ∃R bit bound даёт тот же exp(O(g log(g+2))) per list. Thus ALL B_g preparation имеет bit bound
+
+    exp(O(g log(g+2))).                         (3)
+
+Константы абсолютные, ∃R backend теоретический. Это не заявление об исполненном QE implementation и не poly(n) full count.
+
+Тот же incidence-list observation улучшает исходную fixed-excess preparation: при r≤excess g greedily selected gain overshoots≤r−1, total selected incidences O(g), поэтому можно перечислять exp(O(g logg)) lists вместо всех2^{O(g²)} membership tables. Purely Boolean threshold decision, не exact full maximum gain из≤g nodes. Sorting cap classes и common-denominator recurrence из fixed-excess theorem сохраняются.
+
+## Точное выражение B_g через меньшие полные supports
+
+Обозначим C_q ПОЛНОЕ множество real q-point histogram profiles. Из private-free theorem следует
+
+    B_g=Min_Young {λ(h): h∈C_q, #carriers(h)≥2, q≤g+2R_g,
+                              |λ(h)|≥q+g}.     (4)
+
+Каждый RHS profile имеет δ≥g. Каждый истинный μ∈B_g имеет witness q из (1), поэтому входит RHS. Minimalization даёт ровно B_g, без multiplicity/coordinate overcount.
+
+Следовательно для произвольного большого input profile h с reduced mass w и query N_c(h)≤n threshold g=w−n≥0 решается containment тестом в B_g, полученном из полных supports всего до3g+O√g точек. Никакой координатный witness h на n точках не перечисляется.
+
+## Full band recursion и его количественная граница
+
+Для всех reduced weights w≤n+G требуется лишь уровни g≤G. Их Young upsets F_g(z)=Σ_(λ:δ≥g)z^|λ| имеют rational-complement descriptions, поскольку outside U_g число rows<R_g и capped sizes конечны. Разные weights w не пересекаются; точный band count получается суммой [z^w]F_(w−n)(z), с прямыми elementary negative-g terms. По (4) это FULL recursion для band, использующая supports до3G+O√G. При G<(1/3−ε)n dependency строго меньше n.
+
+Однако даже весь такой shrinkable band имеет count≤Σ_(w≤(4/3)n)p(w), exponent≤π√(8/9)=2.96193… . Архивный полный lower exponent6.62753 значительно больше. Более общо почти все c(n)-профили имеют
+
+    w/n >β для каждого β<(6.6275305/(π√(2/3)))²≈6.675… .
+
+Это немедленно следует из ordinary partition upper bound по w. Их query threshold g=w−n>5.675n, и (4) уже РАСШИРЯЕТ point budget вместо shrinking. Поэтому точный новый transfer не закрывает full c посредством наивного induction n. Необходимо новое simultaneous summation больших-g bases; приближение ratio≈2 этой недостающей части не заменяет.

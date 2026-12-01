@@ -1,0 +1,81 @@
+# Commutative Schubert intersection is not a full profile detector
+
+## Intended global gain
+
+The exact pseudoline transfer uses noncommuting nil-Coxeter block
+reversals and exponentially many permutation states. A natural way to
+remove ordering is to replace each reversal by its positive Schubert
+cohomology class and multiply in the COMMUTATIVE flag coinvariant ring.
+That replacement fails as a full b/c nonvanishing formula.
+
+## Precise proposed operator
+
+Work in Q[x_1,...,x_n]/(e_1,...,e_n). For the permutation w_(i,k)
+reversing the consecutive k positions beginning at i, let S_w be its
+ordinary Schubert polynomial, and set
+
+    C_k^flag = sum_(i=1)^(n-k+1) S_(w_(i,k)).
+
+A proposed detector for a rich histogram h is the top intersection
+
+    I_n(h)=integral product_k (C_k^flag)^(h_k)
+                         (C_2^flag)^(M-sum C(k,2)h_k),
+    M=binom(n,2).
+
+The positive ample factor C_2 fills the remaining degree. The hope is
+that commutative positive intersection retains existence while erasing
+the exponential ordering correlations. Here is an exact false positive.
+
+## Counterexample at n=5
+
+Take h=3^3. This profile is not even abstractly feasible on five points.
+Two triple blocks must meet in exactly one point and use all five
+points. A third triple avoiding that intersection can take at most one
+point from each of the two remaining two-point sets, hence has size at
+most2. If it contains the common point, it cannot take any other point.
+Thus a third triple is impossible. Free ordinary pairs do not help.
+
+On the other hand, with variables x,y,z,w,v, the above definition gives
+
+ C_2^flag = 4x+3y+2z+w,
+
+ C_3^flag = 3x^2 y+2x^2 z+x^2 w+2xy^2+3xyz+xyw
+            +xz^2+xzw+2y^2 z+y^2 w+yz^2+yzw+z^2 w.
+
+Its top integral is the strictly positive integer
+
+    integral (C_3^flag)^3 C_2^flag = 48.               (1)
+
+Equation(1) is an exact small algebra identity, not a numerical
+approximation: if f is the homogeneous degree10 polynomial displayed,
+
+    integral f = [sum_(sigma in S5) sign(sigma)
+                        f(sigma(1),...,sigma(5))]
+                 / product_(1<=i<j<=5)(i-j) = 48.
+
+The alternating numerator is divisible by the Vandermonde and has the
+same degree, so this one rational evaluation gives its constant quotient
+exactly. Positive elementary-symmetric ideal factors integrate to zero:
+their remaining factor has degree below10, whose alternant is zero.
+The displayed expression therefore evaluates the actual coinvariant
+top class, not an arbitrary representative value.
+
+The individual Schubert polynomials can equivalently be generated from
+S_w0=x^4 y^3 z^2 w by the divided differences
+partial_i f=(f-s_i f)/(x_i-x_(i+1)); the consecutive-reversal sum gives
+the polynomial above. No geometric approximation enters the calculation.
+
+## Conclusion and limits
+
+The commutative Schubert operator assigns a positive top intersection to
+an impossible profile. It is not a sufficient detector for either b or
+c, and cannot be substituted into the existing image-rank/Booleanization
+formula without changing the answer. This is different from saying the
+exact nil-Coxeter transfer is wrong: the failure is introduced by this
+specific commutative quotient/replacement.
+
+The example refutes a GLOBAL proposed operator, rather than seeking a
+small-case numerical improvement. Other cohomology rings, corrected
+classes with extra correlations, virtual cancellations, and scalar
+algorithms avoiding this intersection detector remain unexcluded.
+No exponential global factor has been removed; continue research.

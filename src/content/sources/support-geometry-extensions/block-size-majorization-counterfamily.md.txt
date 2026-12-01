@@ -1,0 +1,41 @@
+# Balancing размеров блоков НЕ сохраняет b-feasibility
+
+1 декабря 2026. Автономный поток structural_review. Доказанное бесконечное profile-level препятствие Schur-convex/majorization замыканию минимального числа points. Это не lower bound scalar b(n).
+
+## Общий выигрыш, который проверялся
+
+Если при фиксированных r и total rich mass S перенос одной единицы от большого блока к меньшему всегда сохранял осуществимость, fixed-(r,S) support был бы dominance order ideal. Это могло бы позволить partition-DP вместо incidence exploration. Малые полные supports n≤10 не дали counterexample, но ниже найден строгий бесконечный counterfamily.
+
+## Конструкция
+
+Пусть d≥4, n=2^d−1. На ненулевых vectors V=F₂^d возьмем все triples {x,y,x+y}. Каждая пара принадлежит ровно одному triple; всего C(n,2)/3. Ненулевые vectors фиксированного3-dimensional subspace H образуют Fano7point triple subsystem из7triples.
+
+Удалим эти7triples и заменим их одним блоком H\{0} размера7. Все его21pair покрывались ровно удалёнными triples; другие triples содержат не более одного H-point. Получаем full pair decomposition с profile
+
+    A: t₃=(C(n,2)−21)/3, t₇=1, t₂=0.
+
+Все rich ranks ODD. Для d≥4 число triples положительно.
+
+Теперь выполним ОДИН Robin-Hood transfer в списке rich lengths: один3-block увеличим до4,7-block уменьшим до6. r и S сохраняются, variance размеров уменьшается. Новый formal profile
+
+    B: t₃=(C(n,2)−21)/3−1, t₄=1,t₆=1,t₂=3.
+
+Pair budget точен: изменение энергии равно [C(4,2)−C(3,2)]+[C(6,2)−C(7,2)]=3−6=−3, поэтому ordinary count обязан быть3.
+
+## Невозможность B при ЛЮБОМ представителе
+
+n нечётно. В свободном ordinary graph степень вершины modulo2 равна сумме её memberships в EVEN rich blocks: n−1 чётно; каждый rich blockk удаляет k−1 used neighbours. Все triple blocks дают чётный вклад; единственные EVEN blocks —4-block E и6-block F.
+
+Следовательно множество T нечётных ordinary degrees есть E symmetric difference F. Pair-linearity дает |E∩F|≤1, поэтому
+
+    |T|=4+6−2|E∩F|≥8.
+
+Любой ordinary graph с хотя бы8 odd vertices имеет минимум4edges. Но B требует t₂=3. Противоречие.
+
+Итак A осуществим на n, B не осуществим на n, хотя B получается одним size-balancing move и имеет МЕНЬШУЮ pair energy. N_b не Schur-convex в нужном направлении; complete abstract profile support не является dominance downset при фиксированных carrier count и rich mass. Бесконечность n=2^d−1 исключает объяснение одним начальным exceptional case.
+
+## Граница вывода
+
+A не является real configuration (Fano/STS geometry), поэтому этот counterfamily не доказывает аналогичное исходное real c-balancing failure. Для c уже имеются независимые spectrum gaps и non-downward-closure факты, но их нельзя приравнивать именно fixed-(r,S) majorization claim без отдельной конструкции. Теорема относится к b и к конкретной universal dominance strategy.
+
+Поиск counterexample на n≤10 был проверкой гипотезы общего метода; он не являлся целью закрытия малых случаев. Финальное доказательство не зависит от computational tests.

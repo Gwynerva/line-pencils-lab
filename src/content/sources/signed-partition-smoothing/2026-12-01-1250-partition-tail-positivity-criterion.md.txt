@@ -1,0 +1,60 @@
+Дата записи: 2026-12-01 12:38:40 UTC
+
+# Новый точный достаточный scalar criterion для полного pointwise RT1
+
+## Гипотеза, не доказанный факт
+
+D(z)=Σ_(n≥0)c(n+1)z^n. Для fixed s≥1 и m≥1 положим
+
+    P_(m,s)(z)=∏_(j≥s)(1−z^j)^(-m),
+    R_(m,s)(z)=D(z)/P_(m,s)(z).
+
+**Гипотеза H₆,₅:** все coefficients R_(6,5) неотрицательны. Она слабее наличия всех Euler exponents≥6 приj≥5 и не требует positive Euler product для residual R. Fresh exact coefficients дают
+
+    R_(6,5)[0..13]
+      =1,1,2,3,5,3,4,4,11,26,69,165,349,652.
+
+Это только finite calibration, не доказательство H. Приs≤4 гипотеза уже false в fresh prefix; s5 — первый не исключённый этим тестом. Никаких c(15+) для проверки не запускали.
+
+## Теорема: H₆,₅ ⇒ q_n=1+O(n^−1/2)
+
+Используются архивные строгие bounds
+
+    A=6.6275<liminf logc(n)/√n,
+    limsup logc(n)/√n<B=9.076.
+
+Более общо, если R_(m,s)≥0 коэффициентно и
+
+    B²−(2mπ²/3)<A²,                            (1)
+
+то полный q_n=1+O(n^−1/2). Дляm6 левая residual entropy bound равна
+
+    γ≤√(9.076²−4π²)≈6.5495 <6.6275.
+
+### Entropy quadrature lemma
+
+Пусть nonnegative sequence r_n имеет limsup log r_n/√n=γ, а p_(m,s)(n) имеет стандартный partition exponent κ_m=π√(2m/3). Тогда convolution D=P_(m,s)R удовлетворяет
+
+    limsup logD_n/√n=√(κ_m²+γ²).               (2)
+
+Upper: каждый summand≤exp[(κ_m+ε)√(n−k)+(γ+ε)√k], максимум по k даёт квадратурную сумму; polynomial(n) summands не меняют limsup. Lower: берём subsequence k с log r_k~γ√k и выбираем n−k≈(κ_m/γ)²k, оптимизируя exponent. Случайγ0 очевиден. Поэтому (1) даёт strict uniform entropy gap residual components vs full coefficients.
+
+### Uniform convolution smoothing
+
+Для fixed positive η разделим D_(n+1) на old components k≤(1−η)n и young k>(1−η)n. На old age≥ηn обычная fixed-colored partition asymptotic даёт
+
+    p_(m,s)(n+1−k)≤(1+C/√n)p_(m,s)(n−k).
+
+Young total≤exp[(γ+κ_m√η+o1)√n]. Выбираем η столь малым, что exponent<A. Тогда young contribution exponentially smaller D_n. Имеем D_(n+1)≤(1+C/√n)D_n+exponentially small. Padding даёт обратное D_(n+1)≥D_n. Это pointwise theorem, не density argument.
+
+В отличие от full Euler-positive criterion, здесь positivity только ОДНОГО остаточного scalar series. Но геометрическое доказательство её не найдено. Young monotonicity сама не помогает: даже padded partition filter «λ содержит(2,2)» имеет отрицательные coefficients после деления наP уже при13. Данные этого counterexample записаны в partition-factor-positivity-diagnostic.json.
+
+## Почему обычные partition-creation operators не дают свободного модуля
+
+Для noncollinear profiles generic ordinary-pair insertion new k-line стоит k−2 points. Поэтому formal monomial module естественно допускает commuting operators u_k=t^(k−2)X_k. Они individually injective в ambient domain, но НЕ образуют regular sequence.
+
+Возьмём n≥10,3∤n, полный real cyclic cubic subgroup H_n. Его h=3^T, T=(n²−3n+2)/6. По [Kelly–Moser1958, Theorem3.6](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C2BBECD090CBA344F80C4B28AA45F2E3/S0008414X00045302a.pdf/on_the_number_of_ordinary_lines_determined_by_n_points.pdf) ordinarylines≥3q/7. Наq=n−1 точках pure3 count≤C(q,2)/3−q/7. Значит h и дажеh−3 не реализуются наn−1 points (дляh−3 достаточно(n−1)/7>1), а h реализуется наn, N(h)=n.
+
+Class f=t^nX₃^T не делится наu₃ внутри noncollinear module: division требует 3^(T−1) наn−1. Но u₄ f делится наu₃: quotient соответствует profile4·3^(T−1) наn+1, реализуемому private promotion одной triple line. Поэтому u₄ — zero divisor modulo u₃. Это infinite PROFILE-level obstruction к regular/free partition-module argument, без использования labeled universality и без спорного exact near-orchard gap.
+
+H₆,₅ этим не опровергнута: Hilbert numerator может быть положительным и без freeness. Но доказывать её через простое объявление creation operators независимыми нельзя. Полный достаточный scalar criterion получен; missing positivity явно отделена от theorem.

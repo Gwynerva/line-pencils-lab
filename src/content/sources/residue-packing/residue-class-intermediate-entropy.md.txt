@@ -1,0 +1,37 @@
+# 111. An exactly polynomial-countable abstract class of intermediate entropy
+
+## Intended gain
+
+Assess the global size of the new residue-certified class, rather than a small collection of examples. It has strictly more numerical profiles than the ENTIRE real support, while still admitting the exact polynomial counting DP of 110. Thus its counting theorem is not a disguised tiny family of easy real configurations.
+
+## Theorem
+
+Let P(n) be the complete canonical residue-class count of 110. Then
+
+    log P(n)=Theta(sqrt(n log(n+2))).                 (1)
+
+In particular, using the previously established global real upper bound log c(n)=O(sqrt n), all but an exp(-Omega(sqrt(n log n))) fraction of these certified ABSTRACT profiles have no real representative.
+
+This fraction statement compares numeric histograms, not witnesses and not random point sets. It does not give a recognizer for the exceptional real profiles.
+
+## Lower bound
+
+Take K=floor(alpha sqrt(n/log n)) for a sufficiently small fixed alpha>0, and T=floor(n/K). Independently choose every rich multiplicity t_3,...,t_K in {0,...,T}. Then r<=KT<=n. The prime bound from 109 gives, for the ACTUAL maximum rank K'<=K,
+
+    sum_j q_j <= C K sqrt(n)+C K^2 log(K+2) <= n
+
+for all sufficiently large n, provided alpha is small. The first term is o(n), the second at most n/2. Every one of these (T+1)^(K-2) different histograms belongs to P(n). Its logarithm is Omega(sqrt(n log n)). Pair energy automatically respects the point-pair budget because the explicit packing proves feasibility; it is not an extra assumption.
+
+## Upper bound
+
+Every accepted certificate uses K distinct primes. The elementary prime estimates imply their sum is at least c K^2 log(K+2), hence K=O(sqrt(n/log n)). Also r=R_3<=q_3^2<=n^2, so every multiplicity is <=n^2. Therefore the number of possible histograms with such a maximum rank is at most
+
+    sum_(K<=C sqrt(n/log n)) (n^2+1)^K,
+
+whose logarithm is O(sqrt(n log n)). This proves (1).
+
+The known global real support bound then yields c(n)/P(n)<=exp(-c sqrt(n log n)) for large n, after changing constants.
+
+## Scope
+
+The class has a proved all-n exact polynomial BIT counting algorithm, arbitrary growing ranks and multiplicities, and intermediate entropy between the full real support exp(Theta(sqrt n)) and the full abstract support exp(Theta(sqrt n log n)). This is a genuine larger scalar counting mechanism but still does NOT equal b(n), and gives no new complete algorithm for c(n). The global polynomial-time objective is still unachieved.

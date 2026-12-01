@@ -1,0 +1,167 @@
+# COMPLETE split-nodal cubic spectrum: a period-eight correction
+
+## Intended global gain
+
+Close the OTHER noncompact real cubic group type, including every
+attainable/unattainable pure-triple multiplicity at arbitrary n. Combined
+with the cuspidal result this gives exact polynomial terminal oracles for
+BOTH noncompact singular cubic types. This is a whole-type theorem, not
+an improvement to a numerical density constant. Smooth elliptic and
+compact acnodal groups remain outside the scope; full c is not solved.
+
+## Theorem
+
+Let M(n) be the complete cuspidal maximum:
+M(2m)=binom(m,2), M(2m+1)=ceil(m^2/2), with M(n)=0 for n<3.
+For n points on an irreducible real SPLIT nodal cubic the exact spectrum
+is the full interval
+
+    0<=T<=M_split(n),
+    M_split(n)=M(n)+[n>=6 and n mod8 in{0,6}].        (1)
+
+Thus its entire profile count is M_split(n)+1, a closed period-eight
+quasipolynomial apart from the trivial n=0 boundary. All profiles admit
+rational projective witnesses with polynomial coordinate bit length.
+
+## 1. Explicit real multiplicative group model
+
+Use Y^2 Z=X^2(X+Z), with node[0:0:1]. Its smooth real points are
+parameterized injectively by u in R*:
+
+    P(u)=(4u(1-u):4u(1+u):(1-u)^3).
+
+The value u=1 gives the smooth flex[0:1:0]. Direct expansion gives
+
+ det(P(u),P(v),P(w))
+     =32(u-v)(u-w)(v-w)(uvw-1).                      (2)
+
+Consequently collinearity of three distinct smooth points is exactly
+uvw=1. Write u=(-1)^epsilon exp(t). The real group is R x C2, with
+triple conditions
+
+    t_1+t_2+t_3=0, epsilon_1+epsilon_2+epsilon_3=0mod2.
+
+If A is the logarithm set in component0, |A|=a, and B the logarithm
+set in component1, |B|=b, then
+
+    T=Z_3(A)+#{unordered distinct x,y in B:x+y in -A}.
+
+The two logarithm sets may overlap; their corresponding curve points
+are still distinct because their signs differ.
+
+## 2. Exact fixed-component maximum via strong Sperner
+
+The cuspidal theorem bounds Z_3(A)<=M(a). The pair sum family on B has
+at most a target values. In the two-subset Gale poset, a chain has
+strictly increasing sums; hence the selected pairs contain no chain
+of length a+1. The STRONG Sperner property of the rectangle poset
+L(2,b-2) bounds their number by the sum L(b,a) of the a largest rank
+sizes (or all ranks if fewer). Primary input is Stanley1980,
+Theorem3.1/Section4, directly read:
+https://math.mit.edu/~rstan/pubs/pubfiles/42.pdf .
+
+This gives T<=M(a)+L(b,a). The bound is attained simultaneously:
+choose A to be a canonical consecutive interval attaining M(a).
+The pair-sum rank sequence of a consecutive b-term progression is
+unimodal and symmetric, so the a largest ranks can be taken in one
+central consecutive window. Translate B so its central window equals
+-A. If a exceeds the number of ranks, arrange its entire pair-sum
+range inside-A. This creates no conflict with Z_3(A), which depends
+only on the already fixed A. Therefore
+
+    maximum at fixed(a,b) = M(a)+L(b,a).              (3)
+
+## 3. Evaluate the pair-rank sum
+
+For distinct pairs from{0,...,b-1}, the sum-level multiplicities are
+1,1,2,2,..., reflected about the center. A tail of t levels has
+floor((t+1)^2/4) pairs. Subtract the two excluded tails from binom(b,2).
+Writing a=2h or2h+1 gives the formulas valid also in saturation:
+
+ a=2h:   L(b,a)=binom(b,2)-binom(max(0,b-h),2),
+ a=2h+1: L(b,a)=binom(b,2)-floor(max(0,b-h-1)^2/2).  (4)
+
+For example a=0 gives zero; b=0 or1 gives zero. These are exact finite
+integer formulas, not continuous approximations.
+
+## 4. Maximize over component sizes: proof of the period-eight term
+
+In the unsaturated range of(4), if a=2h and b>=h, then
+
+    M(a)+L(b,a)=h(b-1)=a(b-1)/2.                    (5)
+
+If a=2h+1 and v=b-h-1>=0, then
+
+    M(a)+L(b,a)
+      =[a(b-1)+(h mod2)+(v mod2)]/2.                (6)
+
+The remaining saturated range has a>=2b+1 and value M(a)+binom(b,2).
+It never beats M(a+b). To see this uniformly, write
+
+    M(x)=(x^2-2x)/8+eta_x, 0<=eta_x<=5/8.
+
+Then the difference M(a+b)-M(a)-binom(b,2) is at least
+b(2a-3b+2)/8-5/8, which is nonnegative for a>=2b+1,b>=1;
+b=0 is equality. This also covers all small integer boundaries.
+
+For odd n=2m+1, even a in(5) gives at most M(n). For odd a, b is even,
+so the parity correction in(6) is exactly1 and the value becomes
+[m^2-(a-m)^2+1]/2. If m is even, odd a has |a-m|>=1; if m is odd,
+its upper bound is ceil(m^2/2). In either case it is at most M(n).
+
+For even n=2m, the quadratic a(b-1)=a(2m-a-1) has maximum m(m-1)
+at a=m-1 or m. For any other integer a its value is at most this
+maximum minus2, so the at-most2 correction in(6) cannot exceed M(n).
+Even a has no correction. The unique ODD nearest maximizer has:
+
+* if m is even, a=m-1 and h=m/2-1; the correction is2 exactly when
+  m=0mod4, or n=0mod8;
+* if m is odd, a=m and h=(m-1)/2; the correction is2 exactly when
+  m=3mod4, or n=6mod8.
+
+For n>=6 these choices lie in the stated unsaturated range, and their
+canonical centered intervals achieve the extra one. This proves(1).
+
+## 5. Full interval support and rational polynomial-size certificates
+
+Every cuspidal zero-sum construction embeds into component0 using
+u=2^t. Hence all integers0..M(n) occur on the nodal cubic. If(1) has
+an extra value, it is only ONE larger; Section4 already constructs it.
+Explicitly, take n=2m, a=m if m odd, or a=m-1 if m even, b=n-a.
+Both a,b are odd. Use logarithms
+
+    A={-floor(a/2),...,floor(a/2)}, epsilon0,
+    B={-floor(b/2),...,floor(b/2)}, epsilon1.
+
+For the exceptional residues these attain M(n)+1. Thus NO gaps remain.
+
+The cuspidal constructor has been refined to use integer parameters
+bounded by O(n^2): when padding, avoid the existing values and the
+negatives of all distinct pair sums, a finite forbidden set of size
+O(n^2), and choose the smallest available positive integer. Its nodal
+images u=(-1)^epsilon2^t are rational with O(n^2) bits. Formula(2) gives
+rational projective coordinates of the same bit order; for u=r/s use
+
+    (4rs(s-r):4rs(s+r):(s-r)^3).
+
+The singular node creates no triple because its line intersection
+multiplicity is at least2. Including it therefore adds only the
+(n-1)-point spectrum, already contained in the nondecreasing interval(1).
+A rational projective change moves all selected points to an affine
+chart when an affine certificate is required.
+
+Executable: ../split_nodal_triple_spectrum.py. Its structural selftest
+checks the maximum over ALL component splits against(1), constructs
+ALL443 model parameter pairs through n22, and independently verifies
+352520 exact projective collinearity/group identities. This audits the
+whole new operator; it is not a full c(n) numerical prefix computation.
+
+## Scope of the completed mechanism
+
+For both noncompact singular real cubic group types, the complete
+uniform-rank-three profile spectrum is an explicit interval and count.
+The compact circular/acnodal and smooth elliptic types have torsion and
+known large-n upper-spectrum gaps; no extension of this interval theorem
+to them is claimed. The full scalar c(n), which also involves mixed
+ranks and configurations on no cubic, still lacks a nonexponential
+algorithm. Continue research rather than marking the goal complete.

@@ -1,0 +1,85 @@
+# Почти корневая граница для всех композиционных support-моделей b
+
+1 декабря 2026. Усиление proofs/exponential-small-hankel-quotient.md. Общий выигрыш: решить не один выбранный functional, а саму возможность polynomial-size linear/Boolean/tropical композиционного представления всей b-support. Устанавливается значительно более сильная exp(N^{1/2-o(1)}) граница. Это всё ещё НЕ lower bound scalar b(N).
+
+## 1. Самодостаточная 3AP-free конструкция
+
+Для каждого достаточно большого even m существует множество {v_1,...,v_m} положительных integers в [1,Q], где
+
+    Q <= m exp(C sqrt(log m)),
+
+без нетривиальной трехчленной arithmetic progression: v_i+v_j=2v_k implies i=j=k.
+
+Доказательство Behrend-type construction без внешнего input. Возьмем целое h с (h-1)²<log_2(m)<=h², a=2^h, d=h+4. В [0,a-1]^d найдется одна sphere ||x||²=R с не менее a^d/(d(a-1)²+1)>=m lattice points для sufficiently large m: числитель/denominator >=2^{h(h+2)}/(h+5), аm<=2^{h²}. Кодируем x числом Σ_{j=0}^{d-1}x_j(2a)^j. В равенстве code(x)+code(y)=2code(z) нет carries, поскольку все digits сумм <2a; значит x+y=2z координатно. Одна sphere строго convex: x,y,z одинаковой нормы и z=(x+y)/2 forces x=y=z. После сдвига +1 получаем положительные integers <=(2a)^d+1. Log этого bound <=log m+O(sqrt(log m)), поскольку log_2Q<=(h+1)(h+4)+1 иlog_2m>(h-1)². Выберем любыеm точек sphere. Параметры готовятся целочисленно; конструкция эффективна и числовой scale Qnear-linear. Для lower bound никакая гипотеза NP-hardness не требуется. Она явная конечная и не использует NP-hardness.
+
+## 2. Equality gadget с near-linear numbers
+
+Пусть X={x in {0,1}^m: |x|=m/2}. Положим U_i=4v_i, U=maxU_i, V=2U,
+
+    L=100(V+m+1), T=100L, B=3T+4L+V.
+
+Для x,y in X зададим3m items
+
+    a_i(x)=T+U_i+x_i,
+    b_i(y)=T+L+U_i-y_i,
+    c_i=T+3L+V-2U_i.
+
+Все они строго между B/4 и B/2. Their total is mB, потому что Σx=Σy. Любая triple суммB имеет ровно одну item каждой role a,b,c: role digits0,1,3 должны суммироваться4, остаточные perturbations bounded6V+3<L. Затем equality сводится к
+
+    U_i+U_j-2U_k+x_i-y_j=0.
+
+Divisibility4 дает x_i=y_j; 3AP-free property дает i=j=k. Таким образом items partition into m B-sum triples iff x=y. Все items иB bounded m exp(O(sqrt(log m))), не m^4.
+
+## 3. Source lift без избыточного m-масштабирования
+
+УмножимB иitems на постоянную100. Source proof из2026-11-29/b-profile-recognition.md требует только:
+
+* все item sizes>m;
+* item margins надB/4 sufficiently greater10;
+* m<=k/4 и B>=24, k=q+1>2B;
+* B/4<items<B/2 иtotal=mB.
+
+Они выполнены: T>=10000m, constant100 обеспечивает margins>=25; q>2B impliesk>4m. Поэтому scale100(m+1), удобный для произвольных3PARTITION inputs, здесь НЕ нужен. Все шаги Hall completion/rank localization/one-filler-per-hole/four-items-exclusion буквально применяются. Возьмем smallest power2 q сq+1>2B, N=q²+q+1 иs=q+1-B+6. Profile: N-m old blocks q+1, m fillerss, и3m item blocks. Оно b-feasible iffx=y. РазмерN не зависит отx,y и
+
+    N <= m² exp(O(sqrt(log m))).
+
+Все item encodings distinguish bits: разныеU_i разнесены не меньше4, role intervals не пересекаются. Hence rows/columns indexed byX действительно различны.
+
+## 4. Lower bound
+
+Разделим profile monomial into rowP_x (all common blocks+c-items+a(x)) и columnQ_y (b(y)). Получаем equality matrix with nonzero diagonal and zero off-diagonal для exact b-support. Любая ordinary scalar-boundary compositional linear matrix model dimensiond factorizes эту matrix черезd, поэтому
+
+    d >= |X| = C(m,m/2) >=2^m/(m+1).
+
+То же верно для support-faithful Hankel quotient, любого функционала с exact zero/nonzero acceptance, и Boolean/tropical finite-state acceptance (rectangle argument). Следовательно по бесконечной последовательностиN
+
+    d >= exp(N^{1/2-o(1)}).
+
+В частности для каждого fixed epsilon>0 d>=exp(c_epsilon N^{1/2-epsilon}) eventually along this sequence. Это не просто неудача одного witness-count functional: замена его любым дешевым functional внутри polynomial-state compositional модели невозможна.
+
+## 5. Scope
+
+Не исключены nonlinear scalar algorithms, small arithmetic CIRCUITS с fanout/multiplication разных branches, partition recurrences, succinct encodings длинных vectors, implicit elimination, а также computation только числа accepted monomials. Equality polynomial itself может иметь small circuit при exponential Hankel rank; это важная причина не переносить theorem на b(N). c-support не покрыта abstract projective source. Новая оценка закрывает конкретную алгебраическую программу почти на естественном square-root entropy scale, но не закрывает автономную основную задачу.
+
+## 6. Усиление на noncommuting rank-ordered representations
+
+Commutativitygeneratorнеобязательна,еслиmodelобрабатываетranklistввозрастающемпорядке. Перенумеруемv_iпоубыванию/возрастаниюодинаководляобеихroles. Numericintervalsстрогоупорядочены
+
+    all a-ranks < all b-ranks < all c-ranks < filler s < old k,
+
+внутриroleU_iразнесенынеменьше4, такчтобитнепереставляетпорядок. ПоэтомуcanonicalorderedproductдляполногоsourceprofilefactorizesкакrowA_x=producta_i(x) иcolumnB_y=productb_i(y)productc_i filler^m old^(N-m). Commonfactorпомещаетсявcolumn,вотличиеотcommutativepresentation§4. Получаемтотжедиагональныйminorбезперестановкиматриц. Следовательноlowerboundприменимтакжеклюбойsinglepassrank-orderedfinite-stateweightedrepresentation, дажеnoncommuting. ПроизвольныйRAMсpolyбитамирабочейпамятиисключениемнепокрыт:2^{poly}possiblemachineconfigurationsнеозначаетихявнуюматериализациюилиexp-time.
+
+## 7. Усиление: near-root bound на КАЖДОМ sufficiently large host n
+
+ЧтобынеограничиватьсяsubsequenceN=q²+q+1,добавимодинlongcarrierкsourcefamily. Длялюбогоlarge nвыбираемevenmсm>=sqrt(n) exp(-C sqrt(logn))так,чтобыBehrend-sourcehostN0<=n/4;этообеспечиваетсяuniformboundN0<=m²exp(C0sqrt(logm)),взявCдостаточнобольшим. Sourceчислоrichcarriersr0=N0+3m,дляlarge n<=n/2. ВозьмемK=n-N0,добавимоднуK-carrierиувеличимКАЖДЫЙsourceblockrankна1.
+
+Exactone-longpeelingдает
+
+    N_b(K, (k_i+1)_i)=K+N_b((k_i)_i),
+
+посколькуK>=r0 (нижняяremoveunionlong,trimoutside;верхняяonecrosspointperoldcarrier+privatefill). SourceYESреализуетсянаN0,sourceNOнеосуществимнаN0;новаяfamilyfeasibleнаniffx=y. CommonK-blockпомещаетсявcolumnfactor,всеroleintervalsпосле+1сохраняютпорядок. ПолучаемequalityminorразмераC(m,m/2)навсехlarge n:
+
+    dimension >= exp(sqrt(n) exp(-C sqrt(logn)))
+              = exp(n^{1/2-o(1)}).
+
+Никакойскрытыйgiganticnнет:sourceN0<=n/4,всеranks<=n. Вчастностиpoly-dimensionalcompositionalmodelsнепростоиногда,анавсехsufficientlylargenимеютsuperpolynomialrequiredstatecount. По-прежнемуНЕscalarb-timebarrier.

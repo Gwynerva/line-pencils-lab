@@ -1,0 +1,46 @@
+# 110. Exact polynomial count of the ENTIRE canonical residue-certified class
+
+## Intended gain
+
+Make 109 useful as a complete all-n count, without guessing its asymptotic constant or enumerating accepted histograms. Count precisely the whole class admitted by one canonical arithmetic normal form. This does not claim that every abstract profile has such a form.
+
+## Canonical certificate and class
+
+For a nonempty rich histogram with maximum rank K and tails R_j, process j=K,K-1,...,1. Set q_(K+1)=1 and let q_j be the SMALLEST prime strictly greater than q_(j+1) and at least ceil(sqrt(R_j)). Let C(h)=sum q_j. Define P(n) to be the number of rich histograms with C(h)<=n, together with the empty histogram. Every counted histogram is b-feasible by 109, and ordinary multiplicity is uniquely binom(n,2)-E(h).
+
+Unlike the earlier asymptotic energy box, P(n) is defined by a completely explicit finite all-n predicate. It counts histograms, not prime choices: the primes are canonical.
+
+## Polynomial dynamic program
+
+All q_j<=n in an accepted certificate, so R_j<=q_j^2<=n^2 and K<=n. Sieve primes through n and tabulate Next(q,r), the smallest prime >q with square >=r; absent values mean rejection.
+
+For each K=3,...,n, initialize one state for every 1<=r<=n^2:
+
+    j=K, R_K=r, q_K=Next(1,r), c=q_K.
+
+Discard q_K>n. The state value counts tail histories. Reading down from j to j-1 (while j>3), choose ANY r' with r<=r'<=n^2, put
+
+    q'=Next(q,r'), c'=c+q',
+
+and add the state value if c'<=n. At j=3, impose R_2=R_1=R_3 (there are no ranks below 3). Their primes are the next two primes after q_3, since q_3 already exceeds sqrt(R_3). Accept the state if these two primes plus c are <=n.
+
+Sum all accepted values and add one for the empty histogram.
+
+### Correctness and no duplicates
+
+A histogram with maximum rank K corresponds bijectively to the positive tail sequence
+
+    R_K>0, R_K<=R_(K-1)<=...<=R_3,
+    R_2=R_1=R_3,
+
+through t_j=R_j-R_(j+1). The maximal K is unique. The prime rule is deterministic, so each histogram has exactly one path. Conversely every accepted path defines that histogram and its canonical certificate; 109 makes it feasible. Thus neither prime assignments nor witnesses are overcounted.
+
+## Complexity
+
+A crude implementation uses O(n) outer K choices, O(n) layers, O(n^2) values r, O(n) values q and O(n) costs c, and O(n^2) choices r' per state. Thus O(n^8) integer additions is a safe upper bound; polynomial memory suffices by keeping one layer. State counts have O(n log(n+2)) bits because there are at most (n^2+1)^n possible tail sequences. Consequently the BIT cost is polynomial as well. This is a proved complete count for the whole certificate class, with no exponential preparation, no finite exception list, no asymptotic threshold, and no histogram dictionary.
+
+Tracking the extra energy coordinate E=sum_j(j-1)R_j only adds a polynomial factor, and allows intersections/unions with the previously proved universal energy bands to be counted without duplicates. Such a refinement is optional and is not required for the theorem above.
+
+## Limit
+
+The class is strictly a sufficient class. Small profiles can fail this deliberately wasteful prime certificate, and no equality P(n)=b(n) is claimed. In particular this DP is not a solution of the full scalar problem. Its value is that the entire new universal normal-form family, including arbitrary growing rank/multiplicity, has an explicit polynomial counting mechanism.

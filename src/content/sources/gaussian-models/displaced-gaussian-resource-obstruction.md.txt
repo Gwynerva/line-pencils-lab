@@ -1,0 +1,126 @@
+# Even parity is not the whole obstacle: displaced-Gaussian signatures fail
+
+## Intended global gain
+
+Ordinary local Gaussian / matchgate encodings have already been excluded.
+A possible escape is to allow fermionic linear sources, so signatures may
+mix even and odd parity. In Grassmann coordinates the corresponding local
+ansatz, in a nonzero-vacuum chart, is
+
+    a * exp(sum_{i<j} Q_ij theta_i theta_j)
+      * (1 + sum_i l_i theta_i).
+
+This is the usual algebraic displaced-pure-Gaussian ansatz. Here the claim
+is stated directly for this ansatz and its polynomial closure, so it does
+not rely on terminology for physical fermionic states. If all signatures
+could be put in this class by independent inverse-transpose GL2 bases on
+every resource incidence, a larger Pfaffian route might be possible.
+
+The theorem below excludes that route for every n>=9. It is a LOCAL
+representation obstruction, not a scalar complexity lower bound.
+
+## 1. A necessary three-port spinor identity
+
+Write a_S for the amplitude with occupied modes S, in their fixed order.
+Every three-port displaced-Gaussian signature satisfies
+
+    Q(a) = a_empty a_123 - a_1 a_23
+           + a_2 a_13 - a_3 a_12 = 0.                 (1)
+
+Indeed its odd cubic coefficient is
+l_1 Q_23 - l_2 Q_13 + l_3 Q_12, after vacuum normalization.
+Equation(1) is polynomial, hence also holds in charts of zero vacuum by
+closure. Computational-basis contraction of other ports preserves this
+necessary identity: it is Gaussian postselection, or equivalently the
+corresponding spinor Plucker relation. To avoid any ambiguity, the theorem
+only requires this NECESSARY conditional three-port identity at every
+local signature; it proves impossibility even for that larger class.
+
+## 2. Resource lemma: at most two noncoordinate background ports
+
+Let d>=3 and let u_i,v_i be independent two-vectors. Consider
+
+    W = c tensor_i u_i
+        + sum_i v_i tensor_{j!=i} u_j.                (2)
+
+Ports may be ordered in ANY chosen order. Suppose every three-port
+computational-basis contraction of W satisfies(1). Then every INTERNAL
+port j (2<=j<=d-1) has coordinate background u_j: one of its two entries
+is zero. Thus at most two ports can have noncoordinate background.
+
+Proof. Pick i<j<k. Contract each other port against a coordinate covector
+nonzero on its u_l; such a choice exists for every nonzero u_l. The
+result is a nonzero common factor P times
+
+    c' u_i u_j u_k + v_i u_j u_k
+       + u_i v_j u_k + u_i u_j v_k.
+
+Write u_l=(a_l,b_l), v_l=(c_l,d_l),
+Delta_l=a_l d_l-b_l c_l !=0. Direct expansion of(1) gives
+
+    Q = -2 P^2 Delta_i Delta_k a_j b_j.              (3)
+
+This identity is polynomial and needs no nonzero a_l assumption. All
+factors except a_j b_j are nonzero in characteristic zero. Therefore
+a_j b_j=0. Every internal j admits i<j<k. QED.
+
+The order may differ at each resource, but the count of exceptional
+ports remains at most two. This is stronger than a parity argument and
+explicitly allows local odd/even mixing.
+
+## 3. A triangle with three coordinate selected vectors fails
+
+Let u_i,v_i be independent two-vectors for three ports, let t!=0, and let
+
+    T = u_1 u_2 u_3 + t v_1 v_2 v_3.                (4)
+
+If all v_i are coordinate vectors, T violates(1).
+
+Coordinate swaps preserve the zero locus of Q: swaps of port1 or port3
+negate Q, and swapping port2 preserves it. Diagonal changes only rescale.
+Thus normalize v_i=e_1. Independence then gives u_i=(a_i,b_i), a_i!=0.
+Expanding(1), the product-state part contributes zero, while the added
+111 amplitude contributes t a_1 a_2 a_3 !=0. QED.
+
+## 4. Full clique-resource network
+
+The exact squarezero resource tensor network has one resource for every
+pair e of n vertices and one clique vertex for every subset A, |A|>=3.
+Resource signatures are vacuum plus one selected incidence; clique
+signatures are vacuum plus t_A times all selected incidences. In
+particular each triangle has exactly three ports.
+
+On every incidence permit an arbitrary invertible two-state basis B:
+resource vectors transform by B and clique vectors by B^{-T}, so the
+edge contraction remains exact. Permit arbitrary port ordering at every
+vertex. Assume all transformed signatures satisfy every conditional
+identity(1).
+
+At a resource, its transformed vacuum background is u=B e_0. Lemma2
+allows at most two incidences where this is noncoordinate. Whenever
+B e_0 is coordinate, B^{-T} e_1 is ALSO coordinate: this follows
+immediately by writing the first column of B as (a,0) or (0,b).
+
+Consequently, a triangle for which all three incidences are unexceptional
+has three coordinate selected vectors at its transformed clique vertex.
+Lemma3 forbids this. Every triangle must therefore use at least one of
+the exceptional resource incidences. There are at most
+
+    2 * binom(n,2)
+
+exceptional incidences in total, but binom(n,3) triangles. For n>=9,
+binom(n,3)>2 binom(n,2), a contradiction.
+
+## Theorem and exact scope
+
+For every n>=9, no independent inverse-transpose GL2 basis changes on
+the incidences of the FULL exact clique-resource tensor network put all
+local signatures in the displaced-pure-Gaussian class, for any port
+orderings and nonzero triangle fugacities.
+
+This closes a genuine larger local ansatz than the earlier parity-only
+and ordinary Gaussian routes. It does NOT exclude nonlocal transforms,
+non-Gaussian mixtures, exponentially implicit contractions, higher-bond
+encodings not covered by this two-state proof, or a polynomial scalar
+b(n)/c(n) algorithm of another kind. No full-time bound improves; move
+to the next aggregation mechanism.

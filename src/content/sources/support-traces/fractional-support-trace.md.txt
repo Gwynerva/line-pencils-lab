@@ -1,0 +1,23 @@
+# Дробный trace: точная поддержка без большого целого момента
+
+## Общий выигрыш
+
+Попытка заменить p−1 реплик/экспоненциальный momentmatrix одним скалярным аналитическим functional с лишь polynomial BIT precision. Если для специально симметрического complete-host packing polynomial удастся быстро считать этот functional, он сразу даст b(n), а для любого конечного положительно взвешенного множества реализуемых incidencepatterns — c(n). Ниже доказано точное rounding; быстрого evaluator пока нет.
+
+## Теорема
+
+Пусть F=Σ_h a_h X^h, a_h — неотрицательные целые, не более D ненулевых коэффициентов, 1<=a_h<=B на поддержке. Возьмём ε=1/(8D(1+lnB)). Тогда
+
+    |suppF| <= Z_ε(F):=Σ_{a_h>0} a_h^ε < |suppF|+1/4.
+
+Поэтому любое приближение Z_ε с абсолютной ошибкой <1/8 однозначно восстанавливает |suppF| округлением к ближайшему целому.
+
+Доказательство:0<=ε ln a<=1/(8D), и expu−1<=2u при0<=u<=1/8. Суммарная ошибка<=2Dε lnB<1/4. Нулевая база0^ε=0.
+
+Если logD и logB polynomial(n), битовая длина рационального ε и необходимая рабочая precision polynomial(n). Можно заменить 1+lnB целым 1+ceil(log₂B), чтобы ε был рациональным явно без логарифмического oracle. Для canonical packing weights B<=Bell(Cn2), logB=O(n²logn); D можно взять entropy-optimal candidatebound из entropy-optimal-histogram-code.md. Так что число реплик и precision САМИ не требуют exp(n) битов.
+
+## Нерешённый evaluator и точная граница вывода
+
+Z_ε — коэффициентный ℓ_ε quasitrace, НЕ интеграл |F(e^{iθ})|^ε: latter имеет cross-term interference и не равен Σa_h^ε. Замена его на единственный Fourier/Mahler integral без доказательства неверна. Stable-random-projection representation требует независимого random tag на каждый коэффициент; exact additive precision1/8 обычным sampling возвращает экспоненциальную стоимость. Стандартная black-box rank/L₀ approximation с относительной ошибкой1/D также не даёт polynomial algorithm.
+
+Следовательно это полноценный exact scalar reduction с polynomial-precision requirement, но НЕ достигнутый fullcount algorithm. Оно лишь убирает ложный аргумент, что fractional-moment route обязательно требует exponential numerical precision. Full computational cost пока dominated preparation/evaluation of Z_ε; это остаётся новым конкретным target, а не объявленным ускорением.

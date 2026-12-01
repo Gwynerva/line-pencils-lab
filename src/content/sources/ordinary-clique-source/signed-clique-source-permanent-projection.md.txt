@@ -1,0 +1,35 @@
+# 108. Signed source preparation is already permanent-complete
+
+## Intended gain
+
+The previous ordinary-monotone source lower bound leaves open determinant identities with cancellations. Test whether preparing ALL clique-counter source polynomials as ordinary symbolic polynomials can be polynomial even with arbitrary signed arithmetic. A direct permanent projection settles this conditionally. This is a source-preparation barrier, NOT scalar hardness.
+
+## Explicit projection
+
+Let C_(N,k)(z)=sum_(|A|=k) product_(uv subset A) z_uv in an ORDINARY polynomial ring over characteristic zero. Given an m by m variable matrix X, use N=m^2+1 vertices: an anchor a and vertices v_ij, 1<=i,j<=m. Set
+
+* z_(a,vij)=X_ij;
+* z_(vij,vi'j')=1 if i!=i' and j!=j';
+* all remaining edges to 0.
+
+Then
+
+    C_(m^2+1,m+1) |_(this substitution) = permanent(X).   (1)
+
+Indeed an ordinary compatible clique contains at most one vertex in each row, and hence at most m vertices. Every surviving (m+1)-clique must include the anchor, and its other vertices are precisely the graph of one permutation. The anchor edges contribute exactly product_i X_(i,pi(i)); all other surviving edges contribute 1. This is a bijection of monomials, with coefficient one.
+
+## Consequence
+
+Any polynomial-size ordinary arithmetic-circuit preparation of the whole family C_(N,k), even allowing negative constants and cancellation, gives polynomial-size permanent circuits. By Valiant's permanent-completeness theorem in characteristic zero, this would imply VP=VNP. Likewise a polynomial-size determinant representation with affine entries would give this collapse. The explicit reduction (1), rather than a vague appeal to clique NP-hardness, is the operative statement.
+
+Thus passing from monotone circuits to arbitrary signed determinant circuits does not justify a cheap FULL FORMAL source preparation under the usual algebraic-complexity conjecture.
+
+## Essential square-zero caveat
+
+This argument does NOT transfer to a circuit computed intrinsically in Q[z]/(z_e^2). Substitution z_e=1 is not a ring homomorphism from that quotient: it sends the relation z_e^2=0 to 1=0. Intermediate quotient products may discard terms which would survive in the ordinary ring. An implicit circuit in the nilpotent algebra also does not specify the bit cost of its operations.
+
+Therefore this theorem does NOT rule out a special quotient-only support functional, a non-linear Boolean/tropical construction, or a scalar b(n),c(n) algorithm which never materializes the ordinary source polynomial. It also does NOT assert VP!=VNP as a proved fact.
+
+## Cost/status
+
+The projection has m^2+1 vertices and polynomially many constant/variable substitutions. Its construction is polynomial time and preserves coefficients exactly. This is a rigorous obstacle to one complete preparation route, not a new complete counting algorithm. The search must now avoid the ordinary source, rather than merely adding signs to it.

@@ -1,0 +1,99 @@
+# Complete width-two complementary-defect class: identical b/c minimum and polynomial aggregate count
+
+1 декабря 2026. Автономный поток; ветка60.
+
+## Intended global payoff
+
+Close an ENTIRE growing-rank kernel class by a numerical formula, rather than count one suspended-graph subfamily. All r carriers may grow, and their ranks are r-1,r-2,r-3. This is a complete description for every profile of this width with total defect>=12, for all n, with an elementary polynomial aggregate count. It is not the whole b/c problem: deficits>=3 remain outside the theorem.
+
+## 1. Generic subcubic joins are clean
+
+Let G be any simple graph of maximum degree3. Choose generic real projective points P_v, and use the lines P_u P_v for its edges as carriers. Select ALL pairwise carrier intersections. Then the only collinear triples of DISTINCT selected points are on carrier lines. Moreover three carriers concur only if their graph edges share a common vertex.
+
+The concurrence assertion is checked on the graph of three edges: apart from a star, its possible nonisolated shapes are a triangle, a length3 path, a length2 path plus a separate edge, or a matching. Generic points make the respective three joins nonconcurrent.
+
+For cleanliness, take three selected intersections, each represented by two carrier lines. If a carrier repeats between the pairs, two points lie on it; a forced collinearity of three distinct points is then on that same carrier, by the concurrence assertion. Hence it remains to consider six DISTINCT graph edges paired into three pairs.
+
+If the six-edge graph has a degree-one vertex v with edge uv, vary P_v. If the partner carrier for uv is not incident with u, their intersection sweeps that partner line; universal collinearity with the other two fixed points forces all three onto that carrier (or makes two points identical). If the partner is incident with u, the first point is P_u. Delete both paired edges from the expression. At most ONE of the four remaining edges is incident with u, since maxdegree<=3. Varying P_u now shows that a universal collinearity with the other two intersections can occur only on that one incident carrier, or with repeated points: if that carrier is P_u P_w, the opposite fixed intersection would have to be P_w. This is again an intended carrier collinearity. Thus a non-carrier identity can only come from a six-edge graph of minimum degree2 and maximum degree3.
+
+There are exactly FIVE such nonisolated graphs:
+
+    C6; C3 disjoint C3; theta(2,2,2)=K2,3;
+    theta(1,2,3); K4.
+
+Indeed six edges and minimum degree2 give at most six vertices. Six vertices give cycles; five give two degree3 vertices and three degree2 vertices, hence the two listed simple theta graphs; four give K4. For each graph there are fifteen pairings. A pairing is intended precisely when the three intersection points share an edge-carrier: for adjacent edges their intersection is their common P_v, lying on all edges incident at v; for disjoint edges it lies universally only on those two carriers.
+
+A finite EXACT integer certificate disproves every remaining non-carrier identity. The SAME point coordinates work for all five graphs:
+
+    (90,99,1),(67,44,1),(6,17,1),
+    (29,94,1),(24,40,1),(3,68,1).
+
+The counts of nonintended pairings and minimum absolute nonzero determinants are
+
+    C6:          15,   82894247856
+    C3+C3:       15,   22946768208
+    K2,3:        15,   4389592435200
+    theta123:    14,   9298516849920
+    K4:           9,   165437051253120.
+
+All coordinates, graphs, pairings and determinants are stored in subcubic-join-six-edge-certificate.json. Each nonzero evaluation proves the corresponding determinant polynomial is not identically zero; generic real points avoid their finite union. This finite classification is a proof certificate for a uniform theorem, NOT a b/c prefix benchmark.
+
+One-ended carriers through a designated vertex and free generic carriers are included by adding distinct fresh auxiliary vertices of degree1 and joining to them. These auxiliary points are not marked unless they are actual carrier intersections, so they introduce no extra selected points.
+
+## 2. Arbitrary concurrence degree demands <=2
+
+Let r>=6 and let each prescribed carrier defect d_i be 0,1 or2; actual rich rank is k_i=r-1-d_i. Put
+
+    D=sum d_i,  M=C(r,2),  m=ceil(D/3).
+
+Recall the universal inequality D<=3(M-G), proved in hypertree-defect-profile-antichains.md section1. It gives
+
+    N_X >= S-M+m = M-D+m,  X=b,c.                   (1)
+
+If D=3m, a ternary concurrence system with these carrier degrees is represented by a simple graph on m concurrence vertices: each defect2 carrier is one graph edge, each defect1 carrier is a one-ended line, and every vertex is filled to total degree3. If a=#defect2 and b=#defect1, then 2a+b=3m. Such a graph exists precisely when a<=C(m,2) and a<=floor(3m/2). For m>=4 these inequalities hold automatically. A simple graph with maximum degree3 and floor(3m/2) edges exists for every m>=4 (cycle plus a matching of chords); deleting edges gives every smaller edge count. Section1 realizes it cleanly. All other intersections are double. The number of selected points is M-2m, attaining(1).
+
+## 3. Rounding D modulo3, still without geometric oracle
+
+All statements below use m>=5 or the explicitly noted m=5 case, so the maxdegree3 graphs needed have at least four vertices.
+
+If D=3m-1, realize m-1 triple nodes, then OMIT one ordinary carrier intersection, decreasing both incident carrier lengths by1.
+
+* If there are at least two defect1 carriers, subtract1 from those two demands before the triple-node construction; both then have no triple nodes, so their mutual double intersection is available to omit.
+* If there is exactly one defect1 carrier, pair it with a defect2 carrier and subtract1 from each; the first has zero residual demand, so again their pair is ordinary.
+* If there are no defect1 carriers, D is even, m is odd and v=m-1 is even>=4. Change two chosen defect2 demands to1. The residual graph has degrees3 at v-2 vertices and2 at two vertices: use a cubic graph on v vertices minus one edge. Attach the two chosen one-ended carriers at its two DISTINCT free vertices. Their pair is ordinary and can be omitted.
+
+In each case the final ranks are exact and the shared-gain loss is m, so(1) is attained.
+
+If D=3m-2 and some defect1 carrier X exists, set its residual triple demand to0 and keep every other demand unchanged. The residual sum is3(m-1). Build the triple-node system, omit the ordinary pair between X and any other carrier Y, then add ONE generic private point to Y. This gives exactly the desired ranks and attains(1).
+
+If D=3m-2 and no defect1 carrier exists, m is even, hence for D>=12 necessarily m>=6 and v=m-1 is odd>=5. Choose two defect2 carriers X,Y. Keep X's residual triple demand2, change Y's to1, and keep the others unchanged. The residual total is3v. Use a simple graph with degree3 at v-1 vertices and degree2 at one vertex w; it is a cycle on odd v plus a matching covering all vertices except w. Assign Y to the free one-ended port at w, and assign X to an edge NOT incident with w (such an edge exists). Their pair is ordinary. Omit it and add one generic private point to X. The ranks are exact and the loss is m.
+
+Deleting a whole selected double point preserves cleanliness. Generic private fill introduces no extra collinear triple. Thus these are actual real constructions, not abstract incidence trimming.
+
+For D=12, the divisible construction has m=4. For D=13, m=5 and a defect1 carrier must exist. For D=14, m=5 and the no-defect1 case uses v=4. All larger cases above apply. Therefore EVERY D>=12 is covered.
+
+## 4. Exact complete theorem and count
+
+For EVERY profile with r>=6 rich carriers, each k_i in {r-3,r-2,r-1}, and D=sum(r-1-k_i)>=12,
+
+    N_b(h)=N_c(h)=C(r,2)-floor(2D/3).                (2)
+
+No eventual threshold or hidden preparation is involved. At fixed r,D, write a=#rank(r-3), b=#rank(r-2), c=#rank(r-1). Then 2a+b=D and a+b+c=r. The number of distinct profiles is exactly
+
+    floor(D/2)-max(0,D-r)+1,  12<=D<=2r.             (3)
+
+Distinct(r,D,a) give distinct histograms, since r is their total carrier count and the three actual ranks determine a,b,c. There is NO counting of geometric witnesses.
+
+The exact number of all profiles from this COMPLETE width-two class on n points is therefore
+
+    sum_{r>=6} sum_{D=12}^{2r}
+      1[C(r,2)-floor(2D/3)<=n]
+      (floor(D/2)-max(0,D-r)+1).                     (4)
+
+Only r=O(sqrt(n)+1) contribute, because D<=2r. The double sum has O(n) summands and polynomial bit cost. Profiles with larger n are obtained by generic free-point padding.
+
+The finitely bounded defect sector D<12 can be dealt with by a constant-size complementary kernel, but no unverified small table is needed for theorem(2)-(4). The theorem deliberately states the exact large-D class instead of concealing finite checks.
+
+## 5. Global boundary
+
+This is a full polynomial aggregate mechanism for all profiles in a growing three-rank window tied to their carrier number, and it works identically in real and abstract geometry. It closes the maxdefect2 part of the complementary-gain problem. It does NOT prove that maxdefect>=3 configurations can be rearranged to subcubic joins. In fact those require carriers through three or more independently constrained concurrence points, exactly where generic-coordinate independence is lost. No global polynomial b/c algorithm follows yet.

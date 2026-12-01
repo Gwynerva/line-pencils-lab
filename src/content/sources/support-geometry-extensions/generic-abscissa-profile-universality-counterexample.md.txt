@@ -1,0 +1,35 @@
+# 116. Fixing generic abscissae loses an infinite numeric profile family
+
+## Intended gain
+
+Collinearity is linear in the ordinates y_i once distinct abscissae x_i are fixed. If every numerical real profile had a representative with one generic choice of all x_i, the real-geometry oracle might reduce to a single combinatorial linear matroid. This proposed complete reduction is false.
+
+## Exact counterfamily
+
+Let r>=4, n=binom(r,2), and take the rich profile (r-1)^r. It is clean-realizable by r generic straight carriers and all their pairwise intersections. The pair-resource/gain calculation in `universal-small-treewidth-witness-obstruction.md` shows that EVERY representative on n points has exactly one selected point on each pair of carriers, all these points distinct, and no other selected points. In particular every representative is a complete r-line arrangement in this sense.
+
+Its labelled abscissa vectors form a semialgebraic set of dimension at most 2r-3, strictly less than n for r>=4.
+
+To justify the bound, parameterize nonvertical lines by slope and intercept, 2r real variables. An affine shear/scaling y -> a y+b x+c, a!=0, preserves every abscissa and acts freely with dimension 3 on a generic nonparallel arrangement. Equivalently, normalize three ordinate parameters using this action on an open chart. Thus the rational map to its n intersection abscissae has image dimension <=2r-3. Include all finite relabellings and all required affine charts: their finite union has the same dimension bound. Generic real representatives already exist, and degenerations with parallel or coincident carriers cannot supply the specified distinct pair intersections. Vertical-carrier charts are limits/alternative parameter charts with no larger dimension.
+
+Therefore an algebraically generic n-tuple of abscissae cannot realize this numerical histogram, regardless of how its incidences are relabelled. The construction is an infinite PROFILE counterexample, not merely a special nonstretchable labelled pattern.
+
+## Scope
+
+For fixed x the surviving y-constraints really are linear; this useful fact is not disputed. The failed step is universality of generic x for the full profile support. Non-generic abscissa strata must still be searched. The counterfamily itself is easy to count and has a simple parametrization, so this is not a scalar complexity lower bound. A recursive treatment of all such strata might still be possible, but no polynomial bound on that complete recursion has been obtained.
+
+## Uniform strengthening: failure at EVERY sufficiently large n
+
+Let r be maximal with binom(r,2)<=n and delta=n-binom(r,2)<r, keeping the SAME profile (r-1)^r and padding the generic-line witness by delta generic free points. For every representative write p_1 for the number of points on exactly one rich carrier, u for the number on none, and ell for arities of shared points. The pair/gain identity gives
+
+    unused carrier pairs + sum_(ell>=3) binom(ell-1,2) <= delta.
+
+Since ell-2<=binom(ell-1,2), and S=r(r-1), elementary incidence counting yields
+
+    p_1+2u=2n-S+sum_(ell>=3)(ell-2)<=3delta.
+
+For any fixed incidence pattern, the r carriers use 2r projective parameters; all shared points are determined by them, each private point needs one parameter, and each free point two. Thus the FULL realization set has dimension at most
+
+    2r+p_1+2u <= 2r+3delta <5r=O(sqrt n).
+
+There are finitely many labelled incidence patterns, so their union and its abscissa image have the same uniform dimension bound. For sufficiently large n this is <n. Therefore at EVERY sufficiently large n, a realizable numerical profile is missed by every algebraically generic n-tuple of abscissae. No claim about its scalar counting difficulty follows.

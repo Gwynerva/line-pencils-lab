@@ -1,0 +1,93 @@
+# 127. The FIRST geometric correction for the FULL support partition functions
+
+## Intended gain
+
+The global Bessel limit 126 makes b and c indistinguishable at leading dilute activity. Determine exactly when geometry first becomes visible in the FULL all-rank count, and whether that correction can be prepared by finitely many constant-size kernels. This is a global nonlinear-resummation theorem, not a small-n computation. It does not evaluate the unweighted totals at activity 1.
+
+## Verified structural inputs
+
+Use the exact long-removal/minimum-point theorem from the evening structure/interval-budget reports, and `2026-11-30/evening/six-carriers-theorem.md` with its independent review: if at most SIX carriers have length below r-1, abstract and clean-real minimum point counts coincide. Also use the independently checked Fano lift in `fixed-excess-partition-correction.md`, section 10.
+
+Write Z_b,n and Z_c,n as in 126. Then, locally uniformly for complex z,
+
+    n^8 [Z_b,n(z/n)-Z_c,n(z/n)] -> Psi(z),             (1)
+
+where Psi is an explicitly FINITE-KERNEL computable entire function, positive for positive z, of the form
+
+    Psi(z)=A_infinity z^(15/2) I_1(2sqrt z)+P(z).      (2)
+
+The Bessel notation in (2) is the entire power series z^8 sum_(m>=0) z^m/[m!(m+1)!]. P is a finite polynomial (degree at most 41 with the safe cutoff below). In particular the full weighted support difference is Theta_z(n^-8) for every fixed z>0. This is NOT a statement about b(n)-c(n) at activity 1.
+
+## The constant kernels and exact coefficients
+
+For L>=1 consider sorted demand multisets D=(D_1,...,D_7), with
+
+    max(1,3-L)<=D_i<=5.
+
+Let N_b(D) be the minimum point count of an abstract partial seven-carrier configuration with at least D_i selected points on carrier i. Let N_c(D;U) be the corresponding CLEAN real minimum, with upper lengths U_i=L+D_i and no unlisted rich line. Carriers with lower demands 1 or 2 are designated partial carriers, not required to be rich after long removal. These are precisely the already defined interval-budget kernels, with no extra helpers.
+
+Put
+
+    A_L=sum_D [N_c(D;L+D)-N_b(D)].                    (3)
+
+The sum has at most binom(11,7)=330 terms. Every kernel has a disjoint-private witness of size sum D_i<=35, so all minima lie in [0,35]. Thus A_L<=11550. For L>=35 every upper bound L+D_i>=36 exceeds every possible minimum witness size, so the uppers are irrelevant and A_L is ONE CONSTANT A_infinity. All these constants are effectively computable by finite abstract skeleton enumeration and fixed-dimensional real feasibility. No growing-n preparation is hidden.
+
+Define
+
+    Psi(z)=sum_(L>=1) A_L z^(L+7)/[L!(L-1)!].         (4)
+
+This converges everywhere; eventual constancy of A_L gives (2), with P the finite correction for L<35. The demand 3^7 has N_b=7,N_c=8 (Fano/Sylvester–Gallai, with the eight-point cubic witness), so A_L>=1 and Psi(z)>0 for z>0.
+
+## Why exactly seven short carriers give (3)
+
+Fix total rich-carrier count r=L+7. A profile with exactly seven short lengths has k_i<=r-2=L+5; the other L lengths are >=r-1=L+6. If any short k_i<=L, its residual lower demand is zero and there are at most six active residual carriers. An abstract optimum can drop all zero-demand helper incidences; the six-carrier clean theorem then gives a clean real optimum, so no b/c difference occurs.
+
+Therefore a differing profile with seven short carriers has k_i=L+D_i with the D above. Exact long removal gives
+
+    N_X(profile)=sum_(long j) k_j-binom(L,2)+N_X(kernel).
+
+Its contribution to the difference of the all-n ordinary generating functions is
+
+    z^(L(L+6)-binom(L,2)+N_b(D))
+       (1+z+...+z^(Delta_D-1)) / product_(i=1)^L(1-z^i),
+
+where Delta_D=N_c-N_b, and a zero sum means no contribution. The padding factor has CANCELLED against the difference of the two minimum-point shifts. This cancellation is essential: it lowers the eventual degree by one.
+
+Consequently its fixed-r coefficient asymptotic is
+
+    Delta_D n^(L-1)/[L!(L-1)!].
+
+Profiles with >=8 short carriers have smaller degree; profiles with <=6 cannot differ. For r=7 all short lengths are bounded, so the difference vanishes eventually. This explains the first possible global dilute order n^-8, rather than n^-7.
+
+## Uniform summation: no illegal growing-r use
+
+Let D_r(n)=b_r(n)-c_r(n)>=0. Choose m=C log n. The unrestricted-histogram negative-binomial bound from 126 gives
+
+    sum_(r>m) D_r(n)(R/n)^r <=2^-m exp(4R),
+
+which becomes o(n^-8) if C is large. For r<=m, a differing profile has s>=7 short carriers and q=r-s>=1 long carriers; q=0 would imply n=O(r^2), impossible here for large n.
+
+There are at most binom(r+s,s)<=(2r)^s/s! short multisets. Since a differing profile lies between two minimum-point thresholds whose gain gap is <=binom(r,2), its long sum lies in an interval of O(r^2) integer values, all <=n+O(r^2).
+
+For partitions of an exact sum T into q positive parts, the elementary staircase injection gives
+
+    p_q(T)<=binom(T+binom(q,2)-1,q-1)/q!
+            <=(T+q^2)^(q-1)/[q!(q-1)!].
+
+Indeed add 0,1,...,q-1 to the sorted parts to make them strict, then take all q! distinct permutations. Thus, uniformly for r<=C log n,
+
+    D_r(n)<=C r^2 sum_(s>=7,q=r-s>=1)
+        [(2r)^s/s!] n^(q-1)/[q!(q-1)!].
+
+The omitted factor exp(O(r^3/n)) is uniformly bounded and tends to one where required. Multiplying by (R/n)^r and n^8, use r^s/s!<=exp(r). The resulting double series is bounded by a constant times
+
+    sum_(q>=1,s>=7) (q+s)^2
+      (eR)^q/[q!(q-1)!] * (2eR)^s n^(7-s).
+
+It is uniformly summable for n>4eR. The terms s>=8 are O_R(1/n). For s=7 the q-series has a summable majorant independent of n, and its coefficientwise limits are exactly (3). Dominated convergence proves (1), uniformly on |z|<=R. No fixed-r asymptotic was applied outside its valid fixed-r limit.
+
+## Computational meaning and limits
+
+The entire first geometry correction is prepared by at most 34*330 finite seven-carrier interval kernels plus the one stabilized set of 330 kernels. Thereafter Psi is a finite polynomial plus a Bessel function; its values or Taylor coefficients are computed without enumerating profiles at growing n. This is a complete first-correction formula for the FULL support activity model.
+
+It does not produce the full scalar b(n),c(n), since those correspond to z=n rather than a fixed compact z in (1). Higher short-core orders form an unbounded hierarchy. No extrapolation of the local-uniform limit to z=n is asserted. The global polynomial-time goal remains unachieved.

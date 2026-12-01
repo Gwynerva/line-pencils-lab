@@ -1,0 +1,188 @@
+# Complete polynomial count of ALL profiles with distinct rich ranks
+
+## Intended global gain
+
+Find a whole growing-rank slice in which the full point-cost valuation,
+not just a sufficient construction, collapses to a known partition
+statistic. The result below removes every exponential preparation factor
+for ALL rich profiles of multiplicity at most one, uniformly in n.
+It is a complete slice, not the full scalar b/c problem. A real infinite
+counterfamily shows that replacing 'one' by 'two' is already false for
+the proposed pair-only normalization.
+
+## 1. Distinct carrier lengths always have a pair-only optimum
+
+For any vector of POSITIVE DISTINCT carrier lengths q, its minimum
+abstract point count is achieved by a skeleton whose shared nodes have
+arity at most two. Therefore its abstract and clean real minima agree.
+
+Proof by recursive long removal. For r positive distinct integers, their
+maximum is at least r. The set J of lengths >=r-1 is therefore nonempty;
+write L=|J|. In any realization the union of these L carriers has at
+least
+
+    C_J = sum_(j in J) q_j - binom(L,2)
+
+points: pair intersections are at most one, and merging more than two
+carriers at one node saves no more than their pair budget. Every other
+carrier has at least (q_i-L)_+ points outside this union. Trimming
+memberships is legitimate for an ABSTRACT lower bound. Thus
+
+    N_b(q) >= C_J + N_b( ((q_i-L)_+ : i notin J) ).    (1)
+
+Remove zero residuals. The positive residuals remain distinct, so repeat.
+The process ends at the empty vector.
+
+Conversely suppose the residual minimum has a pair-only skeleton. Add
+the L new carriers generically, select all their pairwise intersections,
+and select one new intersection with each old active carrier. This adds
+L points to every active carrier. A zero-residual carrier q_i<=L instead
+selects exactly q_i of its intersections with the new carriers. No new
+carrier has more than r-1 selected shared nodes, which fits its length
+because q_j>=r-1. Private fill restores every new carrier's prescribed
+length. The new union uses exactly C_J points, all distinct from the
+old selected point set, and every new shared node is double.
+
+Induction produces a pair-only skeleton attaining(1). Any pair-only
+skeleton is clean-realizable: choose r independent generic planar lines,
+mark just the prescribed pair intersections, add private points away
+from finitely many forbidden pair-lines, and pad free points generically.
+All unwanted determinants are nonzero generic conditions. This proves
+the equality of both minima and the claimed normalization.
+
+The argument also applies to intermediate lengths1 and2; these need not
+be rich final lines. In the actual counted class every original length
+is at least3. No real carrier-membership trimming was used in a lower
+bound; the abstract lower bound and explicit real upper bound coincide.
+
+## 2. A single Nash--Williams statistic gives the exact point count
+
+For a sorted partition q, let q' be its conjugate, d its Durfee size, and
+
+    delta(q)=max(0, max_(1<=j<=d)
+                      [j-sum_(i=1)^j(q'_i-q_i)]).
+
+Let S=sum q. The maximum edge count M in a simple carrier graph with
+degrees <=q_i has deficiency
+
+    S-2M = the least D>=delta(q) with D==S mod2.       (2)
+
+This is the general already verified degree-cap identity, with no
+even-sum restriction: append D degree-one vertices, apply the
+Nash--Williams/Erdos--Gallai criterion, and delete these new vertices.
+The lower bound follows from the violated inequalities. The proof in
+universal-graph-join-cost-compiler.md and the archived mixed-core count
+gives the complete chain, not a fractional relaxation.
+
+Every carrier-graph edge saves exactly one point compared with private
+incidences, so the pair-only minimum is(S+D)/2. Section1 makes this the
+TRUE b/c minimum for distinct q. Because 2n-S already has parity S,
+
+    q is feasible on n points  <=> delta(q)<=2n-S.    (3)
+
+In particular S<=2n for every feasible distinct-rank profile.
+
+## 3. Strict Barnes--Savage recurrence
+
+Let F_v(N,k,l,s) count STRICT partitions lambda of mass N, maximum<=k,
+length<=l, minimum part>=v, with delta(lambda)<=s. Only v=1,2,3 occur.
+Negative arguments give zero. N=0 gives one if k,l,s are nonnegative.
+For positive N, k<v or l=0 gives zero. Normalize
+
+    k<=N, l<=min(N,k-v+1), s<=N.
+
+The strict length bound is essential: it rules out e.g. two parts equal
+to1 at k=1. Put
+
+    N'=N-k-l+1,  s'=s+l-k-1,  k'=max(0,k-2).
+
+Then
+
+ F_v(N,k,l,s)=F_v(N,k-1,l,s)+F_v(N,k,l-1,s)
+             -F_v(N,k-1,l-1,s)+H,                  (4)
+
+where, for v>=2,
+
+ H=F_(v-1)(N',k',l-1,s')-F_(v-1)(N',k',l-2,s'),
+
+and, for v=1,
+
+ H=F_1(N',k',l-1,s')-F_1(N',k',l-3,s').
+
+Proof. Inclusion-exclusion leaves exact maximum k and exact length l.
+Remove the first row and first column of the Ferrers diagram. Strictness
+gives remaining maximum at most k-2. The standard first-row/column
+corank calculation gives mass N' and slack s'; the first inequality
+requires s'>=0. When v>=2 every one of the l-1 lower rows survives,
+so the child has EXACT length l-1 and minimum v-1. When v=1, at most
+ONE part equal to1 can disappear. The child therefore has length
+EXACTLY l-1 or l-2, which explains the difference at l-3, not the
+unrestricted-partition cutoff l-1 alone. Inserting that unique lost1
+if necessary is inverse to the map. The exceptional k=1 empty-child
+case is handled by k'=0 and the normalized strict length bound.
+
+Primary source for the underlying corank/row-column bijection:
+[Barnes--Savage1995, Lemmas3--5/Theorem1](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v2i1r11/pdf/).
+The STRICT variant, especially its l-3 boundary, is proved above.
+
+## 4. Exact all-n scalar formula for the COMPLETE slice
+
+Let Dist(n) count ALL feasible rich profiles with t_j in{0,1} for every
+j>=3. Then, for BOTH b and c,
+
+    Dist(n)=1+sum_(S=1)^(2n) F_3(S,2n,2n,2n-S).      (5)
+
+The initial1 is the empty rich profile. A strict partition q is exactly
+one such rich histogram; ordinary multiplicity follows uniquely from the
+pair budget. Sections1--2 give necessity and sufficiency, so there is no
+geometric oracle, candidate-profile enumeration, or unknown threshold.
+
+There are O(n^4) table states(N,k,l,s), three values of v, and O(1)
+additions/subtractions per state. Counts have O(sqrt(n)) bits by the
+partition bound at mass2n. A conservative direct bit-time bound is
+O(n^5), memory O(n^4) integers. Construction of a representative from
+one partition is also polynomial, by Section1.
+
+Executable implementation: ../strict_rank_profile_count.py.
+Its structural selftest compared55488 exact restricted/slack states
+with independent strict-partition enumeration and checked136 identities
+between the long-peeling minimum and the independently computed corank
+formula, all PASS. The test identified and corrected the k=1 duplicate1
+boundary before this theorem was stated. These are recurrence/kernel
+checks, not a new numerical b/c prefix.
+
+## 5. Why max multiplicity TWO is already different, for every large n
+
+There is a clean rational14-point configuration with rich lengths
+
+    (3,3,4,4,5,5,6).
+
+An explicit certificate is
+multiplicity-two-counter-certificate.json. Use the high points
+(0,0),(0,1),(1,0),(2,0), and carrier lines
+
+    x+2y-2=0, y=0, 29x-y=0, x=0,
+    31x-y-31=0, x+y-1=0, 50x-y-100=0.
+
+Select the four high points, pair intersections
+04,24,34,25,26,36,46,56, and private points(50,-49),(82,4000)
+on carriers5 and6. Direct exact integer determinants verify no other
+rich line. Its incidence mass is30, so NO pair-only realization can
+have14 points, as each point would supply at most two incidences.
+Its true minimum is14: the four largest carriers have union at least
+6+5+5+4-binom(4,2)=14.
+
+For any n>=22 put K=n-14>=8. Increase all seven source lengths by1
+and append the giant rank K. The resulting profile has maximum rich
+multiplicity2, is clean-realizable on n points, and has true minimum n.
+The usual one-long-carrier deletion/extension gives this minimum exactly.
+Any pair-only realization would, after deleting the giant's points,
+give a pair-only realization of the source on14 points (trim excess
+residual memberships if necessary), impossible. Equivalently its
+pair-only minimum is K+15=n+1.
+
+Thus the COMPLETE strict-rank compiler is a real whole-class theorem,
+but its normalization does not even extend to multiplicity at most two.
+It cannot be mistaken for a full b/c algorithm. Further work must handle
+genuine repeated-rank concurrence kernels rather than merely optimize
+this polynomial slice.

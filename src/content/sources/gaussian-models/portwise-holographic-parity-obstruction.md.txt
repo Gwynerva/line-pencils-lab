@@ -1,0 +1,66 @@
+# No portwise holographic parity basis for the full clique-packing network
+
+1 декабря 2026. Автономный поток; новая ветка57.
+
+## Intended global payoff and exact scope
+
+A polynomial determinant/Pfaffian evaluator would remove the exponential resource transfer. Previous work excluded only a SINGLE uniform two-state holographic basis. Here the obstruction is proved for INDEPENDENT GL(2,C) bases on EVERY incidence edge. It already prevents simultaneous PARITY signatures, hence also ordinary matchgate signatures. It does not exclude nonlocal transforms, larger bond dimensions, nonlinear algorithms, or a direct polynomial scalar count.
+
+## Network and theorem
+
+For n>=4, use one triangle/clique selection vertex for each A subset[n], |A|>=3. Its arity e=C(|A|,2) signature is
+
+    E_A = e0^(tensor e) + t_A e1^(tensor e),  t_A != 0.
+
+Every pair resource has d=2^(n-2)-1>=3 incidence ports and signature
+
+    W_d = e0^(tensor d) + sum_i e1_i tensor e0_(others).
+
+On an incidence edge allow ANY invertible B on the clique side and B^(-T) on the resource side, independently on every edge. Contraction is preserved.
+
+**Theorem.** No such collection of bases makes every transformed vertex a parity signature. In particular no collection makes them all matchgates, even before addressing planarity.
+
+A parity signature is an eigenvector of Z^(tensor arity), Z=diag(1,-1). Both even and odd choices are allowed independently at vertices.
+
+## Intrinsic background lemma for the W tensor
+
+Let d>=3, and u_i,v_i be independent pairs in C^2. Consider
+
+    S = c tensor_i u_i + sum_i v_i tensor_(j!=i) u_j,
+
+where c is arbitrary and every displayed derivative coefficient is nonzero (absorbed in v_i). If S is a parity signature, then EVERY u_i is a coordinate vector.
+
+Proof. Fix i!=j and flatten the tensor with these two ports on the left. Because at least one other port remains, its column space is exactly
+
+    V_ij = span{u_i tensor u_j,
+                 v_i tensor u_j + u_i tensor v_j + c' u_i tensor u_j}.
+
+The complement background and derivative vectors are independent, so this space really has dimension2. In bases (u_i,v_i),(u_j,v_j), a general element of V_ij has matrix
+
+    [[a,b],[b,0]],
+
+after absorbing c'. Its determinant is -b^2. Thus V_ij contains exactly ONE projective rank-one vector, namely u_i tensor u_j. Parity of S implies V_ij is invariant under Z tensor Z: applying Z on complementary ports is invertible and does not change the column space. Its unique rank-one line must therefore be invariant. Hence Z u_i is proportional to u_i and Z u_j proportional to u_j. Each u_i is a coordinate eigenvector of Z. This holds for every port. QED.
+
+This argument uses only parity, not a classification of Gaussian tensors. It also covers d=3, where the complementary flattening has two independent columns.
+
+## Apply duality along every resource edge
+
+At each resource vertex u_i=B_i^(-T)e0, v_i=B_i^(-T)e1. The lemma forces u_i coordinate. On the adjacent clique port b_i=B_i e1 is also coordinate, since
+
+    (B_i^(-T)e0)^T (B_i e1)=e0^T e1=0.
+
+In dimension2 the vector orthogonal to a coordinate vector is the other coordinate vector. Let a_i=B_i e0; a_i and b_i are independent.
+
+## A triangle cannot then have parity
+
+Take any triangle vertex, of arity3. Its transformed tensor is
+
+    T = a_1 tensor a_2 tensor a_3 + t b_1 tensor b_2 tensor b_3.
+
+Independent coordinate bit flips and scalings preserve the property of having parity, so assume b_i=e1 for all i. Write a_i=alpha_i e0+beta_i e1, where alpha_i!=0 by independence.
+
+The coefficient of 000 is alpha_1 alpha_2 alpha_3 !=0, so a parity tensor T would have EVEN parity. The three weight1 coefficients are beta_1 alpha_2 alpha_3, alpha_1 beta_2 alpha_3, alpha_1 alpha_2 beta_3; the second product term changes none of them. Therefore parity forces beta_1=beta_2=beta_3=0. But then the weight3 coefficient is t!=0, contradicting even parity. QED.
+
+## Complexity consequence and limitation
+
+This closes the complete family of ordinary two-state local holographic basis changes, including edge-dependent, arity-dependent, nonsymmetric choices. No asymptotic complexity lower bound for b(n) follows: more general gadgets, larger states, nonlocal identities and aggregate-only evaluations are not represented by this theorem. The full scalar polynomial algorithm remains open; this branch is therefore stopped and research moves to a different global mechanism.

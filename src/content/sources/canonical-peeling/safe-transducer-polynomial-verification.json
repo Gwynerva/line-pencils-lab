@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "interval_identities": 576,
+  "enumerated_lists": 47202,
+  "rejected_lists": 4048,
+  "scope": "accepted interval transfer and safe(3) mass-cutoff repair; no global prefix benchmark"
+}

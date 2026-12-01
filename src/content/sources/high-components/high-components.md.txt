@@ -1,0 +1,56 @@
+# Теорема разделения high-компонент: полный геометрический оператор поперечных контактов
+
+Разработано в этом потоке; литературный приоритет не проверен. **Глобальный результат:** произвольные clean point-line компоненты можно независимо расположить и соединить ЛЮБЫМ графом поперечных двойных контактов без новых богатых линий. Поэтому real realizability линейного скелета точно факторизуется по компонентам, связанным shared-узлами кратности≥3. Это не утверждает малого числа самих неприводимых high-компонент.
+
+## 1. Вход и выход оператора
+
+Даны конечные компоненты(P_i,L_i), гдеP_i — marked points, L_i — разные designated carrier-lines. Каждая старая marked-тройка коллинеарна только на designated carrier. Helper-carriers с0,1,2 marked points разрешены. Внутренние incidence и nonincidence должны быть точными.
+
+Пусть F — произвольный простой граф на всех carrier-метках, с рёбрами ТОЛЬКО между разными компонентами. После независимых общих projectivities компонентов отметим точку L_u∩L_v для каждогоuv∈F. Тогда:
+
+* все старые marked points и новые точки различны;
+* новая точка лежит ровно на двух designated carriers своих концов;
+* carrier длиныk получает ровноdeg_F новых пунктов;
+* никаких других marked-rich линий нет.
+
+Число пунктов N'=Σ|P_i|+|E(F)|. Если исходные carrier-ранги≥3, выходной histogram получается просто заменой каждогоk_u наk_u+deg_F(u). Это оператор на ЛЮБЫХ исходных профилях, не только специальных фазовых seeds.
+
+## 2. Предварительные generic условия
+
+Независимые PGL₃ позволяют избежать: coincidences carriers/points разных компонент; попадания old-point на foreign-carrier; concurrence трёх разных carriers, если они не все принадлежат одной компоненте. Последнее proper: при распределении2+1 foreign-line может избежать фиксированного intersection двух других; при1+1+1 линии свободны. Эти условия обеспечивают различность всех новых pair-nodes и их точные carrier-incidences.
+
+Остаётся исключить не-designated коллинеарные тройки. Если два new-nodes разделяют carrier, их прямая уже designated; третья marked-point лежит на ней только в intended случае по preliminary условиям. Поэтому в дальнейших случаях все определяющие carriers различны.
+
+## 3. Полное доказательство отсутствия новых троек
+
+**Три old-points.** Внутри одной компоненты всё задано; иначе singleton-компоненту можно двигать, и cross-collinearity proper. При распределении2+1 переменная singleton-точка движется по открытому plane-orbit.
+
+**Два old-points и один new-node.** Если оба old из одной компоненты и одна endpoint-line тоже оттуда, их секущая либо совпадает с этой carrier (intended), либо пересекает её в фиксированном пункте, которого foreign endpoint-line может избежать. Если old-component не содержит endpoint, new-node можно свободно двигать. Если old-points из двух endpoint-компонент, рассмотрим point-line flag второй: при old-point на endpoint-line collinearity трёх заставила бы foreign old-point лежать на этой линии, что предварительно исключено; при nonincidence old-point движется вне endpoint-line и избегает нужной секущей. Остальные распределения имеют свободную singleton-точку или линию.
+
+**Один old-point и два new-nodes без общей carrier.** Четыре endpoint-lines имеют распределение2+2,2+1+1 или1+1+1+1 по компонентам: одна компонента не может дать более двух концов, так как каждое ребро cross. При наличии singleton carrier-компоненты без old-point двигаем эту линию: её new-node движется по partner-line, не совпадающей с секущей двух остальных points (preliminary no-cross-concurrence исключает такое совпадение). Остаётся2+2 с old-point в одной из двух компонент. Две линии другой компоненты можно расположить как любую ordered pair разных линий; их intersections с двумя partner-lines поэтому независимо выбираются и не обязаны быть коллинеарны с old-point. Условие proper.
+
+**Три new-nodes с шестью разными endpoint-lines.** Если имеется singleton-компонента, двигаем её линию как выше. Если singleton нет, остаются ровно3+3 и2+2+2 (cross-рёбра не допускают более трёх концов одной компоненты). В случае2+2+2 каждая ordered pair carriers может быть выбрана произвольно независимо, поэтому нет identity. В случае3+3 ordered triple lines каждой стороны либо concurrent, либо nonconcurrent. Nonconcurrent triple можно свободно расположить как любую line-triangle. Для concurrent triple выберем произвольный центрQ и три независимых rays QN_j, где N_j — произвольные points на трёх partner-lines; их можно выбрать неколлинеарными, а rays — разными. PGL₃ транзитивна на ordered concurrent triples разных линий, поэтому и здесь matching-collinearity не identity.
+
+Случаи исчерпаны. Каждое unwanted условие — ненулевой polynomial; конечный union его zero-loci не покрывает пространство projectivities. Это доказывает оператор. □
+
+## 4. Точная факторизация реализуемости
+
+В абстрактном линейном carrier-скелете назовём high узел кратности≥3. Соединим carrier-метки, если они встречаются в одном high-узле, и возьмём связные компонентыH₁,...,H_q. Удалим все double-nodes между разнымиH_i. Сохраним внутри каждойH_i её high-nodes, внутренние double-nodes и private points; carrier-lines могут временно стать helper-линиями с<3 points.
+
+**Теорема.** Исходный скелет имеет clean real realization ТОЧНО когда каждый из этих marked point-line компонентов имеет такую realization.
+
+Необходимость — restriction исходного свидетеля. Старый retained-point не может лежать на carrier другой компоненты: тогда он был бы удалённым cross-double либо high-узлом, соединяющим компоненты. Поэтому retained subsets сами clean. Достаточность — доказанный оператор для графа удалённых cross-double-nodes, затем generic free padding. Pair-linearity делает этот граф простым. □
+
+Таким образом циклы поперечных двойных контактов НЕ создают дополнительных cross-ratio obstruction. Все реальные obstruction живут внутри одного high-connected core. Это exact equivalence для произвольных размеров и рангов.
+
+## 5. Конструктивная цена
+
+Для rational/algebraic входа generic projectivities можно выбрать ДЕТЕРМИНИРОВАННО с polynomial-bit integer entries. Введём9 matrix-variables на компоненту. Transformed old-point имеет degree1; transformed carrier черезadjugate — degree2; new-node — degree4; unwanted triple determinant — degree≤12. Каждое constraint использует не более ШЕСТИ компонент, то есть≤54 scalar variables, независимо от общего размера входа.
+
+Выбираем по одному ненулевому coordinate-polynomial для nonzero/cross-product условий и добавляем triple determinants. Их числоQ polynomial(N'+|L|). Каждый polynomial degree≤12 доказан ненулевым; его dense coefficient-list имеет ограниченную абсолютной константой длину. Последовательно специализируем variables целыми из1,...,12Q+1, сохраняя nonzero каждого polynomial. Для любого текущего variable каждый ненулевой polynomial имеет≤12 значений, делающих его тождественным нулём по оставшимся variables (достаточно одного ненулевого coefficient). Поэтому допустимый выбор всегда есть и находится exact проверками за polynomial input цену. Общая координатная высота остаётся полиномиальной, фактически добавленные matrix entries имеют O(logQ) бит.
+
+Если каждая компонента задана в поле степени≤D, coefficient одного constraint лежит в compositum≤6 полей, degree≤D⁶. Не требуется compositum ВСЕХ компонент. Exact bounded-degree algebraic arithmetic и bounded-arity specialization поэтому дают polynomial(N',|L|,D,input bits) процедуру. Для произвольных невычислимых real coordinates остаётся только existential геометрическая часть.
+
+## 6. Предел ускорения
+
+Это глобальная факторизация и полный constructive contact-оператор, но high-connected core может содержать ВСЕ carriers и ВСЕ points: dense pure-triple конфигурации — простой пример. Число возможных core-профилей и их scalar дедупликация ещё не подсчитаны полиномиально. Поэтому theorem не закрывает полный b/c алгоритм; она точно выделяет оставшуюся геометрическую задачу вместо скрытого общего QE на всех cross-связях.

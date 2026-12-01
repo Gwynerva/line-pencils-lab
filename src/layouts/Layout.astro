@@ -1,14 +1,41 @@
 ---
 import '../styles/site.css';
+import {Sun,Moon,Monitor} from '@lucide/astro';
+import {themeBootstrap} from '../lib/themes.mjs';
 import 'katex/dist/katex.min.css';
-const {title,description='A working mathematical library of line intersection profiles.'}=Astro.props;
+import logo from '../../public/logo.svg?raw';
+const {title,description='A working mathematical library of line intersection profiles.',indexPage=false}=Astro.props;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const nav=[['b(n)','sequences/b/'],['c(n)','sequences/c/'],['d(n)','sequences/d/'],['Research Heap','research/'],['Sources','sources/'],['Search','search/']];
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><meta name="description" content={description}/><title>{title} · Line Pencils Lab</title><link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`}/><link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}/><script is:inline>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'auto'}catch{}</script></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><meta name="description" content={description}/><title>{title} · Line Pencils Lab</title><meta property="og:title" content={`${title} · Line Pencils Lab`}/><meta property="og:description" content={description}/><meta property="og:type" content="article"/><link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`}/><link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}/><script is:inline set:html={themeBootstrap}/></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="header-inner"><a class="brand" href={`${base}/`}><span class="brand-mark" aria-hidden="true">∩</span><span>Line Pencils <strong>Lab</strong></span></a><nav aria-label="Main navigation">{nav.map(([label,path])=><a aria-current={Astro.url.pathname===`${base}/${path}`?'page':undefined} href={`${base}/${path}`}>{label}</a>)}</nav><button id="theme" class="theme" aria-label="Change color theme">Theme</button></div></header>
-<main id="main"><slot/></main>
-<footer><p>Line Pencils Lab · Statements, proofs, and the space between them.</p><div><a href={`${base}/access/`}>Data & agent access</a><a href={`${base}/llms.txt`}>llms.txt</a><a href="https://github.com/Gwynerva/line-pencils-lab">GitHub</a></div><p class="fine">New text & illustrations: CC BY 4.0 · New code: MIT · Imported evidence retains its stated provenance and license.</p></footer>
-<script>document.querySelector('#theme')?.addEventListener('click',()=>{const current=document.documentElement.dataset.theme;const next=current==='dark'?'light':current==='light'?'auto':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('theme',next)}catch{}document.querySelector('#theme')!.textContent=`Theme: ${next}`;document.querySelector('#theme')!.setAttribute('aria-label',`Change color theme, current: ${next}`);});</script>
+<header><div class="header-inner"><a class="brand" href={`${base}/`}><span class="brand-mark" aria-hidden="true" set:html={logo}/><span>Line Pencils <strong>Lab</strong></span></a><nav aria-label="Main navigation">{nav.map(([label,path])=><a aria-current={Astro.url.pathname===`${base}/${path}`?'page':undefined} href={`${base}/${path}`}>{label}</a>)}</nav><button id="theme" class="theme" aria-label="Change color theme" title="Change color theme"><Sun class="theme-sun" size={20} aria-hidden="true"/><Moon class="theme-moon" size={20} aria-hidden="true"/><Monitor class="theme-auto" size={20} aria-hidden="true"/></button></div></header>
+<main id="main" data-pagefind-body={indexPage?true:undefined}><slot/></main>
+<footer><p>Line Pencils Lab · Statements, proofs, and the space between them.</p><div><a href={`${base}/access/`}>Data & agent access</a><a href={`${base}/llms.txt`}>llms.txt</a><a href="https://github.com/Gwynerva/line-pencils-lab">GitHub</a></div><p class="fine">Logo adapted in color from <a href="https://gwynerva.github.io/line-pencils/">How n Lines Can Meet</a> by Petra Radko, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p><p class="fine">New text & illustrations: CC BY 4.0 · New code: MIT · Imported evidence retains its stated provenance and license.</p></footer>
+<script>
+import {readableDate} from '../lib/dates.mjs';
+import {themeState} from '../lib/themes.mjs';
+import {activateDiagrams} from '../lib/diagrams';
+void activateDiagrams();
+function refreshDates(){document.querySelectorAll<HTMLTimeElement>('time[data-relative-date]').forEach(time=>{time.textContent=readableDate(time.dataset.relativeDate!);});}
+refreshDates();setInterval(refreshDates,60000);
+const systemTheme=matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(preference,save=false){
+ const state=themeState(preference,systemTheme.matches);
+ document.documentElement.dataset.themePreference=state.preference;
+ document.documentElement.dataset.theme=state.theme;
+ if(save)try{localStorage.setItem('theme',state.preference)}catch{}
+ const label=`Color theme: ${state.preference}${state.preference==='auto'?` (${state.theme})`:''}. Click to change.`;
+ document.querySelector('#theme')?.setAttribute('aria-label',`Change color theme, ${label}`);
+ document.querySelector('#theme')?.setAttribute('title',label);
+}
+applyTheme(document.documentElement.dataset.themePreference);
+document.querySelector('#theme')?.addEventListener('click',()=>{
+ const preference=document.documentElement.dataset.themePreference;
+ applyTheme(preference==='auto'?'dark':preference==='dark'?'light':'auto',true);
+});
+systemTheme.addEventListener('change',()=>applyTheme(document.documentElement.dataset.themePreference));
+window.addEventListener('storage',event=>{if(event.key==='theme')applyTheme(event.newValue);});
+</script>
 </body></html>

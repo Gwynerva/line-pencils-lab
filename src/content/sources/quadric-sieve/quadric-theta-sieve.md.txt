@@ -1,0 +1,54 @@
+# Арифметическое сито смешанных коллинеарностей на квадрике
+
+Разработано в этом потоке; литературный приоритет не проверен. **Общий результат:** весь rich-профиль integer-quadric slice семейства вычисляется точной theta/Möbius формулой без построения его пунктов или прямых; допустимы произвольные K,d,S,c. Здесь считается профиль заданной семьи, НЕ число всех c(n)-профилей.
+
+## 1. Семейство и знаменатель прямой
+
+ДляK≥3,d≥1,S,c положительных целых берём
+
+    P={(t,x)∈Z×Z^d:0≤t<K, ||x||²=S+ct²}.
+
+Vertical line содержит≤2 points. Любая≥3-point line имеет вид(t,u+t v), u,v∈Q^d, u²=S,v²=c,u·v0: три sphere-равенства заставляют polynomial тождественно исчезнуть.
+
+Пусть q — наименьший знаменатель vectorv. Поскольку линия содержит integer evaluation, qu=W иqv=V целые. Целые evaluations происходят ТОЧНО при t≡a modq для единственного a∈{0,...,q−1}; primitive условие gcd(q,V₁,...,V_d)=1 это гарантирует. Тогда
+
+    W²=Sq²,V²=cq²,W·V=0,W+aV≡0modq.
+
+Количество selected evaluations равно
+
+    m(q,a)=1+floor((K−1−a)/q).
+
+Для богатой линии m≥3, откудаq≤(K−1)/2. Каждый рациональный ruling имеет единственныеq,a,W,V; ориентационного делителя2 нет, так как первая координатаt фиксирует направление параметра.
+
+## 2. Точная coefficient-формула
+
+Обозначим
+
+    Θ_(q,a)(X,Y,Z)=Σ_(w,v∈Z:w+a v≡0modq) X^(w²)Y^(v²)Z^(wv),
+    A(q,a)=[X^(Sq²)Y^(cq²)Z⁰] Θ_(q,a)^d.
+
+Это считает все W,V с congruence, включая proper denominator. Примитивное число равно
+
+    C(q,a)=Σ_(e|q) μ(e) A(q/e,a mod(q/e)).         (1)
+
+Доказательство: при e|q иe|всеV координаты congruence заставляетe|всеW; деление наe даёт ровно A(q/e,a). Обычная Möbius inversion выбираетgcd(q,V)=1. Поэтому дляm≥3
+
+    t_m(P)=Σ_(q≤(K−1)/2) Σ_(0≤a<q:m(q,a)=m) C(q,a).            (2)
+
+Число пунктов
+
+    N=Σ_(t=0)^(K−1) [X^(S+ct²)](Σ_(j∈Z)X^(j²))^d,
+
+а ordinary count восстанавливается парным бюджетом. Все строки считаются ровно один раз; witness multiplicity отсутствует.
+
+## 3. Полная цена и mixed-механика
+
+Для каждогоq≤K/2 координатные sums достаточно обрезать |w|≤q√S,|v|≤q√c. ВΘ^d храним X-degree≤Sq²,Y-degree≤cq² и Z-degree в[−q²√(Sc),q²√(Sc)]. Последняя граница верна и для partial products по Cauchy–Schwarz. Это polynomial(S,c,K) states. Повторное умножениеd раз и Möbius/divisor sums имеют polynomial(d,S,c,K) arithmetic и bit complexity; count-bitlength O(d log((S+c+1)K)). Бесконечные theta sums не скрывают вычислительный oracle.
+
+При большихd сами конфигурации экспоненциальны, но их ПОЛНЫЙ mixed-profile вычисляется pseudo-polynomial в небольших arithmetic parameters. Формула объясняет все кратности: меньшие rich-ranks — это denominator/residue classes рациональных ruling-slopes. Unit-slice алфавит главной теоремы убивает эти proper denominators арифметически, делая ранг чистым.
+
+## 4. Почему класс не универсален для всего c
+
+После homogenization все points лежат на квадрике Q(x)−ct²−Sz²=0 сигнатуры(d,2). Она не содержит projective plane: maximal totally isotropic vector-space имеет dimension2. Три богатые carrier-lines, попарно встречающиеся в ТРЁХ РАЗНЫХ selected points, породили бы plane с quadratic restriction, исчезающим на трёх разных прямых; это заставило бы restriction быть нулём, противоречие. Поэтому selected Berge-треугольников нет.
+
+Rank-preserving plane projection не создаёт selected point-line incidences, так что запрет сохраняется. Между тем histogram-семейство t_(r−1)=r,t3=1 наC(r,2) пунктах ВЫНУЖДАЕТ все carrier triangles. Оно не может быть получено одной такой quadric моделью при минимальномn. Следовательно даже mixed theta operator сам по себе не является полной формулойc; необходимы контакты/склейки либо иные геометрические strata.

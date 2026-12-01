@@ -1,0 +1,33 @@
+# 112. A polynomial-countable class with the FULL leading abstract entropy
+
+## Intended gain
+
+Check whether the exponential NUMBER of feasible histograms itself explains the exponential algorithm. It does not: a standard transversal-design family has the full leading entropy of b(n), yet its complete scalar count is a single binomial coefficient. The affine construction is standard and overlaps the mechanism of archived lower bounds; no novelty for finite-field designs is claimed.
+
+## Exact whole class
+
+Let q be a prime power, 3<=K<=q, Kq<=n. On K columns, each with q points, choose distinct field elements x_j. For each affine function f(x)=ax+b over F_q, the graph {(j,f(x_j)):j<=K} is a q^2-member family of K-point blocks, any two intersecting at most once. Assign any prescribed r<=q^2 blocks to DISTINCT affine functions, and truncate block i to its first k_i columns. Thus EVERY histogram with maximum rich rank<=K and total number of rich lines<=q^2 is abstractly realizable on n points.
+
+The ENTIRE class contains exactly
+
+    T(n;q,K)=binom(q^2+K-2,K-2)                       (1)
+
+different full profiles: choose the K-2 nonnegative rich multiplicities with sum<=q^2, then ordinary multiplicity is uniquely the unused pair count. This is stars-and-bars on numerical histograms. It does not count assignments of affine functions or truncation witnesses.
+
+All pair budgets hold automatically from the construction. Multiplicities can be assigned arbitrarily to functions, so no additional energy test or matching condition is hidden.
+
+## Polynomial algorithm and full leading entropy
+
+Take q to be the smallest prime >=sqrt(n), K=floor(n/q), for large n. Then K<=q and Kq<=n, and q/sqrt(n)->1 by the prime number theorem. Hence K/sqrt(n)->1 and Stirling's formula gives
+
+    log T(n;q,K)=(1/2+o(1))sqrt(n)log n.              (2)
+
+The known full abstract count satisfies log b(n)=(1/2)sqrt(n)log n+O(sqrt n). Thus this whole exactly countable class already has the SAME leading entropy as the entire b-support. Stronger standard prime-gap estimates can quantify the subleading error; no such improvement is needed here.
+
+Finding q by trial division through 2ceil(sqrt(n)) is deterministic polynomial time by Bertrand's postulate. Evaluate (1) by the usual multiplicative/binomial recurrence with polynomial-bit integers. This gives a fully explicit all-n formula for this class (when K>=3), not an asymptotic preparation scheme.
+
+## What this proves and what it does not
+
+Any claim that 'b has exp(Theta(sqrt(n)log n)) profiles, therefore every exact scalar counter needs exponential time' is invalid even at the sharp leading-entropy scale. Formula (1) counts such a large family in polynomial BIT time. The residual outside the box may still be exponentially large and geometrically/combinatorially difficult; no formula for that residual has been proved.
+
+This is not a full algorithm for b(n), and has no automatic c(n) version. It is an important correction of strategy: the new global algorithm must exploit support regularity, not merely shrink the number of feasible profiles. The standard affine source gives a concrete test case which every proposed complexity obstruction must pass.

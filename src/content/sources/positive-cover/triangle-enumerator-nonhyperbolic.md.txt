@@ -1,0 +1,41 @@
+# Full triangle witness polynomial is not real-rooted
+
+Общийпредполагаемыйвыигрыш:использоватьmatching-polynomial/hyperbolicity/stabilitymachineryдляполногоclique-resourceoperator,возможноизвлекатьsupportrankбезgraphcatalogue. Exactcomplete-hostcounterexampleпоказывает,чтодажеoneuniformrankpositivewitnesspolynomialнеreal-rooted.
+
+## Теорема
+
+ПустьI_n(z)=Σ_P z^{|P|}, суммаповсемpartialSteinertriplesystemsнаlabeled[n] (edge-disjointtrianglesKn). I_7неимееттольковещественныекорни. Значитmultivariategeneralclique-packingwitnesspolynomialнеявляетсяrealstable:specializationвсехnontriangleactivitiesв0ивсехtriangleactivitiesвzсохранилабыreal-rootedness.
+
+Достаточнотрехtopcoefficientsdegree7:
+
+    [z^7]I7=30,
+    [z^6]I7=210,
+    [z^5]I7=1050.
+
+СемиточечныйSTSединствененсaccurateincidenceFano, автоморфизмыGL3(F2)порядка168, поэтомуlabeledcount7!/168=30. Уpartial6triplesоставшиеся3edgesобразуютEulerianordinarygraph (allvertexdegrees even, посколькуnoddиtriplesпотребляют2),значитоднутriangle;completionunique. Отсюда30*7=210.
+
+Уpartial5triplesleaveимеет6edgesиallevenvertexdegrees. РазложениенаcyclesдаетлибооднуC6,либо2edge-disjointC3 (онимогутделитьоднувершину). ВоsecondcasecompletiontoSTSunique, число30*C(7,2)=630. LabeledC6на7pointsчисло7*5!/2=420. Длякаждойтакойleavecomplementимеетunique5triangledecomposition: seventhpointсоединенсо6cyclevertices, поэтомуего3trianglesсоответствуютperfectmatchingвcomplementC6. Оставшиеся6edgesдолжныобразоватьдвеtriangles. ВcomplementC6единственныеtriangles—двепаритетные3-sets;значитmatchingоднозначен,тридиаметраcycle. Итого630+420=1050.
+
+Еслиdegree7polynomialсpositivecoefficientsимееттолькореальныекорни,Newtoninequalitiesтребуютlogconcavitynormalizedcoefficients. Дляk6:
+
+    (a6/C(7,6))² >= (a5/C(7,5))*(a7/C(7,7)),
+    30² >= 50*30,
+
+чтоложно900<1500. Этострогоедоказательствобезчисленныхroots.
+
+Researchscriptcheck_packing_realrooted.pyнезависимымexactpairdeletionполучилI7=(1,35,385,1575,2310,1050,210,30)иSturmrealrootcount5<degree7;тольковерхниетрикоэффициентынужныдоказательству.
+
+## Scope
+
+Выводотноситсякpositivewitnessenumerator,некscalarb(7). ДляsubgraphfamilyегоcopyK7+isolatesсохраняеттотжеcounterexampleприarbitraryambientn. Неутверждается,чтоI_nnonrealrootedдлякаждогоn>=7,еслиобязателенcompletehostиподстановкиразрешенытолькопоrank. Никакойобщийscalarcountlowerboundнеполучен. Стабильностьмоглабыбытьдоказанадругомуoperator/новомуfunctional,нонеестественномуwitnesspolynomial.
+
+## Дополнение: сама поддержка, а не только witnessweights, не Lorentzian
+
+Для n7 exactчислаrichprofiles поr равны
+
+    b_r(7)=[1,5,4,2,2,1,1,1],
+    c_r(7)=[1,5,4,2,2,1,1,0].
+
+Проверка без reuseготовойтаблицы:onecarrier k3..7даёт5;two carriersдают3²,3·4,3·5,4²;threecarriersдают3³,3²4;fourдают3⁴,3³4;далеетолькоpure3. Quadanchorнаружи3pointsпозволяетмаксимум3triples(каждыйрасходуетdistinctoutsidepair), поэтому3⁴4невозможен;5anchorнаружи2pointsпозволяетмаксимум1triple;две4linesна7pointsделят1point,leaveK3,3неимеетtriangle. Этиаргументыисключаютвсеоставшиесяmixedprofiles. Нужныеquad+3triplesстроятсяизexternaltriangleиanchorчерез3различныхsecantcrosspoints. Всеpure3t0..6real: trianglevertices+3sidemidpoints+centroidдают6triples; последовательносдвигаемmidpointвдольсвоейside,снимаяпооднойmediantripleдо3,затемснимаем3sideincidencesпоодной. Всеnewaccidentaltriplesизбегаютсяконечнымиgenericchoices. Sevenpure3естьFanoabstractиrealNOпоSylvester–Gallai.
+
+ВобоихsupportHilbertsequencesr3нарушаетlogconcavity:2²<4·2. Поэтому даже переходотweightedwitnessGFкBooleanprofilecountsнепозволяетобъявитьстандартноеhomogenizedrankpolynomialLorentzian. Thisisaconcretecountertouniversalalgebraicmethod,неasymptoticclaimи невычислениепрефиксарадиновыхчисел. Возможная eventuallogconcavityunfilteredlargenэтимнеисключается.

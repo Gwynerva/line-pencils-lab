@@ -1,0 +1,23 @@
+[
+  {
+    "n": 16,
+    "file": "b-catalog-16.txt",
+    "origin": "2026-11-28/b-bench-state/b-catalog-16.txt",
+    "sha256": "76419746d8578e1ab6dc19744d4ed9ccca0df4cd4b9d6ed09e374579d765da64",
+    "license": "Not established; original rights retained."
+  },
+  {
+    "n": 17,
+    "file": "b-catalog-17.txt",
+    "origin": "2026-11-28/b-bench-state/b-catalog-17.txt",
+    "sha256": "8e8409e8097a1841ede587bb0c3846f7acdcae36a3b05342223382951321e18d",
+    "license": "Not established; original rights retained."
+  },
+  {
+    "n": 18,
+    "file": "b-catalog-18.txt",
+    "origin": "2026-11-28/b18-projected-state/b-catalog-18.txt",
+    "sha256": "f7a606fc928afbe20d5af6b8a1eb5e4892cd4e8be3da863ece36694d5495ba24",
+    "license": "Not established; original rights retained."
+  }
+]

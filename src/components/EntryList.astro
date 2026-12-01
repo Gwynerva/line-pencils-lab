@@ -1,4 +1,7 @@
 ---
+import DateLabel from './DateLabel.astro';
+import ContentIcon from './ContentIcon.astro';
+import {base} from '../../scripts/catalog.mjs';
 const {entries}=Astro.props;
 ---
-<ul class="entries">{entries.map(e=><li><div class="entry-meta">{e.level&&<span class={`badge ${e.level}`}>{e.level}</span>}{e.type&&<span>{e.type}</span>}<time datetime={new Date(e.updated).toISOString()}>{new Date(e.updated).toISOString().slice(0,10)}</time></div><h3><a href={e.url}>{e.title}</a></h3><p>{e.description}</p>{e.tags&&<div class="tags">{e.tags.map(tag=><span>{tag}</span>)}</div>}</li>)}</ul>
+<ul class="entries">{entries.map(e=><li><div class="entry-meta">{e.kind==='sources'&&<><ContentIcon kind={e.kind} sourceType={e.sourceType}/><span class="source-kind">{e.sourceType==='website'?'Website':e.sourceType==='article'?'Article':e.sourceType==='book'?'Book':'Other'}</span></>}{e.level&&<span class={`badge ${e.level}`}>{e.level}</span>}{e.type&&<span>{e.type}</span>}<DateLabel value={e.updated}/></div><h3><a href={e.url}>{e.title}</a></h3><p>{e.description}</p>{e.tags&&<div class="tags">{e.tags.map(tag=><a href={`${base}/research/?tag=${encodeURIComponent(tag)}`}>{tag}</a>)}</div>}</li>)}</ul>

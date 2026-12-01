@@ -1,0 +1,30 @@
+# Нормализация профильного Rees semigroup уничтожает всю сложность
+
+1 декабря 2026. Автономный поток structural_review. Доказанное ограничение cone/normalization метода; не scalar complexity lower bound.
+
+## Цель
+
+Представить полный count как Hilbert function нормального affine semigroup, затем применить короткий polyhedral generating function. Проверяется естественный semigroup минимального point-cost.
+
+Для фиксированного конечного rank set K⊂{3,4,…} определим
+
+    S_X(K)={(n,t): n≥0, t∈Z_≥0^K,
+              profile t реализуется наnpoints}, X=b,c.
+
+Параметр n включает free padding. Generic disjoint union доказывает аддитивное замыкание. (0,0) принадлежитS; приn0,t≠0 реализации нет.
+
+## Теорема: saturation по масштабированию тривиальна
+
+Для каждого n≥1 и t≥0 существует целоеm≥1, такое что (mn,mt)∈S_X(K). Следовательно root-closure / saturation в lattice содержит ВСЕ nonnegative integer vectors сn≥1, независимо отX. Она не сохраняет ни b/c-различия, ни pair-budget curvature.
+
+Доказательство. Для каждого фиксированного k существует α_k<1 иC_k, такие что чистый профиль k^T реализуется надR на≤C_k(T+1)^α_k points. Дляk3 можноα=.5; дляk4 архивнаяshell theorem даётлюбуюα>.5; дляобщегоk достаточноrawtorus construction +largest-L greedy, α=(d−1)/d<1, d=1+ceil(log₂k). Берем по одному generic independent component длякаждогоkсчисломlines m t_k. Всего points≤Σ_(k∈K)C_k(mt_k+1)^α_k=O_t,K(m^α), α=maxα_k<1. Длябольшогоm это≤mn; free paddingдоказываетclaimдляc, азначитдляb. ∎
+
+Приэтомn0,t≠0 НИКОГДАнепопадаетвsaturation, таккакmn0. Замкнутая real cone generatedbyS, напротив, содержиттакжеboundaryraysn0,t>0 какпредел m^(-α)подходящихмасштабов; closurecone —полнаяnonnegativeorthant. Поэтомуcone closureещёгрубеепоследовательногосатурирования.
+
+## Семigroup не может быть finitely generated уже наодномrank
+
+Если S_X({k}) имел finite generators(n_i,t_i), то укаждогоненулевогоt_i имеемn_i≥1. Значитотношениеt/nлюбогоnonzeroelement ограничено max_i t_i/n_i. Но чистыеk-профили имеютT/N_X(k^T)≥const·T^(1−α_k)→∞. Противоречие. Это не просто не-normality: естественный semigroup не affine finitely generated, даже дорастущегочислаranks.
+
+## Граница
+
+Pure3 abstract count всёравно легко считается через quadratic packing maximum, несмотрянабесконечнуюgeneration иtrivialsaturation. Поэтому theorem не запрещает nonlinear count recurrences. Он только показывает, что ordinary affine-semigroup normalization / fixed rational cone не можетсохранитьнужныеfineprofiles; успешныйметоддолженучитыватьsublinearpointcost/curvature, анеоднородныйcone.

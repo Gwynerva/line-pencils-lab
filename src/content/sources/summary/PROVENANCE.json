@@ -1,0 +1,2395 @@
+{
+  "schema_version": 2,
+  "scope": "Every published non-index companion file in research, sequences and sources modules.",
+  "files": [
+    {
+      "file": "b-count-tools.zip",
+      "path": "/line-pencils-lab/research/abstract-pair-deletion/b-count-tools.zip",
+      "sha256": "3ea1dc4be7d842d6bf506aa54d94a7ca11fb036fd5b2f362198cf871e300f6b8",
+      "bytes": 5863,
+      "original": [
+        "Prepared for this laboratory; precise proof dependencies and any excerpt origins are documented in the owning module index.md."
+      ],
+      "license": "Imported excerpts retain original rights; no new license assigned. Newly authored code is MIT; new prose/illustrations are CC BY 4.0.",
+      "provenance_locator": "/line-pencils-lab/research/abstract-pair-deletion/"
+    },
+    {
+      "file": "b_hashed_bitset_count.py",
+      "path": "/line-pencils-lab/research/abstract-pair-deletion/b_hashed_bitset_count.py",
+      "sha256": "6e51108525f43b8bea2e7fd2695a7d4f91136aae2b6b365048c7b5ff6ff4a514",
+      "bytes": 3219,
+      "original": [
+        "2026-12-01/b_hashed_bitset_count.py",
+        "2026-12-01/runs/b/algorithm/b_hashed_bitset_count.py"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "b_orbit_moment_count.py",
+      "path": "/line-pencils-lab/research/abstract-pair-deletion/b_orbit_moment_count.py",
+      "sha256": "59e848fa38fa405226e0b3d368e94042d156fbef087cd5c35899eb6ced2ae6ac",
+      "bytes": 4297,
+      "original": [
+        "2026-12-01/b_orbit_moment_count.py"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "b_point_graph_support.py",
+      "path": "/line-pencils-lab/research/abstract-pair-deletion/b_point_graph_support.py",
+      "sha256": "d1cea61695918ec8ab92349a7e3115a28b8daae762d1e817feed8140ac607742",
+      "bytes": 4725,
+      "original": [
+        "2026-12-01/b_point_graph_support.py",
+        "2026-12-01/runs/b/algorithm/b_point_graph_support.py"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "pair-deletion.svg",
+      "path": "/line-pencils-lab/research/abstract-pair-deletion/pair-deletion.svg",
+      "sha256": "7f8a879ee17c8f498842a3177f3ab6bf0f2d3ca2a314657506f352480b7d606a",
+      "bytes": 1113,
+      "original": [
+        "Newly authored illustration for the pair-deletion research module."
+      ],
+      "license": "CC BY4.0.",
+      "provenance_locator": "/line-pencils-lab/research/abstract-pair-deletion/"
+    },
+    {
+      "file": "verify.py",
+      "path": "/line-pencils-lab/research/cubic-arithmetic-kernels/verify.py",
+      "sha256": "1e5c39e8e5e728217430f52a6c47fc312d9fcf70439ae9daec986ef086d58b49",
+      "bytes": 2212,
+      "original": [
+        "Prepared for this laboratory; precise proof dependencies and any excerpt origins are documented in the owning module index.md."
+      ],
+      "license": "Imported excerpts retain original rights; no new license assigned. Newly authored code is MIT; new prose/illustrations are CC BY 4.0.",
+      "provenance_locator": "/line-pencils-lab/research/cubic-arithmetic-kernels/"
+    },
+    {
+      "file": "positive-log-certificate.json",
+      "path": "/line-pencils-lab/research/positive-log-obstruction/positive-log-certificate.json",
+      "sha256": "b1bd666de95007bde32c496b7c97fdfc70b28ca7c95506404c3da835cee9d89d",
+      "bytes": 14402,
+      "original": [
+        "Prepared for this laboratory; precise proof dependencies and any excerpt origins are documented in the owning module index.md."
+      ],
+      "license": "Imported certificate portions retain original rights; no new license assigned. Newly generated audit values are distinguished in the owning source module.",
+      "provenance_locator": "/line-pencils-lab/sources/positive-log-obstruction/",
+      "previous_published_sha256": "b9cb42d4c4171a18b23b363ddcee938d53ccd4ad8512fa08a95da42ef126d8db",
+      "adaptation": "Integers beyond JavaScript safe-integer range serialized as decimal strings; mathematical integer values unchanged. Both portable verifiers rerun; see source:positive-log-obstruction."
+    },
+    {
+      "file": "positive-log-parameters.json",
+      "path": "/line-pencils-lab/research/positive-log-obstruction/positive-log-parameters.json",
+      "sha256": "5cc22253bad8d4be0b75d515c04bd8f40a826e92dde95f0f271183afa4bca449",
+      "bytes": 8615,
+      "original": [
+        "2026-12-01/c-growth-ratio/data/full-positive-log-parameters-rational.json"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "positive-occupancy-certificate.json",
+      "path": "/line-pencils-lab/research/positive-log-obstruction/positive-occupancy-certificate.json",
+      "sha256": "9e523586493f35eedee0df5a44d0c2b25e9944906f66530d65785bcbd07d03c6",
+      "bytes": 1078,
+      "original": [
+        "2026-12-01/c-growth-ratio/data/full-positive-ALL-occupancy-refutation-certificate.json"
+      ],
+      "license": "Imported certificate portions retain original rights; no new license assigned. Newly generated audit values are distinguished in the owning source module.",
+      "previous_published_sha256": "e55247f9ac1219a6e65846891b984e09839d6f06b64feee394c2aabeac676eea",
+      "adaptation": "Integers beyond JavaScript safe-integer range serialized as decimal strings; mathematical integer values unchanged. Both portable verifiers rerun; see source:positive-log-obstruction."
+    },
+    {
+      "file": "positive_log_arithmetic.py",
+      "path": "/line-pencils-lab/research/positive-log-obstruction/positive_log_arithmetic.py",
+      "sha256": "43234c109d33452d72e136a4590f99d5616d1ca9f13597389366bdef5b3d10e9",
+      "bytes": 1723,
+      "original": [
+        "Prepared for this laboratory; precise proof dependencies and any excerpt origins are documented in the owning module index.md."
+      ],
+      "license": "Imported excerpts retain original rights; no new license assigned. Newly authored code is MIT; new prose/illustrations are CC BY 4.0.",
+      "provenance_locator": "/line-pencils-lab/sources/positive-log-obstruction/"
+    },
+    {
+      "file": "verify_positive_log.py",
+      "path": "/line-pencils-lab/research/positive-log-obstruction/verify_positive_log.py",
+      "sha256": "7e1329841a1c555fc8bed349773a4f53924a2c2bd330fc2699dfceddd119b340",
+      "bytes": 4832,
+      "original": [
+        "Prepared for this laboratory; precise proof dependencies and any excerpt origins are documented in the owning module index.md."
+      ],
+      "license": "Imported excerpts retain original rights; no new license assigned. Newly authored code is MIT; new prose/illustrations are CC BY 4.0.",
+      "provenance_locator": "/line-pencils-lab/sources/positive-log-obstruction/",
+      "previous_published_sha256": "21962aecfacefcc0c8a5eb0f4068de350b121e61113c11777bf1d29dfb64fa6b",
+      "adaptation": "Published representation adapted; original/source attribution preserved. See the owning module for the exact adaptation and verification scope."
+    },
+    {
+      "file": "verify_positive_occupancy.py",
+      "path": "/line-pencils-lab/research/positive-log-obstruction/verify_positive_occupancy.py",
+      "sha256": "3d93b55e4660339df681585971f772e7cf82932de32009c8d3e1f16e85b20534",
+      "bytes": 1416,
+      "original": [
+        "Prepared for this laboratory; precise proof dependencies and any excerpt origins are documented in the owning module index.md."
+      ],
+      "license": "Imported excerpts retain original rights; no new license assigned. Newly authored code is MIT; new prose/illustrations are CC BY 4.0.",
+      "provenance_locator": "/line-pencils-lab/sources/positive-log-obstruction/",
+      "previous_published_sha256": "2ef9b9ee36fa30ba0ac7d0d59b9e36b0f8ad7beaaa6882e3ccc60259856df158",
+      "adaptation": "Published representation adapted; original/source attribution preserved. See the owning module for the exact adaptation and verification scope."
+    },
+    {
+      "file": "residue_count.py",
+      "path": "/line-pencils-lab/research/residue-certified-class/residue_count.py",
+      "sha256": "3bd504cf8b7d5a8eb0f9d5eac38868d99eff3e8a96267388a07869b954d6fa95",
+      "bytes": 2498,
+      "original": [
+        "Newly authored implementation of the canonical residue-class dynamic program; see owning module."
+      ],
+      "license": "MIT.",
+      "provenance_locator": "/line-pencils-lab/research/residue-certified-class/"
+    },
+    {
+      "file": "affine-package-homogenization.md.txt",
+      "path": "/line-pencils-lab/sources/abstract-completion/affine-package-homogenization.md.txt",
+      "sha256": "b4a38f7464efc0a4dde749048d5679b85ba9b628e40d3722dfca6d852d2dbaa8",
+      "bytes": 8485,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/affine-package-homogenization.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "both-parity-mixed-package-completion.md.txt",
+      "path": "/line-pencils-lab/sources/abstract-completion/both-parity-mixed-package-completion.md.txt",
+      "sha256": "24094387edc560166a16285f23c46a9d3040cc0372c4f360804519d47c194791",
+      "bytes": 7775,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/both-parity-mixed-package-completion.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "constant-slack-affine-odd-completion.md.txt",
+      "path": "/line-pencils-lab/sources/abstract-completion/constant-slack-affine-odd-completion.md.txt",
+      "sha256": "2d0dd0e0a05a04c66ba287f16ab5f8ff72bdeebd4a55af1d2ab6f0bdf56de0d7",
+      "bytes": 8664,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/constant-slack-affine-odd-completion.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "dense-affine-odd-core-completion.md.txt",
+      "path": "/line-pencils-lab/sources/abstract-completion/dense-affine-odd-core-completion.md.txt",
+      "sha256": "971c5806389ea7781c49cdac0aec335c2d3e85b9f1efcdbe70bbdd608ced2a74",
+      "bytes": 6291,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/dense-affine-odd-core-completion.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "dense-core-matching-completion.md.txt",
+      "path": "/line-pencils-lab/sources/abstract-completion/dense-core-matching-completion.md.txt",
+      "sha256": "191b697fab2ca99ce4946931c8f3d967fd1a334c8a1653011ad3eb65292be1c8",
+      "bytes": 12088,
+      "original": [
+        "2026-11-30/evening/dense-core-matching-completion.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "even-mass-scaled-mixed-completion.md.txt",
+      "path": "/line-pencils-lab/sources/abstract-completion/even-mass-scaled-mixed-completion.md.txt",
+      "sha256": "145dbcfaf862396a9b98d7411cfb89152b0b17909f588c22180c41b116030c72",
+      "bytes": 7842,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/even-mass-scaled-mixed-completion.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "full-leading-entropy-polynomial-transversal-class.md.txt",
+      "path": "/line-pencils-lab/sources/abstract-completion/full-leading-entropy-polynomial-transversal-class.md.txt",
+      "sha256": "54156eaa583bf8caaf074e79b05152af7d035296f3299c3346f00e94eea1c1a7",
+      "bytes": 3209,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/full-leading-entropy-polynomial-transversal-class.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "mixed-odd-n-parity-package-completion.md.txt",
+      "path": "/line-pencils-lab/sources/abstract-completion/mixed-odd-n-parity-package-completion.md.txt",
+      "sha256": "20154b6f4f7e210ce8068e4fd6dd587bb5c4655682e78ad9490e6d8d81e2e157",
+      "bytes": 6432,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/mixed-odd-n-parity-package-completion.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "unified-even-mass-mixed-completion.md.txt",
+      "path": "/line-pencils-lab/sources/abstract-completion/unified-even-mass-mixed-completion.md.txt",
+      "sha256": "095ef698af010f53b9a94d0134cdf48e3cfbc302b45a5de602122a43e3bc7d16",
+      "bytes": 7417,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/unified-even-mass-mixed-completion.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "check-double-carrier.py.txt",
+      "path": "/line-pencils-lab/sources/archive-double-carrier-class/check-double-carrier.py.txt",
+      "sha256": "9d15540df30af0315a51359bc583168bfdf0c0956d7bd86b1ee34b4f312b89a3",
+      "bytes": 3371,
+      "original": [
+        "2026-11-29/.c-work/check-c-double-only.py"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "double-carrier-class.md.txt",
+      "path": "/line-pencils-lab/sources/archive-double-carrier-class/double-carrier-class.md.txt",
+      "sha256": "ee8cb24b1bcecf73202457ad28bb70404ea61d28ff8bbe7e53d1448251a483cc",
+      "bytes": 15400,
+      "original": [
+        "2026-11-29/c-double-only-exact.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "residual-double-matching.md.txt",
+      "path": "/line-pencils-lab/sources/archive-double-carrier-class/residual-double-matching.md.txt",
+      "sha256": "a380dca4e57de91aa24f597767bb86b6263d593fb0f6c6d0487080eb423b569c",
+      "bytes": 16196,
+      "original": [
+        "2026-11-29/c-residual-double-matching.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "b-largest-half.md.txt",
+      "path": "/line-pencils-lab/sources/archive-large-block-reduction/b-largest-half.md.txt",
+      "sha256": "144278af3f435a0841d3d2461fa503db18ecf79a1ece078fb7ca9b6a6ee37009",
+      "bytes": 18043,
+      "original": [
+        "2026-11-29/b-largest-half.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "legacy-code-LICENSE.txt",
+      "path": "/line-pencils-lab/sources/archive-orientable-exclusions/legacy-code-LICENSE.txt",
+      "sha256": "5b3594666d0ab08baad70bf2b08a928abf80ea8a03b387b4b5b55228da92383d",
+      "bytes": 1068,
+      "original": [
+        "2026-11-27/line-pencils/LICENSE"
+      ],
+      "license": "MIT; original legacy code attribution applies."
+    },
+    {
+      "file": "n12_6-3x14.json",
+      "path": "/line-pencils-lab/sources/archive-orientable-exclusions/n12_6-3x14.json",
+      "sha256": "3c6735c21f1909e397dddb82b37502603271088c9253de3c8f0168fa60246b4f",
+      "bytes": 90005,
+      "original": [
+        "2026-11-27/line-pencils/data/proofs/n12_6-3x14.json"
+      ],
+      "license": "CC BY 4.0; original Line Pencils documentation/data attribution retained."
+    },
+    {
+      "file": "n12_6-4-3x12.json",
+      "path": "/line-pencils-lab/sources/archive-orientable-exclusions/n12_6-4-3x12.json",
+      "sha256": "9629c14bdd8b49d8a6b95f873fd013b15e89452c2005b1b7fe6e3633e6e23cb9",
+      "bytes": 26245,
+      "original": [
+        "2026-11-27/line-pencils/data/proofs/n12_6-4-3x12.json"
+      ],
+      "license": "CC BY 4.0; original Line Pencils documentation/data attribution retained."
+    },
+    {
+      "file": "orientable-nonrealizable.md.txt",
+      "path": "/line-pencils-lab/sources/archive-orientable-exclusions/orientable-nonrealizable.md.txt",
+      "sha256": "f0aa4d9db5077bc40f00354210dcaadcc516b3aaa5a9001f0434fec8e40e10af",
+      "bytes": 6665,
+      "original": [
+        "2026-11-27/line-pencils/notes/nonrealizability.md"
+      ],
+      "license": "CC BY 4.0; original Line Pencils documentation/data attribution retained."
+    },
+    {
+      "file": "verify-legacy.py.txt",
+      "path": "/line-pencils-lab/sources/archive-orientable-exclusions/verify-legacy.py.txt",
+      "sha256": "5d4833db2819bb4e7f9b39a1e5806d2e1b32ed756067d04bcec3ee49f8eb4524",
+      "bytes": 17749,
+      "original": [
+        "2026-11-27/line-pencils/verifier/verify.py"
+      ],
+      "license": "MIT; original legacy code attribution applies."
+    },
+    {
+      "file": "pseudoline-profile-overcount-theorem.md.txt",
+      "path": "/line-pencils-lab/sources/archive-pseudoline-overcount/pseudoline-profile-overcount-theorem.md.txt",
+      "sha256": "28a77f1d49286f2e19fd9e17e874aeba53c0617b9f5e0bcefbaed9a59ac2c5cf",
+      "bytes": 5031,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/pseudoline-profile-overcount-theorem.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "stable-pencil-bands.md.txt",
+      "path": "/line-pencils-lab/sources/archive-stable-bands/stable-pencil-bands.md.txt",
+      "sha256": "5eb2ee7eb84f0aa15e91758f1ce5f9ac68ce8295595d75b12527fdbe8b40c5cb",
+      "bytes": 7309,
+      "original": [
+        "2026-11-27/line-pencils/notes/bands.md"
+      ],
+      "license": "CC BY 4.0; original Line Pencils documentation/data attribution retained."
+    },
+    {
+      "file": "b-catalog-16.txt",
+      "path": "/line-pencils-lab/sources/b-catalogs/b-catalog-16.txt",
+      "sha256": "76419746d8578e1ab6dc19744d4ed9ccca0df4cd4b9d6ed09e374579d765da64",
+      "bytes": 145241,
+      "original": [
+        "2026-11-28/b-bench-state/b-catalog-16.txt",
+        "2026-11-28/b-mixed-probe-state/b-catalog-16.txt",
+        "2026-11-28/b-trace-state/b-catalog-16.txt",
+        "2026-11-28/b18-projected-state/b-catalog-16.txt"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "b-catalog-17.txt",
+      "path": "/line-pencils-lab/sources/b-catalogs/b-catalog-17.txt",
+      "sha256": "8e8409e8097a1841ede587bb0c3846f7acdcae36a3b05342223382951321e18d",
+      "bytes": 284717,
+      "original": [
+        "2026-11-28/b-bench-state/b-catalog-17.txt",
+        "2026-11-28/b18-projected-state/b-catalog-17.txt"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "b-catalog-18.txt",
+      "path": "/line-pencils-lab/sources/b-catalogs/b-catalog-18.txt",
+      "sha256": "f7a606fc928afbe20d5af6b8a1eb5e4892cd4e8be3da863ece36694d5495ba24",
+      "bytes": 542490,
+      "original": [
+        "2026-11-28/b18-projected-state/b-catalog-18.txt"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "b-catalogs.json",
+      "path": "/line-pencils-lab/sources/b-catalogs/b-catalogs.json",
+      "sha256": "d5d4a8c63be6fb1abd2b8d5ce26113cac369809d6c96b71bddb2bc8c217b20fa",
+      "bytes": 795,
+      "original": [
+        "Generated for this collection; no identical imported original."
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "b-euler-renormalization-law.md.txt",
+      "path": "/line-pencils-lab/sources/b-differential-dilation/b-euler-renormalization-law.md.txt",
+      "sha256": "4df1847ec98d99f58541c4aad6885d49a47793f26b704ec98fa767c022fff083",
+      "bytes": 7597,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/b-euler-renormalization-law.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "differential-dilation-logB.md.txt",
+      "path": "/line-pencils-lab/sources/b-differential-dilation/differential-dilation-logB.md.txt",
+      "sha256": "6b20d5d2fbec041d5ee1b80918aedc7cdfcaf6ddb524da4466984a3ee177d687",
+      "bytes": 7776,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/differential-dilation-logB.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "nonlinear-dilation-charge.md.txt",
+      "path": "/line-pencils-lab/sources/b-differential-dilation/nonlinear-dilation-charge.md.txt",
+      "sha256": "87e5bc1cc2b55c211177a6c2fd47398886ac336916fadb010310e0d6a82f8e0b",
+      "bytes": 9492,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/nonlinear-dilation-charge.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "stable-leading-face-obstruction.md.txt",
+      "path": "/line-pencils-lab/sources/b-differential-dilation/stable-leading-face-obstruction.md.txt",
+      "sha256": "03e050862f5da9e528ab314fcb1089a9f523d22b23097c8a86678e55992d32e9",
+      "bytes": 5118,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/stable-leading-face-obstruction.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "b-growth-complete.md.txt",
+      "path": "/line-pencils-lab/sources/b-growth/b-growth-complete.md.txt",
+      "sha256": "4f2818e9cb6ed91d436360c28d27b8b9781fa177a20f8997147f2f78ae7f7604",
+      "bytes": 170897,
+      "original": [
+        "2026-11-28/b-research-2026-11-28.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "b-growth.md.txt",
+      "path": "/line-pencils-lab/sources/b-growth/b-growth.md.txt",
+      "sha256": "73a06d7e6214dd899a16fc4459cfa35c40ab3cc2dec32e7458d2ffc7409fada0",
+      "bytes": 85599,
+      "original": [
+        "2026-11-28/b-research-2026-11-28.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned.",
+      "excerpt_line_ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          362,
+          377
+        ],
+        [
+          417,
+          436
+        ],
+        [
+          487,
+          536
+        ]
+      ],
+      "original_sha256": "4f2818e9cb6ed91d436360c28d27b8b9781fa177a20f8997147f2f78ae7f7604"
+    },
+    {
+      "file": "verify-b-second-lower.py",
+      "path": "/line-pencils-lab/sources/b-growth/verify-b-second-lower.py",
+      "sha256": "79efc1934048bef75f5580338c02f2edc7c7acf6909b2ca27717714bac825bb1",
+      "bytes": 869,
+      "original": [
+        "Prepared for this laboratory; precise proof dependencies and any excerpt origins are documented in the owning module index.md."
+      ],
+      "license": "Imported excerpts retain original rights; no new license assigned. Newly authored code is MIT; new prose/illustrations are CC BY 4.0.",
+      "provenance_locator": "/line-pencils-lab/sources/b-growth/"
+    },
+    {
+      "file": "b-hash-transfer.md.txt",
+      "path": "/line-pencils-lab/sources/b-hash-transfer/b-hash-transfer.md.txt",
+      "sha256": "8ead023a6eb3040a435ee2db05c5b9fba78adf05e17f4a9e00f63348d496c315",
+      "bytes": 3411,
+      "original": [
+        "2026-12-01/b-hashed-bitset-independent-review.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "b-transfer.md.txt",
+      "path": "/line-pencils-lab/sources/b-transfer/b-transfer.md.txt",
+      "sha256": "281ad1ae2374538cbf2f752631b1711270dbb2ed464f442f6a68b5cc8509b538",
+      "bytes": 15012,
+      "original": [
+        "2026-12-01/b-acceleration.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "boundary.md.txt",
+      "path": "/line-pencils-lab/sources/boundary/boundary.md.txt",
+      "sha256": "4cfbb308f900d8ae40fd1e6d9da46821dee46e4360a51bc6ab2619189a442a14",
+      "bytes": 7004,
+      "original": [
+        "2026-11-29/bc-natural-boundary.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "c-exact-archive.md.txt",
+      "path": "/line-pencils-lab/sources/c-exact-archive/c-exact-archive.md.txt",
+      "sha256": "cd72523bed5a406c33e7f54bf1995994c60e9e87a917e6a7459614d716059ccb",
+      "bytes": 140012,
+      "original": [
+        "2026-11-28/c-exact-research-2026-11-28.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "c-growth.md.txt",
+      "path": "/line-pencils-lab/sources/c-growth/c-growth.md.txt",
+      "sha256": "55b64c71d84f9cde4e91376f0f0736669499f5553ea34bf78fd60addb7dd2fb9",
+      "bytes": 38571,
+      "original": [
+        "2026-11-28/c-asymptotic-research-2026-11-28.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned.",
+      "excerpt_line_ranges": [
+        [
+          1,
+          318
+        ]
+      ],
+      "original_sha256": "3bd5167d1963ee8806f85c2609eac1f8f371e3133f7423c3ea3106a5ad33a94d"
+    },
+    {
+      "file": "lower-certificate.md.txt",
+      "path": "/line-pencils-lab/sources/c-growth/lower-certificate.md.txt",
+      "sha256": "5cc696c7f86523b7ee85d990f94df0d7419ec5a99143562ced82abbcc9b3d4ea",
+      "bytes": 14642,
+      "original": [
+        "2026-11-28/c-asymptotic-research-2026-11-28.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned.",
+      "provenance_locator": "/line-pencils-lab/sources/c-growth/",
+      "original_sha256": "3bd5167d1963ee8806f85c2609eac1f8f371e3133f7423c3ea3106a5ad33a94d",
+      "excerpt_line_ranges": [
+        [
+          50,
+          165
+        ],
+        [
+          922,
+          929
+        ]
+      ]
+    },
+    {
+      "file": "reproduce-lower-8000.py",
+      "path": "/line-pencils-lab/sources/c-growth/reproduce-lower-8000.py",
+      "sha256": "1a1d937f85f1f6afa34d6e6fd80155e00efb6b7d23479e01f06bf3e00fdf821f",
+      "bytes": 3629,
+      "original": [
+        "New driver implementing the manuscript parameters in lower-certificate.md.txt; depends on the separately preserved transport verifier."
+      ],
+      "license": "MIT for the newly authored driver; imported verifier retains its separately documented rights.",
+      "provenance_locator": "/line-pencils-lab/sources/c-growth/",
+      "verification_scope": "Full52,330,488-direction enumeration not rerun by this publication audit."
+    },
+    {
+      "file": "verify-covariance-gain.py",
+      "path": "/line-pencils-lab/sources/c-growth/verify-covariance-gain.py",
+      "sha256": "70698adcfc6de7be53a09e32aded0af13c2b32f4e5796c71ea440e385f6147fd",
+      "bytes": 740,
+      "original": [
+        "2026-11-28/unexpected-math-research-2026-11-28.md"
+      ],
+      "license": "No new license assigned to imported or adapted manuscript code; original permissions not established.",
+      "provenance_locator": "/line-pencils-lab/sources/c-growth/",
+      "original_sha256": "c2311ac633397237af438fae941223d61e5db5fdcdee0271efb378379f332cd9",
+      "derivation": "Extracted or adapted numerical verification code for the weighted entropy refinement; relevant argument is preserved beside this file."
+    },
+    {
+      "file": "verify-hinge-budget.py",
+      "path": "/line-pencils-lab/sources/c-growth/verify-hinge-budget.py",
+      "sha256": "0a45306c89f372e4e676022a603260fe3f16afa4db301d01018760c7c7ffb728",
+      "bytes": 1689,
+      "original": [
+        "2026-11-28/unexpected-math-research-2026-11-28.md"
+      ],
+      "license": "No new license assigned to imported or adapted manuscript code; original permissions not established.",
+      "provenance_locator": "/line-pencils-lab/sources/c-growth/",
+      "original_sha256": "c2311ac633397237af438fae941223d61e5db5fdcdee0271efb378379f332cd9",
+      "derivation": "Extracted or adapted numerical verification code for the weighted entropy refinement; relevant argument is preserved beside this file."
+    },
+    {
+      "file": "verify-two-scale-entropy.py",
+      "path": "/line-pencils-lab/sources/c-growth/verify-two-scale-entropy.py",
+      "sha256": "29cd86118590e42810aa810b7530a639f7c4cebe81754e9826c0b5606d3e33b9",
+      "bytes": 2289,
+      "original": [
+        "2026-11-28/unexpected-math-research-2026-11-28.md"
+      ],
+      "license": "No new license assigned to imported or adapted manuscript code; original permissions not established.",
+      "provenance_locator": "/line-pencils-lab/sources/c-growth/",
+      "original_sha256": "c2311ac633397237af438fae941223d61e5db5fdcdee0271efb378379f332cd9",
+      "derivation": "Extracted or adapted numerical verification code for the weighted entropy refinement; relevant argument is preserved beside this file."
+    },
+    {
+      "file": "verify_transport_lower.original.py.txt",
+      "path": "/line-pencils-lab/sources/c-growth/verify_transport_lower.original.py.txt",
+      "sha256": "42b4f1bc94e80d3bb0af74e0ae0a92ca87f5b5ba7940227812868677d14ad7b0",
+      "bytes": 10812,
+      "original": [
+        "2026-11-27/verify_transport_lower.py"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "verify_transport_lower.py",
+      "path": "/line-pencils-lab/sources/c-growth/verify_transport_lower.py",
+      "sha256": "538caea31025fbcf547186c0399aab73c33a55bdf6fed72eaf7860380c410cbb",
+      "bytes": 11088,
+      "original": [
+        "2026-11-27/verify_transport_lower.py"
+      ],
+      "license": "Not established; original rights retained. No new license assigned.",
+      "provenance_locator": "/line-pencils-lab/sources/c-growth/",
+      "derivation": "Preserved numerical verifier with direction bound changed from5000 to8000. Exact original bytes are available as verify_transport_lower.original.py.txt.",
+      "original_sha256": "42b4f1bc94e80d3bb0af74e0ae0a92ca87f5b5ba7940227812868677d14ad7b0"
+    },
+    {
+      "file": "weighted-entropy-refinement.md.txt",
+      "path": "/line-pencils-lab/sources/c-growth/weighted-entropy-refinement.md.txt",
+      "sha256": "d766eaf5abd877b685e4042b8b0c7ea83cdcfc77b1929e44fd2b9566e6db5742",
+      "bytes": 20809,
+      "original": [
+        "2026-11-28/unexpected-math-research-2026-11-28.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned.",
+      "provenance_locator": "/line-pencils-lab/sources/c-growth/",
+      "original_sha256": "c2311ac633397237af438fae941223d61e5db5fdcdee0271efb378379f332cd9",
+      "excerpt_character_range": [
+        50951,
+        66145
+      ],
+      "excerpt_normalization": "UTF-8 decoded text with universal newline normalization; half-open character offsets. Provenance header is newly added."
+    },
+    {
+      "file": "c-image.md.txt",
+      "path": "/line-pencils-lab/sources/c-image/c-image.md.txt",
+      "sha256": "a176e814375c2d1b1558d72df5baa1b4e75d12d3cb95028296ad4c31051c4410",
+      "bytes": 18439,
+      "original": [
+        "2026-12-01/c-acceleration.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "c-ratio.md.txt",
+      "path": "/line-pencils-lab/sources/c-ratio/c-ratio.md.txt",
+      "sha256": "53da2f041959aaac0e365b5f044278e02ff4281f29f0c6e3efc7ac75b406379c",
+      "bytes": 25905,
+      "original": [
+        "2026-12-01/c-growth-ratio/proved-ratio-results.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "c-static-code.md.txt",
+      "path": "/line-pencils-lab/sources/c-static-code/c-static-code.md.txt",
+      "sha256": "3860a8ecb83fab5a6c2094f42827516a027ee5daaace86fb9d45310ea41f0f29",
+      "bytes": 7707,
+      "original": [
+        "2026-12-01/c-growth-ratio/notes/2026-12-01-1220-static-st-enumerative-image-code.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "b_pair_graph_count.py",
+      "path": "/line-pencils-lab/sources/canonical-peeling/b_pair_graph_count.py",
+      "sha256": "2134c0e9672f0eda5a38001edff246ab250c0d2f1bf61da694853d98fadd1e62",
+      "bytes": 3949,
+      "original": [
+        "2026-12-01/b_pair_graph_count.py"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "check_unbounded_low_demand_kernel.py",
+      "path": "/line-pencils-lab/sources/canonical-peeling/check_unbounded_low_demand_kernel.py",
+      "sha256": "e1baab46a636883b6acbdeb61259d830bcd079a307561637d4c18575ee93a2b2",
+      "bytes": 3148,
+      "original": [
+        "2026-12-01/autonomous-ideas/check_unbounded_low_demand_kernel.py"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "check_unbounded_terminal_certificate.py",
+      "path": "/line-pencils-lab/sources/canonical-peeling/check_unbounded_terminal_certificate.py",
+      "sha256": "7c56247346d76ec61630a2b79d5ce7c474245070b27381b1d0af0652cecb14f3",
+      "bytes": 3602,
+      "original": [
+        "2026-12-01/autonomous-ideas/check_unbounded_terminal_certificate.py"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "fixed-active-unbounded-helper-resummation.md.txt",
+      "path": "/line-pencils-lab/sources/canonical-peeling/fixed-active-unbounded-helper-resummation.md.txt",
+      "sha256": "d38ce5a250b4c6fd79b97f4673e8fe4c99c6db5a5c096280814ac7f371ac44da",
+      "bytes": 9233,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/fixed-active-unbounded-helper-resummation.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "geometric-atlas-capacity-dp.md.txt",
+      "path": "/line-pencils-lab/sources/canonical-peeling/geometric-atlas-capacity-dp.md.txt",
+      "sha256": "8045785b160a0ba0407e834184e559f2baf5376849f8f5f31c4f4dea7684bfe6",
+      "bytes": 10523,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/geometric-atlas-capacity-dp.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "low_demand_kernels.py",
+      "path": "/line-pencils-lab/sources/canonical-peeling/low_demand_kernels.py",
+      "sha256": "ef4c690279f117ba5c17290ecdec632c69788cc9340a79469694f7835c011bd5",
+      "bytes": 1472,
+      "original": [
+        "2026-11-30/evening/low_demand_kernels.py"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "polynomial-real-terminal-budget-transfer.md.txt",
+      "path": "/line-pencils-lab/sources/canonical-peeling/polynomial-real-terminal-budget-transfer.md.txt",
+      "sha256": "5456fabe88a5d35fac4b96231f1e1a286e95feae839ec49c163ab211e6cabee7",
+      "bytes": 11198,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/polynomial-real-terminal-budget-transfer.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "polynomial-safe-peeling-resummation.md.txt",
+      "path": "/line-pencils-lab/sources/canonical-peeling/polynomial-safe-peeling-resummation.md.txt",
+      "sha256": "a3e38be7dd7cce82ea78eec6a955fec42513c2b344a2055d5b8fdc2c530e44a8",
+      "bytes": 8227,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/polynomial-safe-peeling-resummation.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "safe-transducer-polynomial-verification.json",
+      "path": "/line-pencils-lab/sources/canonical-peeling/safe-transducer-polynomial-verification.json",
+      "sha256": "6693fb75b532a93f1739f5a292af5712a183c30a12081388fa01dd41700cc2ff",
+      "bytes": 213,
+      "original": [
+        "2026-12-01/autonomous-ideas/safe-transducer-polynomial-verification.json"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "safe_transducer_polynomial.py",
+      "path": "/line-pencils-lab/sources/canonical-peeling/safe_transducer_polynomial.py",
+      "sha256": "54abdefdaa63ef614176b7921a070673f336f038092f57b0c85cb26ad55ca914",
+      "bytes": 4611,
+      "original": [
+        "2026-12-01/autonomous-ideas/safe_transducer_polynomial.py"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "unbounded-low-demand-geometric-kernel.md.txt",
+      "path": "/line-pencils-lab/sources/canonical-peeling/unbounded-low-demand-geometric-kernel.md.txt",
+      "sha256": "84e6d45b61d75c3871cc85dc0a622a85d9988e1e91ed6a55bf6ef024c265b565",
+      "bytes": 10923,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/unbounded-low-demand-geometric-kernel.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "unbounded-low-demand-kernel-verification.json",
+      "path": "/line-pencils-lab/sources/canonical-peeling/unbounded-low-demand-kernel-verification.json",
+      "sha256": "6250d0ad04bd1811281e231e3698454c349ed630964c8ef55ca7e2533a8aa4f0",
+      "bytes": 229,
+      "original": [
+        "2026-12-01/autonomous-ideas/unbounded-low-demand-kernel-verification.json"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "unbounded-terminal-certificate-polynomial-count.md.txt",
+      "path": "/line-pencils-lab/sources/canonical-peeling/unbounded-terminal-certificate-polynomial-count.md.txt",
+      "sha256": "92d1801c6fdae13f58116ebd810c03c247fd2aade7d10f26b14a1eb87e0391e3",
+      "bytes": 8320,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/unbounded-terminal-certificate-polynomial-count.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "unbounded-terminal-certificate-verification.json",
+      "path": "/line-pencils-lab/sources/canonical-peeling/unbounded-terminal-certificate-verification.json",
+      "sha256": "0e63591e3f41679261a8d675b713d74619a6bd8d6e59f6f924d2ecce953fd1db",
+      "bytes": 187,
+      "original": [
+        "2026-12-01/autonomous-ideas/unbounded-terminal-certificate-verification.json"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "capacity.md.txt",
+      "path": "/line-pencils-lab/sources/capacity/capacity.md.txt",
+      "sha256": "afe94026ee935d724fcc2add6ca6d2889683a591aab530404d828b2004ce055a",
+      "bytes": 8520,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/linear-quadratic-capacity.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "quadratic-resource-dilation.md.txt",
+      "path": "/line-pencils-lab/sources/capacity/quadratic-resource-dilation.md.txt",
+      "sha256": "702f898bdbb04fd2d2919fd86f41b0b33ff48fd790ed65b15ead8c173be52e1c",
+      "bytes": 7261,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/quadratic-resource-dilation.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "carrier-degree.md.txt",
+      "path": "/line-pencils-lab/sources/carrier-degree/carrier-degree.md.txt",
+      "sha256": "f682536fd874149c6a8e17c1d64efb4f644486d2c52b86146f715a185e547896",
+      "bytes": 6526,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/profile-forced-carrier-degree.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "carrier-gain-recursion.md.txt",
+      "path": "/line-pencils-lab/sources/carrier-gain-recursion/carrier-gain-recursion.md.txt",
+      "sha256": "963c9b838970e39a06d1e6bc0a69a2a9e663b01113811961308c9dd1bb587488",
+      "bytes": 12461,
+      "original": [
+        "2026-12-01/b-global-recursion.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "clean-skeleton-deletion.md.txt",
+      "path": "/line-pencils-lab/sources/clean-skeleton-deletion/clean-skeleton-deletion.md.txt",
+      "sha256": "026cf4c3a02afe59da43327803a49b3fc445f1d75ffd30dd8acb3496703cdadd",
+      "bytes": 7068,
+      "original": [
+        "2026-11-30/evening/clean-obstructions.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "conductor-closure.md.txt",
+      "path": "/line-pencils-lab/sources/conductor-closure/conductor-closure.md.txt",
+      "sha256": "df8b5702aa8fb4e5061994903e8423fecbeb544e63b2735784d96c53b316d956",
+      "bytes": 4370,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/initial-conductor-closure-law.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "conductor-compiler.md.txt",
+      "path": "/line-pencils-lab/sources/conductor-compiler/conductor-compiler.md.txt",
+      "sha256": "32bc26f4074ad7d7e1d4f6e088146aa0e0adcd5aafe46fbb2efcd5c0a87ad24b",
+      "bytes": 10403,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/conductor-profile-compiler.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "check-core-formulas.py",
+      "path": "/line-pencils-lab/sources/core-check/check-core-formulas.py",
+      "sha256": "750787698400c23a0324a140a377b1778eee5fd36c071f2d05132182d34d03b2",
+      "bytes": 1832,
+      "original": [
+        "Generated for this collection; no identical imported original."
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "2026-12-01-2225-common-holes-all-creation-operators.md.txt",
+      "path": "/line-pencils-lab/sources/creation-holes/2026-12-01-2225-common-holes-all-creation-operators.md.txt",
+      "sha256": "ddea5ac138630245c88302af524358d0a29c39870efa5c284d91f809e163bb26",
+      "bytes": 7093,
+      "original": [
+        "2026-12-01/c-growth-ratio/notes/2026-12-01-2225-common-holes-all-creation-operators.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "2026-12-01-2238-unbounded-creation-Koszul-homology.md.txt",
+      "path": "/line-pencils-lab/sources/creation-holes/2026-12-01-2238-unbounded-creation-Koszul-homology.md.txt",
+      "sha256": "9c08f334dbb20195ef8c7fb28b5860758589baed5244aa5df69a53ce826c4bc5",
+      "bytes": 6962,
+      "original": [
+        "2026-12-01/c-growth-ratio/notes/2026-12-01-2238-unbounded-creation-Koszul-homology.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "full-abstract-critical-boundary-transform.md.txt",
+      "path": "/line-pencils-lab/sources/critical-boundary/full-abstract-critical-boundary-transform.md.txt",
+      "sha256": "fc3be04b242baa355e523a48bfd16bda942d1972923183f592f34d122e9199e4",
+      "bytes": 6378,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/full-abstract-critical-boundary-transform.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "arbitrary-cubic-upgrade-sparsity.md.txt",
+      "path": "/line-pencils-lab/sources/cubic-upgrades/arbitrary-cubic-upgrade-sparsity.md.txt",
+      "sha256": "0d10bccfcd23ebdb0fd1976cf3a1dfdbe990ae859ecc13799970c7ec7369470d",
+      "bytes": 12624,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/arbitrary-cubic-upgrade-sparsity.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "convex-cubic-upgrade-power-saving.md.txt",
+      "path": "/line-pencils-lab/sources/cubic-upgrades/convex-cubic-upgrade-power-saving.md.txt",
+      "sha256": "e4da36f3209493281c392752240bfc3bbe2a90ae80fd653a9b792b4de6bcefd5",
+      "bytes": 9563,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/convex-cubic-upgrade-power-saving.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "elliptic-quartic-group-barrier.md.txt",
+      "path": "/line-pencils-lab/sources/cubic-upgrades/elliptic-quartic-group-barrier.md.txt",
+      "sha256": "b3f8e1ae05df2505497ac6bf44fe9431033dcfb2f4453b3b3d74d8ae7e3279b0",
+      "bytes": 5676,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/elliptic-quartic-group-barrier.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "no-bounded-degree-bulk-normal-form.md.txt",
+      "path": "/line-pencils-lab/sources/cubic-upgrades/no-bounded-degree-bulk-normal-form.md.txt",
+      "sha256": "a31536dff7e0d00da9d8860448ab2f86d5e558f11cae71d21e338d9abe9b1c76",
+      "bytes": 4757,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/no-bounded-degree-bulk-normal-form.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "uniform-exceptional-tangent-centres.md.txt",
+      "path": "/line-pencils-lab/sources/cubic-upgrades/uniform-exceptional-tangent-centres.md.txt",
+      "sha256": "04689e0312d25a4679eb63c473aa19f78b982ff5a06aaaae46aadecfbf3a0258",
+      "bytes": 4828,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/uniform-exceptional-tangent-centres.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "cyclic-compiler.md.txt",
+      "path": "/line-pencils-lab/sources/cyclic-compiler/cyclic-compiler.md.txt",
+      "sha256": "a56349956350ea74c81103c1911b1ae80245c015e97bc5ab61ebbc28ca6f9ca3",
+      "bytes": 13207,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/cyclic-mixed-prime-partition-law.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "cyclotomic-odd-proof.md.txt",
+      "path": "/line-pencils-lab/sources/cyclotomic-odd-proof/cyclotomic-odd-proof.md.txt",
+      "sha256": "00530ed24e6c0bee49568c698aed8439cc09c1c9cb5310fb1a97091e0e993c89",
+      "bytes": 13052,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/profile-forced-cyclotomic-fields.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "cyclotomic-replacement.md.txt",
+      "path": "/line-pencils-lab/sources/cyclotomic-replacement/cyclotomic-replacement.md.txt",
+      "sha256": "f38c520567c716d9ff0e964e32619c7af2804cd66a29dc080a95ce286e61059a",
+      "bytes": 2826,
+      "original": [
+        "2026-12-01/breakthrough-math/hypotheses/real-cyclotomic-profile-replacement.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "cyclotomic-rigidity.md.txt",
+      "path": "/line-pencils-lab/sources/cyclotomic-rigidity/cyclotomic-rigidity.md.txt",
+      "sha256": "5d50e096d5b5c0e13b0eb41c1eb8d47bad50edb72dcd39b6fcfda422714cc29e",
+      "bytes": 13846,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/all-parity-minimal-direction-rigidity.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "d-atlas-witnesses.txt",
+      "path": "/line-pencils-lab/sources/d-spectrum/d-atlas-witnesses.txt",
+      "sha256": "d835d7a6dab3b6f87c1f7ef8631115e9b76afb6375e80e5c58c4068ed8eb2ff2",
+      "bytes": 653,
+      "original": [
+        "2026-11-28/.c-work/d-atlas-witnesses.txt"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "d-spectrum.md.txt",
+      "path": "/line-pencils-lab/sources/d-spectrum/d-spectrum.md.txt",
+      "sha256": "e9984cca07e9cd0684e81dff051958870636973925abe2b2dd3f566e768b3ccc",
+      "bytes": 51023,
+      "original": [
+        "2026-11-28/research-session-report-2026-11-28.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned.",
+      "excerpt_line_ranges": [
+        [
+          395,
+          541
+        ]
+      ],
+      "original_sha256": "df55f1a551aacb5448c2ceb484760a7139c393f6bd636164044c38071a89045f"
+    },
+    {
+      "file": "spectrum-witness-types.txt",
+      "path": "/line-pencils-lab/sources/d-spectrum/spectrum-witness-types.txt",
+      "sha256": "5c404f02c61bd5387001ce754e27301d34ab4ec7a10e825f355a94dc8d9c5f28",
+      "bytes": 31189,
+      "original": [
+        "2026-11-28/.c-work/spectrum-witness-types.txt"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "loopless-degree-collapse.md.txt",
+      "path": "/line-pencils-lab/sources/degree-criteria/loopless-degree-collapse.md.txt",
+      "sha256": "a539e6142c944f1a1003a23b64db26d78aa660a94a00742223db323499c617aa",
+      "bytes": 6396,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/loopless-degree-collapse.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "node-expansion-and-coalescence-trap.md.txt",
+      "path": "/line-pencils-lab/sources/degree-criteria/node-expansion-and-coalescence-trap.md.txt",
+      "sha256": "e7a189f6131f5e241bfd72bbad59672fdf45d8d43f1718a39ac7a313f997f208",
+      "bytes": 5542,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/node-expansion-and-coalescence-trap.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "private-free-optimum-conjecture.md.txt",
+      "path": "/line-pencils-lab/sources/degree-criteria/private-free-optimum-conjecture.md.txt",
+      "sha256": "c7019e1ac2c2ea53dd3d736f0f6d0cb0f78ed13ed4fc2fe6c167f0d18d831838",
+      "bytes": 3770,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/private-free-optimum-conjecture.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "psts-degree-smoothing-real-counterfamily.md.txt",
+      "path": "/line-pencils-lab/sources/degree-criteria/psts-degree-smoothing-real-counterfamily.md.txt",
+      "sha256": "5e91947dc292cb3ed1352a4655f3eef73bb32d2a90cb6eabfc3877f8d6ad1b87",
+      "bytes": 6296,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/psts-degree-smoothing-real-counterfamily.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "psts-schur-positivity-obstruction.md.txt",
+      "path": "/line-pencils-lab/sources/degree-criteria/psts-schur-positivity-obstruction.md.txt",
+      "sha256": "4805930c2c43b1716209e0f9dd74623da0bcd56635c5e25e5c6fcce5157616f3",
+      "bytes": 2393,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/psts-schur-positivity-obstruction.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "psts-shadow-prefix-counterfamily.md.txt",
+      "path": "/line-pencils-lab/sources/degree-criteria/psts-shadow-prefix-counterfamily.md.txt",
+      "sha256": "36d585b0c4853658f5fba073b3d69a6b88b820b8c971c152ea797748a86361dc",
+      "bytes": 4067,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/psts-shadow-prefix-counterfamily.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "alternating-clique-support-obstruction.md.txt",
+      "path": "/line-pencils-lab/sources/deletion-and-alternation/alternating-clique-support-obstruction.md.txt",
+      "sha256": "3b2b1ae6ac8f2afcb022e7ec86b8de8969a00a18445c1428170a0b7ce453e869",
+      "bytes": 4917,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/alternating-clique-support-obstruction.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "collision-deletion-calculus.md.txt",
+      "path": "/line-pencils-lab/sources/deletion-and-alternation/collision-deletion-calculus.md.txt",
+      "sha256": "91ed73b21bbe35b10eb5eb7a71c9480a455e6789405c8323c0d8a3751ee8298d",
+      "bytes": 8299,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/collision-deletion-calculus.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "divided-clique-false-positive.md.txt",
+      "path": "/line-pencils-lab/sources/deletion-and-alternation/divided-clique-false-positive.md.txt",
+      "sha256": "9a7972b46fcf651c812496b5d737d91718a3a872245ec494518f45134f6d719a",
+      "bytes": 6829,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/divided-clique-false-positive.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "entropy-code.md.txt",
+      "path": "/line-pencils-lab/sources/entropy-code/entropy-code.md.txt",
+      "sha256": "3a8f41a0b45ff5131e9b2c0fc2fcbbf39afb27da0cc55b3a110c4b39d58b6aca",
+      "bytes": 10068,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/entropy-optimal-histogram-code.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "exact-projection.md.txt",
+      "path": "/line-pencils-lab/sources/exact-projection/exact-projection.md.txt",
+      "sha256": "a8b8f596995d7eacb56833d27d2b7fd92c90198a41c6715d790446d656f38d6d",
+      "bytes": 4507,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/bounded-height-rank-projection.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "excess.md.txt",
+      "path": "/line-pencils-lab/sources/excess/excess.md.txt",
+      "sha256": "e849c3fe872c43f3f8a81238e9432eee4c0bedaddce08999e15ebb363fd8d0a9",
+      "bytes": 9844,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/constraint-excess-kernel.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "exchangeability-collapse.md.txt",
+      "path": "/line-pencils-lab/sources/exchangeable-model/exchangeability-collapse.md.txt",
+      "sha256": "361dc7119ef8819b267439b31288c64be1d5c19dc28262751027d4f439813c79",
+      "bytes": 7868,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/exchangeability-collapse.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "few-ordinary-profiles.md.txt",
+      "path": "/line-pencils-lab/sources/few-ordinary-profiles/few-ordinary-profiles.md.txt",
+      "sha256": "2578f1eef196bea35553a559e3abf99c4d430efb73b9bc5f12afb719bc8196cf",
+      "bytes": 15271,
+      "original": [
+        "2026-11-30/evening/few-ordinary-linear-exact.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "field-alternatives.md.txt",
+      "path": "/line-pencils-lab/sources/field-alternatives/field-alternatives.md.txt",
+      "sha256": "c091363b5f9de3fa02f7bee168093ecd61b9f9d96b73e7c7fa374495ce1efe9f",
+      "bytes": 13026,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/nonprincipal-field-spectra.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "arbitrary-mode-gaussian-encoding-obstruction.md.txt",
+      "path": "/line-pencils-lab/sources/gaussian-models/arbitrary-mode-gaussian-encoding-obstruction.md.txt",
+      "sha256": "9fe01717b9b343059a26eb7838d6a2f5d575997ec561aa69f8d68d8ae8c1e589",
+      "bytes": 5204,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/arbitrary-mode-gaussian-encoding-obstruction.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "displaced-gaussian-resource-obstruction.md.txt",
+      "path": "/line-pencils-lab/sources/gaussian-models/displaced-gaussian-resource-obstruction.md.txt",
+      "sha256": "128a3d842f567f1248123a7570b8a21c93a3bee2ea06527e3402fe61b2f1861b",
+      "bytes": 5581,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/displaced-gaussian-resource-obstruction.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "gaussian-clique-factor-obstruction.md.txt",
+      "path": "/line-pencils-lab/sources/gaussian-models/gaussian-clique-factor-obstruction.md.txt",
+      "sha256": "7b11a040eb15ab47b7b2d7dc804ab43e33193d23474326062d4472d3e4873f17",
+      "bytes": 7019,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/gaussian-clique-factor-obstruction.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "portwise-holographic-parity-obstruction.md.txt",
+      "path": "/line-pencils-lab/sources/gaussian-models/portwise-holographic-parity-obstruction.md.txt",
+      "sha256": "b2a1dd1efbe85873fe7b2d6388b69b231ce53155d6f56d5534e83f7496dd4e4e",
+      "bytes": 4470,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/portwise-holographic-parity-obstruction.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "generic.md.txt",
+      "path": "/line-pencils-lab/sources/generic/generic.md.txt",
+      "sha256": "7ac0db4e2f56ac4f224c1b65fca7488a8665eb4943bcf83b55ef3da081ec3581",
+      "bytes": 9341,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/generic-abscissa-calculus.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "fixed-carrier-structure.md.txt",
+      "path": "/line-pencils-lab/sources/global-series/fixed-carrier-structure.md.txt",
+      "sha256": "b1d827f12f5d5e145bb0e115e5fd39099bd1c1733c930c0e3b43f49ce906df69",
+      "bytes": 14334,
+      "original": [
+        "2026-11-30/evening/structure.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "global-series.md.txt",
+      "path": "/line-pencils-lab/sources/global-series/global-series.md.txt",
+      "sha256": "cdfe099a8e64231302569b5fffa21953081efca67f340879bcda1b9fa6d63a9c",
+      "bytes": 15722,
+      "original": [
+        "2026-12-01/global-gf-independent-review.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "generic-join-bowtie-certificate.json",
+      "path": "/line-pencils-lab/sources/graph-join-compiler/generic-join-bowtie-certificate.json",
+      "sha256": "f1d08bab3d6b8e30e4e9c0fdc77bde85e640bf471d18a64ed428d018acac5d59",
+      "bytes": 3743,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/generic-join-bowtie-certificate.json"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "generic-joins-two-high-node-realization.md.txt",
+      "path": "/line-pencils-lab/sources/graph-join-compiler/generic-joins-two-high-node-realization.md.txt",
+      "sha256": "c6a710fcb071906a06ca273fd7c6d1afc2e327ada6e12272adce001e0c7cb106",
+      "bytes": 9274,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/generic-joins-two-high-node-realization.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "universal-graph-join-cost-compiler.md.txt",
+      "path": "/line-pencils-lab/sources/graph-join-compiler/universal-graph-join-cost-compiler.md.txt",
+      "sha256": "7d45703c570901b2311d914feee7046a7a4c65f26f459826f0bb221277774dc7",
+      "bytes": 11446,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/universal-graph-join-cost-compiler.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "hankel-state-lower.md.txt",
+      "path": "/line-pencils-lab/sources/hankel-state-lower/hankel-state-lower.md.txt",
+      "sha256": "b327380d261a395eed8a818725407ef17c69cac227cf9db481fbf50e6af1994f",
+      "bytes": 12662,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/exponential-small-hankel-quotient.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "2026-12-01-2244-finite-seed-hereditary-closure-entropy.md.txt",
+      "path": "/line-pencils-lab/sources/hereditary-creation/2026-12-01-2244-finite-seed-hereditary-closure-entropy.md.txt",
+      "sha256": "c27b5a99b43e5daf8b9b687b36b42fb1f96819519b732aadb70c34f86f54ad1f",
+      "bytes": 13311,
+      "original": [
+        "2026-12-01/c-growth-ratio/notes/2026-12-01-2244-finite-seed-hereditary-closure-entropy.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "high-components.md.txt",
+      "path": "/line-pencils-lab/sources/high-components/high-components.md.txt",
+      "sha256": "85840f68bfc21ff2b25111722a15afd1076bc84ce7fe6008f1934117a32122a7",
+      "bytes": 12294,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/high-component-separation.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "hypertree-defect-profile-antichains.md.txt",
+      "path": "/line-pencils-lab/sources/hypertree-defects/hypertree-defect-profile-antichains.md.txt",
+      "sha256": "8bd98ff1811e5a5a9bac73d1ca405d7e7720b4f46fcef227a097133279748941",
+      "bytes": 11885,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/hypertree-defect-profile-antichains.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "mixed-core-polynomial-mass.md.txt",
+      "path": "/line-pencils-lab/sources/hypertree-defects/mixed-core-polynomial-mass.md.txt",
+      "sha256": "4547d5897af5254ab0c0544410eae54eccdbd6d7f8de0ba35759d71a34608f90",
+      "bytes": 15572,
+      "original": [
+        "2026-11-30/evening/mixed-core-polynomial-mass.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "finite-image-dimension-lower-bound.md.txt",
+      "path": "/line-pencils-lab/sources/image-format-limits/finite-image-dimension-lower-bound.md.txt",
+      "sha256": "1d12672d09513accdd1c6deac5b89c0f0952ffe3f89495331bcb5623e3dd5b16",
+      "bytes": 4538,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/finite-image-dimension-lower-bound.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "finite-image-elimination-output-barrier.md.txt",
+      "path": "/line-pencils-lab/sources/image-format-limits/finite-image-elimination-output-barrier.md.txt",
+      "sha256": "56efdb0210c04ee2d17183359b9ceb94f52478e31124bc3cda9ecb5f99882cb3",
+      "bytes": 4630,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/finite-image-elimination-output-barrier.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "tau-elimination-method-barrier.md.txt",
+      "path": "/line-pencils-lab/sources/image-format-limits/tau-elimination-method-barrier.md.txt",
+      "sha256": "f8d3642362db280afa42ac32699a771e6cbd66b878291676453b32064120ff32",
+      "bytes": 2747,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/tau-elimination-method-barrier.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "two-isogeny-chord-closure-mechanism.md.txt",
+      "path": "/line-pencils-lab/sources/isogeny-chords/two-isogeny-chord-closure-mechanism.md.txt",
+      "sha256": "3f5cb7022f23289501efff8fd731683da0aa9719b305cb348b7f5e90dcbbd115",
+      "bytes": 10186,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/two-isogeny-chord-closure-mechanism.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "two-isogeny-chord-example.json",
+      "path": "/line-pencils-lab/sources/isogeny-chords/two-isogeny-chord-example.json",
+      "sha256": "2e77a32c1bafaa320cfef38a67411ddc9e759d6a2d1a152e9704f32515449de8",
+      "bytes": 1038,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/two-isogeny-chord-example.json"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "b-canonical-low-rank-product.md.txt",
+      "path": "/line-pencils-lab/sources/low-energy/b-canonical-low-rank-product.md.txt",
+      "sha256": "5645cec0e2d9b83fde24a1a3d1c0fef021bbbfd237c03c91a9924f9f7db5da0a",
+      "bytes": 8718,
+      "original": [
+        "2026-11-29/b-canonical-low-rank-product.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "b-critical-band-finite-kernel.md.txt",
+      "path": "/line-pencils-lab/sources/low-energy/b-critical-band-finite-kernel.md.txt",
+      "sha256": "2a263fe4a8abb463d9f8695ffdfd192f07db7a17866c9da937615dc557660d9e",
+      "bytes": 24229,
+      "original": [
+        "2026-11-29/b-critical-band-finite-kernel.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "b-exact-first-euler-failure.md.txt",
+      "path": "/line-pencils-lab/sources/low-energy/b-exact-first-euler-failure.md.txt",
+      "sha256": "a2b9005f26efef6b8e1a50ce8f2cd4c578693f8c7382615595bb302e70db57e6",
+      "bytes": 31271,
+      "original": [
+        "2026-11-29/b-exact-first-euler-failure.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "b-high-t2-full-slice.md.txt",
+      "path": "/line-pencils-lab/sources/low-energy/b-high-t2-full-slice.md.txt",
+      "sha256": "a73cbf3645cef6edb252bc4808424b667d907c6dea6613403e76ff877658ade3",
+      "bytes": 5180,
+      "original": [
+        "2026-11-29/b-high-t2-full-slice.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "b-sharing-support-lp.md.txt",
+      "path": "/line-pencils-lab/sources/low-energy/b-sharing-support-lp.md.txt",
+      "sha256": "83f9ae8f800f413be2bbcad8661985f8a2f9c33c21f0e39e0880a1bb1ced785f",
+      "bytes": 27506,
+      "original": [
+        "2026-11-29/b-sharing-support-lp.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "b-two-fixed-ranks-full-slice.md.txt",
+      "path": "/line-pencils-lab/sources/low-energy/b-two-fixed-ranks-full-slice.md.txt",
+      "sha256": "67f49af151b10274ed1cc0bebf14c89b5d9c5020ec326807ce2a111c75623d10",
+      "bytes": 11148,
+      "original": [
+        "2026-11-29/b-two-fixed-ranks-full-slice.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "low-energy.md.txt",
+      "path": "/line-pencils-lab/sources/low-energy/low-energy.md.txt",
+      "sha256": "2a8eb010346ee4bb60fd5fab5332384c43b029f70b350b88014123400d460891",
+      "bytes": 6309,
+      "original": [
+        "2026-11-30/evening/explicit-low-pair-energy-euler-band.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "low-repetition-complete-compiler.md.txt",
+      "path": "/line-pencils-lab/sources/low-repetition-compiler/low-repetition-complete-compiler.md.txt",
+      "sha256": "06a9b08fb4dcc2ea80b4fc3a21e84afed6f58b63337b6c76a0efad43c549f0e1",
+      "bytes": 11430,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/low-repetition-complete-compiler.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "low_repetition_profile_count.py",
+      "path": "/line-pencils-lab/sources/low-repetition-compiler/low_repetition_profile_count.py",
+      "sha256": "b8853c6bd117b27c9722b8ca303473b9d7ea0bcb82aeb0b4ca8f63d27556b37b",
+      "bytes": 4728,
+      "original": [
+        "2026-12-01/autonomous-ideas/low_repetition_profile_count.py"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "mass-excess-correction.md.txt",
+      "path": "/line-pencils-lab/sources/mass-excess-correction/mass-excess-correction.md.txt",
+      "sha256": "e1ed07785e4c9628ef8e4ba397fbb82f237846d5309e36343744ccf82f30f5f8",
+      "bytes": 24820,
+      "original": [
+        "2026-11-30/evening/fixed-excess-partition-correction.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "mass-excess-linear-incidence.md.txt",
+      "path": "/line-pencils-lab/sources/mass-excess-correction/mass-excess-linear-incidence.md.txt",
+      "sha256": "df8a952ad637f8927c2acad9ec0f457a8629be5eaa61f60d4da6ede362a8d66a",
+      "bytes": 7609,
+      "original": [
+        "2026-12-01/c-growth-ratio/notes/2026-12-01-1150-private-free-young-kernel.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "mixed-kernel-helly.md.txt",
+      "path": "/line-pencils-lab/sources/mixed-kernel-helly/mixed-kernel-helly.md.txt",
+      "sha256": "6187721e696baf4ac8ba94142c1fd6b5bfff653460e18a3de7f71b3db2b8dd1f",
+      "bytes": 2287,
+      "original": [
+        "2026-12-01/breakthrough-math/hypotheses/mixed-characteristic-two-kernel-helly.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "mixed-sign-quadratic-helly-lower-bound.md.txt",
+      "path": "/line-pencils-lab/sources/mixed-kernel-helly/mixed-sign-quadratic-helly-lower-bound.md.txt",
+      "sha256": "4a0f31347c3bded415349eb856dd1d7308b19cb39b98b24c7c0a1f96d8f718ae",
+      "bytes": 7132,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/mixed-sign-quadratic-helly-lower-bound.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "polynomial-data-noncancellation.md.txt",
+      "path": "/line-pencils-lab/sources/modular-noncancellation/polynomial-data-noncancellation.md.txt",
+      "sha256": "836e6ec34e81afeed80919cf241e0d169f1a4c0f8f4cf4fab3a2ee7a032ba5e7",
+      "bytes": 8314,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/polynomial-data-noncancellation.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "universal-isolation-no-cheap-support-functional.md.txt",
+      "path": "/line-pencils-lab/sources/modular-noncancellation/universal-isolation-no-cheap-support-functional.md.txt",
+      "sha256": "e50d4843595ff1bf66450c4724d5ee3d08790253e700a6bab967b37965517706",
+      "bytes": 3197,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/universal-isolation-no-cheap-support-functional.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "moments.md.txt",
+      "path": "/line-pencils-lab/sources/moments/moments.md.txt",
+      "sha256": "e02c342de6ed2afe882cd841356f90b480e32d90a91b813986e4e5223eab24bc",
+      "bytes": 6884,
+      "original": [
+        "2026-12-01/modular-image-rank-acceleration.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "near-root-compositional-lower-bound.md.txt",
+      "path": "/line-pencils-lab/sources/near-root-connection/near-root-compositional-lower-bound.md.txt",
+      "sha256": "54bd50b33f4cbb9251164d9e6969b07d31a87f78ac181e380bd02576f031998f",
+      "bytes": 8801,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/near-root-compositional-lower-bound.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "no-universal-field-profile-representative.md.txt",
+      "path": "/line-pencils-lab/sources/no-field-representative/no-universal-field-profile-representative.md.txt",
+      "sha256": "f2056318ca4d9f8533afccd2905fa37f165988062bb97ab22fed536e16c9b629",
+      "bytes": 3138,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/no-universal-field-profile-representative.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "nonconvexity.md.txt",
+      "path": "/line-pencils-lab/sources/nonconvexity/nonconvexity.md.txt",
+      "sha256": "9cb4ba5b62e240cf580be1707ee2ab1d807b25d1a7ea7f22bd4daed7a6720b29",
+      "bytes": 4329,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/nonconvex-resource-body.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "cyclotomic-normalized-trace-algebra.md.txt",
+      "path": "/line-pencils-lab/sources/normalized-cyclotomic-trace/cyclotomic-normalized-trace-algebra.md.txt",
+      "sha256": "0d18db642ff6f971940d316bdae5540bfcc5f470c396f2f2ac4044378c81b789",
+      "bytes": 7395,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/cyclotomic-normalized-trace-algebra.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "succinct-curve-profile-counting-barrier.md.txt",
+      "path": "/line-pencils-lab/sources/normalized-cyclotomic-trace/succinct-curve-profile-counting-barrier.md.txt",
+      "sha256": "da427e4526bf0456ad82d1578a4b9c66591ded21400eaf2956274f18deae2ca3",
+      "bytes": 12112,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/succinct-curve-profile-counting-barrier.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "orbit-dag-proof.md.txt",
+      "path": "/line-pencils-lab/sources/orbit-dag-proof/orbit-dag-proof.md.txt",
+      "sha256": "b5a90741fcc750e5de67e507dce1090263f0569cc058361609f165ea6bbb3cec",
+      "bytes": 11622,
+      "original": [
+        "2026-12-01/b-subquadratic-exponent.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "orbit-moment-transfer.md.txt",
+      "path": "/line-pencils-lab/sources/orbit-moment-transfer/orbit-moment-transfer.md.txt",
+      "sha256": "92cecfbdfae206b49704e8645f14549c3833140e3d430680a1ae8dd136d247fe",
+      "bytes": 5409,
+      "original": [
+        "2026-12-01/b-orbit-moment-independent-review.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "ordinary-monotone-clique-preparation-lower-bound.md.txt",
+      "path": "/line-pencils-lab/sources/ordinary-clique-source/ordinary-monotone-clique-preparation-lower-bound.md.txt",
+      "sha256": "28504b1f80dc49e080170b129f59626324099acca2ac0e7fb7aaeba7cec01a30",
+      "bytes": 3875,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/ordinary-monotone-clique-preparation-lower-bound.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "signed-clique-source-permanent-projection.md.txt",
+      "path": "/line-pencils-lab/sources/ordinary-clique-source/signed-clique-source-permanent-projection.md.txt",
+      "sha256": "11c879cdd1e1e8b1fe9d447c84ae0825380e87a663d69f17c791954da5a154ad",
+      "bytes": 2963,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/signed-clique-source-permanent-projection.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "point-closure.md.txt",
+      "path": "/line-pencils-lab/sources/point-closure/point-closure.md.txt",
+      "sha256": "093cb0c6a369474af186df1b57103eb9dba0f0ed810dda1af5a25a7e4d571d60",
+      "bytes": 4604,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/point-polynomial-obstruction.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "nonlocal-plucker-profile-obstruction.md.txt",
+      "path": "/line-pencils-lab/sources/positive-cover/nonlocal-plucker-profile-obstruction.md.txt",
+      "sha256": "342ac3923c043282e6d6b307871503628b1e76598ce78ad6622a2eb46c24fe5e",
+      "bytes": 3776,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/nonlocal-plucker-profile-obstruction.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "positive-lorentzian-cover-lower-bound.md.txt",
+      "path": "/line-pencils-lab/sources/positive-cover/positive-lorentzian-cover-lower-bound.md.txt",
+      "sha256": "d6599d461123a8555ab41bd76314bc7d5dea6040ee8245a99fb2b6904135cc93",
+      "bytes": 5810,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/positive-lorentzian-cover-lower-bound.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "triangle-enumerator-nonhyperbolic.md.txt",
+      "path": "/line-pencils-lab/sources/positive-cover/triangle-enumerator-nonhyperbolic.md.txt",
+      "sha256": "bc9963e4f111e3dcfe321bffd7d39ec87d5d31f42357d36bc770200863d8e4f6",
+      "bytes": 5129,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/triangle-enumerator-nonhyperbolic.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "positive-log-geometry.md.txt",
+      "path": "/line-pencils-lab/sources/positive-log-obstruction/positive-log-geometry.md.txt",
+      "sha256": "92d83115ecb471d47e18c110952371fe6ad8cc03f5269543560b560b47376f21",
+      "bytes": 7823,
+      "original": [
+        "2026-12-01/c-growth-ratio/notes/2026-12-01-1650-full-euler-positivity-refuted.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "positive-log-obstruction.md.txt",
+      "path": "/line-pencils-lab/sources/positive-log-obstruction/positive-log-obstruction.md.txt",
+      "sha256": "120113743510dd668b757bbe9d4eb76d12c34980cdbcb736dd6975b03394ffa3",
+      "bytes": 8050,
+      "original": [
+        "2026-12-01/c-growth-ratio/notes/2026-12-01-1812-full-log-positivity-refuted.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "positive-occupancy-obstruction.md.txt",
+      "path": "/line-pencils-lab/sources/positive-log-obstruction/positive-occupancy-obstruction.md.txt",
+      "sha256": "75f0ed29adcb484e86cdca668395c653e980bce2091ddfd14b50e28e2e9b1d26",
+      "bytes": 6563,
+      "original": [
+        "2026-12-01/c-growth-ratio/notes/2026-12-01-2014-full-independent-occupancy-refutation.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "positive-support-proof.md.txt",
+      "path": "/line-pencils-lab/sources/positive-support-proof/positive-support-proof.md.txt",
+      "sha256": "2792f1b8b4c36a692b55da8a8818332a0eeba2f627ac60e4a016df62ea3f33f2",
+      "bytes": 6146,
+      "original": [
+        "2026-12-01/small-clique-algebra.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "pure-rank-universality.md.txt",
+      "path": "/line-pencils-lab/sources/pure-rank-universality/pure-rank-universality.md.txt",
+      "sha256": "b2d68b67eb52807f5ff02fe6fc6d5cfffb21b07e29e7bcbe5b49e4ac6dad3f20",
+      "bytes": 10774,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/unit-slice-universality.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "pure-triple-spectrum.md.txt",
+      "path": "/line-pencils-lab/sources/pure-triple-spectrum/pure-triple-spectrum.md.txt",
+      "sha256": "659041b2a4043d015fc803b2ad74546519d590d8c80f1bfddd40a0ffd2b077bb",
+      "bytes": 14328,
+      "original": [
+        "2026-11-29/c-two-three-total.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "quadric-theta-sieve.md.txt",
+      "path": "/line-pencils-lab/sources/quadric-sieve/quadric-theta-sieve.md.txt",
+      "sha256": "0fb63a4ab6b14a18927f31b15b2e5c5e763cc753e4aff3592b346263be034729",
+      "bytes": 5429,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/quadric-theta-sieve.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "rational-five-six-slices.md.txt",
+      "path": "/line-pencils-lab/sources/rational-five-six/rational-five-six-slices.md.txt",
+      "sha256": "9b1017e7884819d6b22fa42c776c8d98187c41c39df851357d8e94c38c8bf7e7",
+      "bytes": 4406,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/rational-five-six-slices.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "canonical-residue-class-polynomial-count.md.txt",
+      "path": "/line-pencils-lab/sources/residue-packing/canonical-residue-class-polynomial-count.md.txt",
+      "sha256": "240e71168ab5db279b4924c66e55c8e5f0805e255a6a69752c2d276af39ff076",
+      "bytes": 3475,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/canonical-residue-class-polynomial-count.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "residue-class-intermediate-entropy.md.txt",
+      "path": "/line-pencils-lab/sources/residue-packing/residue-class-intermediate-entropy.md.txt",
+      "sha256": "d7b8af7f90fe16b2f18dae54b0a9ada7e2559eb6dd670d4b111f1524a020f478",
+      "bytes": 2550,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/residue-class-intermediate-entropy.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "universal-residue-packing-euler-box.md.txt",
+      "path": "/line-pencils-lab/sources/residue-packing/universal-residue-packing-euler-box.md.txt",
+      "sha256": "7a33c07111419be94b354d0dd9531d9d07024a938802f92f2f8a51c88bd94d36",
+      "bytes": 5169,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/universal-residue-packing-euler-box.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "resource-curvature.md.txt",
+      "path": "/line-pencils-lab/sources/resource-curvature/resource-curvature.md.txt",
+      "sha256": "79a3de45da065830096eb1d746d551dd870ebd086e78d1ec4b5fb2374610a774",
+      "bytes": 6927,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/indefinite-young-curvature.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "determinantal-resource-functional.md.txt",
+      "path": "/line-pencils-lab/sources/resource-model-limits/determinantal-resource-functional.md.txt",
+      "sha256": "a47ef5d825bc0129c82a36b953010db029d40fd59a01d11a7f3b479beb35b186",
+      "bytes": 4148,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/determinantal-resource-functional.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "gl-exterior-relaxation-counterfamily.md.txt",
+      "path": "/line-pencils-lab/sources/resource-model-limits/gl-exterior-relaxation-counterfamily.md.txt",
+      "sha256": "2e589455bd26d14c635edf4b3fa1f13dfbde61edb522177f158010fd45031d4f",
+      "bytes": 3823,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/gl-exterior-relaxation-counterfamily.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "lefschetz-linear-versus-product-closure.md.txt",
+      "path": "/line-pencils-lab/sources/resource-model-limits/lefschetz-linear-versus-product-closure.md.txt",
+      "sha256": "86e811dff6af0eeac93a05e151c51d134ab186feae517a4a2c71f883f64b4a71",
+      "bytes": 4467,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/lefschetz-linear-versus-product-closure.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "demand-three-helper-reservoir.md.txt",
+      "path": "/line-pencils-lab/sources/rich-count-extrema/demand-three-helper-reservoir.md.txt",
+      "sha256": "bd8365947039402b0f6b048a9181f1a67e4cb0d29ee20cf715ae8e7e59c35b4f",
+      "bytes": 5687,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/demand-three-helper-reservoir.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "full-rich-count-gap-spectral-determinant-obstruction.md.txt",
+      "path": "/line-pencils-lab/sources/rich-count-extrema/full-rich-count-gap-spectral-determinant-obstruction.md.txt",
+      "sha256": "b82e5b8d9898b363a63c67a89a696f5e693dcbd23b0041412bd4cdff65058d65",
+      "bytes": 4721,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/full-rich-count-gap-spectral-determinant-obstruction.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "higher-rich-extremal-helper-kernel.md.txt",
+      "path": "/line-pencils-lab/sources/rich-count-extrema/higher-rich-extremal-helper-kernel.md.txt",
+      "sha256": "a8e1a805333d24820f295249ffc97d2cf44ed32266e42d422e4c7ff20fdc85e5",
+      "bytes": 4234,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/higher-rich-extremal-helper-kernel.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "root-closure.md.txt",
+      "path": "/line-pencils-lab/sources/root-closure/root-closure.md.txt",
+      "sha256": "bb7fcdd95238a51c85cfa01b698a1a4c0265c9cb0b880df5de427f2d5d9ce932",
+      "bytes": 3268,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/root-polynomial-transfer-obstruction.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "segre-rank-raising.md.txt",
+      "path": "/line-pencils-lab/sources/segre-rank-raising/segre-rank-raising.md.txt",
+      "sha256": "28cdbe88d22df1b5bcda181e0b63b338ec2b13cbf2a9fb79bbc8a25d53b36251",
+      "bytes": 19966,
+      "original": [
+        "2026-11-30/evening/segre-rank-raising-operator.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "sign-graph.md.txt",
+      "path": "/line-pencils-lab/sources/sign-graph/sign-graph.md.txt",
+      "sha256": "04f3b854c89200afcd8b4f25c00cde899c00a7062e94cbee3c75e23ab9bdd105",
+      "bytes": 6662,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/cyclotomic-compositum-sign-graph.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "2026-12-01-1250-partition-tail-positivity-criterion.md.txt",
+      "path": "/line-pencils-lab/sources/signed-partition-smoothing/2026-12-01-1250-partition-tail-positivity-criterion.md.txt",
+      "sha256": "034ab80684a805dfc9883bcbe77f75ea8740a36925750d465f4e779c904cc687",
+      "bytes": 5293,
+      "original": [
+        "2026-12-01/c-growth-ratio/notes/2026-12-01-1250-partition-tail-positivity-criterion.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "2026-12-01-2240-signed-partition-residual-smoothing.md.txt",
+      "path": "/line-pencils-lab/sources/signed-partition-smoothing/2026-12-01-2240-signed-partition-residual-smoothing.md.txt",
+      "sha256": "eb9834014c686e435c5507cd9c9f85300c240520df7ba57095f51493bc3f97d1",
+      "bytes": 7799,
+      "original": [
+        "2026-12-01/c-growth-ratio/notes/2026-12-01-2240-signed-partition-residual-smoothing.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "hole-triples-leave-table.json",
+      "path": "/line-pencils-lab/sources/single-anchor-triples/hole-triples-leave-table.json",
+      "sha256": "1dd94f1be127bff56844e49064ff9127e2848d96d5c0337d095a394e0316db8b",
+      "bytes": 2233,
+      "original": [
+        "2026-11-30/evening/hole-triples-leave-table.json"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "single-anchor-triples.md.txt",
+      "path": "/line-pencils-lab/sources/single-anchor-triples/single-anchor-triples.md.txt",
+      "sha256": "878110873bb65e25aafd891b4da095ae9fcd10337dc07b49d2e7646fcc7e7d75",
+      "bytes": 8667,
+      "original": [
+        "2026-11-30/evening/single-anchor-triples-spectrum.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "single_anchor_triples.py",
+      "path": "/line-pencils-lab/sources/single-anchor-triples/single_anchor_triples.py",
+      "sha256": "fc78ee17208f27b29fdad845590576d0f337244a2c74bc4489dd671735e31b49",
+      "bytes": 2714,
+      "original": [
+        "2026-11-30/evening/single_anchor_triples.py"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "six-carrier-clean-realization.md.txt",
+      "path": "/line-pencils-lab/sources/six-carrier-clean-realization/six-carrier-clean-realization.md.txt",
+      "sha256": "f9110f2e0bdd75a33629a79f7f93a9b0cec79b67968f163942baf27a863dc04a",
+      "bytes": 9690,
+      "original": [
+        "2026-11-30/evening/six-carriers-theorem.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "six-carriers-certificates.json",
+      "path": "/line-pencils-lab/sources/six-carrier-clean-realization/six-carriers-certificates.json",
+      "sha256": "41eb4f1bf191e224fecfec397f5e032c3c9167f75dd17b04ae261cd40890c92d",
+      "bytes": 19948,
+      "original": [
+        "2026-11-30/evening/six-carriers-certificates.json"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "verify_six_independent.py",
+      "path": "/line-pencils-lab/sources/six-carrier-clean-realization/verify_six_independent.py",
+      "sha256": "d6491f037ef718ab62ff15ace7a1669754e26c54313d406cc69614a5efb9fd56",
+      "bytes": 1747,
+      "original": [
+        "2026-11-30/evening/verify_six_independent.py"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "slope-image.md.txt",
+      "path": "/line-pencils-lab/sources/slope-image/slope-image.md.txt",
+      "sha256": "8db26193ced304a9b1ff97736dff17619fbbabd9053e6dee5c9884748b8ffa78",
+      "bytes": 10114,
+      "original": [
+        "2026-12-01/c-finite-base-acceleration.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "cuspidal-cubic-complete-spectrum.md.txt",
+      "path": "/line-pencils-lab/sources/small-torsion-cubic/cuspidal-cubic-complete-spectrum.md.txt",
+      "sha256": "ff49d74c60f9172a3060e0bce10418db5dfc5b939b82fffc4f8bd2df5252313d",
+      "bytes": 6419,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/cuspidal-cubic-complete-spectrum.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "cuspidal_triple_spectrum.py",
+      "path": "/line-pencils-lab/sources/small-torsion-cubic/cuspidal_triple_spectrum.py",
+      "sha256": "18e4e0b4b542966956ffe35803dcb90fac191a1c3ca04e9b8b546f57f4419f22",
+      "bytes": 2499,
+      "original": [
+        "2026-12-01/autonomous-ideas/cuspidal_triple_spectrum.py"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "small-torsion-cubic-complete-oracle.md.txt",
+      "path": "/line-pencils-lab/sources/small-torsion-cubic/small-torsion-cubic-complete-oracle.md.txt",
+      "sha256": "ed28426678505d9b22bb2082fe8e0924c843eb7bd60d54a02eacb8cea61c4651",
+      "bytes": 5198,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/small-torsion-cubic-complete-oracle.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "split-nodal-cubic-complete-spectrum.md.txt",
+      "path": "/line-pencils-lab/sources/small-torsion-cubic/split-nodal-cubic-complete-spectrum.md.txt",
+      "sha256": "d02761f820d0169e34ff6989e9ea73b87c691323e1b583bd5621b52538eed40a",
+      "bytes": 7148,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/split-nodal-cubic-complete-spectrum.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "split_nodal_triple_spectrum.py",
+      "path": "/line-pencils-lab/sources/small-torsion-cubic/split_nodal_triple_spectrum.py",
+      "sha256": "d07d9632b052a25d342f4fd163fad969b4b62f43a0174865777d5cd98c4b9427",
+      "bytes": 2709,
+      "original": [
+        "2026-12-01/autonomous-ideas/split_nodal_triple_spectrum.py"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "torsion-three-cubic-extremal-oracle.md.txt",
+      "path": "/line-pencils-lab/sources/small-torsion-cubic/torsion-three-cubic-extremal-oracle.md.txt",
+      "sha256": "23ca1259f8c21d3728d3c3bf1186da28d2e0db33dd3ad1ff15428dee2a0e5e15",
+      "bytes": 4236,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/torsion-three-cubic-extremal-oracle.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "polynomial-space-complete-count.md.txt",
+      "path": "/line-pencils-lab/sources/space-and-dilation/polynomial-space-complete-count.md.txt",
+      "sha256": "6b027ae7e0cdd79b82fae0a4bbb9f55a67c2e9075a767832cb6fa7cb9206c075",
+      "bytes": 3345,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/polynomial-space-complete-count.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "q-recurrence-natural-boundary.md.txt",
+      "path": "/line-pencils-lab/sources/space-and-dilation/q-recurrence-natural-boundary.md.txt",
+      "sha256": "12b8cfad5328691aa9d0905f73891038fa5b14da5c2a0769c5877146b4bed31d",
+      "bytes": 3225,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/q-recurrence-natural-boundary.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "multiplicity-two-counter-certificate.json",
+      "path": "/line-pencils-lab/sources/strict-rank-compiler/multiplicity-two-counter-certificate.json",
+      "sha256": "b363e5d5f3c72f58cd47f5f951fac546f50ab7357c44fcdbc21206afc305368f",
+      "bytes": 2495,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/multiplicity-two-counter-certificate.json"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "strict-rank-complete-compiler.md.txt",
+      "path": "/line-pencils-lab/sources/strict-rank-compiler/strict-rank-complete-compiler.md.txt",
+      "sha256": "9236dfc66fecf19eece56adce268c2839962ff443df7806656a0f0b5b3febac0",
+      "bytes": 8565,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/strict-rank-complete-compiler.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "strict_rank_profile_count.py",
+      "path": "/line-pencils-lab/sources/strict-rank-compiler/strict_rank_profile_count.py",
+      "sha256": "fe5ebec48c2d8f04f6a858a7501e81236311e593977747888073cff12da4e821",
+      "bytes": 3396,
+      "original": [
+        "2026-12-01/autonomous-ideas/strict_rank_profile_count.py"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "summary.md.txt",
+      "path": "/line-pencils-lab/sources/summary/summary.md.txt",
+      "sha256": "673e79547eef3d5196e1a806b8d38c3cbe42286985536a66c986fc4752e83cc9",
+      "bytes": 44113,
+      "original": [
+        "FORMULAS-SUMMARY-RU.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "full-profile-bessel-activity-limit.md.txt",
+      "path": "/line-pencils-lab/sources/support-bessel/full-profile-bessel-activity-limit.md.txt",
+      "sha256": "9dedaf9c0850580b076ad371fadfff1f35f83f4fa3c060cf7055d77183a5ea55",
+      "bytes": 3768,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/full-profile-bessel-activity-limit.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "full-support-first-geometric-bessel-correction.md.txt",
+      "path": "/line-pencils-lab/sources/support-bessel-correction/full-support-first-geometric-bessel-correction.md.txt",
+      "sha256": "c543e4af2d6b34cafc3974a9250e01b245d2b6983a4a54bface734712ca0dd10",
+      "bytes": 6541,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/full-support-first-geometric-bessel-correction.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "block-size-majorization-counterfamily.md.txt",
+      "path": "/line-pencils-lab/sources/support-geometry-extensions/block-size-majorization-counterfamily.md.txt",
+      "sha256": "d47e4e2c0c6d09490223bc5a3b2788e2806513f84e63c3dbe4ed1496a01d225f",
+      "bytes": 4392,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/block-size-majorization-counterfamily.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "every-minimum-profile-is-an-atom.md.txt",
+      "path": "/line-pencils-lab/sources/support-geometry-extensions/every-minimum-profile-is-an-atom.md.txt",
+      "sha256": "ae568de6f766d5b0e13d1d7eb3de655b9a93069fda11c2fb3f8d2f24cf046687",
+      "bytes": 5262,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/every-minimum-profile-is-an-atom.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "generic-abscissa-profile-universality-counterexample.md.txt",
+      "path": "/line-pencils-lab/sources/support-geometry-extensions/generic-abscissa-profile-universality-counterexample.md.txt",
+      "sha256": "03c5bb475168c8125e9510fde626c18811739ca38426f4f8b2247dd6ac84c4a0",
+      "bytes": 3765,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/generic-abscissa-profile-universality-counterexample.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "lattice-convexity-counterfamily.md.txt",
+      "path": "/line-pencils-lab/sources/support-geometry-extensions/lattice-convexity-counterfamily.md.txt",
+      "sha256": "1cfd89c1a2a434161df3cba69ff58d4bf0b1baa8bb1a56d4174dcec7a672e865",
+      "bytes": 6685,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/lattice-convexity-counterfamily.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "nonflat-clique-counter-deformation.md.txt",
+      "path": "/line-pencils-lab/sources/support-geometry-extensions/nonflat-clique-counter-deformation.md.txt",
+      "sha256": "4722b694256a9bc584eae2f5b1902860762ce162adacf576e808207e96546539",
+      "bytes": 4967,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/nonflat-clique-counter-deformation.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "polymatroid-exchange-failure.md.txt",
+      "path": "/line-pencils-lab/sources/support-geometry-extensions/polymatroid-exchange-failure.md.txt",
+      "sha256": "655b327023ef869c84c27a7398266345f3a82331830e6b0c0efd3eec73e75db5",
+      "bytes": 4097,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/polymatroid-exchange-failure.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "profile-semigroup-saturation.md.txt",
+      "path": "/line-pencils-lab/sources/support-geometry-extensions/profile-semigroup-saturation.md.txt",
+      "sha256": "79cbfae3fb18692d772fcbb27a9d3705cb067a3519ec9855457354f1a1053d09",
+      "bytes": 3724,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/profile-semigroup-saturation.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "resource-graded-symmetry-classification.md.txt",
+      "path": "/line-pencils-lab/sources/support-geometry-extensions/resource-graded-symmetry-classification.md.txt",
+      "sha256": "1dce250350a45403e7e2c1d1806609a5247b3c45fbf7c9e7ff2eb16cfe838758",
+      "bytes": 4302,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/resource-graded-symmetry-classification.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "support-socle-frontier.md.txt",
+      "path": "/line-pencils-lab/sources/support-geometry-extensions/support-socle-frontier.md.txt",
+      "sha256": "2a9776c2f83e3c657fa85db07e1a43af80f9d08816bf6405858005851c49d1b2",
+      "bytes": 4835,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/support-socle-frontier.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "fractional-support-trace.md.txt",
+      "path": "/line-pencils-lab/sources/support-traces/fractional-support-trace.md.txt",
+      "sha256": "c2da92fc2d9d7bd08bc028af5df2071a875b6c7d2fdb1f56a3c5485a7d92328a",
+      "bytes": 3368,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/fractional-support-trace.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "global-pair-collision-projector.md.txt",
+      "path": "/line-pencils-lab/sources/support-traces/global-pair-collision-projector.md.txt",
+      "sha256": "16441330f2e077bc22b83a0a637545fe525af15581b37009912ff99b3cd7ab60",
+      "bytes": 5116,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/global-pair-collision-projector.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "integer-moment-support-information-bound.md.txt",
+      "path": "/line-pencils-lab/sources/support-traces/integer-moment-support-information-bound.md.txt",
+      "sha256": "d3997fb2c57d1f3f39b615b3ebcdde7e69e60a925dbd780ff5cd69e607cd1a19",
+      "bytes": 3482,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/integer-moment-support-information-bound.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "resolvent-support-trace.md.txt",
+      "path": "/line-pencils-lab/sources/support-traces/resolvent-support-trace.md.txt",
+      "sha256": "cbcaf3a9b31aa61358ae9b9f2c0e35eedf877622f01300b097ddf3a46e0f459b",
+      "bytes": 3778,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/resolvent-support-trace.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "small-hadamard-spectrum-preparation-barrier.md.txt",
+      "path": "/line-pencils-lab/sources/support-traces/small-hadamard-spectrum-preparation-barrier.md.txt",
+      "sha256": "886c1cd76ddcc50160d75ae10223fa373b17af6d4fcdc34b7aeaa7b69ce7c886",
+      "bytes": 2347,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/small-hadamard-spectrum-preparation-barrier.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "terminal.md.txt",
+      "path": "/line-pencils-lab/sources/terminal/terminal.md.txt",
+      "sha256": "086b8e925022094f57458177d577c371e15749317e9dab5163f7f9f2f7c68f55",
+      "bytes": 3290,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/unbounded-pair-dominated-terminal-exact-count.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "uniform-near-pencil-kernel.md.txt",
+      "path": "/line-pencils-lab/sources/uniform-near-pencil/uniform-near-pencil-kernel.md.txt",
+      "sha256": "8feb233348b7e81c845cd7d27ca1d9885037156b1f61aefb58f546bf2a51d945",
+      "bytes": 15141,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/uniform-near-pencil-kernel.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "uniform-pure-rank.md.txt",
+      "path": "/line-pencils-lab/sources/uniform-pure-rank/uniform-pure-rank.md.txt",
+      "sha256": "1cf2949be7124fdb41afde1c3b56dde9ce39696982728dcf655d07316cd6b2cd",
+      "bytes": 8791,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/uniform-unit-slice-envelope.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "check_subcubic_join_certificate.py",
+      "path": "/line-pencils-lab/sources/width-two-defects/check_subcubic_join_certificate.py",
+      "sha256": "9569574c98002c5441705cfeb7d2444fdda63dacc6843786bde803553bccf392",
+      "bytes": 1756,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/check_subcubic_join_certificate.py"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "subcubic-join-six-edge-certificate.json",
+      "path": "/line-pencils-lab/sources/width-two-defects/subcubic-join-six-edge-certificate.json",
+      "sha256": "3e73eb79588d67253a42eb20b0c3a034146aa8c8277cc8e4435f90868ee7bc94",
+      "bytes": 21909,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/subcubic-join-six-edge-certificate.json"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "width-two-defect-complete-count.md.txt",
+      "path": "/line-pencils-lab/sources/width-two-defects/width-two-defect-complete-count.md.txt",
+      "sha256": "66cfbaa9794a164460e9b8d7ab95e807b12d44746ee0b0578d93eaf3573a3e6a",
+      "bytes": 9519,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/width-two-defect-complete-count.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "nil-coxeter-profile-transfer-boundary.md.txt",
+      "path": "/line-pencils-lab/sources/wiring-transfer/nil-coxeter-profile-transfer-boundary.md.txt",
+      "sha256": "d5200deee205c0f9ec12e23a474296eace46067695ecd94a969c401eeb89f89a",
+      "bytes": 7275,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/nil-coxeter-profile-transfer-boundary.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "schubert-commutative-transfer-counterexample.md.txt",
+      "path": "/line-pencils-lab/sources/wiring-transfer/schubert-commutative-transfer-counterexample.md.txt",
+      "sha256": "30565b6679062294d1cb020a61bd9a6705a402a72a8d28c2a36bf3879a7143e2",
+      "bytes": 3555,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/schubert-commutative-transfer-counterexample.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "universal-small-treewidth-witness-obstruction.md.txt",
+      "path": "/line-pencils-lab/sources/witness-width/universal-small-treewidth-witness-obstruction.md.txt",
+      "sha256": "36d2c517b4935a69ec1541a42ec21ff96b138aef14a62f80e3b0fe96fe1eb696",
+      "bytes": 4713,
+      "original": [
+        "2026-12-01/autonomous-ideas/proofs/universal-small-treewidth-witness-obstruction.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "young-ideals.md.txt",
+      "path": "/line-pencils-lab/sources/young-ideals/young-ideals.md.txt",
+      "sha256": "42caae0235461eab15f15cc05b2c12b1a762089796348d5c04d1cda186a60ce2",
+      "bytes": 11256,
+      "original": [
+        "2026-12-01/breakthrough-math/proofs/young-resonance-ideals.md"
+      ],
+      "license": "Not established; original rights retained. No new license assigned."
+    },
+    {
+      "file": "PROVENANCE.json",
+      "path": "/line-pencils-lab/sources/summary/PROVENANCE.json",
+      "sha256": null,
+      "original": [
+        "Generated global module-asset manifest"
+      ],
+      "license": "Provenance metadata.",
+      "note": "Self-hash omitted to avoid circularity."
+    }
+  ]
+}

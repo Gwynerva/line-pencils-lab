@@ -1,0 +1,35 @@
+# Граница стандартной Gaussian / Pfaffian замены
+
+1 декабря 2026. Автономный поток. Общий предполагаемый выигрыш: реализовать square-zero pair-resource transfer одним determinant/Pfaffian polynomial size, сохранив ненулевость всех положительных profile monomials.
+
+## Точное исключение
+
+Пусть z_e=theta_e eta_e, где theta_e,eta_e независимые Grassmann generators. Тогда z_e коммутируют, z_e²=0; это точная faithful реализация pair-squarezero algebra. Локальный clique factor для e>=2 ресурсов имеет Grassmann tensor
+
+    F=1+t theta_1 eta_1 ... theta_e eta_e, t!=0.
+
+Этот tensor НЕ является even Gaussian / Pfaffian signature в стандартном внешнем базисе, и его нельзя получить Gaussian contractions с любым конечным числом Gaussian auxiliary variables.
+
+Доказательство: even Gaussian tensor с ненулевой empty coefficient имеет вид c exp((1/2)xi^T A xi), A skew. Его degree-two coefficients равны c A_ij. У F все эти coefficients нулевые, поскольку 2e>=4, значит A=0; тогда все positive-degree coefficients нулевые, противоречие top coefficient t. Gaussian contractions сохраняют pure-spinor / matchgate identities; это следует также из Pfaffian minor identities, включая вырожденные contraction limits. Ненулевая empty coefficient позволяет вернуться в указанный chart. Для наших clique factors e=C(k,2)>=3, так что исключение применяется ко всем богатым ranks k>=3.
+
+Первичный источник для matchgate/Pfaffian identities и замкнутости: Cai, Gorenstein, Matchgates Revisited, Theory of Computing 10 (2014), Theorem 2.3 и §3, https://theoryofcomputing.org/articles/v010a007/v010a007.pdf . Само приведённое chart-доказательство самодостаточно.
+
+## Критическая оговорка
+
+Это НЕ исключение всех holographic bases. Например GHZ tensor |0...0>+|1...1> после Hadamard на всех ports переходит в even-parity tensor; такие tensors могут быть matchgates. Поэтому утверждение «один clique factor не Gaussian, значит никакая determinant formula невозможна» было бы неверным. Надо одновременно преобразовать resource-exclusion tensors и ВСЕ clique arities и сохранить допустимый planar/nonplanar contraction rule. Такой simultaneous basis не найден; его невозможность для специального полного clique-host здесь НЕ доказана.
+
+Для произвольных hypergraph hosts универсальный polynomial matching contraction означал бы алгоритм подсчёта hypergraph matchings, но это не scalar b(n) и не применимый lower bound на поставленную задачу. Точный итог ветки: естественная doubled-Grassmann подстановка не даёт Gaussian polynomial-time evaluation. Экспоненциальный фактор не устранён; перейти к механизму, использующему полную симметрию host, а не только локальную free-fermion замену.
+
+## Усиление: ни один uniform 2-state holographic basis не исправляет обе стороны
+
+**Теорема.** Для n>=4 в стандартной bipartite Holant модели всех clique packings K_n не существует B in GL_2(C), которое одновременно переводит ВСЕ clique-selection tensors посредством B^{tensor arity} и ВСЕ pair-resource tensors посредством (B^{-T})^{tensor arity} в matchgate signatures. Достаточно одного triangle tensor и одного resource tensor; t_triangle!=0.
+
+Модель: clique A представлен equality / weighted GHZ tensor |0>^{tensor e}+t_A|1>^{tensor e}, e=C(|A|,2). Pair resource, к которому подключены d=2^{n-2}-1>=3 cliques, допускает zero или one selected incidence: W_d=|0>^{tensor d}+Σ_i |0...1_i...0>. Its symmetric binary form is X^{d-1}(X+dY). Holographic transforms on the two sides are inverse-transposes, so contractions are preserved.
+
+**Лемма о repeated root.** Если symmetric matchgate binary form arity d>=3 имеет ровно две разные projective roots, с multiplicities d-1 и1, то root multiplicity d-1 является coordinate root. По primary Cai–Gorenstein Theorem7.1 alternate nonzero signature entries form geometric progression (including endpoint degenerations). При невырожденной progression binary form — even/odd part of (X+cY)^d, с c!=0; its projective roots all simple (one possible coordinate root for odd arity is also simple). Endpoint degenerations give monomials with exponent0,1,d-1,d. Только X^{d-1}Y и XY^{d-1} имеют prescribed multiplicity pattern; их repeated roots coordinate. Дляd3 это также напрямую следует из parity cubic aX³+bXY² или aX²Y+bY³.
+
+Apply lemma to transformed W_d. Its repeated linear factor (B^{-T}e0)^{d-1} must be a coordinate covector/vector in our tensor convention. Thus B^{-T}e0 is proportional e0 or e1. Writing B=[[a,b],[c,d]], this means b=0 or d=0; consequently Be1=(b,d) is coordinate. (The scalar d here is a matrix entry, unrelated to arity.)
+
+Now transformed triangle tensor is u^{tensor3}+t v^{tensor3}, u=Be0,v=Be1, with u,v independent and v coordinate. If u has both coordinates nonzero, its Hamming-weight1 and2 coefficients are BOTH nonzero, while the pure coordinate v^{tensor3} changes neither; parity condition fails. If u is also coordinate, it must be the other coordinate, and nonzero coefficients have weights0 and3, again opposite parity. Therefore transformed triangle cannot be a matchgate. Contradiction.
+
+This excludes a genuine full family of proposed polynomial Pfaffian algorithms, not just the untransformed Grassmann chart. It remains a METHOD limitation: arbitrary edge-dependent / arity-dependent bases, nonsymmetric gadgets, non-Gaussian circuits, cancellation-based nonlocal transforms and direct scalar-count algorithms are not excluded. Even a matchgate representation would still need contraction geometry/planarity handled; we did not assume away that separate issue. Thus no claim that b(n) itself lacks a determinant formula or polynomial algorithm.

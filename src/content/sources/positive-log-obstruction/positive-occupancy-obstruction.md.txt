@@ -1,0 +1,73 @@
+Дата: 2026-12-01 17:12 UTC. ACTUAL полный C(z)=Σc(n)z^n, не subclass.
+
+# Полный c НЕ является НИКАКИМ positive independent-repeat occupancy product
+
+Это существенно шире прежнего refutation неотрицательных Euler/log coefficients. Разрешим КАЖДОМУ primitive type произвольное ограничение повторений:0,1,...,m copies, где m≥1 либо m=∞. Тогда число независимых multisets имело бы GF
+
+    C(z)=Π_(d≥1,m∈N∪{∞})
+             (1+z^d+...+z^(md))^(b_(d,m)), b_(d,m)≥0 integers.     (1)
+
+Здесьm∞означает(1−z^d)^−1. Утверждение: для ACTUAL FULLc представления(1) НЕ существует. Таким образом исключены одновременно free bosonic, fermionic, смешанные и ВСЕ bounded-occupancy/Gentile primitive модели. Positive SUM нескольких таких series и correlated components этим не исключены.
+
+## 1. Обязательное число primitive factors из первых Euler exponents
+
+У любой integer series constant1 есть unique formal Euler exponents e_d:
+
+    C(z)=Π_d(1−z^d)^(−e_d).
+
+В(1) каждый factor конечнойcapacitym вносит+1 в e_d и−1 в e_((m+1)d); unboundedfactor вносит только+1. Поэтому
+
+    e_k = Σ_m b_(k,m) − Σ_(d(m+1)=k) b_(d,m),
+    Σ_m b_(k,m) ≥max(0,e_k).                                  (2)
+
+Каждый factor в(1) coefficientwise≥1+z^d. Следовательно при известных nonnegative lower exponents e_1,...,e_15
+
+    C(z) >=coeff Π_(d=1)^15(1+z^d)^(e_d^lower).                 (3)
+
+Это не предположение о знаках FUTURE Euler exponents: в(1) они могут быть отрицательными бесконечно часто! Именно поэтому новое исключение сильнее Euler-positive refutation.
+
+## 2. Только FRESH exact prefix и c15 LOWER
+
+Изfreshc1..14 и c15≥2002 через integer ghost/Mobius recurrence получаем
+
+    (e1,...,e15) >=
+    (1,0,1,1,2,3,6,9,19,32,58,103,184,292,477).
+
+Первые14 точны, последний477 — LOWER. Для15-index зависимостьe15отc15 линейная скоэффициентом1, поэтому использованиеlower корректно. Всего(3) требует≥1188 primitive factors этих base degrees. Exact coefficient конечного polynomial справа приz^3600 дает
+
+    log lower >=626.9901340057913.
+
+Но independently integer-certified FULLGEOMETRYupper из *1812*
+
+    log c(3600) <=557.1079955845442.
+
+Strict integer-directed margin >69.882138421247. Противоречие. Никакого c3600 exact, c15 exact, новогоSAT/UNSAT или продолжения остановленнойцепочки здесь нет.
+
+Code/certify_full_all_occupancy_refutation.py перемножает finite polynomial с integer binomial coefficients и сравнивает fixed128 directedlog с ранее проверенным geometrycertificate. Около0.4сек CPU, diagnosticfiniteproductdegree≈16k. Certificate data/full-positive-ALL-occupancy-refutation-certificate.json.
+
+## 3. Более точный Fermi-only certificate
+
+Unique canonical all-fermionic formal exponents f_k задаются
+
+    C(z)=Π_k(1+z^k)^(f_k),
+    f_k=e_k+[2|k]f_(k/2).
+
+Любой positive mixed Bose–Fermi product эквивалентен f_k≥0 длявсехk: bosonic factors раскладываются в цепьbinaryfermionic factors. Изprefixlower
+
+    (f1,...,f15) >=
+    (1,1,1,2,2,4,6,11,19,34,58,107,184,298,477).
+
+Finitefermiproduct(1205factors) forcing lowerlogc3600≥632.6689591754158, тоесть margin>75.560963590871. Следовательно actualcanonicalf_j<0 длянекоторого16≤j≤3600. Это отдельное точное утверждение о ПОЛНОМC, не только общий no-product theorem. Fullcertificate code/certify_full_bose_fermi_refutation.py повторно проверяетSHA256 всехfreshsources иknownuppercertificate.
+
+## 4. Что это говорит о ratio и полном счете
+
+Нельзя объяснять c посредством независимых primitive geometric components, даже разрешая каждому свою конечнуюcapacity. Реальные profile collisions/relations необходимы. Это закрывает широкий естественный путь вывести RT1 из стандартной положительной partition model. Но no-product theorem НЕ дает actualqcounter, НЕ доказывает internalcomplexzeroC, НЕ отрицает RT1 и НЕ исключает signed products, finite/infinite positive sums или exact imagealgebra formulas.
+
+
+## 5. Немедленное следствие для полного birthseries
+
+A(z)=(1−z)C(z)=1+Σ_(N≥1)[c(N)−c(N−1)]z^N имеет неотрицательныеintegercoefficients. ЕгоEulerexponentsровноe1(C)−1 иe_k(C)дляk≥2. Поэтомуmandatoryfiniteoccupancyproduct отличаетсятольконаличиемfactor1+z. Новыйexactcertificate full-BIRTH-positive-ALL-occupancy-refutation-certificate.json тожеимеетlowerlog>geometryupper557.108; значитИПОЛНЫЙbirthseriesнеявляетсяpositiveindependentrepeatproduct. Этоactualstatementоновомпотоке, не conjectureобRT1.
+
+Pointed D(z)=Σc(n+1)z^n не смешиватьсC/A: дляD Euler/logpositivityужеопровергнуты, НОpositiveFermi/Gentilehypothesis этимиC/Acertificatesнеопровергается. КонечныйDprefixlowerнедостаточендляновогопротиворечия; statusOPEN, анеPASS.
+
+Самоno-productследствиеAдаже не требуетповторногоcertificate: еслиAимелбы(1), тоC=A/(1−z)тожеимелбы(1), добавлениемодногоunboundedgeneratordegree1. Поэтомуэтоследствиеосновноготеорема, неотдельноеновоесодержание. Дополнительныйintegercertificateлишьпроверяетего напрямую.

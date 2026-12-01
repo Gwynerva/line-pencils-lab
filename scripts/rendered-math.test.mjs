@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import katex from 'katex';
+import {assertRenderedMath,assertMathDelimiters} from './rendered-math.mjs';
+test('publication rejects red math errors, missing formulas and raw LaTeX fallbacks',()=>{
+ const markdown='A value $x^2$.\n\n```python\nprice = "$ignored$"\n```';
+ assert.equal(assertRenderedMath(markdown,katex.renderToString('x^2'),'valid'),1);
+ assert.throws(()=>assertRenderedMath(markdown,'<span class="katex-error" style="color:red">ParseError</span>','invalid'),/rendered as an error/);
+ assert.throws(()=>assertRenderedMath(markdown,'<p>A value $x^2$.</p>','raw'),/missing or unrendered/);
+ assert.throws(()=>assertRenderedMath(markdown,'<p>A value.</p>','missing'),/missing or unrendered/);
+});
+test('multiline formulas require unambiguous display fences; diagram code is preserved',()=>{
+ assert.doesNotThrow(()=>assertMathDelimiters('$$\nx+y\n$$\n\n```mermaid\nA["$$x$$"]\n```','valid'));
+ assert.throws(()=>assertMathDelimiters('$$x+y$$','inline-display'),/separate lines/);
+ assert.throws(()=>assertMathDelimiters('$$\nx+y','unclosed'),/separate lines/);
+ assert.throws(()=>assertMathDelimiters('```mermaid\nA["$$\\notARealCommand$$"]\n```','bad-diagram'),/invalid mathematics inside a Mermaid/);
+});
+
+test('unmatched inline math fails while literal escaped dollars and code remain valid',()=>{
+ assert.throws(()=>assertMathDelimiters('A formula $x^2 without its closing delimiter.','unclosed-inline'),/unmatched or unrendered/);
+ assert.doesNotThrow(()=>assertMathDelimiters("A literal \\$5 and `$code`.", 'literal'));
+});

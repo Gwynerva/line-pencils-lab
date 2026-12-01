@@ -1,0 +1,101 @@
+# 138. A REAL intersection atlas avoids Bell skeletons; reservoir kernels need only 2^(O(a log a)) preparation
+
+## Intended gain
+
+The earlier finite-active compiler 129 enumerates abstract pair partitions before checking geometry, costing 2^(O(a^2 log a)). Most such partitions are not real line arrangements. Enumerate REAL complete intersection types directly in only 2^(O(a log a)); then either select subsets (general helpers), or perform a capacity-vector DP (a sufficient helper reservoir). This gives a new exact preparation algorithm, including a polynomial growing-terminal regime of order log n/loglog n for c.
+
+It still does not prepare unbounded terminal cores in polynomial n. The stated reservoir condition is essential to the faster DP.
+
+## One finite REAL atlas, with all degeneracies
+
+Fix a>=3 active carrier lines. Every arrangement of a distinct projective real lines has an affine chart in which all pair intersections are finite and all carriers are nonvertical. Thus we may write
+
+    L_i: y=s_i*x+t_i,       s_i!=s_j.
+
+There are only 2a real parameters. The homogeneous intersection point of i,j is
+
+    P_ij=(t_j-t_i, s_i*t_j-s_j*t_i, s_i-s_j).             (1)
+
+Use the following polynomial list in these 2a parameters:
+
+* slope differences;
+* active-line incidences of every pair intersection;
+* all components of P_ij cross P_kl (physical-point coincidences);
+* det(P_ij,P_kl,P_uv) for every three pair indices.
+
+There are O(a^6) polynomials of degree <=6 with bounded integer coefficients. A standard singly exponential realizable-sign-condition sampler therefore prepares representatives and their sign lists in
+
+    a^(O(a))=2^(O(a log(a+2))) BIT.                       (2)
+
+The statement includes lower-dimensional exact-zero strata: one is NOT sampling only generic open arrangements. Pair slope differences are required nonzero; all coincidence and collinearity equations remain allowed. Every projective incidence type relevant to the kernel is represented by some sign condition in this chart, because an incidence-preserving projectivity supplies such a chart for every finite arrangement.
+
+For each sampled type, collapse equal P_ij to its PHYSICAL point classes; there are at most m=binom(a,2). The active incidence set H_v of each physical node is known. The full triple table also gives every non-active rich line on these nodes: take a pair of distinct nodes and collect all nodes collinear with it, then identify equal node sets. No continuous realization correlation remains hidden in this complete atlas.
+
+## General helper budgets: 2^(O(a^2)) preparation
+
+For each atlas type enumerate the at most 2^m subsets S of physical nodes. Compute active selected degrees c_i, the number |S|, and the EXACT non-active rich-line ranks on S. Test their injective matching into a saturated helper budget B. The score for capped lower demands d_i and upper bounds u_i is
+
+    gain(S)=sum_i min(d_i,c_i)-|S|,   subject to c_i<=u_i. (3)
+
+Private filling then gives the exact residual minimum sum_i D_i-max gain, as proved in 129. Every actual witness supplies precisely such an atlas type and shared-node subset; conversely generic private filling creates no new undesignated rich line. Thus the algorithm is complete, not a relaxation.
+
+All capped demand/upper/helper states number 2^(O(a log(a+2))). Combining them with (2) and the subset masks gives the improved UNIFORM bit preparation bound
+
+    2^(O(a^2)),                                         (4)
+
+instead of the Bell-partition bound 2^(O(a^2 log a)). Distinct physical nodes are selected once each; choosing several pair representatives of one concurrent node is forbidden.
+
+Consequently the FULL-helper-budget terminal compiler 137 for c is polynomial for a terminal bound G=O(sqrt(log n)), including preparation. This is a geometric improvement; no analogous count of all ABSTRACT incidence types is claimed.
+
+## Reservoir case: eliminate the 2^(a^2) subset enumeration too
+
+Let T_a=binom(binom(a,2),2). Suppose there are at least T_a helpers of original upper capacity >=a. Every subset of the shared nodes has at most T_a non-active rich lines, each of rank at most a. Thus ALL its non-active lines can be assigned to helpers, and side-line constraints disappear entirely. Smaller helpers may be ignored.
+
+For a fixed atlas type process its m physical nodes as binary items. Item v increments every degree c_i with i in H_v by one, and has point cost 1. Maintain
+
+    q(c_1,...,c_a)=minimum number of selected nodes
+                      giving EXACT active degree vector c.
+
+Use the ordinary 0/1 min-plus knapsack transition, keeping only 0<=c_i<=a-1. There are at most a^a states and m<=a^2 items. Hence this table is computed in a^(O(a)) time. For any capped demand/upper vector evaluate
+
+    max_(c_i<=u_i) [sum_i min(d_i,c_i)-q(c)].              (5)
+
+All such vectors can also be evaluated within a^(O(a)) time. Maximizing over the a^(O(a)) atlas types gives the EXACT residual minimum with the helper reservoir in
+
+    2^(O(a log(a+2))) BIT,                               (6)
+
+including preparation of ALL capped states, not one specified profile. No node-subset catalogue remains.
+
+The reduction to q(c) is valid precisely because no further constraint depends on WHICH selected nodes realize the same degree vector. For an insufficient helper budget their non-active collinearities matter, and (5) alone would be unsound. Fano incidence types are excluded by real atlas feasibility; no abstract-to-real replacement is made.
+
+## Polynomial scalar transfer with growing terminal size
+
+Apply (6) to the interval/helper transfer 137. Define a profile class by its canonical numerical peeling terminal:
+
+* empty, or maximum demand <=2; or
+* at most six terminal actives (the old constant clean table); or
+* a terminal size a<=G with at least T_a helpers of original capacity >=a.
+
+The last condition is numerical and tested on the finite capped helper-budget vector. Prepare only the reservoir terminal tables by (6), and the old constant clean tables. Terminal interval aggregates, all dead-multiset coin DPs, common-offset saturation, and all long Gaussian factors are still exactly those of 137. There are 2^(O(G log(G+2))) finite budget states and a UNIVERSAL polynomial number of numerical interval/cost states. Thus the ENTIRE stated class has exact all-n scalar count in
+
+    2^(O(G log(G+2))) * poly(n+G) BIT.                    (7)
+
+Taking G=O(log(n+2)/loglog(n+3)) makes (7) polynomial in n. Original ranks, initial active counts, helper multiplicities, and the number of peeling stages are unrestricted. This is an exact c-profile count with possible geometric obstructions at the bounded terminal, not a count of line arrangements or witnesses. No unspecified large-n geometry threshold is required.
+
+The general-helper version (4) likewise improves 137's growing class to G=O(sqrt(log n)). The b counterpart retains its previous abstract preparation bound; (2) is specifically a REAL-geometry compression.
+
+## Full-cost boundary and outcome
+
+For a general helper budget the subset choice must still know its side-line rank table. For unbounded terminal a the 2^(O(a^2)) preparation in (4), or even the reservoir a^(O(a)) preparation in (6), is not polynomial in n. An arbitrary full c-profile need not satisfy the reservoir condition or have small terminal size. Therefore this is a genuine exact acceleration and wider uniform polynomial regime, but it does not finish the global scalar objective.
+
+The important new mechanism is that a real geometric intersection atlas has only a^(O(a)) realizable types, although abstract pair partitions are far more numerous. Capacity-vector aggregation can exploit that distinction when side incidences have enough designated helper slots.
+
+## Structural verification and scope audit
+
+`check_geometric_atlas_capacity.py` uses exact rational line arrangements, including multiple carrier concurrence and non-active collinear triples among pair intersections. It collapses physical node coincidences and compares the degree-vector min-plus table with ALL node subsets. All 120 cap-score identities PASS; the three arrangements have 15/11/15 physical nodes and 6,944/1,189/6,944 reachable degree states. This verifies the reservoir transition, not the general-helper shortcut.
+
+The reservoir condition cannot simply be dropped. From 128, for large q there are rich-count gaps immediately below the last one/two attainable counts R_c(q), across ALL ranks. Choose m in such a gap. A full q-point extremal cubic coset, with only m triple lines designated as active, gives a relaxed witness with unassigned rich lines. No zero-helper witness on q points can have exactly m designated rich carriers: its TOTAL rich-line count would be m, forbidden by the global gap. Thus ignoring side-line constraints really can produce a false minimum; it is not merely an artifact of a particular atlas type.
+
+Primary sampling reference checked directly: [Basu, Algorithms in Real Algebraic Geometry: A Survey, author PDF](https://www.math.purdue.edu/~sbasu/raag_survey2011_final.pdf), Theorem 2.15 and Sections 2.2/2.4 in that version. It samples every realizable sign condition, including zero strata, in s^(k+1)d^O(k) arithmetic complexity. Here k=2a,s=O(a^6),d<=6 and coefficient bits are bounded, so the bit version is still a^O(a). Only the sign lists are needed; infinitesimal sample representations do not require choosing an actual common numerical chart or a tolerance. Their realized sign conditions are realizable over the real algebraic numbers by real-closed-field transfer.
+
+A small exact fixed-atlas warning is also available. Six lines y=i*x+i^2 (i=0,...,5) have fifteen distinct pair nodes and a noncarrier triple on x=-5, from pairs 05,14,23. Lines with intercepts [0,2,17,101,503,2101] and the same slopes have fifteen distinct nodes and NO noncarrier triple, by exact rational determinant checking. Both types have IDENTICAL active-incidence items H_v={i,j}, hence identical q(c) for every degree vector. For lower demands all 5, upper bounds 5, the generic type has clean cost 15. The special type has zero-helper cost at least 16, because cost 15 would require all fifteen pair nodes, including its noncarrier triple. Thus the capacity table alone does not determine the zero-helper score of an atlas type. The general-budget algorithm correctly retains the side-collinearity data; the faster reservoir algorithm discards it only under its proved sufficient condition.

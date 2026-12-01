@@ -1,0 +1,27 @@
+# Natural boundary excludes mixed polynomial/q-exponential linear recurrences
+
+Общийвыигрыш:проверитьширокийclassдействительнобыстрыхglobalrecurrences,анеограничиватьсяP-recursive. Результатотрицательныйдляfinite-orderlinearrecurrencesсcoefficientsP(n,q^n),|q|!=1. ЭтоНЕобщийpolytimebarrier.
+
+## Теорема
+
+Пустьa_n—complexsequence, F(z)=Σa_nz^nимеетрадиус1инатуральнуюграницу|z|=1. Длялюбогоfixedq!=0,|q|!=1неможетсуществоватьnontrivialeventualrecurrence
+
+    Σ_{j=0}^s P_j(n,q^n) a_{n+j}=0,
+
+гдеP_jполиномывдвухvariablesсfixedcomplexcoefficients. То же послеclear-denominatorsдляrationalfunctions,еслиониопределеныприlargeintegern.
+
+## Доказательство
+
+ПустьP_j(n,Q)=Σ_k P_jk(n)Q^k. Generateпроизведениерекурсиинаz^n,убравfinitelymanyinitialterms,иприменимtheta=z*d/dz. Послеумножениянаz^sполучается
+
+    Σ_k L_k(z,theta) F(q^k z) = R(z),
+
+Rpolynomial, L_k=Σ_j z^{s-j}q^{-kj} P_jk(theta-j). НиодинnonzeroP_jkнеисчезаеттождественно:дляfixedkразныеjимеютразныеpowersofzвnormalformWeylalgebra. Selectk0так,чтобы|q^{k0}|быломаксимальнымсредиnonzerooperators. При|q|>1этоlargestk,при|q|<1smallestk. Положимw=q^{k0}z. ПолучимnonzeroordinarylineardifferentialoperatorнаF(w),forcingкоторогоестьfiniteкомбинацияderivativesF(q^{k-k0}w),k!=k0,иpolynomial.
+
+Всеremainingratiosимеютmodulus<1. Henceforcinganalyticвdisk|w|<rhoдлянекоторогоrho>1. CoefficientsODEpolynomialinw. Влюбойunitcirclepoint,которыйнеявляетсяzeroстаршегокоэффициентаэтогоODE(такихисключенийконечно),линейнаяanalyticODEпродолжаетисходныйFизinnerdiskчерезокрестностьэтойpoint. ЭтоcontradictsнатуральнуюграницувКАЖДОЙpoint|w|1. ЕслиODEorder0,тоFестьquotientanalyticforcing/polynomial,тожепродолжаетсячерезвсеordinarypoints. ∎
+
+## Применение
+
+Архив2026-11-29/bc-natural-boundary.mdужеимеетдоказаннуюnaturalboundaryдляПОЛНЫХb,c,поэтомуtheoremисключаеттакиерекурсиидляобеихscalarsequences. ЭтоstrictlybroaderчемP-recursiveness:разрешеныfixedq-exponentialsвcoefficients,аq-P-recursiveчастныйслучайбезn-dependence. Noresultдля|q|1non-root-of-unityизэтогодоказательства;нетисключениянелинейныхODE,nonlinearrecurrences,Eulerproducts,divisorsums,partitionDPилидругихpolytimealgorithms.
+
+Важно:coefficientgrowthинатуральнаяграницанепротиворечатdifferentialalgebraicityвообще—обычныеpartition/modularfunctionsдаютпредостережение. Поэтомулинейныйscopeсформулированявно.

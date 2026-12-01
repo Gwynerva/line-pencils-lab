@@ -1,0 +1,236 @@
+# COMPLETE polynomial b/c slice: at most three repeated-rank excesses
+
+## Intended global gain and exact scope
+
+Extend the distinct-rank compiler to a WHOLE class with genuine
+concurrences, without exponential constant-table preparation. For a
+positive carrier-length multiset q define
+
+    e(q)=length(q)-number_of_distinct_values(q).
+
+For ALL q with e(q)<=3 the abstract minimum point count equals the clean
+real minimum, and an elementary recursive evaluator computes it. More
+strongly, ALL original rich profiles (parts>=3) satisfying e<=3 can be
+COUNTED at once in O(n^3) integer additions, conservatively O(n^4) bit
+time, for every n. No profiles, growing incidence types, real-algebraic
+oracles, or unknown thresholds are enumerated.
+
+This is still a full SLICE, not the complete b(n) or c(n). It supplies a
+new necessary condition for an abstract/real profile discrepancy:
+such a discrepancy needs e>=4.
+
+## 1. An uncovered-pair lemma
+
+Suppose a linear carrier system has r carriers, a largest one of length
+K>r/2, and ANOTHER carrier of length at least3. Then some pair of selected
+points belongs to no carrier.
+
+Proof. The second carrier intersects the largest in at most one point,
+so there are at least two points x,y outside the largest. If all point
+pairs were covered, the K pairs from x to the largest carrier would
+require K DISTINCT carriers other than that largest: none can meet it
+twice. The same holds for y. These two carrier pencils share at most
+one member, since two carriers through x,y would repeat their pair.
+Thus r-1>=2K-1, or r>=2K, a contradiction.
+
+In a CLEAN real realization an uncovered pair determines an ordinary
+two-point line. Otherwise its third point would lie on a designated
+rich carrier containing that pair. Therefore an extra length-two carrier
+can be added at no point cost. A length-one carrier is likewise free to
+add whenever the selected point set is nonempty; choose a fresh generic
+line through one existing point.
+
+## 2. Exact long removal with a real upper construction
+
+If the largest length k is at least r-1, write
+
+    mu = positive entries of (q_2-1,...,q_r-1).
+
+Then the ABSTRACT minimum satisfies
+
+    N_b(q)=k+N_b(mu).                                  (1)
+
+For the lower bound delete the k points on this carrier. Every other
+carrier loses at most one point. Trim abstract memberships to the
+required residual lengths; hence at least N_b(mu) points remain.
+
+For the upper bound, given a CLEAN real realization of mu, add generic
+lines for zero-residual carriers (their original lengths were1), then
+add a generic new long line avoiding all old selected points and all
+old carrier intersections. Select its r-1 intersections with the old
+and zero-residual carriers and add private fill to reach k. All these k
+points are NEW; every short carrier's length increases by exactly one.
+No unwanted triple arises: one new point plus two old points avoids a
+finite set of pair-lines unless they lie on its intended old carrier;
+two new points lie on the new long carrier and no old point lies there.
+Private fill avoids the same finite forbidden set.
+
+Thus whenever mu has a real representative on its ABSTRACT minimum,
+the same is true for q. Notice the deliberate logic: real membership
+trimming is NOT asserted. An abstract lower bound is matched by a
+constructive clean real upper bound.
+
+Removing a maximum and decrementing all others cannot increase e:
+subtracting one preserves equality classes, deleting all vanished ones
+decreases the excess by their multiplicity minus one, and deleting the
+maximum can only decrease it further.
+
+## 3. Complete elementary minimum recursion for e<=3
+
+For q empty return0. Otherwise let r=length, k=max.
+
+* If k>=r-1 use(1).
+* If there is a length1, remove one; it is free to reinsert unless the
+  entire list consists of ones, in which case the minimum is1.
+* Otherwise all parts are at least2. If at least two parts are>=3 and
+  k<r-1, there MUST be a part2: if all parts were>=3, at least r-3
+  distinct values would force k>=3+(r-3)-1=r-1. Moreover at min2,
+  k>=2+(r-3)-1=r-2, so the short case has k=r-2. At least two parts>=3
+  implies r>=5 in this short case, and k=r-2>r/2. Remove one part2.
+  In a minimum real realization of the residual list the largest remains
+  k, another carrier has length>=3, and its carrier count is r-1<2k.
+  The uncovered-pair lemma makes the removed carrier FREE to reinsert.
+* It remains to handle at most ONE part>=3. Let that length be K, or
+  K=0 if absent, and let a be the number of parts2. Parts1 are free.
+  If K=a=0 the minimum is1 for a nonempty list. Otherwise
+
+      N(q)=K+min{t>=0: Kt+binom(t,2)>=a}.              (2)
+
+  Indeed the a distinct two-carrier pairs must avoid the K-point
+  largest carrier, leaving at most Kt+binom(t,2) pairs on K+t points.
+  Conversely take K collinear points, t generic outside points, select
+  any a distinct ordinary pairs outside that line, then add generic
+  length-one carriers. For K=0 this is simply a generic point set
+  carrying a selected-edge graph. Thus(2) is exact and real.
+
+Every recursive child has smaller carrier count and excess<=3. Starting
+from the explicit real bases, induction proves BOTH minimum equality
+and the complete elementary recursion. No table of potentially nonreal
+patterns remains. Implementation: minimum() in
+../low_repetition_profile_count.py.
+
+## 4. A polynomial aggregate recurrence, not a profile enumeration
+
+Let T_v(k,l,e,n) count positive partitions with EXACT largest part k,
+EXACT length l, EXACT repetition excess e, minimum part>=v, and the
+minimum point cost of Section3 at most n. Only v=1,2,3 and 0<=e<=3 occur.
+Let P_v(K,l,e,n)=sum_(k=0)^K T_v(k,l,e,n).
+
+Boundaries: negative arguments or e>3 give zero; l=0 gives one exactly
+at k=e=0 for T, and at e=0 for cumulative P. Nonempty T gives zero if
+k<v, k>n, e>=l, or l-e>k-v+1. For k=1 all parts are1, so T is one
+exactly when v=1,e=l-1,n>=1.
+
+In the LONG region k>=l-1 and k>=2, let a be the number of lower parts
+equal to1. For v>=2 only a=0 is allowed. For v=1,
+
+    0<=a<=min(l-1,e+1).
+
+Set l'=l-1-a, n'=n-k, e'=e-max(a-1,0), v'=max(1,v-1). The exact
+contribution of this a is
+
+    P_(v')(max(0,k-2),l',e',n')
+      + T_(v')(k-1,l',e'-1,n').                       (3)
+
+Sum(3) over the allowed a. Explanation: first-row/column deletion makes
+the positive child parts the old nonunit lower parts minus1. If its
+maximum is<=k-2, the removed maximum was a NEW equality class; if the
+child maximum is k-1, the removed maximum repeated another part and
+adds one excess. The deleted a ones add max(a-1,0) excess. Their count
+is determined by l', so every original partition is counted once.
+Section2 supplies exactly the budget shift n-k.
+
+In the SHORT region k<l-1, for l>=7:
+
+    T_v(k,l,e,n)=T_(v+1)(k,l,e,n)
+       + sum_(a=1)^min(l-1,e+1)
+             T_(v+1)(k,l-a,e-a+1,n),   v=1,2.       (4)
+
+For v>=3 the short state is zero. In(4), separate no part equal to v
+from exactly a such parts. All a are free to reinsert. For v=1 this is
+immediate. For v=2, l-e>=4 distinct values ensure at least TWO remaining
+parts>=3, while k>=l-2>l/2; Section1 applies during every reinsertion.
+The deleted equality class contributes a-1 excess. No budget changes.
+
+For short states l<=6, k<=l-2<=4. These are an ABSOLUTE finite set of
+partitions (parts1..4,length<=6); enumerate them once and evaluate their
+minimum using Section3's elementary formula. This preparation is a
+small fixed constant, not an incidence/ETR oracle or an exponential
+function of n. The cumulative recurrence P(K)=P(K-1)+T(K) completes the
+system. It is acyclic: long steps decrease n and l, short steps decrease
+l or increase v toward3, and cumulative steps decrease K.
+
+## 5. Whole-class exact count and bit complexity
+
+Let LowRep_3(n) be the number of ALL rich profiles whose repetition
+excess is at most3. Their exact common b/c count is
+
+    LowRep_3(n)=1+sum_(e=0)^3 sum_(l=1)^(n+e)
+                         P_3(n,l,e,n).               (5)
+
+Maximum rich length is at most n; the exact equality-class bound
+l-e<=n-2 automatically removes the harmless extra length states in(5).
+The empty profile is counted once. Ordinary multiplicity is uniquely
+determined by the pair budget, so distinct partitions are distinct FULL
+profiles, not distinct witnesses.
+
+There are O(n^3) states(k,l,n), times fixed v,e. Both(3) and(4) have a
+bounded number of summands, at most five a-values. A partition with
+maximum<=n and excess<=3 is specified by a subset of[1,n] plus at most
+three extra repetitions, so every count has at most O(n) bits. Hence
+the complete algorithm uses O(n^3) integer additions/subtractions and
+O(n^4) bit time with direct arithmetic. No geometric or combinatorial
+exponential preparation is hidden.
+
+## 6. Independent verification and precise boundary of the method
+
+The executable ../low_repetition_profile_count.py compared9828 aggregate
+states against independent enumeration of3963 bounded test partitions.
+Its elementary minimum also agreed with exact unrestricted subset-node
+MILPs on ALL positive q with max<r, excess<=3, for r=3,...,7:
+4,15,52,155,396 instances, respectively. All solver statuses were optimal.
+Finally its e=0 count agreed with the independently derived strict
+Barnes compiler at31 cutoffs. These tests audit the new general
+recursion; none is a claimed full b/c prefix computation. The proof of
+the theorem is the induction above, independent of the tests.
+
+The grammar really stops being complete at excess4. For every r>=7 the
+positive rich list
+
+    (3^5,4,5,...,r-2)
+
+has exactly r entries, excess4, maximum r-2, and minimum3. There is no
+long carrier and no length1/2 to strip, with unbounded r. This is a
+counterexample to extending THIS grammar, not to the existence of
+another polynomial compiler for excess4 or for the full sequences.
+
+The complete low-repetition class is therefore a meaningful new
+polynomial region but not the requested full nonexponential solution.
+Research continues on unbounded repeated-rank concurrence cores.
+
+## 7. A failed next rule: stripping a shortest3 need not cost one point
+
+To extend the grammar at e=4, one might try deleting a shortest part3
+and charging one point, since a new triple can be added by putting a
+fresh point on an uncovered ordinary line. This gives an upper bound
+in the relevant giant regime, but is NOT an exact recurrence.
+
+For q=(3^5,4), the true abstract/real minimum is8, whereas deleting one
+3 gives(3^4,4), whose minimum is ALSO8 by the proved e=3 compiler.
+An abstract8-node witness on carriers0,...,5 is
+
+    02, 13, 014, 234, 05, 125, 35, 45.
+
+It is a clean-real skeleton: the only high nodes are014,234,125, every
+carrier contains at most two of them, so the proved generic-join theorem
+applies. Seven points would saturate all21 pairs; a point on the
+4-carrier would then have odd used degree from that block and even
+degree from triples, contradicting total degree6. Thus8 is exact.
+The deleted list has all lengths>=r-1 after its4-carrier long peel and
+has pair-only minimum8, or follows directly from Section3.
+
+The e=4 terminal(3^5) instead has minimum7 versus minimum6 for(3^4),
+so both zero and one increments really occur. Appending a unique giant
+and increasing all old lengths by1 propagates either exact increment
+to arbitrarily large orders. This is a counter to the PROPOSED uniform
+charge rule, not to an e=4 compiler with an additional state/criterion.

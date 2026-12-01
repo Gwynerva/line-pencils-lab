@@ -1,0 +1,37 @@
+# Independent audit of the full orbit-total modular moment algorithm
+
+1 December 2026, b_global. **FULL PASS** for the current b_orbit_moment_count.py mathematical transfer and implementation, after its conversion to edge-Euler layers and ExactGraphRegistry. This is independent of the support-dictionary algorithm.
+
+## Edge-Euler identity and orbit totals
+
+For a used point-pair graph G, let a_G be the polynomial of all rich clique partitions of E(G), with rank weights. Each partition has total block energy |E(G)|. Summing over the choice of one distinguished block therefore gives
+
+    |E(G)| a_G = Σ_(A clique block in G) C(|A|,2) y_|A| a_(G−C(A,2)).
+
+The forward transition in the code is exactly this identity: at layer mass, divide raw incoming values by mass; append every disjoint k-clique with factor C(k,2). All children have strictly larger edge mass, so clearing the processed layer is safe. The empty graph has polynomial one and needs no division by zero.
+
+The stored quantity is the TOTAL coefficient/moment mass of an isomorphism orbit, not the value for one labelled representative. If G varies over one orbit, the number of permissible k-subsets leading to any child orbit is constant, by relabelling. Thus multiplying its aggregate by the number of such subsets from ONE representative produces the correct child aggregate. No extra orbit-size multiplier or divisor belongs in the code. Conversely, dropping the branch multiplicities would be wrong.
+
+ExactGraphRegistry preserves the fixed total point count n: absent vertices are isolated, and each orbit calculation uses its own registry. Different active vertex counts lie in different buckets. Every actual identification uses exact graph isomorphism, so a degree collision cannot corrupt the transfer.
+
+## Moments and extraction
+
+Mixed-radix weights encode histograms injectively on the pair-energy box. Under H→H+w_k, the moment shift is Σ_i C(j,i)w_k^(j−i) μ_i, precisely the precomputed matrix. The accumulated global moments include the empty profile once and every labelled clique partition with its positive multiplicity.
+
+The candidate-count DP bounds the number of distinct profiles. Taking 2D moments is sufficient for Berlekamp–Massey. The supplied certified prime exceeds both the code range and the Bell bound on all witnesses, so all distinct codes remain distinct and every fiber weight remains nonzero modulo p. Vandermonde independence therefore makes the minimal recurrence order EXACTLY b(n), without a generic-good-prime assumption. The code's BM recurrence is consistent with that standard statement, including the code-zero atom, which contributes at μ₀ only.
+
+The implementation enumerates neither histogram dictionaries nor individual incidence witnesses. It DOES retain graph-orbit moment vectors, transition buckets, labelled aliases and dense binomial shift matrices; these must all enter time/memory accounting. The naive per-transition shift is quadratic in the moment-vector length and can outweigh the resource-state reduction. No practical speed or memory advantage over the support version follows without measurement.
+
+## Explicit executable scope
+
+The implementation currently selects among the known certified Mersenne primes of exponents 127, 521 and 2203. Beyond the explicit admissible bound it raises an error, rather than silently computing with an inadequate modulus. Thus the mathematical transfer is fully general given a sufficiently large certified prime; this CLI is a certified finite-range baseline until arbitrary-size prime certification is connected. This limitation is distinct from an unknown mathematical kernel.
+
+## Kronecker-shift update: independent FULL PASS
+
+The updated factorial-normalized shift is exact: put a_i=μ_i/i!, b_j=w^j/j! modulo p. Multiplication of these polynomials and multiplication of coefficient j by j! recovers Σ_i C(j,i)μ_i w^(j−i).
+
+Factorial invertibility must be checked, not assumed. The candidate D is at most Bell(M): encode any weighted partition of total≤M as consecutive chunks of M abstract resources, with chunk sizes C(k,2) and leftover singletons. Different histograms produce different set partitions, regardless of whether they are geometrically realizable. For M≥1, Bell(M)≤M^M and (M+1)^(M+1)>2M^M. Therefore p>(M+1)^(M+1) implies p>2D=J. For n<3, D=1 and the supplied prime is plainly>2. All factorials j!, j<J, are nonzero modulo p.
+
+Each packed input digit lies in [0,p−1]. Every ordinary integer product coefficient is at most J(p−1)². With width=ceil((2 bitlength(p)+bitlength(J))/8), the byte base 2^(8 width) is strictly greater than this bound, so no digit carries occur. The integer product has at most 2J−1 digits, exactly the byte length extracted by the code. Reducing the first J decoded digits modulo p, then multiplying by factorial[j], is therefore the desired truncated field convolution. Caching one shift per graph and rank is safe because it depends only on the current vector and that rank's fixed code weight.
+
+This changes actual arithmetic complexity through big-integer multiplication, not the underlying orbit transfer. The big integers have O(J(log p+log J)) bits; their multiplication, byte conversion and memory must be included in the unified benchmark. In particular it is not a unit-cost polynomial product and does not by itself prove a win over explicit support sets.

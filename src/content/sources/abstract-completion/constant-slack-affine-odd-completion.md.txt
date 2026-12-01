@@ -1,0 +1,80 @@
+# 117. Constant-slack, growing-rank odd cores: a complete polynomial counter
+
+## Intended gain
+
+Remove the small-density restriction from 113 by randomizing the COLUMN SUBSET as well as the affine function. This makes the residual graph homogeneous and typical, rather than only of very high minimum degree. The result is a whole near-quadratic pair-energy region with arbitrary growing odd ranks and every triangle extension.
+
+## Primary decomposition theorem
+
+Keevash, *Counting designs*, Theorem 2.1, pp. 1–2, https://people.maths.ox.ac.uk/keevash/papers/count-designs-final.pdf . The theorem applies to a tridivisible graph whose degrees and pair codegrees are uniformly close to their density predictions. For density bounded below by a fixed delta>0, sufficiently small typicality error and sufficiently large order suffice. The original source was read directly for this deduction. This is a fixed-constant existence theorem; a numerical threshold is not prepared here.
+
+## Exact theorem and whole class
+
+Fix delta in (0,1). For each n let q be the smallest prime >=sqrt(n), K=floor(n/q), N=Kq, and
+
+    R=q^2,
+    B=floor((1-delta) q^2 binom(K,2)).
+
+For all sufficiently large n, EVERY non-triple core of ODD ranks 5<=k<=K, with total block count <=R and pair energy E<=B, has exactly the full abstract triangle spectrum (1) of 113: optimal leave is 0,4,5 for odd n, and n/2 rounded to the residual edge-count class modulo 3 for even n. Every smaller triangle multiplicity is attainable.
+
+The entire class, with all triangle extensions, is exactly countable in polynomial BIT time by a bounded-length, energy-tracking coin DP. No core-histogram enumeration, geometry oracle or exponential preparation is used. K=Theta(sqrt n), R=Theta(n), and B=(1-delta+o(1))binom(n,2), so the core energy may lie at any fixed pair-budget slack, not merely a small fraction.
+
+Bertrand's postulate gives sqrt(n)<=q<=2sqrt(n)+O(1). Thus K,q=Theta(sqrt n), N=n-O(sqrt n), and the number t=n-N of padding points is O(sqrt n).
+
+## Random core construction
+
+Use K distinct evaluation columns in F_q. Assign the prescribed r<=q^2 ranks randomly and injectively to the q^2 affine functions. Independently give EACH function a uniform permutation of the K columns, then keep the first k positions if its assigned rank is k. This is a uniform k-element subset, coupled independently of the rank permutation. This replaces the fixed-prefix truncation in 112–113. Distinct functions still meet in at most one point, so all blocks remain pairwise linear.
+
+Let G_0 be the graph of unused pairs on the N grid points. Put
+
+    p=1-E/[q^2 binom(K,2)] >=delta.
+
+For vertices in different columns, their pair lies on exactly one affine function; averaging the assigned rank and random column subset shows that its probability of remaining free is exactly p. Pairs in the same column are always free.
+
+For a fixed pair of vertices u,v, all but O(q+K) possible common neighbors w are in different columns from u,v and do not lie on their common affine host line. At these good w, the two edges uw,vw use DISTINCT function slots. Sampling the rank labels without replacement differs from independent sampling by O(1/q^2), and the two column-subset choices are independent conditional on the labels. Hence
+
+    E degree(u)=pN+O(q),
+    E codegree(u,v)=p^2 N+O(q+K+N/q^2).
+
+The same statements apply when u,v share a column; the host-line exception simply disappears. All error terms are O(sqrt n).
+
+### Uniform concentration
+
+Only the at most 2q function slots through u or v can affect these statistics. Exposing their rank labels without replacement gives a bounded-increment permutation martingale: exchanging one revealed label with another changes the statistic or its conditional expectation by at most 2K, since each affected function contains only K candidate neighbors. Then expose the independent column-subset choices on these same slots; each changes at most K candidates. The total quadratic bounded-increment budget is O(qK^2)=O(n^(3/2)).
+
+Taking deviation n^(15/16), the tail is exp(-Omega(n^(3/8))). A union bound over all vertices and pairs therefore shows that SOME core realization has G_0 typical with error o(1), uniformly over every core histogram in the stated box. Its actual density differs from p by O(1/K), since the exceptional within-column pairs form only O(1/K) of all pairs. Thus it meets the exact density-based definition in Keevash's theorem.
+
+This is a full uniform existence argument, not an independence assumption about all pair events.
+
+## A matching lemma for typical graphs
+
+An even-order graph with density >=delta, degrees (p+o(1))m, and codegrees (p^2+o(1))m has a perfect matching. One elementary proof uses that these conditions imply there are edges between any two disjoint subsets of size at least alpha m, for every fixed alpha>0, together with a random balanced bipartition preserving linear minimum degree. Hall's condition follows: very small left sets have enough neighbors by minimum degree; very large sets cover every right vertex by right minimum degree; an intermediate Hall violation would create two linear-sized sets with no edge.
+
+The no-large-empty-cut statement follows directly from the codegree matrix bound: the operator norm of A-pJ is o(m), so |e(S,T)-p|S||T||=o(m sqrt(|S||T|)). This also proves the lemma after deleting o(m) vertices or a graph of maximum degree o(m).
+
+## Exact parity leave and padding absorption
+
+All core ranks are odd, so every used degree is even. This fixes residual parities in EVERY representative, providing exactly the universal lower leaves from 113.
+
+Choose a leave L attaining this universal bound in the constructed graph with t padding vertices, each adjacent to every other vertex. For odd n use an empty leave or a 4/5-cycle inside the typical bulk. For even n, match every padding vertex to a distinct bulk vertex, and take a perfect matching in the remaining even typical bulk. If needed, replace one bulk matching edge by a path of length 2 or 3 in the typical bulk to adjust edge count modulo 3. Such paths exist from linear degree/codegree. Then |L| is optimal, Delta(L)<=5, and H=G\L is tridivisible. No padding-padding edge is in L.
+
+First cover the edges among padding vertices by triangles using bulk vertices. Properly edge-color K_t with at most t+1 colors and choose a different bulk vertex for each color. Avoid the at most t forbidden matched bulk neighbors of the padding endpoints; there are N-O(t) available choices. Each padding vertex uses distinct bulk neighbors.
+
+Next process each padding vertex v. Its remaining bulk neighborhood W_v has EVEN size (H had even degrees) and misses only O(t) bulk vertices. Find a perfect matching in H[W_v] and cover its edges by triangles through v. The matching lemma applies at every step: at most t=O(sqrt n) bulk edges per vertex are removed during all these steps, so typicality remains o(1). This eliminates all padding edges.
+
+The remaining bulk graph is still typical with density >=delta-o(1), has even degrees and edge count divisible by 3. Keevash's theorem decomposes it into triangles. Thus the universal leave is attained. Deleting triangles gives all smaller t3. Since the lower bound applied to all representatives, this is the GLOBAL maximum for each numerical core, not only an optimum within the affine family.
+
+## Complete polynomial scalar count
+
+Compute A[l,e], the number of odd-core histograms with exactly l blocks and energy e, for l<=R and e<=B, using the ordinary unbounded-coin recurrence with one coin (1,binom(k,2)) for every odd k=5,...,K. Each histogram has a unique coin-order history. Then sum
+
+    A[l,e] * (1+(binom(n,2)-e-ell_n(e mod3))/3)
+
+over all states. This counts ALL full profiles in the specified class once. Core coordinates identify the core uniquely; each allowed t3 gives one further distinct profile; the ordinary coordinate is forced.
+
+There are O(RB)=O(n^3) cells and O(KRB)=O(n^(7/2)) additions, with polynomial-bit integers. O(n^5 log(n+2)) is a safe BIT bound with elementary arithmetic. The construction/decomposition is used only to prove the support criterion; the scalar DP never builds witnesses. The constants determining the eventual threshold depend on delta and the primary typical-decomposition theorem, and are not numerically extracted.
+
+## Limits
+
+The class still imposes r<=q^2=Theta(n) on the NON-TRIPLE odd core and max rank <=K. It is not the whole b(n), and has no real c(n) implication. Even-rank cores require a separate parity optimization that random typicality alone does not solve. These omissions are substantive; no global success is claimed.
+

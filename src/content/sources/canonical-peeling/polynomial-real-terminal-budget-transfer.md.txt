@@ -1,0 +1,120 @@
+# 137. Exact polynomial geometric transfer through ARBITRARILY MANY peeling stages
+
+## Intended gain
+
+129 bounds the initial positive-active count. 133 counts arbitrary peeling chains only when the final core has an optimal clean realization shared by b and c. Remove BOTH restrictions: allow arbitrarily large intermediate active counts and arbitrarily many stages, and compute b,c separately when the final bounded core has a genuine geometric obstruction. The missing state is a FINITE saturated helper budget plus a saturated common offset. This yields an all-n polynomial counter for the entire canonical bounded-terminal class, including geometric gaps.
+
+It is not the full global count: arbitrary large terminal cores remain.
+
+## The class and geometric long-removal input
+
+Fix G>=6. Define C_G to be all original rich profiles whose deterministic POSITIVE-DEMAND peeling chain ends either with at most G positive demands, or with all positive demands <=2. The chain is the numerical one in 133: remove all current demands >=r-1, subtract their number from the remaining demands, and drop nonpositives.
+
+The exact interval/helper long-removal theorem, proved in `2026-11-30/evening/c-peeling.md`, works with:
+
+* current positive lower demands D_i and upper bounds U_i;
+* zero-demand designated helpers of their original upper capacities;
+* every other rich line forbidden.
+
+Removing L long positive demands costs sum D_long-binom(L,2); surviving positive lower demands decrease by L, their upper bounds DO NOT decrease, and newly zero demands become helpers with their old upper bounds. This theorem retains actual geometric incidences; it does not trim a selected point off one retained line.
+
+Initially D_i=U_i=k_i. At every later stage there is a COMMON integer H such that
+
+    D_i=k_i-H>0,     U_i=k_i=D_i+H.                        (1)
+
+Here H is the total number of previously removed long carriers. Original rich lengths are always at most n for a profile counted on n points.
+
+## Finite exact terminal data, including all geometric correlations
+
+Set m=binom(G,2), T=binom(m,2). For any terminal with r<=G, all positive demands are <=r-2, so the demand multiset is a finite G-dependent object.
+
+Apply the exact shared-ACTIVE-skeleton theorem 129. There are at most m selected shared active points. A parasitic rich line through them has at most G points, and there are at most T such lines. Thus a helper of original capacity k needs only its capped type min(k,G); counts of every type can be saturated at T. Write B for this finite helper-budget vector.
+
+Upper active bounds need only min(U_i,G-1). The terminal minimum is therefore exactly a finite table
+
+    K_X(D; min(D_i+H,G-1); B),       X=b,c.                 (2)
+
+For c, prepare it by the FULL geometric shared-node sign-condition enumeration from 129, including every parasitic line and its helper matching. The bit preparation cost is 2^(O(G^2 log(G+2))). No relative-Manin--Mumford existence catalogue or unspecified eventual threshold is involved. For b helpers are irrelevant, but the same table interface may be used.
+
+An empty positive terminal has cost 0 for every B. A terminal of arbitrary size with all demands <=2 has the known exact clean pair-budget minimum, independent of B and H. This is the second accepted base family.
+
+## The new finite states
+
+Use the interval state
+
+    (r,a,b,e,B),    e=min(H,G),                             (3)
+
+and a degree-n polynomial in the residual point cost. All positive current demands range in [a,b]. The common offset is saturated at G, NOT stored as an unbounded algebraic parameter: once H>=G, every terminal active upper bound and every future helper capacity is already saturated. The exact numerical offset is irrelevant to all future scores and constraints. The interval bounds have already inherited the original k<=n cutoff, and are still decreased exactly at each transition.
+
+There are only (T+1)^(G-2)=2^(O(G log(G+2))) possible helper vectors, up to harmless zero capacity types, and G+1 offset values. Original helper capacities are >=3, even when their last positive lower demand is 1 or 2.
+
+## Exact interval transition, no original-profile enumeration
+
+For each L>=1 use the SAME long factor A_L, survivor interval [a',b'], and dying-value interval [a,min(L,v)] as in 133, with v=min(b,r-2), u=max(a,r-1):
+
+    A_L=z^(Lu-binom(L,2))*GaussianBinomial(b-u+L,L;z),
+    a'=max(1,a-L), b'=v-L, e'=min(G,e+L).                 (4)
+
+The old scalar dying multiplicity is replaced by a FINITE-budget transition. Enumerate dying multisets only through an unbounded-coin DP over their allowed CURRENT values x. A coin x increases the dying count by one and the helper count of type
+
+    min(G,x+e).                                         (5)
+
+All helper additions use saturated vector addition. Let W_(L,j,e)(Delta B) be the number of dying multisets of length j with that increment. Its arguments also include the current interval endpoints, omitted only from notation. The exact recurrence is
+
+    F_(r,a,b,e,B)
+      = accepted_terminal_(r,a,min(b,r-2),e,B)
+        +sum_(L>=1) A_L sum_(j,Delta B)
+            W_(L,j,e)(Delta B)
+            F_(r-L-j,a',b',e', B satplus Delta B).        (6)
+
+At a terminal of length <=G, enumerate the finitely many allowed demand multisets and use (2). For larger terminals retain only demands <=2 and use their exact kernel. Reject all other terminals because they are outside C_G, not because a full geometric oracle has been silently omitted.
+
+Every nonterminal branch decreases r. The dying coin DP processes allowed values in fixed increasing order, so identical helper capacities do NOT create permutations or multiple histories. Saturation may merge many dying multisets into the same state, but their numerical multiplicity is retained exactly. The survivor and long rank intervals are disjoint, and the original multiset is reconstructed uniquely from the three parts, exactly as in the original transducer.
+
+Formula (5) remains correct after offset saturation: if the true H>=G then both min(G,x+H) and min(G,x+e) equal G. Otherwise e=H exactly. The same argument applies to the upper caps in (2). Therefore no realization or original-rank correlation is lost by the finite states.
+
+## Why helpers need not be explicitly realized during the transfer
+
+The exact kernel table records their permitted selected rich-line ranks. On reversing a peeling step, all old selected points and their actual helper incidences are retained. The generic new long lines avoid old selected points. Each short carrier receives only as many selected new crossings as needed to reach its earlier lower demand; if it already exceeds that lower demand, it receives none. The number needed is at most L. Existing zero-demand helpers require no new crossings.
+
+Every long line has capacity for all selected crossings because its lower demand is at least the number of OTHER current positive carriers. Private filling attains its exact lower demand. Generic sequential choices avoid all unintended selected triples. Iterating reaches the original equal lower/upper k_i, hence the EXACT original histogram. This is why a finite terminal helper table suffices and why simply dropping helpers, as in an abstract incidence trim, would not be justified.
+
+## Scalar count and full uniform complexity
+
+The complete accepted scalar count is
+
+    [z^n](1-z)^(-1)
+       sum_(r=0)^floor(binom(n,2)/3) F_(r,3,n,0,0)(z).     (7)
+
+The empty profile is counted once. All cost exponents are nonnegative, so degree-n truncation in every state is exact. Each original numerical profile has one chain and one long/dying/survivor decomposition per stage. Geometry is used only to decide a terminal minimum; its witnesses are never counted.
+
+There are O(n^4) interval states times 2^(O(G log(G+2))) finite budget/offset factors. Dying coin DPs, Gaussian coefficient DPs and polynomial convolutions all have polynomial index ranges. A loose bound
+
+    preparation: 2^(O(G^2 log(G+2))) BIT,
+    remaining:   2^(O(G log(G+2)))*poly(n+G) BIT            (8)
+
+has a UNIVERSAL polynomial exponent. No n^G enumeration is hidden: terminal ranks/demands are entirely in the prepared finite table; helper multisets are coin-aggregated; long tails are Gaussians.
+
+Consequently G=O(sqrt(log(n+2)/loglog(n+3))) gives an exact UNIFORM polynomial-bit counter for the WHOLE growing C_G, for both b and c, with no unspecified geometric threshold. The two counts may differ; equality is only the special G=6 safe class.
+
+## A genuine two-stage geometric gap in the new class
+
+The original profile
+
+    13^3, 11^2, 8^7, 3^2
+
+has fourteen carriers. First remove three demands 13, costing 39-3=36; two helpers of original capacity 3 are created. The surviving demands are 8^2,5^7. Remove the two 8's, costing 16-1=15, leaving 3^7 with the same two helpers and active upper bounds 8.
+
+The terminal abstract minimum is 7 (Fano), while its real minimum is 8: seven 3-rich active lines on seven points would force the Fano pair partition, impossible over the reals; the full eight-point cyclic cubic grid supplies seven triple lines on eight points. Extra helpers do not lower this bound. Hence N_b=58 and N_c=59.
+
+The initial positive survivor count after the first step is NINE, exceeding terminal budget G=7. Repeating reverse wraps gives unbounded intermediate active counts and arbitrarily many stages. This is a genuine extension of initial-active resummation 129, and it retains actual b/c differences rather than assuming them away.
+
+## Remaining full problem
+
+An arbitrary original profile can end in an unbounded terminal core with demands >=3. It need not lie in any growing C_G allowed by (8). No theorem here makes the excluded family small or counts it cheaply. The full scalar polynomial algorithm remains unproved. The result is a new complete geometric transfer for a broad, explicitly defined growing class, and the research must continue.
+
+## Independent terminal-data verification and incomplete coverage
+
+`check_terminal_budget_transfer.py` compares the recurrence to direct original-list tracing BEFORE applying any geometric cost table. It retains the full terminal demand tuple, capped original upper offset, saturated helper vector and accumulated long cost. All 108 identities / 23,046 original lists PASS, including true offsets G and G+5 merged to the same finite state, nonzero initial helper budgets, empty intervals, and the two-stage Fano lift above. Thus the test verifies the exact correlations needed by ANY prepared terminal geometry oracle, not merely a coincidental equality of scalar totals.
+
+A coverage bound remains important. The old canonical mass bookkeeping gives S<=2C+sum D_terminal, with C the accumulated long cost. If the terminal has <=G carriers, S<=2n+G^2. In the other branch (terminal maxD<=2), S<=4n for nonempty original rich profiles. Thus when G^2=o(n), the whole counted class lies in ordinary partitions of mass at most 4n+o(n). Its entropy is at most pi*sqrt(8n/3)+o(sqrt(n)), strictly below the known full-c lower constant. This confirms that the growing polynomial compiler is not secretly a full or asymptotically full count.

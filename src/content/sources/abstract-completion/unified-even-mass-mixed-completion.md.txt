@@ -1,0 +1,82 @@
+# 122. Linear-to-large even mass: unified mixed completion on every large n
+
+## Intended gain
+
+Close the artificial S_even>=3n restriction in 121. The complete parity construction works throughout S_even>=gamma n for any fixed gamma>0, with a precise optimal leave on BOTH parities of n. This gives one numerical mass/energy criterion and one polynomial aggregate counter for the entire growing region.
+
+## Uniform parameters and class
+
+Fix gamma in (0,1) and epsilon>0. Let q be the smallest prime >=sqrt n. Let L be the largest even integer <=gamma n/(2q), so N=Lq=Theta_gamma(n), L,q=Theta_gamma(sqrt n). Let D be the largest even integer satisfying 100D^3<=L; set m0=D^2+1 and R=floor((q^2-q)m0/64).
+
+Consider ALL cores with:
+
+* EVEN ranks 4,...,D and number of even carriers <=R;
+* EVEN mass S_e>=gamma n;
+* ODD ranks 5,...,K_o, with K_o<=L^(1/2-epsilon);
+* ODD pair energy <=q^2 B0/128, B0=cL^2/log(L+2) from 109.
+
+For every sufficiently large n, their complete triangle spectrum is 0,...,(e-ell)/3, e=binom(n,2)-E_core, where
+
+    n odd:  ell=e mod3;
+    n even, S_e>=n: ell=e mod3;
+    n even, S_e<n: a=(n-S_e)/2,
+                   ell=a+((e-a) mod3).                (1)
+
+These are GLOBAL maxima over all core realizations, not just optima of a chosen affine witness.
+
+## Improved local odd-parity lemma: arbitrary nonnegative surplus
+
+In Lemma 2 of 121 replace its mass interval by
+
+    s<=S<=(3-delta)s,
+
+with s,S even, all even ranks between 4 and D, and s>=C_delta D^3. The same conclusion holds: exactly s local points, each of arity 1 or 3, with all used degrees odd; moreover a two-even-defect variant exists.
+
+To prove the previously missing small-surplus case, put M=3(S-s)/2. If M>=30D^2, use the sparse triple-degree switching lemma as before. If M<30D^2, the number of carriers is at least S/D>=s/D>=100D^2, after taking the constant sufficiently large. Choose d_i=1 on M DISTINCT carriers and zero elsewhere, and partition these carriers into disjoint triples. This realizes the necessary degrees even when M is tiny or zero. In either case private count is (3s-S)/2>=delta s/2, supplying private points on two nonintersecting carriers; merge them and free one label exactly as in 121 to get the two-defect variant.
+
+All details are constructive and polynomial. No assertion about a dense triple-degree sequence is used in the small-surplus case.
+
+## Odd n
+
+The even-carrier count is at least S_e/D>=gamma n/D>>m0. Batch ALL even carriers into graphical batches of sizes m0,...,2m0-1, whose pair-node realizations have even used degree and occupy <=m0D<=L/2 local positions. There are <=R/m0<q^2/64 such packages.
+
+Split the odd core into local feasible packages as in 118, needing <=q^2/64+1 hosts. Homogenize them together. Their total energy is O(q^2D^4)+O(n^2/log n)=o(n^2); hence Delta(F)=o(n). All used degrees are even. For e=0 mod3 use no parity defect; for e=1 or 2 split one even pair-node into two private points using a spare position. Exactly two residual odd points with a free connecting pair result, attaining leave 1 or 2. Thus (1) follows from dense completion and the trivial modulo-3 lower bound.
+
+## Even n: case S_e<n
+
+Greedily balance the EVEN carriers among q bins, always adding the next carrier to a least-loaded bin. Their even masses S_i differ by at most D, so S_i>=S_e/q-D>=L for large n. Make every even carrier PRIVATE inside its bin; this gives a local package on exactly s_i=S_i points, all used degrees odd. Its first L labels sit on one host of a parallel class; remaining labels are private extra points of that host. These q packages use exactly S_e points, and their grid part covers all N grid points.
+
+Place all odd packages on hosts outside this parallel class. They add even degree at every point. The remaining n-S_e points are free, and form EXACTLY the residual odd set T; its induced graph is complete because no core uses them. Thus a=|T|/2=(n-S_e)/2 is attained. It is also a UNIVERSAL lower bound: for any representative, the number of points with odd even-carrier membership is at most S_e, hence the residual odd set has size >=n-S_e. The dense matching-completion theorem gives exactly the rounded leave in (1). The sparse degree bound holds because special packages have degree <=D and the odd bulk is homogenized on N=Theta_gamma(n) points.
+
+## Even n: case n<=S_e<=(5/2)n
+
+Use the same balanced masses S_i, now around S_e/q. Choose EVEN target local point counts s_i such that
+
+    sum s_i=n,
+    L<=s_i<=S_i,
+    s_i=n/q+O(D+1).
+
+These targets exist. Let A be the even floor of n/q-2D-2 and U the even ceiling of n/q+2D+2. Every S_i>=A, and sum_i min(S_i,U)>=n: if no cap is active this is S_e>=n; if one cap is active, the spread <=D implies every capped value exceeds n/q. Starting from all A and adding even increments therefore reaches total n without exceeding min(S_i,U). All targets exceed L.
+
+Now S_i/s_i<=5/2+o(1)<2.9 and s_i>=100D^3 for large n (reduce D's fixed constant if needed). The improved local lemma gives q all-odd-used-degree packages on the s_i positions. Put them on one parallel class, with s_i-L extra private positions. They cover exactly n points. All other packages are odd-core packages, hence even-degree pointwise. Thus EVERY global point has odd used degree; the residual graph is Eulerian.
+
+For e=1 or 2 mod3, use the local two-defect merge variant in one special package. The two changed points lie on the same host and their pair is free, even after other hosts are filled. Dense completion attains leave 1 or 2. For e=0 use the unmodified packages. This proves (1).
+
+## Even n: case S_e>(5/2)n
+
+Choose balanced even target s_i near n/q with sum n. Greedily take q special even batches of masses in [2s_i,2s_i+D]. Their total mass is <=2n+qD<(9/4)n. The remaining even mass is >=n/4, so its number of carriers is >>m0. Package the remaining carriers graphically into even-degree pair-node packages as in the odd-n case. They use <q^2/64 hosts. The special q packages and the odd-core packages still fit in q^2 hosts.
+
+Special local packages have all odd degree, and every remaining package all even degree. The restricted homogenization estimate from 121 gives Delta(F)=o(n); special point degrees are at most 3D. A two-defect special package again yields the optimal residue-1/2 leaves. This completes the proof for all S_e>=gamma n.
+
+## Exact support count, no repeated histograms
+
+Use the even-coin DP on (carrier count,EVEN mass,E_even residue modulo 3), retaining the first energy moment. Sum counts over carrier count <=R and mass S>=gamma n, obtaining A_e(S,r),M_e(S,r). All ranges are polynomial: S<=DR=O(n^(3/2)), R=O(n^(4/3)), D=O(n^(1/6)).
+
+Use the odd energy coin DP to obtain A_o(s),M_o(s), s modulo 3, under its fixed energy cutoff. Then sum, over S and r,s,
+
+    { [binom(n,2)-ell_n(S,r+s)+3] A_e(S,r)A_o(s)
+       -M_e(S,r)A_o(s)-A_e(S,r)M_o(s) }/3,
+
+where ell_n(S,r+s) is (1) with e congruent binom(n,2)-r-s. This is the EXACT count of all full profiles in the class. Different even and odd core coordinates determine different cores; triangle multiplicities form the full proved interval. Neither package choices nor witnesses enter the count.
+
+The DPs and moment convolution have polynomial BIT complexity. Constants/thresholds remain eventual and unprepared numerically. This is a broader complete mixed-region algorithm, not the full global b(n), and has no real c(n) implication.

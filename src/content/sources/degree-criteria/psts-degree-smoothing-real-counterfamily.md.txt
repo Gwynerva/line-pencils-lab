@@ -1,0 +1,74 @@
+# Dominance closure for abstract partial Steiner degrees, and an infinite REAL failure at the same scalar profile
+
+1 декабря 2026. Автономный поток; ветка63.
+
+## Intended global payoff
+
+A Barnes-Savage-type compiler for genuine three-high-node cores might start from closure under balancing of point degrees. The abstract closure is proved constructively below. Its transfer to real geometry is then REFUTED on an infinite family, at fixed n and fixed rich histogram. Thus the abstract route remains a possible aggregate idea for b, but cannot silently count c.
+
+## 1. Exact unit smoothing in every partial Steiner triple system
+
+Let H be any linear 3-uniform hypergraph (partial Steiner triple system). If vertices u,v have d(u)>d(v), there exists another such H' on the SAME vertices and with the SAME number of triples, whose degrees are
+
+    d'(u)=d(u)-1, d'(v)=d(v)+1,
+    d'(x)=d(x) for all other vertices.
+
+Proof. At most one triple contains both u,v; leave it unchanged. If it is {u,v,z}, linearity ensures z appears in no other triple through u or v. The remaining links at u and v are EDGE-DISJOINT ordinary matchings M_u,M_v on the other vertices. (A repeated link pair would repeat that pair in H.) Their union has degree at most2, hence consists of alternating paths and even cycles. Because |M_u|>|M_v|, some component is a path with one more u-colored than v-colored edge. Swap the two colors throughout that path.
+
+The result still has one matching of each color. Every pair of noncentral vertices is unchanged, and each central pair ux or vx remains used at most once because the links remain matchings. The possible old uvz triple is unaffected and its third vertex lies outside the links. Thus linearity is preserved exactly. The degree changes are precisely those claimed. QED.
+
+The path is found in polynomial time from the given witness. Repeated Robin-Hood transfers show that every degree partition majorized by a PSTS degree partition is itself PSTS-realizable, with the same n and triple count. The standard finite majorization transfer theorem gives termination; no new existence oracle is needed once a witness is given.
+
+This statement is about POINT DEGREES of a uniform3 system, not the original histogram of arbitrary carrier ranks. The earlier full-profile majorization counterexamples are not contradicted.
+
+## 2. Why real coordinates do not follow from the abstract path swap
+
+Use the previously independently proved all-orders BGS family from
+
+    2026-11-30/evening/bgs-variable-moduli-all-orders.md.
+
+For all sufficiently large N divisible by3, n=N+1 admits a real pure-triple configuration with
+
+    T=B(N)+7=B(n)-n/3+23/3,
+    t2=2n-23,   B(x)=x(x-3)/6.                      (1)
+
+The next fact concerns EVERY real representative of this same scalar histogram:
+
+**Forced low-degree point.** Every sufficiently large real n-point configuration with pure3 histogram(1) has a point lying on EXACTLY SIX triple lines. All its other points lie on at least (N-6)/2 triple lines, hence at least8 when N is large.
+
+Proof. The fixed-K=2 Green-Tao inverse gives
+
+    P=(C minus D) union A,
+    |D|+|A|=O(1),
+
+with C a full closed coset on a smooth or acnodal cubic. The already audited exact band formula is
+
+    T=B(n)-(d+2a)n/6+O(1).
+
+Comparison with(1) forces d+2a=2 for large n. If a=0,d=2, all points lie on the cubic, and the EXACT deletion-two upper bound in infinite-bgs-cubic-counter-independent-review.md section5 is
+
+    T<=B(n)-n/3+17/3,
+
+strictly below(1). Thus a=1,d=0 and |C|=N.
+
+A point added ON the same cubic but outside the closed coset creates no new triple with two coset points, by the cubic group law, and cannot produce(1). Hence the added point O is off the curve. Since the final set has no quadruple, O lies on no old triple secant. Every new triple is therefore an old ordinary coset line promoted by O. Such ordinary lines are tangents; there are at most6 through O by the polar conic and Bezout. The full coset has B(N)+tau/3 triples, tau<=3. To reach B(N)+7 therefore forces tau=3 and exactly6 new tangent triples. In particular d_P(O)=6.
+
+Every old point x in C belongs to
+
+    (N-2-E_x+2F_x)/2
+
+old triple lines, where E_x=#{y in C:2y=-x}<=4 and F_x is0 or1. Thus its old degree is at least(N-6)/2; addition never decreases it because no quadruple occurs. This proves the fact. The fixed-K inverse, the exact deletion formula and its numerical upper bound were already independently checked in the project; no unproved cubic-profile universality is used.
+
+## 3. Infinite failure of REAL degree majorization closure
+
+Take any BGS representative from(1). Its unique small-degree point O has degree6; choose any old point u, whose degree is at least8. Apply the ABSTRACT unit-smoothing theorem to u and O. It yields a linear3 hypergraph with the same n and T, but with every point degree at least7: O now has degree7, u remains at least7, all others were already at least8.
+
+This new point-degree partition is strictly more balanced, hence majorized by the real original partition. Yet it has NO real pure-triple representative, because every real representative of its n,T histogram must have a degree6 point by section2.
+
+Thus the REAL point-degree realization domain is NOT a dominance ideal, on an infinite family with arbitrarily large n, even though the ABSTRACT uniform3 degree domain IS a dominance ideal. The two examples have the SAME original pure-triple histogram: the distinction is a necessary future-extension state, not a new scalar b/c difference at that histogram.
+
+## 4. Complexity and remaining work
+
+Abstract smoothing is polynomial from a witness and gives a genuine structural closure for uniform3 kernel degree partitions. It does NOT give a polynomial recognition/counting algorithm: a dominance ideal may have exponentially many maximal elements, and no short description of the PSTS maximal boundary has been established here. Nor does ordinary NP-hardness of related hypergraph input problems prove scalar b/c hardness.
+
+For c, a compiler replacing coordinate correlations by abstract degree majorization would be false by section3. A full nonexponential scalar formula still needs a different treatment of the three-high-node core. This branch is recorded and research continues.

@@ -1,0 +1,32 @@
+{
+  "status": "EXACT INTEGER CERTIFICATE PASS",
+  "scope": "ACTUAL C is not ANY positive independent repeat-occupancy product: factors 1+z^d+...+z^(md), m>=1 or infinity",
+  "N": 3600,
+  "known_Euler_prefix_min": [
+    0,
+    1,
+    0,
+    1,
+    1,
+    2,
+    3,
+    6,
+    9,
+    19,
+    32,
+    58,
+    103,
+    184,
+    292,
+    477
+  ],
+  "mandatory_minimum_primitive_factors": 1188,
+  "hypothetical_lower_integer_at_N": "198772091070724108813828925975024891033760600396841550192998384783701263490909620077598053240338439205091507580202444447426757487114873455727216237007261766299618055080510069298851062120976338636301992251103877295859607317320114596790784608970202662761729992441603113402884",
+  "lower_log_fixed128": "213353686835567101895748242710695353438014",
+  "geometry_upper_log_fixed128": "189574027368088425002702865924927897734180",
+  "display_lower_log": 626.9901340057914,
+  "display_upper_log": 557.1079955845441,
+  "display_margin": 69.88213842124728,
+  "c15_used_ONLY_verified_lower": 2002,
+  "c15_NOT_recomputed": true
+}

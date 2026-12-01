@@ -1,0 +1,102 @@
+# Independent local resolutions overcount the real pure-triple spectrum
+
+## Intended global gain
+
+Replace real-coordinate elimination by the complete finite nil-Coxeter
+transfer already derived in branch56. Its unresolved issue was profile-level
+stretchability: nonstretchable incidence patterns alone do not refute equality
+of histogram supports. The following theorem resolves that issue negatively
+for infinitely many numerical profiles, uniformly at all sufficiently large n.
+It is a limitation of a complete proposed operator, not a scalar complexity
+lower bound.
+
+## Local substitution lemma
+
+In a projective pseudoline arrangement choose a small closed disk around a
+k-fold vertex, containing no other vertex. The k old arcs have 2k boundary
+ends in the alternating circular order of k diameters. Replace the arcs by
+any wiring diagram of k pseudolines, joining the same ends and crossing each
+pair exactly once. Outside the disk nothing changes. Every original pair of
+pseudolines still crosses exactly once, and all rich vertices outside the disk
+are preserved. Inside, the old k-fold vertex is replaced by the vertex
+histogram of the chosen k-wire diagram.
+
+For k=3 one may replace the triple vertex by three ordinary crossings.
+These operations can be made independently in disjoint disks. Hence the
+pure-triple spectrum of n pseudolines is an integer interval
+
+    T_top(n) = {0,1,...,M_top(n)}.                         (1)
+
+The maximum exists because three pairs are consumed per triple. More
+generally, local substitution replaces a histogram h by h-e_k+h_child for
+every realizable k-wire child; this statement is about full arrangements,
+not about deleting incidences from a fixed straight configuration.
+
+The geometric operation is classical. A primary explicit version is
+Burr--Grunbaum--Sloane, *The orchard problem*, Geometriae Dedicata2 (1974),
+pp416--417, the disk replacement immediately before Theorem10:
+https://neilsloane.com/doc/Me34.pdf . The proof above spells out exactly the
+case needed here and does not use a converse straightening theorem.
+
+## Theorem: the complete nil-Coxeter support is strictly too large
+
+Let T_real(n) be the numerical real pure-triple spectrum. For all sufficiently
+large n, the number of pure-triple numerical histograms belonging to the
+pseudoline/nil-Coxeter model and to no real straight arrangement is
+
+    |T_top(n) \ T_real(n)| = (1/9+o(1)) n^(3/2).           (2)
+
+In particular equality of the complete wiring-model histogram support with
+the real histogram support is FALSE; it is not merely unproved.
+
+### Proof
+
+Real arrangements are pseudoline arrangements, so T_real is a subset of
+T_top. The primary cubic-coset construction (Burr--Grunbaum--Sloane,
+Theorem1) gives a real n-point configuration with no four collinear and
+
+    T_0(n) = (n^2-3n+2 gcd(n,3))/6
+           = n^2/6+O(n)
+
+triples. Dualize to n projective straight lines and use the local lemma to
+obtain every integer between0 and T_0(n) in the topological model. The pair
+budget gives M_top(n)<=floor(binomial(n,2)/3)=n^2/6+O(n). Therefore
+
+    |T_top(n)| = n^2/6+O(n).                              (3)
+
+The independently audited archive theorem
+`2026-11-29/c-two-three-total.md` proves
+
+    |T_real(n)| = n^2/6-(1/9+o(1))n^(3/2).               (4)
+
+Subtract (4) from (3), using actual inclusion, to obtain (2). This proof
+does not require the exact orchard maximum or an exact topological maximum.
+It also does not confuse numerical profiles with labeled incidence types.
+
+## Direct algebraic version
+
+For the nil-Coxeter transfer of branch56, a length-additive consecutive
+3-block reversal may be replaced by its three adjacent transpositions.
+The total permutation and inversion length remain unchanged; only one
+triple mark is removed and three ordinary crossings are inserted. Thus its
+pure-triple support is downward closed directly from the word definition.
+Every straight cubic-coset sweep is included in that support. Conversely
+every allowed reduced block-reversal word draws a projective pseudoline
+arrangement, so the support is exactly the same interval (1).
+
+Consequently this is a genuine profile-level counterexample to taking the
+positive nil-Coxeter operator as the complete c-formula. Sorting its factors,
+commutativizing, or computing it faster cannot repair this geometric error.
+The earlier branch56 file correctly used it only as a superset; the open
+converse mentioned there is now refuted by (2).
+
+## Cost and scope
+
+Given a diagram with T triples, constructing a prescribed smaller count
+requires at most T local changes and polynomial-size wiring data. This does
+NOT compute M_top(n), and it does NOT give a polynomial full c-count.
+The straight-spectrum corrections in (2) are of polynomial cardinality in
+this one-rank slice; their number alone is not an exponential lower bound.
+The global research goal remains open. What has been eliminated is an
+apparently complete algebraic route that silently replaces real geometry
+by independently mutable topological vertices.

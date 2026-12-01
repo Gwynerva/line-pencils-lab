@@ -1,0 +1,48 @@
+# Exponential socle and exact frontier of b-support algebra
+
+Общийпредполагаемыйвыигрыш:заменитьполнуюsupportantichainеемаксимальнымиprofilesиливосстановитьалгебрупосредствоммалогочислаFrobenius/Gramfunctionals. Exactstructuretheoremпоказываетexponentialfrontierиееалгебраическийсмысл. ЭтоНЕscalarcountlowerbound.
+
+## 1. Полная monomial support algebra
+
+ПустьI_n⊂Q[x3,...,xn]состоитизвсехmonomialsinfeasibleb-profiles. Этоmonomialideal:еслибольшийprofilefeasible,можноудалитьaddedblocksиполучитьменьший. Поэтому
+
+    B_n=Q[x3,...,xn]/I_n
+
+имеетbasisТОЧНОfeasiblehistograms,dimB_n=b(n). Этоотличаетсяотclique-generatedA_nвpairresourcealgebra:тамразныеprofilesмогутлинейнозависеть. КорректнаяреализацияB_n—подалгебра,порожденнаяCk⊗xkвR_n⊗Q[x3,...,xn],потомуtagsразделяютразныеhistograms.
+
+## 2. Socle bijection with ALL nontriangle cores
+
+ОбозначимC_n={h=(t4,...,tn):hfeasibleabstractlyнаnpoints},и
+
+    T_n(h)=max{t>=0:(3^t,h)feasible}.
+
+Finiteexistenceследуетpairbudget. Поудалениюtriplesвсеt=0,...,Tдопустимы,такчтоexactglobalformula
+
+    b(n)=Σ_{h∈C_n}(T_n(h)+1).
+
+**Теорема:**monomialssocleB_nнаходятсявbijectionсC_n:
+
+    h ↦ x3^{T_n(h)} product_{k>=4}xk^{t_k}.
+
+Доказательство. t<Tнеsocle,потомучтоумножениенаx3ненулево. Приt=Tдобавитьrichblockлюбогоrankk>=3невозможно:еслидобавленныйk-blockосуществим,можнооставитьвнем3points,объявитьегоостальныепарыordinary,иостальныеblocksненарушены. Получилсябыprofilet+1triplesстемжеnon3coreh,contradictiondefinitionT. Поэтомукаждыйtopheightmonomialубиваетсявсемиpositivegenerators. Monomialidealгарантирует,чтоsoclebasisдаетсяименнотакимимаксимальнымиmonomials. ∎
+
+Следовательно
+
+    type(B_n)=dimSoc(B_n)=|C_n|,
+    b(n)/(floor(M/3)+1) <= type(B_n) <= b(n).
+
+Дажеэлементарноtype>=exp(csqrt n)дляВСЕХlarge n:возьмемm=floor(sqrt(n/2)),ranksm,...,2m-1(приm>=4),любойихsubsetреализуемdisjointblocks,потомучтомаксимальнаяmass<2m²<=n. Получается2^mразныхnon3cores. Архивнаясильнаяb-growthдаеттакжетотжеведущийlogtype,чтоlogb,посколькуразницалишьO(logn).
+
+## 3. Сколько Gram/Frobenius functionals нужно для faithful recovery
+
+Дляfinite-dimensionallocalalgebraBсsocledimensiontминимальноечислоlinearfunctionalsλ_1,...,λ_q,длякоторых
+
+    intersection_j Ann( (a,b)↦λ_j(ab) ) =0,
+
+равноt. Нижняяграница:еслиq<t,существует0!=v∈Socсλ_j(v)=0длявсехj. Длялюбогоa=c+m,m∈maximalideal,имеемav=cv,значитвсеλ_j(av)=0;vлежитвсовместномradical. Верхняяграница:выбратьtfunctionals,whose restrictionsобразуютdualbasissocle;каждыйnonzeroidealfiniteArtinianlocalalgebraпересекаетsocle(умножаемненулевойэлементнаmaximalidealдоlastnonzeropower),значитcommonradical0.
+
+ДляB_nэтотребуетexpΩ√nfunctionals. ТакимобразомзаменаодноговырожденногоλGramнапостоянноеилиpolynomialчислоfunctionalsНЕвосстанавливаетвсюsupportalgebrafaithfully. Минимальныйλsupportquotientможетпопрежнемураспознаватьpositivebasisnonzero,небудучиfaithfulнаlinearcombinations;противоречияпрошлымpositiveλформуламнет.
+
+## 4. Limits / constructive consequence
+
+Полныйcountвыраженчерезheightfunctionalнадnon3cores,ноколичествоcorefrontierсамоexponential. Поэтомуявныйsocle/facetlistingнеявляетсяpolyalgorithm. Нелинейнаяsum-heightагрегацияможетобойтиcatalogue,каквродительскихenergy-bandформулах;теоремаеенеисключает. Дляcудалениебогатогоblockкакоперациянаhistogramsнеhereditary,поэтомуI_supportможетнебытьideal,итеореманеобъявляетсяgeometric. Этострогийfullbmechanisminsight,аненеобоснованнаясложностьscalarb.

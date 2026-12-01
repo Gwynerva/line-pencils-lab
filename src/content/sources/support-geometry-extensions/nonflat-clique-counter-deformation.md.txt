@@ -1,0 +1,43 @@
+# Nonflatness of the clique-counter algebra: Boolean versus nilpotent resources
+
+## Общий выигрыш
+
+Попытка подготовить маленькую generatedalgebra A_n=Q[C3,...,Cn] через deformation z_e²=t z_e: приt!=0 это обычные функции на Boolean edgegraphs, где clique-counters допускают spectral/interpolationtools. Если эта deformation была бы flat на generatedsubalgebras, можно было бы перенести rank/Hilbertданные в nilpotentt0 без graphmaskcatalogue. Теорема показывает принципиальный разрыв dimension — fullcounterfamily, а не лишь одна малая ошибка.
+
+## Теорема
+
+Пусть
+
+    R_t=Q[z_e:e∈E(K_n)]/(z_e²−t z_e),
+    A_t=Q[C3,...,Cn]⊂R_t,
+    Ck=Σ_(|V|=k)Π_(e∈E(V))z_e.
+
+Тогда
+
+    dim A_0 <=exp(O(n^(2/3))),
+    dim A_1 >=2^(n−O(logn)).
+
+Следовательно на всех достаточно больших n pointwisegeneratedsubalgebras не могут быть fibres одного flatfamily с точной basechange в Rt; generators Ck не являются SAGBIbasis соответствующей degreefiltration. Все t!=0 имеют тот же dimension, чтоt1.
+
+## Доказательство upperbound
+
+R0 graded, degreezi1, topdegreeM=binom(n,2). Каждый monomialΠCk^a_k имеет weighteddegreeΣbinom(k,2)a_k; приdegree>M он нуль. Поэтому A0 порождается не более A=#[a>=0:Σbinom(k,2)a_k<=M] monomials. Eulerproductbound даёт logA=O(M^(1/3))=O(n^(2/3)): logΠ_(k>=3)(1−exp(−βbinom(k,2)))^−1<=Cβ^−1/2, оптимизироватьβ. Линейные зависимости могут лишь уменьшитьdimension.
+
+## Доказательство genericlowerbound
+
+R1 — algebra всех rationalfunctions на Boolean graphs G⊂K_n. Ck(G) — число kcliques. Generatedsubalgebra dimension равно числу различных vectors(C3(G),...,Cn(G)): multivariateinterpolation на конечном image даёт все indicatorfunctions его точек.
+
+Построим thresholdgraphs. Фиксируем r=floor(n/2). Создаём r dominatingvertices и n−r isolated-at-insertionvertices. Пусть a_j — число isolatedvertices, после которых будут добавлены ровноj dominatingvertices,0<=j<=r, причём a_r>=1 иΣa_j=n−r. Clique-countpolynomial такого графа:
+
+    F_G(u)=(1+u)^r+uΣ_(j=0)^r a_j(1+u)^j.
+
+Это следует из exact insertionrules: isolatedvertex F↦F+u; dominatingvertex F↦(1+u)F. Приfixedr различные a дают различныеF, поскольку polynomials u(1+u)^j линейнонезависимы. Число a равноbinom(n−1,r)=2^(n−O(logn)). Все graphs имеютsame n. После забывания edgecount C2 число collisions не превосходитM+1, так что vectors(C3,...,Cn) всё равно не меньшеbinom(n−1,r)/(M+1)=2^(n−O(logn)). Это доказываетlowerbound.
+
+Приt!=0 substitutionz_e=t x_e отождествляетRt сR1, аCk получает nonzero scalar t^binom(k,2), не меняющий generatedsubalgebra.
+
+## Почему flatReesrepair не возвращает нужную задачу автоматически
+
+Терминологическое уточнение: Q[t]-subalgebra, generated Ck внутри finitefree R, сама torsionfree как Q[t]-module и потому flat. Разрыв состоит в НЕИНЪЕКТИВНОСТИ basechange-map A/tA→R0: её image=A0 имеет меньшуюdimension, чем intrinsicfibre. Поэтому «неflat» здесь означает pointwiseimagefamily, а не утверждение, что torsionfree module неflat. Saturated/Reesrepair требует дополнительных initialgenerators, возникающих из комбинаций, чьи topdegree cliqueexpressions взаимноуничтожаются приt0. Его specialfibre имеет genericdimension и потому экспоненциально БОЛЬШЕ A0. Работа с этой насыщенной алгеброй не равна исходному squarezero cliquealgebra, где monomialnonzero точно соответствует packingfeasibility. Rankjump нельзя игнорировать как harmless specialization.
+
+Это не доказывает невозможность иного deformation с controlledquotient, не даёт scalarb lowerbound и не утверждает hardness countingthresholdgraphs. Оно исключает конкретный полный spectral route через обычную Boolean graphclique spectrum без вычисления nonflatcorrections. Scalaralgorithm остаётся открытым.
+
