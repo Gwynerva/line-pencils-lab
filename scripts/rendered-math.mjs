@@ -18,6 +18,8 @@ export function assertMathDelimiters(markdown,label){
    }
   }
   if(node.type==='math'||node.type==='inlineMath'){
+   try{katex.renderToString(node.value,{throwOnError:true,strict:'error',displayMode:node.type==='math'});}
+   catch(error){throw new Error(`${label}: invalid mathematical formula: ${error.message}`);}
    const raw=markdown.slice(node.position.start.offset,node.position.end.offset);
    if(raw.startsWith('$$')){
     const lines=raw.trim().split('\n');
@@ -30,12 +32,16 @@ export function assertMathDelimiters(markdown,label){
 }
 
 export function assertRenderedMath(markdown,html,label){
+ assertMathDelimiters(markdown,label);
  assert(!/<[^>]*\bclass=["'][^"']*\bkatex-error\b/i.test(html)&&!/<[^>]*\btitle=["']ParseError:/i.test(html),`${label}: a mathematical formula rendered as an error`);
  const tree=unified().use(parse).use(math).parse(markdown);
- let expected=0;
- function count(node){if(node.type==='math'||node.type==='inlineMath')expected++;for(const child of node.children??[])count(child);}
+ const formulas=[];
+ function count(node){if(node.type==='math'||node.type==='inlineMath')formulas.push(node.value);for(const child of node.children??[])count(child);}
  count(tree);
  const rendered=[...html.matchAll(/<span\b[^>]*\bclass=["']katex["']/g)].length;
- assert.equal(rendered,expected,`${label}: missing or unrendered mathematics (expected ${expected}, found ${rendered})`);
+ assert.equal(rendered,formulas.length,`${label}: missing or unrendered mathematics (expected ${formulas.length}, found ${rendered})`);
+ const entities={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"};
+ const annotations=[...html.matchAll(/<annotation\b[^>]*\bencoding=["']application\/x-tex["'][^>]*>([\s\S]*?)<\/annotation>/g)].map(m=>m[1].replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos);/gi,(_,code)=>code[0]==='#'?String.fromCodePoint(parseInt(code.slice(code[1]?.toLowerCase()==='x'?2:1),code[1]?.toLowerCase()==='x'?16:10)):entities[code.toLowerCase()]));
+ assert.deepEqual(annotations,formulas,`${label}: rendered formula text differs from Markdown`);
  return rendered;
 }

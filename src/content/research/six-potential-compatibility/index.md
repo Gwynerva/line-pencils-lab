@@ -97,7 +97,7 @@ $$
 In the original coordinates $\delta=2(b-a)\ne0$. Writing $\tau=b-a$ gives
 
 $$
-c_i=b+\tauu_i,\quad d_i=a+\tau v_i,\quad
+c_i=b+\tau u_i,\quad d_i=a+\tau v_i,\quad
 \rho_i=bu_i+(b^2-a)/\tau,\quad
 \sigma_i=(a-1)v_i+1+a(a-1)/\tau.
 $$

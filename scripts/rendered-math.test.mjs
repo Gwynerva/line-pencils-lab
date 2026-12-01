@@ -20,3 +20,17 @@ test('unmatched inline math fails while literal escaped dollars and code remain 
  assert.throws(()=>assertMathDelimiters('A formula $x^2 without its closing delimiter.','unclosed-inline'),/unmatched or unrendered/);
  assert.doesNotThrow(()=>assertMathDelimiters("A literal \\$5 and `$code`.", 'literal'));
 });
+
+test('publication rejects the red unknown-command fallback inside an otherwise rendered formula',()=>{
+ const broken=String.raw`$c_i=b+\tauu_i$`;
+ const fallback=katex.renderToString(String.raw`c_i=b+\tauu_i`,{throwOnError:false});
+ assert.match(fallback,/cc0000/);
+ assert.throws(()=>assertMathDelimiters(broken,'unknown-command'),/invalid mathematical formula/);
+ assert.throws(()=>assertRenderedMath(broken,fallback,'red-fallback'),/invalid mathematical formula/);
+ assert.doesNotThrow(()=>assertMathDelimiters(String.raw`$c_i=b+\tau u_i$`,'separated-command'));
+});
+
+test('rendered math must contain the same formula as Markdown, not stale cached output',()=>{
+ assert.throws(()=>assertRenderedMath('$x$',katex.renderToString('y'),'stale'),/differs from Markdown/);
+ assert.equal(assertRenderedMath('$x<y$',katex.renderToString('x<y'),'entities'),1);
+});
