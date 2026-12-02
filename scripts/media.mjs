@@ -26,8 +26,6 @@ export function resolveAvatar(avatar,kind,id,assets,root){
 }
 const avatarPalettes=[['#153e56','#376e8b'],['#33234f','#75609c'],['#4d233c','#9c4a71'],['#163e36','#347867'],['#54301e','#986035'],['#283159','#546bad'],['#48273e','#865576'],['#263d30','#58744c']];
 export function avatarGradient(id){let hash=2166136261;for(const c of String(id)){hash^=c.codePointAt(0);hash=Math.imul(hash,16777619);}return [...avatarPalettes[(hash>>>0)%avatarPalettes.length]];}
-// Retained for consumers of the original deterministic-color helper.
-export const avatarPattern=avatarGradient;
 export function avatarInitials(name,id='?'){
  const words=String(name??'').normalize('NFC').trim().split(/\s+/u).filter(Boolean);
  const graphemes=text=>Array.from(new Intl.Segmenter('en',{granularity:'grapheme'}).segment(text),part=>part.segment);

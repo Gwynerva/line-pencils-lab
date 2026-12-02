@@ -1,15 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import '../styles/search.css';
-import fs from 'node:fs';
+import {entityIconKeys,iconSvg} from '../../scripts/icons.mjs';
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
-// Use the same Lucide symbols as ContentIcon, directly in the supported result template.
-const names={research:'flask-conical',sequences:'chart-no-axes-combined',website:'globe',article:'file-text',book:'book-open-text',other:'archive',person:'user-round',ai:'bot',organization:'building'};
-const icons=Object.fromEntries(Object.entries(names).map(([key,name])=>{
- const source=fs.readFileSync(new URL(import.meta.resolve(`@lucide/astro/icons/${name}`)),'utf8');
- const nodes=JSON.parse(source.match(/const iconData: LucideIconData = (.*);/)[1]).node;
- return [key,`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${nodes.map(([tag,props])=>`<${tag} ${Object.entries(props).map(([k,v])=>`${k}="${v}"`).join(' ')}></${tag}>`).join('')}</svg>`];
-}));
+const icons=Object.fromEntries(entityIconKeys.map(key=>[key,iconSvg(key)]));
 const variants=[['kind','research','research'],['kind','sequences','sequences'],['sourceType','website','website'],['sourceType','article','article'],['sourceType','book','book'],['sourceType','other','other'],['authorType','ai','ai'],['authorType','organization','organization'],['authorType','person','person']];
 const iconTemplate=variants.map(([field,value,icon])=>`{{#if eq(meta.${field}, "${value}")}}${icons[icon]}{{/if}}`).join('');
 const resultTemplate=`<li class="lab-search-result"><div class="lab-result-row"><span class="lab-result-icon">${iconTemplate}</span><div class="lab-result-content"><h2><a href="{{ url | safeUrl }}">{{ meta.title }}</a></h2>{{#if excerpt}}<p>{{+ excerpt +}}</p>{{/if}}</div></div>{{#if sub_results}}<ul class="lab-sub-results">{{#each sub_results as sub}}<li><a href="{{ sub.url | safeUrl }}">{{ sub.title }}</a><p>{{+ sub.excerpt +}}</p></li>{{/each}}</ul>{{/if}}</li>`;

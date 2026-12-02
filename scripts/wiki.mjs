@@ -1,6 +1,6 @@
 import { visit } from 'unist-util-visit';
 import {themeSvg} from './svg-colors.mjs';
-import { readEntries, references, base } from './catalog.mjs';
+import { readEntries, base } from './catalog.mjs';
 import path from 'node:path';
 import fs from 'node:fs';
 import {referenceTarget,referenceUrl} from './reference-targets.mjs';

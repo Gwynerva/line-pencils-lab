@@ -8,7 +8,7 @@ import tables from './tables.mjs';
 import contentLinks from './content-links.mjs';
 import math from 'remark-math';
 import katex from 'rehype-katex';
-import {avatarPattern,mediaType,resolveAvatar} from './media.mjs';
+import {avatarGradient,mediaType,resolveAvatar} from './media.mjs';
 import {readEntries} from './catalog.mjs';
 import {beginCatalogScope} from './catalog-cache.mjs';
 // Rendering tests share the same immutable catalog scope as a real Astro build.
@@ -25,8 +25,8 @@ test('destination icons decorate only internal entity links, preserving anchors 
  assert.equal((code.match(/destination-icon/g)??[]).length,2); // one data attribute, one SVG class
  assert.match(code,/<span class="destination-start"><span class="destination-mark"[\s\S]*?<\/svg><\/span>Result<\/span>/);assert.match(code,/>External<\/a>/);assert.match(code,/>Index<\/a>/);assert.match(code,/aria-hidden="true"/);
 });
-test('avatars use deterministic patterns and sniff MIME rather than filename',()=>{
- assert.deepEqual(avatarPattern('gpt'),avatarPattern('gpt'));assert.notDeepEqual(avatarPattern('gpt'),avatarPattern('claude'));
+test('avatars use deterministic gradients and sniff MIME rather than filename',()=>{
+ assert.deepEqual(avatarGradient('gpt'),avatarGradient('gpt'));assert.notDeepEqual(avatarGradient('gpt'),avatarGradient('claude'));
  assert.equal(mediaType(Buffer.from('GIF89a')),'image/gif');assert.equal(mediaType(Buffer.from('not an image')),null);
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'lab-avatar-'));try{
  const dir=path.join(root,'src/content/contributors/person');fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'portrait.blob'),'GIF89a');

@@ -10,7 +10,6 @@ a{ text-decoration-thickness:1px;text-decoration-color:var(--link-line) }
 /* Brand avatars also appear in compact credits outside entity pages. */
 .avatar:has(img[src$="logo.svg"]){background:#fff}
 .avatar img[src$="logo.svg"]{object-fit:contain;padding:5px;background:#fff}
-.avatar:has(img[src$="logo.svg"]:not([hidden])) .avatar-pattern{visibility:hidden}
 nav{gap:.3rem .4rem}
 nav a{padding:.35rem .65rem;border-radius:.45rem;color:var(--muted)}
 nav a[aria-current=page]{background:var(--control-hover);color:var(--accent);text-decoration:none}
