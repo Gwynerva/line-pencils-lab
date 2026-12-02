@@ -28,5 +28,9 @@ export function collectReferences(body){
    const url=node.url??definitions.get(node.identifier);const ref=url&&referenceTarget(url);if(ref)result.push(ref);return SKIP;
   }
  });
- cache.set(body,result);return result;
+ // Bound retained Markdown during long-running dev sessions. Cached references
+ // are immutable so one consumer cannot corrupt another page's dependencies.
+ if(cache.size>=1024)cache.delete(cache.keys().next().value);
+ const frozen=Object.freeze(result.map(ref=>Object.freeze(ref)));
+ cache.set(body,frozen);return frozen;
 }

@@ -1,14 +1,14 @@
 import {visit,SKIP} from 'unist-util-visit';
 import {entityIconKey,iconNodes} from './icons.mjs';
-import {readEntries} from './catalog.mjs';
+import {readEntries,catalogIndex} from './catalog.mjs';
 import {referenceTarget} from './reference-targets.mjs';
 export default function contentLinks(){return tree=>{
- const entries=readEntries();
+ const targets=catalogIndex(readEntries());
  visit(tree,'element',node=>{
   if(['pre','code','math'].includes(node.tagName)||(node.properties?.className??[]).includes('katex'))return SKIP;
   if(node.tagName!=='a'||node.properties?.['data-destination-icon'])return;
   const ref=referenceTarget(node.properties?.href??'');if(!ref)return;
-  const target=entries.find(entry=>entry.kind===ref.kind&&entry.id===ref.id);
+  const target=targets.get(`${ref.kind}:${ref.id}`);
   const iconKey=entityIconKey(target??{kind:ref.kind});
   node.properties['data-destination-icon']=ref.kind;
   if(target){

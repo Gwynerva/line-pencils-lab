@@ -7,11 +7,12 @@ export function activateLinkPreviews(){
  const title=document.createElement('div');title.className='link-preview-title';
  const description=document.createElement('p');description.className='link-preview-description';
  card.append(type,title,description);document.body.append(card);
- let active=null,timer,closing;
+ let active=null,timer,closing,positionFrame=0;
  const linkFrom=target=>target instanceof Element?target.closest(selector):null;
  function position(){
   if(!active||card.hidden)return;
   const rect=active.getBoundingClientRect(),width=document.documentElement.clientWidth,height=window.innerHeight,gap=10;
+  if(rect.bottom<0||rect.top>height){hide();return;}
   card.style.left=`${Math.max(12,Math.min(rect.left,width-card.offsetWidth-12))}px`;
   const above=rect.top-card.offsetHeight-gap;
   card.style.top=`${Math.max(12,Math.min(rect.bottom+gap+card.offsetHeight>height-12&&above>=12?above:rect.bottom+gap,height-card.offsetHeight-12))}px`;
@@ -35,5 +36,6 @@ export function activateLinkPreviews(){
  card.addEventListener('pointerenter',()=>clearTimeout(closing));card.addEventListener('pointerleave',scheduleHide);
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&active){hide();}});
  document.addEventListener('click',event=>{if(linkFrom(event.target))hide();});
- window.addEventListener('resize',position);document.addEventListener('scroll',position,true);
+ const schedulePosition=()=>{if(!positionFrame)positionFrame=requestAnimationFrame(()=>{positionFrame=0;position();});};
+ window.addEventListener('resize',schedulePosition);document.addEventListener('scroll',schedulePosition,{capture:true,passive:true});
 }

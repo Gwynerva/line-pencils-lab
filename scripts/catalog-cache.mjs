@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 
 // Config and bundled SSR can load separate module copies in one Astro process.
 // Share only explicitly opened lifecycle scopes, never a disk or environment cache.
-const registryKey=Symbol.for('line-pencils-lab.catalog-snapshots.v1');
+const registryKey=Symbol.for('line-pencils-lab.catalog-snapshots.v2');
 const registry=globalThis[registryKey]??= {roots:new Map(),watchers:new WeakMap()};
 const normalize=value=>process.platform==='win32'?value.toLowerCase():value;
 export const catalogRootKey=root=>normalize(fs.realpathSync.native(path.resolve(root)));
@@ -17,19 +17,19 @@ function freezeTree(value,seen=new WeakSet()){
 }
 export function beginCatalogScope(root,mode){
  if(!['build','dev'].includes(mode))throw new Error('Catalog scope must be build or dev');
- const key=catalogRootKey(root),state={mode,loaded:false,value:undefined};
- const previous=registry.roots.get(key);if(previous){previous.loaded=false;previous.value=undefined;}
+ const key=catalogRootKey(root),state={mode,values:new Map()};
+ const previous=registry.roots.get(key);previous?.values.clear();
  registry.roots.set(key,state);
  return {
-  invalidate(){if(registry.roots.get(key)===state){state.loaded=false;state.value=undefined;}},
-  dispose(){if(registry.roots.get(key)===state)registry.roots.delete(key);state.loaded=false;state.value=undefined;}
+  invalidate(){if(registry.roots.get(key)===state)state.values.clear();},
+  dispose(){if(registry.roots.get(key)===state)registry.roots.delete(key);state.values.clear();}
  };
 }
-export function readCatalogSnapshot(root,load){
+export function readCatalogSnapshot(root,load,cacheKey='entries'){
  const state=registry.roots.get(catalogRootKey(root));
  if(!state)return load(); // CLI validation and ordinary library calls stay fresh.
- if(!state.loaded){const value=freezeTree(load());state.value=value;state.loaded=true;}
- return state.value;
+ if(!state.values.has(cacheKey))state.values.set(cacheKey,freezeTree(load()));
+ return state.values.get(cacheKey);
 }
 const events=['add','change','unlink','addDir','unlinkDir'];
 export function watchCatalogContent(watcher,root,scope,onInvalidate){

@@ -13,11 +13,11 @@ import SidebarSection from '../../components/SidebarSection.astro';
 import EntityActions from '../../components/EntityActions.astro';
 import {authorTypeLabel,creditLabel} from '../../lib/contributors.mjs';
 import EntryList from '../../components/EntryList.astro';
-import {enrich,readEntries,latest} from '../../../scripts/catalog.mjs';
+import {readCatalog,latest} from '../../../scripts/catalog.mjs';
 export async function getStaticPaths(){const paths=[];for(const collection of ['sequences','research','sources','contributors'])for(const entry of await getCollection(collection))paths.push({params:{collection,id:entry.data.id},props:{entry,collection}});return paths;}
 const {entry,collection}=Astro.props;
 const {Content,headings}=await render(entry);
-const all=enrich(readEntries());const record=all.find(e=>e.id===entry.data.id&&e.kind===collection)!;
+const all=readCatalog();const record=all.find(e=>e.id===entry.data.id&&e.kind===collection)!;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const recent=collection==='sequences'?latest(all,entry.data.id):[];
 const values=entry.data.values??[];
@@ -38,42 +38,9 @@ const locatorUrl=entry.data.locator?.startsWith(`${base}/`)?entry.data.locator:n
 </article></div></Layout>
 
 <script>
-const narrow=matchMedia('(max-width: 900px)');
-const syncSections=()=>document.querySelectorAll<HTMLDetailsElement>('.sidebar-section').forEach(section=>{section.open=!narrow.matches;});
-syncSections();narrow.addEventListener('change',syncSections);
-
-// The header scrolls away: measure the space below the sidebar's actual top,
-// rather than reserving a permanent header-sized slice of the viewport.
-const sidebar=document.querySelector<HTMLElement>('.article-layout>.toc');
-if(sidebar){
- let frame=0;
- const measureSidebar=()=>{
-  frame=0;
-  if(narrow.matches){sidebar.style.removeProperty('--sidebar-available-height');return;}
-  const inset=parseFloat(getComputedStyle(sidebar).top)||0;
-  const top=Math.max(inset,sidebar.getBoundingClientRect().top);
-  const height=`${Math.max(0,window.innerHeight-top-inset)}px`;
-  if(sidebar.style.getPropertyValue('--sidebar-available-height')!==height)sidebar.style.setProperty('--sidebar-available-height',height);
- };
- const scheduleSidebar=()=>{if(!frame)frame=requestAnimationFrame(measureSidebar);};
- window.addEventListener('scroll',scheduleSidebar,{passive:true});
- window.addEventListener('resize',scheduleSidebar);
- narrow.addEventListener('change',scheduleSidebar);
- const layoutObserver=new ResizeObserver(scheduleSidebar);
- for(const element of document.querySelectorAll('header,.entity-heading'))layoutObserver.observe(element);
- document.fonts.ready.then(scheduleSidebar);
- measureSidebar();
-}
-
-// ResizeObserver updates real cell offsets after fonts, math or viewport changes.
-for(const wrapper of document.querySelectorAll<HTMLElement>('.table-scroll')){
- const measure=()=>{const table=wrapper.querySelector('table');if(!table)return;
-  const rows=Array.from(table.rows);let top=0;
-  for(const row of rows){for(const cell of Array.from(row.cells))cell.style.setProperty('--freeze-top',`${top}px`);top+=row.getBoundingClientRect().height;
-   let left=0;for(const cell of Array.from(row.cells)){cell.style.setProperty('--freeze-left',`${left}px`);left+=cell.getBoundingClientRect().width;}}
-  wrapper.classList.add('measured');
- };measure();const observer=new ResizeObserver(measure);observer.observe(wrapper);const table=wrapper.querySelector('table');if(table)observer.observe(table);document.fonts.ready.then(measure);
-}
+import {activateSidebar} from '../../lib/sidebar';
+import {activateTables} from '../../lib/tables';
+activateSidebar();activateTables();
 
 const form=document.querySelector<HTMLFormElement>('#credit-filters');
 if(form){

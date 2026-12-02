@@ -1,5 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {catalogIndex} from './catalog.mjs';
+
+test('catalog lookups reuse immutable inputs but observe ordinary mutable arrays',()=>{
+ const entries=[{kind:'sources',id:'s',title:'Original'}];
+ const initial=catalogIndex(entries);entries[0]={kind:'sources',id:'s',title:'Changed'};
+ assert.equal(catalogIndex(entries).get('sources:s').title,'Changed');
+ const frozen=Object.freeze(entries);assert.strictEqual(catalogIndex(frozen),catalogIndex(frozen));
+ assert.notStrictEqual(initial,catalogIndex(frozen));
+});
+
+test('cached Markdown references cannot be corrupted by another consumer',()=>{
+ const body='[A](source:paper)';const first=references(body);
+ assert.throws(()=>first.push({kind:'sources',id:'wrong'}),TypeError);
+ assert.throws(()=>{first[0].id='wrong';},TypeError);
+ assert.equal(references(body)[0].id,'paper');
+});
 import {latest,references,enrich} from './catalog.mjs';
 test('fundamental list filters by sequence, orders dates and ids, caps at thirty',()=>{
 const entries=Array.from({length:35},(_,i)=>({id:`item-${String(i).padStart(2,'0')}`,kind:'research',level:'fundamental',sequences:['b'],updated:'2026-12-01'})).reverse();

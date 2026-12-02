@@ -17,10 +17,11 @@ const resultTemplate=`<li class="lab-search-result"><div class="lab-result-row">
 </div>
 <p id="search-error" hidden>Search could not load. Browse the <a href={`${base}/research/`}>Research Heap</a> or download the <a href={`${base}/api/v1/catalog.json`}>full text catalog</a>.</p>
 <noscript><p>Search needs JavaScript. Browse the <a href={`${base}/research/`}>Research Heap</a> and <a href={`${base}/sources/`}>Sources</a>, or download the <a href={`${base}/api/v1/catalog.json`}>full text catalog</a>.</p></noscript>
-<script is:inline define:vars={{base}}>const script=document.createElement('script');script.src=base+'/pagefind/pagefind-component-ui.js';script.onerror=()=>{document.getElementById('filter-loading').hidden=true;document.getElementById('search-error').hidden=false;};script.onload=()=>{
- const input=document.querySelector('pagefind-input');let userInteracted=false;
- const interacted=()=>{userInteracted=true;};document.addEventListener('pointerdown',interacted,{once:true});document.addEventListener('keydown',interacted,{once:true});
- const update=()=>{if(document.querySelector('#search .pf-error')){document.getElementById('filter-loading').hidden=true;document.getElementById('search-error').hidden=false;return;}if(!userInteracted&&input?.querySelector('input'))input.focus();const filters=document.querySelector('pagefind-filter-pane');if(filters?.querySelector('input'))document.getElementById('filter-loading').hidden=true;};
+<script is:inline define:vars={{base}}>let userInteracted=false,focusedInput;
+const interacted=()=>{userInteracted=true;};document.addEventListener('pointerdown',interacted,{once:true});document.addEventListener('keydown',interacted,{once:true});
+const script=document.createElement('script');script.src=base+'/pagefind/pagefind-component-ui.js';script.onerror=()=>{document.getElementById('filter-loading').hidden=true;document.getElementById('search-error').hidden=false;};script.onload=()=>{
+ const input=document.querySelector('pagefind-input');
+ const update=()=>{if(document.querySelector('#search .pf-error')){document.getElementById('filter-loading').hidden=true;document.getElementById('search-error').hidden=false;return;}const field=input?.querySelector('input');if(!userInteracted&&field&&field!==focusedInput){field.focus({preventScroll:true});focusedInput=field;}const filters=document.querySelector('pagefind-filter-pane');if(filters?.querySelector('input'))document.getElementById('filter-loading').hidden=true;};
  const observer=new MutationObserver(update);observer.observe(document.getElementById('search'),{childList:true,subtree:true});update();
 };document.body.appendChild(script);</script>
 </Layout>

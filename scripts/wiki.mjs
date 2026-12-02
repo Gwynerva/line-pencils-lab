@@ -1,17 +1,17 @@
 import { visit } from 'unist-util-visit';
 import {themeSvg} from './svg-colors.mjs';
-import { readEntries, base } from './catalog.mjs';
+import { readEntries, catalogIndex, base } from './catalog.mjs';
 import path from 'node:path';
 import fs from 'node:fs';
 import {referenceTarget,referenceUrl} from './reference-targets.mjs';
 export default function wiki(){return (tree,file)=>{
- const entries=readEntries();
+ const entries=readEntries(),targets=catalogIndex(entries);
  const source=String(file.path??'').replaceAll('\\','/');
  const moduleMatch=source.match(/\/(research|sources|sequences|contributors)\/([a-z0-9-]+)\/index\.md$/);
  visit(tree,node=>{
   if(!['link','definition'].includes(node.type)||!node.url)return;
   const ref=referenceTarget(node.url);if(!ref)return;
-  if(!entries.some(entry=>entry.kind===ref.kind&&entry.id===ref.id))throw new Error(`Unknown Lab reference: ${node.url}`);
+  if(!targets.has(`${ref.kind}:${ref.id}`))throw new Error(`Unknown Lab reference: ${node.url}`);
   node.url=referenceUrl(ref);
  });
  if(moduleMatch){
@@ -19,7 +19,8 @@ export default function wiki(){return (tree,file)=>{
    if(!node.url)return;
    // Resolve ordinary internal page links before treating a relative URL as a module file.
    const resolved=new URL(node.url,`https://gwynerva.github.io${base}/${moduleMatch[1]}/${moduleMatch[2]}/`);
-   const destination=entries.find(e=>resolved.origin==='https://gwynerva.github.io'&&resolved.pathname.replace(/\/$/,'')===e.url.replace(/\/$/,''));
+   const pageRef=referenceTarget(resolved.href);
+   const destination=pageRef&&targets.get(`${pageRef.kind}:${pageRef.id}`);
    if(destination){node.url=destination.url+resolved.search+resolved.hash;return;}
    if(/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(node.url))return;
    const match=node.url.match(/^([^?#]+)(.*)$/);if(!match)return;

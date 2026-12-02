@@ -21,8 +21,9 @@ import {activateDiagrams} from '../lib/diagrams';
 import {activateLinkPreviews} from '../lib/link-previews.mjs';
 activateLinkPreviews();
 void activateDiagrams();
-function refreshDates(){document.querySelectorAll<HTMLTimeElement>('time[data-relative-date]').forEach(time=>{time.textContent=readableDate(time.dataset.relativeDate!);});}
-refreshDates();setInterval(refreshDates,60000);
+const dates=Array.from(document.querySelectorAll<HTMLTimeElement>('time[data-relative-date]'));
+function refreshDates(){for(const time of dates)time.textContent=readableDate(time.dataset.relativeDate!);}
+if(dates.length){refreshDates();setInterval(()=>{if(!document.hidden)refreshDates();},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDates();});}
 const systemTheme=matchMedia('(prefers-color-scheme: dark)');
 function applyTheme(preference,save=false){
  const state=themeState(preference,systemTheme.matches);

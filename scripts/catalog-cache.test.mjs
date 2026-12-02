@@ -6,7 +6,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {EventEmitter} from 'node:events';
 import {beginCatalogScope,readCatalogSnapshot,watchCatalogContent,catalogCacheIntegration} from './catalog-cache.mjs';
-import {readEntries,enrich} from './catalog.mjs';
+import {readEntries,readCatalog,enrich} from './catalog.mjs';
 function fixture(){
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'lab-cache-'));
  const write=(kind,id,raw)=>{const dir=path.join(root,'src/content',kind,id);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.md'),raw);return path.join(dir,'index.md');};
@@ -17,6 +17,23 @@ function fixture(){
  return {root,authorFile,paperFile,asset,remove(){assert(path.resolve(root).startsWith(path.resolve(os.tmpdir())+path.sep)&&path.basename(root).startsWith('lab-cache-'));fs.rmSync(root,{recursive:true,force:true});}};
 }
 class Watcher extends EventEmitter{paths=new Set();add(file){this.paths.add(file);}}
+
+test('derived catalogs share the lifecycle, freeze backlinks and refresh credits and files together',async()=>{
+ const f=fixture(),scope=beginCatalogScope(f.root,'dev');
+ try{
+  const first=readCatalog(f.root);
+  assert.strictEqual(first,readCatalog(f.root));
+  assert(Object.isFrozen(first[0].backlinks));
+  const copy=await import('./catalog-cache.mjs?derived-copy');
+  assert.strictEqual(copy.readCatalogSnapshot(f.root,()=>{throw Error('must not recompute');},'enriched'),first);
+  fs.writeFileSync(f.authorFile,fs.readFileSync(f.authorFile,'utf8').replace('Alice','Bob'));
+  fs.writeFileSync(f.asset,Buffer.from([9,8,7]));scope.invalidate();
+  const second=readCatalog(f.root);assert.notStrictEqual(first,second);
+  assert.equal(second.find(e=>e.id==='paper').credits[0].name,'Bob');
+  assert.notEqual(second.find(e=>e.id==='paper').assets[0].sha256,first.find(e=>e.id==='paper').assets[0].sha256);
+  scope.dispose();assert.notStrictEqual(readCatalog(f.root),readCatalog(f.root));
+ }finally{scope.dispose();f.remove();}
+});
 test('one build reuses an immutable snapshot across module copies, and CLI reads stay fresh after disposal',async()=>{
  const f=fixture();let scope;try{
   const before=readEntries(f.root);fs.writeFileSync(f.authorFile,fs.readFileSync(f.authorFile,'utf8').replace('Alice','Bob'));

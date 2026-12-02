@@ -24,6 +24,16 @@ export function moduleAssets(kind,id,root=process.cwd()) {
  walk(dir);return result;
 }
 export function readEntries(root=process.cwd()) {return readCatalogSnapshot(root,()=>loadEntries(root));}
+export function readCatalog(root=process.cwd()) {return readCatalogSnapshot(root,()=>enrich(readEntries(root)),'enriched');}
+
+// Reuse lookups only for immutable lifecycle snapshots; ordinary callers may edit arrays.
+const indexes=new WeakMap();
+export function catalogIndex(entries){
+ if(Object.isFrozen(entries)&&indexes.has(entries))return indexes.get(entries);
+ const index=new Map(entries.map(entry=>[`${entry.kind}:${entry.id}`,entry]));
+ if(Object.isFrozen(entries))indexes.set(entries,index);
+ return index;
+}
 function loadEntries(root) {
  const entries=[];
  for(const kind of kinds) {

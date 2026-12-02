@@ -2,9 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import figure from '../../public/figures/line-pencils.svg?raw';
 import EntryList from '../components/EntryList.astro';
-import {readEntries,enrich} from '../../scripts/catalog.mjs';
+import {readCatalog} from '../../scripts/catalog.mjs';
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
-const entries=enrich(readEntries()).filter(e=>e.kind==='research').sort((a,b)=>new Date(b.updated)-new Date(a.updated)||a.id.localeCompare(b.id)).slice(0,5);
+const entries=readCatalog().filter(e=>e.kind==='research').sort((a,b)=>new Date(b.updated)-new Date(a.updated)||a.id.localeCompare(b.id)).slice(0,5);
 ---
 <Layout indexPage title="A laboratory for line intersections"><section class="hero"><p class="eyebrow">A mathematical research library</p><h1>How can<br/><em>lines meet?</em></h1><p class="lead">One arrangement. Three ways to count. Explore the combinatorics, real geometry, and intersection spectra of line pencils.</p><a class="button" href={`${base}/research/`}>Explore the research</a><div class="hero-figure" role="img" aria-label="Three line arrangements: a generic triangle, a concurrent pencil, and a mixed arrangement" set:html={figure}/></section>
 <section><p class="eyebrow">Start with a sequence</p><div class="sequence-grid">{[['b','Combinatorial profiles','Which multiplicity histograms satisfy pairwise incidence?'],['c','Realizable profiles','Which histograms occur for straight lines over the real numbers?'],['d','Intersection counts','How many different totals of intersection points can occur?']].map(([id,title,description])=><a class="sequence-card" href={`${base}/sequences/${id}/`}><span class="sequence-symbol">{id}(n)</span><h2>{title}</h2><p>{description}</p></a>)}</div></section>
