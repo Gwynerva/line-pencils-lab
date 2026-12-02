@@ -6,6 +6,7 @@ locator: "/line-pencils-lab/sources/orbit-moment-transfer/orbit-moment-transfer.
 created: "2026-12-01"
 updated: "2026-12-02"
 sourceType: "article"
+
 ---
 
 Original project manuscript: `2026-12-01/b-orbit-moment-independent-review.md`. Orbit totals, certified recurrence extraction, factorial invertibility and carry-safe Kronecker shifts.

@@ -1,0 +1,196 @@
+[
+  {
+    "file": "c-rational-incidence-certificate-transfer.md.txt",
+    "original": "2026-11-29/c-rational-incidence-certificate-transfer.md",
+    "sha256": "bfc4d81dc84b9661b12fe9a1fdfabfa850404d10fbacfb6ffa0d0d23deafafec",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-algebraic-incidence-certificate-transfer.md.txt",
+    "original": "2026-11-29/c-algebraic-incidence-certificate-transfer.md",
+    "sha256": "c6c398810c676ea0cf66634a185c260cb75ce43df9944eaab185f8bc44b082cb",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-row-rich-homothety-certificate.md.txt",
+    "original": "2026-11-29/c-row-rich-homothety-certificate.md",
+    "sha256": "1ecd6854b620d5e0cf1d43d7e880d8ce92259705708f19711a3fbeda8919bba0",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "moving-projective-boxes.md.txt",
+    "original": "2026-11-30/research-session-report-2026-11-30.md",
+    "original_sha256": "42a7974c21118ff095acf994602b0235e3342be9a88c118a27a5c49c44fbe580",
+    "sha256": "d5d6e5653aceb0913a8aba6049aafc2f6681d3cafdf6eedf5ab870daa9039c88",
+    "original_byte_intervals": [
+      [
+        296011,
+        307382
+      ],
+      [
+        315753,
+        356089
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "Excerpt: complete mathematical subsections; superseded exterior-algebra variant omitted; English provenance comment added."
+  },
+  {
+    "file": "c-dual-gap-rank-one.md.txt",
+    "original": "2026-11-29/c-dual-gap-rank-one.md",
+    "sha256": "04e24e1a2c6c4dbc5e882a3da140166eb3797a6426e6fbf44a49dafb61d4849b",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-dual-gap-gluing.md.txt",
+    "original": "2026-11-29/c-dual-gap-gluing.md",
+    "sha256": "10c632fd6eedd3d9e2caff76de65ee2bac0a0705368a9b32f226bf72459f5662",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-dual-gap-anisotropic-fields.md.txt",
+    "original": "2026-11-29/c-dual-gap-anisotropic-fields.md",
+    "sha256": "2022558f3ad5a1177e80f15053050cadd9cf58cf3079bf0f97e342c697b43e42",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-bounded-doubling-full-transfer.md.txt",
+    "original": "2026-11-29/c-bounded-doubling-full-transfer.md",
+    "original_sha256": "5eb5b5ac75ff48240e0b2af81876f3b88fa89e5744cbc5ff2f11ba2135c6ba4b",
+    "sha256": "5eb5b5ac75ff48240e0b2af81876f3b88fa89e5744cbc5ff2f11ba2135c6ba4b",
+    "original_byte_intervals": [
+      [
+        0,
+        31609
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-dual-gap-anisotropic.md.txt",
+    "original": "2026-11-29/c-dual-gap-anisotropic.md",
+    "original_sha256": "25a1ecf7d94647d57b853502ecc861524785d4ce845db3605fe70d93f9230416",
+    "sha256": "25a1ecf7d94647d57b853502ecc861524785d4ce845db3605fe70d93f9230416",
+    "original_byte_intervals": [
+      [
+        0,
+        21706
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-algebraic-pencils.md.txt",
+    "original": "2026-11-29/c-algebraic-pencils.md",
+    "original_sha256": "9ed1782593e6711ea9e5d98ec0210891f00901d0635801a019d3965b0fd5af4a",
+    "sha256": "9ed1782593e6711ea9e5d98ec0210891f00901d0635801a019d3965b0fd5af4a",
+    "original_byte_intervals": [
+      [
+        0,
+        21539
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-rational-pencils.md.txt",
+    "original": "2026-11-29/c-rational-pencils.md",
+    "original_sha256": "32714e75dbdbea3c3dbb8267dce953f66c57ac14d6b594bac8e8ee97211eefc8",
+    "sha256": "32714e75dbdbea3c3dbb8267dce953f66c57ac14d6b594bac8e8ee97211eefc8",
+    "original_byte_intervals": [
+      [
+        0,
+        33061
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-gluing.md.txt",
+    "original": "2026-11-29/c-gluing.md",
+    "original_sha256": "7c010ee7bc57f3458292047aaca17d71211f8dca30cf8c8b61118e8008c7483d",
+    "sha256": "7c010ee7bc57f3458292047aaca17d71211f8dca30cf8c8b61118e8008c7483d",
+    "original_byte_intervals": [
+      [
+        0,
+        16874
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-dual-lattice-excerpt.md.txt",
+    "original": "2026-11-29/c-dual-lattice.md",
+    "original_sha256": "6da6df4b4a51dbaf86e6719360459867cd9516733fac17c2014014fc724a4cc6",
+    "sha256": "f6b25469d50b7c86dbecc5406d7feda787b858a4df55a51453942a34ee59ed0a",
+    "original_byte_intervals": [
+      [
+        0,
+        18668
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "Excerpt: complete initial mathematical sections; subsequent independent results omitted; original selected bytes preserved."
+  },
+  {
+    "file": "c-multicore-union-limit-excerpt.md.txt",
+    "original": "2026-11-29/c-multicore-union-limit.md",
+    "original_sha256": "885fe611d9604d867b09776b00ec054e3b550078503e65209f1348654603aa5d",
+    "sha256": "6856a709b4cc89ff34d1f83fd2b7cff8adad83e2821fc3535b5e99bab2da9a1f",
+    "original_byte_intervals": [
+      [
+        0,
+        20147
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "Excerpt: complete initial mathematical sections; subsequent independent results omitted; original selected bytes preserved."
+  },
+  {
+    "file": "c-multicore-exact-excerpt.md.txt",
+    "original": "2026-11-29/c-multicore-exact.md",
+    "original_sha256": "57c8491dcb16b69a6d63d5adc9e1ba56f41ee7ad4881ab3e5b1b74a06f32b38d",
+    "sha256": "59ed0c22408ddba3bb2b08c2d48df1871ff82f4074565c3d92be19362dea0bb8",
+    "original_byte_intervals": [
+      [
+        0,
+        8316
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "Excerpt: complete initial mathematical sections; subsequent independent results omitted; original selected bytes preserved."
+  },
+  {
+    "file": "moving-anisotropic-boxes.md.txt",
+    "original": "2026-11-30/research-session-report-2026-11-30.md",
+    "original_sha256": "42a7974c21118ff095acf994602b0235e3342be9a88c118a27a5c49c44fbe580",
+    "sha256": "b6b725ea35b8635f952fbef3e2ba0a1ae857add7b996b6a1074776faf16c3889",
+    "original_byte_intervals": [
+      [
+        384450,
+        407045
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "Complete mathematical subsection extracted byte-for-byte; unrelated aggregate material omitted."
+  },
+  {
+    "file": "module-baselines.md",
+    "original": [
+      "New mathematical clarification of the module ladders, reconstruction denominators and actual-column pivot argument in the accompanying multiscale proof."
+    ],
+    "sha256": "89ca3dbaec123e1946396d0d6731a7596c72f38273b6530caa9bbd3ac5b88370",
+    "license": "CC BY 4.0 for the newly authored clarification; original manuscript rights retained."
+  }
+]

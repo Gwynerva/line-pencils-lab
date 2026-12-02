@@ -1,0 +1,16 @@
+[
+  {
+    "file": "b-right-edge-typical-core.md.txt",
+    "original": "2026-11-29/b-right-edge-typical-core.md",
+    "original_sha256": "36bc10bc1d90875e796602447be60985cae99e10e6f7d395e24cdad6b7dce4c5",
+    "sha256": "36bc10bc1d90875e796602447be60985cae99e10e6f7d395e24cdad6b7dce4c5",
+    "original_byte_intervals": [
+      [
+        0,
+        5729
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  }
+]

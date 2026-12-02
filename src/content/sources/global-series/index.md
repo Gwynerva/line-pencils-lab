@@ -6,6 +6,7 @@ created: "2026-12-02"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/global-series/global-series.md.txt"
 sourceType: "article"
+
 ---
 
 Preserved proof manuscript: `2026-12-01/global-gf-independent-review.md`. Individual authorship and literature priority are not established in the manuscript.

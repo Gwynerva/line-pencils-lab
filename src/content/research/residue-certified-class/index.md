@@ -5,9 +5,10 @@ description: "Distinct-prime residue columns realize a specified growing class w
 type: algorithm
 level: ordinary
 sequences: [b]
-tags: [exact-counting, residue-packing, euler-product, subclasses]
+tags: [exact-counting, residue-packing, euler-products, subclasses]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -41,7 +42,7 @@ N_b(h)\le C\sum_{j\le K}\sqrt{R_j}+CK^2\log(K+2)
  \le C\sqrt{E(h)\log(K+2)}+CK^2\log(K+2).
 $$
 
-For the entropy lower bound, take $K=\lfloor\alpha\sqrt{n/\log n}\rfloor$ with sufficiently small fixed $\alpha>0$ and choose each $t_3,\ldots,t_K$ independently from $0,\ldots,\lfloor n/K\rfloor$. The bound makes every certificate fit and supplies $\exp(\Omega(\sqrt{n\log n}))$ histograms. Conversely, $K$ distinct primes of total at most $n$ force $K=O(\sqrt{n/\log n})$, and each multiplicity is at most $n^2$. This gives the matching upper bound. The real comparison follows from [[research:real-entropy-bounds]].
+For the entropy lower bound, take $K=\lfloor\alpha\sqrt{n/\log n}\rfloor$ with sufficiently small fixed $\alpha>0$ and choose each $t_3,\ldots,t_K$ independently from $0,\ldots,\lfloor n/K\rfloor$. The bound makes every certificate fit and supplies $\exp(\Omega(\sqrt{n\log n}))$ histograms. Conversely, $K$ distinct primes of total at most $n$ force $K=O(\sqrt{n/\log n})$, and each multiplicity is at most $n^2$. This gives the matching upper bound. The real comparison follows from the [real histogram growth bounds](research:real-entropy-bounds).
 
 ## A larger rank-capped Euler box
 
@@ -57,6 +58,6 @@ $$
 \sum_{e=0}^{B}[z^e]\prod_{k=3}^{K}(1-z^{\binom k2})^{-1},
 $$
 
-computed in $O(KB)$ additions. The numerical constant and onset are not extracted; the canonical prime-cost predicate is explicit at every order. This rank-capped box and the rank-free band in [[research:low-energy-euler-band]] have different hypotheses.
+computed in $O(KB)$ additions. The numerical constant and onset are not extracted; the canonical prime-cost predicate is explicit at every order. This rank-capped box and the rank-free band in the [exact low-energy partition count](research:low-energy-euler-band) have different hypotheses.
 
-The residue columns are abstract labels. The result gives no straight-line realization and no equality $P(n)=b(n)$. Construction, prime bounds and all count arguments: [[source:residue-packing]].
+The residue columns are abstract labels. The result gives no straight-line realization and no equality $P(n)=b(n)$. Construction, prime bounds and all count arguments: [Prime-residue constructions and exact abstract histogram counts](source:residue-packing).

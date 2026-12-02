@@ -8,6 +8,7 @@ type: theorem
 level: ordinary
 sequences: [c]
 tags: [positive-semidefinite, polytopes, certificates]
+
 ---
 
 ## Statement
@@ -58,6 +59,6 @@ $$
 h^{2e}+\sum_jq_j^2\in I_m
 $$
 
-is exactly $2^m$. That exponent suffices with no squares. A smaller exponent cannot suffice because the lowest nonzero coefficient of each square modulo $t^{2^m}$ is positive, and cannot cancel the positive coefficient of $t^{2e}$. Thus fixed-size output alone does not bound this certificate method. The system itself is easily solved backwards; no general algorithmic time lower bound follows. [[source:positive-geometric-lifts]]
+is exactly $2^m$. That exponent suffices with no squares. A smaller exponent cannot suffice because the lowest nonzero coefficient of each square modulo $t^{2^m}$ is positive, and cannot cancel the positive coefficient of $t^{2e}$. Thus fixed-size output alone does not bound this certificate method. The system itself is easily solved backwards; no general algorithmic time lower bound follows. [Positive projective lifts and nilpotent certificate depth](source:positive-geometric-lifts)
 
 Ordinary five-dimensional polytopes need not satisfy the rank-one constraints. Replacing K by that larger class, or counting all triangular faces as triples, loses geometric feasibility. These two representation facts identify exact information that must be retained, rather than providing a new scalar counter.

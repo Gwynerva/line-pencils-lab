@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "s2_table_comparisons": "88804",
+  "external_order_min": "6",
+  "external_order_max": "600",
+  "scope": "Finite s=2 consistency with the independently transcribed primary Figure1. Higher fixed ranks and eventual existence are proved separately, not certified by these finite checks."
+}

@@ -8,6 +8,7 @@ sequences: [b, c]
 tags: ["algebraic-traces", "cyclotomic-fields", "support-counting"]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -42,8 +43,8 @@ Thus a Boolean circuit idempotent is counted by distinct accepted bit patterns, 
 
 The identity $T_N-1=(T-1)(U_r+U_{r-1})^2$ gives the distinct cosine roots. Chebyshev divisibility tests provide complementary polynomials $f_i,g_i$ with no common root; $e_i=g_i^2/(f_i^2+g_i^2)$ gives the required idempotent. Chinese remaindering realizes every pattern.
 
-The multiplicity of a pattern other than all ones is $\frac12\prod_{i:\varepsilon_i=0}(p_i-1)$, because residues are identified under $j\leftrightarrow-j$. The all-ones pattern has its unique representative $j=0$. The displayed $W$ is positive and is exactly the reciprocal multiplicity on each fibre. Diagonalizing the squarefree algebra and grouping roots by their Boolean pattern proves the trace identity. The precise polynomials and a rational eight-dimensional worked example are in [[source:normalized-cyclotomic-trace]].
+The multiplicity of a pattern other than all ones is $\frac12\prod_{i:\varepsilon_i=0}(p_i-1)$, because residues are identified under $j\leftrightarrow-j$. The all-ones pattern has its unique representative $j=0$. The displayed $W$ is positive and is exactly the reciprocal multiplicity on each fibre. Diagonalizing the squarefree algebra and grouping roots by their Boolean pattern proves the trace identity. The precise polynomials and a rational eight-dimensional worked example are in [A cyclotomic trace counts each feasible Boolean image once](source:normalized-cyclotomic-trace).
 
 ## Use and limitation
 
-This gives an explicit normalization law rather than writing unknown reciprocal fibre sizes. It illustrates the missing step in general histogram-fibre counting. Dense algebra dimension remains exponential, and evaluating arbitrary circuit idempotents already includes Boolean satisfying-assignment counts. The theorem supplies neither a fast full-sequence evaluator nor a scalar hardness reduction for $b$ or $c$. Compare [[research:support-trace-operators]].
+This gives an explicit normalization law rather than writing unknown reciprocal fibre sizes. It illustrates the missing step in general histogram-fibre counting. Dense algebra dimension remains exponential, and evaluating arbitrary circuit idempotents already includes Boolean satisfying-assignment counts. The theorem supplies neither a fast full-sequence evaluator nor a scalar hardness reduction for $b$ or $c$. Compare the [nonlinear support-trace formulas](research:support-trace-operators).

@@ -1,0 +1,36 @@
+[
+  {
+    "file": "b-finite-donor-laws.md.txt",
+    "original": "2026-11-29/b-finite-donor-laws.md",
+    "sha256": "9b17204680b9d2e55c3de46250d80073beb25e43436e73c8b5145f53e9e68789",
+    "license": "Unknown; original rights retained. No license grant inferred.",
+    "adaptation": "None; original bytes preserved."
+  },
+  {
+    "file": "b-mixed-catalogue-count.md.txt",
+    "sha256": "26d64cbc9f7dac95f4972b7a57291f9f7c63572c174857fbf54fbd5986ea9bf2",
+    "original": [
+      "2026-11-29/b-mixed-catalogue-count.md"
+    ],
+    "license": "Original rights retained; no new license assigned.",
+    "adaptation": "None; original bytes preserved."
+  },
+  {
+    "file": "check-finite-menu-count.py",
+    "sha256": "6b24abc34e2689f41ee093cf187b0eb5272b224069c9cee675919c0c264b1629",
+    "original": [
+      "New independent complete-support enumeration and exact maximum-deficit dynamic-program verification."
+    ],
+    "license": "MIT.",
+    "adaptation": "New Lab verification material."
+  },
+  {
+    "file": "finite-menu-check-results.json",
+    "sha256": "21dfbb284454614c4ebc24a482963d905d48b1fccddea0b578e929deac9e424b",
+    "original": [
+      "New independent complete-support enumeration and exact maximum-deficit dynamic-program verification."
+    ],
+    "license": "CC BY 4.0.",
+    "adaptation": "New Lab verification material."
+  }
+]

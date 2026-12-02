@@ -1,23 +1,86 @@
 ---
 import {getCollection,render} from 'astro:content';
+import {formatSequenceValue} from '../../lib/sequence-values.mjs';
+import '../../styles/sidebar.css';
 import Layout from '../../layouts/Layout.astro';
+import ResultBadge from '../../components/ResultBadge.astro';
 import DateLabel from '../../components/DateLabel.astro';
 import ContentIcon from '../../components/ContentIcon.astro';
+import Credits from '../../components/Credits.astro';
+import SourceAuthors from '../../components/SourceAuthors.astro';
+import Avatar from '../../components/Avatar.astro';
+import SidebarSection from '../../components/SidebarSection.astro';
+import EntityActions from '../../components/EntityActions.astro';
+import {authorTypeLabel,creditLabel} from '../../lib/contributors.mjs';
 import EntryList from '../../components/EntryList.astro';
 import {enrich,readEntries,latest} from '../../../scripts/catalog.mjs';
-export async function getStaticPaths(){const paths=[];for(const collection of ['sequences','research','sources'])for(const entry of await getCollection(collection))paths.push({params:{collection,id:entry.data.id},props:{entry,collection}});return paths;}
+export async function getStaticPaths(){const paths=[];for(const collection of ['sequences','research','sources','contributors'])for(const entry of await getCollection(collection))paths.push({params:{collection,id:entry.data.id},props:{entry,collection}});return paths;}
 const {entry,collection}=Astro.props;
 const {Content,headings}=await render(entry);
 const all=enrich(readEntries());const record=all.find(e=>e.id===entry.data.id&&e.kind===collection)!;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const recent=collection==='sequences'?latest(all,entry.data.id):[];
 const values=entry.data.values??[];
+const credited=record.backlinks.filter(e=>(e.credits??[]).length);
+const mentions=collection==='contributors'?record.backlinks.filter(e=>!(e.credits??[]).length):record.backlinks;
+const creditRoles=[...new Set(credited.flatMap(e=>e.credits.map(c=>`${c.scope}:${c.role}`)))];
 const locatorUrl=entry.data.locator?.startsWith(`${base}/`)?entry.data.locator:null;
 ---
-<Layout title={entry.data.seoTitle??entry.data.title} description={entry.data.description}><div class="article-layout"><article data-pagefind-body><div class="entry-meta"><ContentIcon kind={collection} sourceType={entry.data.sourceType}/><a href={`${base}/${collection}/`}>{collection==='sequences'?'Sequences':collection==='research'?'Research Heap':'Sources'}</a>{collection==='sources'&&<span class="source-kind">{entry.data.sourceType==='website'?'Website':entry.data.sourceType==='article'?'Article':entry.data.sourceType==='book'?'Book':'Other'}</span>}{entry.data.level&&<span data-pagefind-filter="importance" class={`badge ${entry.data.level}`}>{entry.data.level}</span>}{entry.data.type&&<span data-pagefind-filter="type">{entry.data.type}</span>}</div><h1 data-pagefind-meta="title">{entry.data.title}</h1><p class="lead">{entry.data.description}</p><p class="dates">Created <DateLabel value={entry.data.created}/> · Updated <DateLabel value={entry.data.updated}/></p><div class="tags">{entry.data.sequences?.map(s=><a data-pagefind-filter="sequence" href={`${base}/research/?sequence=${s}`}>{s}</a>)}{entry.data.tags?.map(tag=><a data-pagefind-filter="tag" href={`${base}/research/?tag=${encodeURIComponent(tag)}`}>{tag}</a>)}</div><div class="downloads" data-pagefind-ignore><a href={record.markdown} download>Download Markdown</a><a href={`${base}/api/v1/${collection}/${entry.data.id}.json`}>JSON record</a></div>
-{collection==='sources'&&<aside class="source-details"><p><strong>Locator:</strong> {locatorUrl?<a href={locatorUrl}>Download original evidence</a>:entry.data.locator}</p>{entry.data.url&&<a href={entry.data.url}>Open source</a>}</aside>}
+<Layout title={entry.data.seoTitle??entry.data.title} description={entry.data.description}><div class="article-layout"><article class="entity-heading" data-pagefind-body><span hidden data-pagefind-meta={`kind:${collection}`}/>{record.credits.map(c=><span hidden data-pagefind-filter={`credit:${c.name}`}/>)}<span hidden data-pagefind-meta={`sourceType:${entry.data.sourceType??''}`}/><span hidden data-pagefind-meta={`authorType:${entry.data.authorType??''}`}/><div class="entry-meta"><span class="collection-trail"><ContentIcon kind={collection} sourceType={entry.data.sourceType} authorType={entry.data.authorType}/><a href={`${base}/${collection}/`}>{collection==='sequences'?'Sequences':collection==='research'?'Research Heap':collection==='contributors'?'Contributors':'Sources'}</a></span>{collection==='sources'&&<span class="source-kind">{entry.data.sourceType==='website'?'Website':entry.data.sourceType==='article'?'Article':entry.data.sourceType==='book'?'Book':'Other'}</span>}{collection==='contributors'&&<span>{authorTypeLabel(entry.data.authorType)}</span>}<ResultBadge level={entry.data.level} type={entry.data.type} filters/></div>{collection==='contributors'?<div class="contributor-title"><Avatar id={record.id} name={record.title} avatar={record.avatar}/><h1 data-pagefind-meta="title">{entry.data.title}</h1></div>:<h1 data-pagefind-meta="title">{entry.data.title}</h1>}<p class="lead">{entry.data.description}</p><div class="tags">{entry.data.sequences?.map(s=><a data-pagefind-filter="sequence" href={`${base}/research/?sequence=${s}`}>{s}</a>)}{entry.data.tags?.map(tag=><a data-pagefind-filter="tag" href={`${base}/research/?tag=${encodeURIComponent(tag)}`}>{tag}</a>)}</div>
+</article><aside class="toc" aria-label="Page navigation, contributors and files"><SidebarSection title="On this page" kind="outline"><ul><li><a href="#top">Abstract</a></li>{collection==='contributors'&&<li><a href="#credited-works">Credited works</a></li>}{headings.filter(h=>h.depth<=3).map(h=><li class={h.depth===3?'sub':''}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></SidebarSection><SidebarSection title="Links" kind="links"><EntityActions record={record} base={base}/></SidebarSection>{record.assets.length>0&&<SidebarSection title="Files" kind="files"><ul>{record.assets.map(download=><li><a href={download.url} download>{download.path}</a></li>)}</ul></SidebarSection>}{record.credits.length>0&&<SidebarSection title="Contributors" kind="credits"><Credits credits={record.credits} kind={collection} sidebar/></SidebarSection>}<SidebarSection title="Dates" kind="dates"><dl class="sidebar-dates"><div><dt>Created</dt><dd><DateLabel value={entry.data.created}/></dd></div><div><dt>Updated</dt><dd><DateLabel value={entry.data.updated}/></dd></div></dl></SidebarSection></aside><article class="entity-body" data-pagefind-body>
+{collection==='sources'&&<aside class="source-details"><SourceAuthors authors={record.authors}/>{entry.data.issued&&<p><strong>Work date:</strong> <DateLabel value={entry.data.issued}/></p>}<p><strong>Locator:</strong> {locatorUrl?<a href={locatorUrl}>Download original evidence</a>:entry.data.locator}</p>{entry.data.url&&<a href={entry.data.url}>Open source</a>}</aside>}
+{collection==='contributors'&&entry.data.url&&<p><a href={entry.data.url}>{entry.data.orcid?`ORCID: ${entry.data.orcid}`:'External profile or attribution'}</a></p>}
 <div class="prose"><Content/></div>
-{values.length>0&&<section><h2 id="verified-values">Verified values and bounds</h2><div class="table-scroll"><table><thead><tr><th>n</th><th>Value or interval</th><th>Status</th></tr></thead><tbody>{values.map(v=><tr><td>{v.n}</td><td>{v.exact??`${v.lower} ≤ ${entry.data.id}(${v.n}) ≤ ${v.upper}`}</td><td>{v.exact?'Exact':'Bounds'}</td></tr>)}</tbody></table></div></section>}
+{collection==='contributors'&&<section data-pagefind-ignore><h2 id="credited-works">Credited works</h2><form class="filters" id="credit-filters"><label>Collection<select name="collection"><option value="">All collections</option>{[...new Set(credited.map(e=>e.kind))].sort().map(kind=><option value={kind}>{kind==='research'?'Research':kind==='sources'?'Sources':kind==='sequences'?'Sequences':'Contributors'}</option>)}</select></label><label>Role<select name="role"><option value="">All roles</option>{creditRoles.map(key=>{const [scope,role]=key.split(':');return <option value={key}>{scope==='presentation'?creditLabel(role,scope):`Work ${role}`}</option>})}</select></label><button type="reset">Reset</button></form><p id="credit-count" role="status">{credited.length} credited {credited.length===1?'entry':'entries'}</p><ul class="credited-works">{credited.map(e=><li class="credited-work" data-kind={e.kind} data-roles={e.credits.map(c=>`${c.scope}:${c.role}`).join(' ')}><a href={e.url}>{e.title}</a><span class="credit-work-roles">{e.credits.map(c=>c.scope==='presentation'?creditLabel(c.role,c.scope):`Work ${c.role}`).join(' · ')}</span></li>)}</ul><p id="credit-empty" hidden>No entries match these filters.</p></section>}
+{values.length>0&&<section><h2 id="verified-values">Verified values and bounds</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Verified sequence values"><table><thead><tr><th scope="col" data-frozen-row data-table-row="0" data-frozen-col data-table-col="0">n</th><th scope="col" data-frozen-row data-table-row="0">Value or bound</th><th scope="col" data-frozen-row data-table-row="0">Status</th></tr></thead><tbody>{values.map(v=><tr><th scope="row" data-frozen-col data-table-col="0">{v.n}</th><td>{formatSequenceValue(entry.data.id,v)}</td><td>{v.exact!==undefined?'Exact':v.lower!==undefined&&v.upper!==undefined?'Bounds':v.lower!==undefined?'Lower bound':'Upper bound'}</td></tr>)}</tbody></table></div></section>}
 {collection==='sequences'&&<section data-pagefind-ignore><h2>Latest fundamental research</h2>{recent.length?<EntryList entries={recent}/>:<p>No fundamental research is linked yet.</p>}</section>}
-{record.backlinks.length>0&&<section data-pagefind-ignore><h2>Referenced by</h2><ul>{record.backlinks.map(e=><li><a href={e.url}>{e.title}</a></li>)}</ul></section>}
-</article><aside class="toc" aria-label="Page navigation and files"><div class="outline"><p class="eyebrow">On this page</p><ul>{headings.filter(h=>h.depth<=3).map(h=><li class={h.depth===3?'sub':''}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul><a href="#main">Back to top</a></div>{record.assets.length>0&&<section class="module-downloads"><h2>Files</h2><ul>{record.assets.map(download=><li><a href={download.url} download>{download.path}</a></li>)}</ul></section>}</aside></div></Layout>
+{mentions.length>0&&<section data-pagefind-ignore><h2>Referenced by</h2><ul>{mentions.map(e=><li><a href={e.url}>{e.title}</a></li>)}</ul></section>}
+</article></div></Layout>
+
+<script>
+const narrow=matchMedia('(max-width: 900px)');
+const syncSections=()=>document.querySelectorAll<HTMLDetailsElement>('.sidebar-section').forEach(section=>{section.open=!narrow.matches;});
+syncSections();narrow.addEventListener('change',syncSections);
+
+// The header scrolls away: measure the space below the sidebar's actual top,
+// rather than reserving a permanent header-sized slice of the viewport.
+const sidebar=document.querySelector<HTMLElement>('.article-layout>.toc');
+if(sidebar){
+ let frame=0;
+ const measureSidebar=()=>{
+  frame=0;
+  if(narrow.matches){sidebar.style.removeProperty('--sidebar-available-height');return;}
+  const inset=parseFloat(getComputedStyle(sidebar).top)||0;
+  const top=Math.max(inset,sidebar.getBoundingClientRect().top);
+  const height=`${Math.max(0,window.innerHeight-top-inset)}px`;
+  if(sidebar.style.getPropertyValue('--sidebar-available-height')!==height)sidebar.style.setProperty('--sidebar-available-height',height);
+ };
+ const scheduleSidebar=()=>{if(!frame)frame=requestAnimationFrame(measureSidebar);};
+ window.addEventListener('scroll',scheduleSidebar,{passive:true});
+ window.addEventListener('resize',scheduleSidebar);
+ narrow.addEventListener('change',scheduleSidebar);
+ const layoutObserver=new ResizeObserver(scheduleSidebar);
+ for(const element of document.querySelectorAll('header,.entity-heading'))layoutObserver.observe(element);
+ document.fonts.ready.then(scheduleSidebar);
+ measureSidebar();
+}
+
+// ResizeObserver updates real cell offsets after fonts, math or viewport changes.
+for(const wrapper of document.querySelectorAll<HTMLElement>('.table-scroll')){
+ const measure=()=>{const table=wrapper.querySelector('table');if(!table)return;
+  const rows=Array.from(table.rows);let top=0;
+  for(const row of rows){for(const cell of Array.from(row.cells))cell.style.setProperty('--freeze-top',`${top}px`);top+=row.getBoundingClientRect().height;
+   let left=0;for(const cell of Array.from(row.cells)){cell.style.setProperty('--freeze-left',`${left}px`);left+=cell.getBoundingClientRect().width;}}
+  wrapper.classList.add('measured');
+ };measure();const observer=new ResizeObserver(measure);observer.observe(wrapper);const table=wrapper.querySelector('table');if(table)observer.observe(table);document.fonts.ready.then(measure);
+}
+
+const form=document.querySelector<HTMLFormElement>('#credit-filters');
+if(form){
+ const apply=()=>{const data=new FormData(form);let count=0;
+  document.querySelectorAll<HTMLElement>('.credited-work').forEach(el=>{const show=(!data.get('collection')||el.dataset.kind===data.get('collection'))&&(!data.get('role')||el.dataset.roles?.split(' ').includes(String(data.get('role'))));el.hidden=!show;if(show)count++;});
+  document.querySelector('#credit-count')!.textContent=`${count} credited ${count===1?'entry':'entries'}`;document.querySelector<HTMLElement>('#credit-empty')!.hidden=count>0;
+ };
+ form.addEventListener('change',apply);form.addEventListener('reset',()=>setTimeout(apply,0));
+}
+</script>

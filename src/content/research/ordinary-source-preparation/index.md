@@ -8,6 +8,7 @@ sequences: [b, c]
 tags: ["arithmetic-circuits", "clique-source", "representation-barrier"]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -24,4 +25,4 @@ For the monotone claim, forbid the $m$ edges in a fixed matching on $2m$ vertice
 
 For the signed claim, use $N=m^2+1$ vertices: an anchor and vertices $v_{ij}$. Give the anchor edges weights $X_{ij}$. Give a cell–cell edge weight $1$ when its two cells have different rows and columns, and $0$ otherwise. Every surviving $(m+1)$-clique is the anchor together with one permutation of cells. Hence this specialization is exactly the permanent of $X$.
 
-The projection proofs and primary dependencies are in [[source:ordinary-clique-source]]. Assigning a pair variable the value $1$ is not a homomorphism from a ring in which its square is zero. Consequently these ordinary-ring lower bounds do not exclude native nilpotent circuits, efficient specialized functionals, or scalar sequence algorithms.
+The projection proofs and primary dependencies are in [Circuit limits for preparing clique-packing generating functions](source:ordinary-clique-source). Assigning a pair variable the value $1$ is not a homomorphism from a ring in which its square is zero. Consequently these ordinary-ring lower bounds do not exclude native nilpotent circuits, efficient specialized functionals, or scalar sequence algorithms.

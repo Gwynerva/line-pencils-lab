@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "prime": 3,
+      "invertible_R_checked": "48",
+      "subgroup_products_checked": "1008",
+      "status": "PASS"
+    },
+    {
+      "prime": 5,
+      "invertible_R_checked": "480",
+      "subgroup_products_checked": "50400",
+      "status": "PASS"
+    },
+    {
+      "prime": 7,
+      "invertible_R_checked": "3",
+      "subgroup_products_checked": "916",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Subgroup closure/inverses/fiber covers, rank-one identity and determinant sign. No exhaustive packing bound inferred from these finite instances."
+}

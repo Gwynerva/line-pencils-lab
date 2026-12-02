@@ -8,6 +8,7 @@ type: theorem
 level: ordinary
 sequences: [c]
 tags: [unit-frames, theta-coefficients, additive-energy]
+
 ---
 
 ## Statement
@@ -32,7 +33,7 @@ Thus near-square-root resource exponents do not imply a bounded square-root reso
 
 ### Exact multiplication
 
-Use all projective points $(v_j,x_1,\ldots,x_s)$ with $x_i\in A_i$. A line through three points lies identically on every quadric $\|x_i\|^2=S_iq(v)$. Its projection to the two anchor coordinates has rank two: a rank-one projection would force a common kernel in every positive norm form and hence a zero ambient vector. It is consequently the graph of linear maps $U_i a+V_i b$. Two anchor values and their unit determinant make $U_i,V_i$ integral over R. The quadratic identities are exactly the frame conditions. Each frame tuple therefore gives one line containing all k anchor values, and every rich line arises uniquely this way. Generic exact projection preserves the histogram; [[research:local-field-projection]] makes its arithmetic cost explicit.
+Use all projective points $(v_j,x_1,\ldots,x_s)$ with $x_i\in A_i$. A line through three points lies identically on every quadric $\|x_i\|^2=S_iq(v)$. Its projection to the two anchor coordinates has rank two: a rank-one projection would force a common kernel in every positive norm form and hence a zero ambient vector. It is consequently the graph of linear maps $U_i a+V_i b$. Two anchor values and their unit determinant make $U_i,V_i$ integral over R. The quadratic identities are exactly the frame conditions. Each frame tuple therefore gives one line containing all k anchor values, and every rich line arises uniquely this way. Generic exact projection preserves the histogram; [local-field projection](research:local-field-projection) makes its arithmetic cost explicit.
 
 For existence, choose an odd prime $p>k$, $\theta=\pi/p$, $\alpha=2\cos\theta$, $q=a^2+b^2-\alpha ab$ and
 
@@ -58,7 +59,7 @@ $$
 E(A)=\#\{a-b=c-d\}=o(N^3),
 $$
 
-uniformly in ambient dimension. Indeed, positive energy density gives, by Balog–Szemerédi–Gowers, a positive-size subset A' of bounded doubling. The torsion-free Freiman–Ruzsa theorem contains it in a proper arithmetic progression P of bounded rank and size at most $C|A'|$. If its longest side has length L, its parallel coordinate lines each contain at most two points of A', giving $|A'|\le2|P|/L$ and L≤2C. Bounded rank then bounds $|A'|$ absolutely, a contradiction as N grows. These two named structural theorems are external inputs, precisely identified in [[source:unit-frame-products]]; no quantitative decay rate is claimed.
+uniformly in ambient dimension. Indeed, positive energy density gives, by Balog–Szemerédi–Gowers, a positive-size subset A' of bounded doubling. The torsion-free Freiman–Ruzsa theorem contains it in a proper arithmetic progression P of bounded rank and size at most $C|A'|$. If its longest side has length L, its parallel coordinate lines each contain at most two points of A', giving $|A'|\le2|P|/L$ and L≤2C. Bounded rank then bounds $|A'|$ absolutely, a contradiction as N grows. These two named structural theorems are external inputs, precisely identified in [Histogram multiplication and density loss for unit-frame products](source:unit-frame-products); no quantitative decay rate is claimed.
 
 The shell, embedded through all real embeddings, lies on a positive definite quadric, so has no collinear triple. Any three different anchor rows express the third frame value as $Tx+Uy$ for invertible real linear maps T,U. Cauchy–Schwarz and the Fourier mixed-energy inequality give
 
@@ -87,4 +88,4 @@ $$
 
 Here $F/N\le2p/(p-1)$, so this fixed short shell gives no rank-uniform superlinear frame gain. The formulas include m=1, where F=0.
 
-For completeness, every algebraic integer with all conjugates in $[-2,2]$ is a root-of-unity trace: apply Kronecker's bounded-conjugate argument to the roots of $z^2-xz+1$. The cyclotomic intersection condition restricts these traces to conductor dividing 4p, besides rational traces. A shell vector has at most four nonzero coordinates by the trace norm bound. Expanding their squares gives at most nine Fourier monomials. A nonzero relation at $\zeta_{4p}$, reduced to degree below 2p, is a multiple of $(aX+b)\Phi_{4p}$ and has at least p nonzero terms. Since p≥11, the short relation must already hold modulo $X^{2p}+1$. Its solutions are precisely one coordinate ±2, four coordinates ±1, or a coordinate-circle pair with squares summing to four. These give N. The required frame angle cannot involve the four-unit type, and the same short-Fourier argument excludes two different coordinate planes. On each coordinate circle, its 4p points have exactly two partners at the required angle, giving F. The full short-shell derivation is identified in [[source:unit-frame-products]].
+For completeness, every algebraic integer with all conjugates in $[-2,2]$ is a root-of-unity trace: apply Kronecker's bounded-conjugate argument to the roots of $z^2-xz+1$. The cyclotomic intersection condition restricts these traces to conductor dividing 4p, besides rational traces. A shell vector has at most four nonzero coordinates by the trace norm bound. Expanding their squares gives at most nine Fourier monomials. A nonzero relation at $\zeta_{4p}$, reduced to degree below 2p, is a multiple of $(aX+b)\Phi_{4p}$ and has at least p nonzero terms. Since p≥11, the short relation must already hold modulo $X^{2p}+1$. Its solutions are precisely one coordinate ±2, four coordinates ±1, or a coordinate-circle pair with squares summing to four. These give N. The required frame angle cannot involve the four-unit type, and the same short-Fourier argument excludes two different coordinate planes. On each coordinate circle, its 4p points have exactly two partners at the required angle, giving F. The full short-shell derivation is identified in [Histogram multiplication and density loss for unit-frame products](source:unit-frame-products).

@@ -1,0 +1,5 @@
+---
+import {Download,Braces,FileCode2} from '@lucide/astro';
+const {record,base}=Astro.props;
+---
+<ul class="entity-links" data-pagefind-ignore><li><a href={record.markdown} download aria-label="Download Markdown" title="Download Markdown"><Download size={17} aria-hidden="true"/>Markdown</a></li><li><a href={`${base}/api/v1/${record.kind}/${record.id}.json`} aria-label="JSON record" title="JSON record"><Braces size={17} aria-hidden="true"/>JSON</a></li><li><a href={record.githubSource} aria-label="View source on GitHub" title="View source on GitHub"><FileCode2 size={17} aria-hidden="true"/>GitHub</a></li></ul>

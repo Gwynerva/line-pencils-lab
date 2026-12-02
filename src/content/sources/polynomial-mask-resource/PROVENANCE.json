@@ -1,0 +1,123 @@
+{
+  "files": [
+    {
+      "file": "planar-quadratic-mask-resource.md.txt",
+      "original": "2026-11-29/b-product-transport.md",
+      "originalSha256": "7e092b706501d23dca62629d036874950e5a1712739a9b3b46a85d11c8342028",
+      "originalByteRange": [
+        12559,
+        21646
+      ],
+      "sha256": "dbd5b196df706c2507276cffda2a2c5e87e99a71486a6e53d9439eb72d4efe2d",
+      "bytes": 9087,
+      "kind": "selected exact excerpt",
+      "license": "unknown; original rights retained"
+    },
+    {
+      "file": "quadratic-catalogue-rigidity.md.txt",
+      "original": "2026-11-29/b-product-transport.md",
+      "originalSha256": "7e092b706501d23dca62629d036874950e5a1712739a9b3b46a85d11c8342028",
+      "originalByteRange": [
+        25225,
+        36207
+      ],
+      "sha256": "8712d7d2c357541b8d4a8d4aa92567c5028ff338b022bb90c09ad380485994c3",
+      "bytes": 10982,
+      "kind": "selected exact excerpt",
+      "license": "unknown; original rights retained"
+    },
+    {
+      "file": "reflected-polynomial-masks.md.txt",
+      "original": "2026-11-29/b-polynomial-reflected-masks.md",
+      "originalSha256": "c00a638af5f9299d2d2aaea524f49d599609cea54b5b17e53678903872f47d0a",
+      "originalByteRange": [
+        0,
+        7364
+      ],
+      "sha256": "c00a638af5f9299d2d2aaea524f49d599609cea54b5b17e53678903872f47d0a",
+      "bytes": 7364,
+      "kind": "exact original",
+      "license": "unknown; original rights retained"
+    },
+    {
+      "file": "cubic-sidon-half-example.md.txt",
+      "original": "2026-11-29/b-sylow-directional-sidon.md",
+      "originalSha256": "1c5c15bba80e8dbd64cd01a28c14760a224f8aadd25d822eec1fcdfd6024cb17",
+      "originalByteRange": [
+        15645,
+        17879
+      ],
+      "sha256": "f2e48b26a88fd27701be0a631cfa655b7fe6f7e112b9427918d5848c5effaede",
+      "bytes": 2234,
+      "kind": "selected exact excerpt",
+      "license": "unknown; original rights retained"
+    },
+    {
+      "file": "quadratic-secant-directions.md.txt",
+      "original": "2026-11-29/b-product-transport.md",
+      "originalSha256": "7e092b706501d23dca62629d036874950e5a1712739a9b3b46a85d11c8342028",
+      "originalByteRange": [
+        8401,
+        12559
+      ],
+      "sha256": "6f3cc85a7d77affed21fbb5b115ad16dc64bd10fb1d6ff8fd02df3a904412ba3",
+      "bytes": 4158,
+      "kind": "selected exact excerpt",
+      "license": "unknown; original rights retained"
+    },
+    {
+      "file": "internal-translation-alphabets.md.txt",
+      "original": "2026-11-29/b-product-transport.md",
+      "originalSha256": "7e092b706501d23dca62629d036874950e5a1712739a9b3b46a85d11c8342028",
+      "originalByteRange": [
+        36207,
+        40025
+      ],
+      "sha256": "27cc5ae0100a80419fe4053e565e30dbfe3fa7ba9ef58d61c326fb76145efaef",
+      "bytes": 3818,
+      "kind": "selected exact excerpt",
+      "license": "unknown; original rights retained"
+    },
+    {
+      "file": "fractional-linear-mask-resource.md.txt",
+      "original": "2026-11-29/b-mobius-coefficient-masks.md",
+      "originalSha256": "609ae39db4dcb843d5b3bccf3f5245dd6bae1e66509815b976324bc67fcad14e",
+      "originalByteRange": [
+        0,
+        8723
+      ],
+      "sha256": "609ae39db4dcb843d5b3bccf3f5245dd6bae1e66509815b976324bc67fcad14e",
+      "bytes": 8723,
+      "kind": "exact original",
+      "license": "unknown; original rights retained"
+    },
+    {
+      "file": "conditional-directional-menu.md.txt",
+      "original": "2026-11-29/b-sylow-directional-sidon.md",
+      "originalSha256": "1c5c15bba80e8dbd64cd01a28c14760a224f8aadd25d822eec1fcdfd6024cb17",
+      "originalByteRange": [
+        8911,
+        12194
+      ],
+      "sha256": "90c3a53a72a7891327b5c64671aef5a0a42b94028aa7cabe122ebe6c04775a15",
+      "bytes": 3283,
+      "kind": "selected exact excerpt",
+      "license": "unknown; original rights retained"
+    },
+    {
+      "file": "redei-and-triple-direction-tests.md.txt",
+      "original": "2026-11-29/b-sylow-directional-sidon.md",
+      "originalSha256": "1c5c15bba80e8dbd64cd01a28c14760a224f8aadd25d822eec1fcdfd6024cb17",
+      "originalByteRange": [
+        13770,
+        16197
+      ],
+      "sha256": "806af37d7580a33b7ba18f1a6662fd47b6adda272472f6289669c14bf8503219",
+      "bytes": 2427,
+      "kind": "selected exact excerpt",
+      "license": "unknown; original rights retained"
+    }
+  ],
+  "newPresentationLicense": "CC-BY-4.0",
+  "importedFilesRetainUnknownLicense": true
+}

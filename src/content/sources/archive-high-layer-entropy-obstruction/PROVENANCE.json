@@ -1,0 +1,40 @@
+[
+  {
+    "file": "c-residual-quasiregularity.md.txt",
+    "original": "2026-11-29/c-residual-quasiregularity.md",
+    "sha256": "cf6b66ab0101eb7d210ce5c432f42bafa9c28a8fdf50823b1b2689066a34f6bf",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "marked-multiplicity-ceiling.md.txt",
+    "original": "2026-11-28/c-asymptotic-research-2026-11-28.md",
+    "original_sha256": "3bd5167d1963ee8806f85c2609eac1f8f371e3133f7423c3ea3106a5ad33a94d",
+    "sha256": "45bdd575d2e2b52201d88ec0fde2dfc5558fd1d58e1e6c4a2802b3646af86507",
+    "selection": "## Узлы большой отмеченной кратности в почти максимальных профилях",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "Excerpt: complete mathematical section, English provenance comment added."
+  },
+  {
+    "file": "check-rank20-intervals.py",
+    "original": "New independent outward Decimal interval implementation of the stated dual certificate.",
+    "sha256": "97cf5c8ce4b69d96b1360bdb5d9cdf472ac3d16b256d1bc56441de3493034dc9",
+    "license": "MIT",
+    "adaptation": "New implementation; no original numerical code copied."
+  },
+  {
+    "file": "rank20-original-finite-certificate.py",
+    "original": "2026-11-28/c-asymptotic-research-2026-11-28.md",
+    "sha256": "2d9e940af132477a5abb6840fa2fde1c2e0f8d66b7da2b8f2b7c0687f5781027",
+    "license": "Original rights retained; source license not established.",
+    "adaptation": "Exact Fraction loop extracted from the complete marked-multiplicity proof; one result-print line added.",
+    "original_sha256": "3bd5167d1963ee8806f85c2609eac1f8f371e3133f7423c3ea3106a5ad33a94d"
+  },
+  {
+    "file": "rank20-numeric-verification.json",
+    "original": "New exact and outward-interval verification output; both programs independently rerun.",
+    "sha256": "448a35f227ef71da40949bed780baf5abb1c1eee9f36cdc4021036a3a51a2b72",
+    "license": "MIT for new generated verification data.",
+    "adaptation": "Generated output, not a proof of the separate geometric inputs."
+  }
+]

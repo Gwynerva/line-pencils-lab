@@ -1,0 +1,30 @@
+[
+  {
+    "file": "b-anchor-array-fractional-gap.md.txt",
+    "original": "2026-11-29/b-anchor-array-fractional-gap.md",
+    "sha256": "53642320dd92d4388d354d613c7d93bf05446f95ad82366e4aaffa2e3b3f19a6",
+    "license": "Unknown; original rights retained. No license grant inferred.",
+    "adaptation": "None; original bytes preserved."
+  },
+  {
+    "file": "b-anchor-array-rounding.md.txt",
+    "original": "2026-11-29/b-anchor-array-rounding.md",
+    "sha256": "8786596659904e235631a03f7d758f3ae5cd87052980e5c53da95d34d51e9100",
+    "license": "Unknown; original rights retained. No license grant inferred.",
+    "adaptation": "None; original bytes preserved."
+  },
+  {
+    "file": "check-array-certificates.py",
+    "sha256": "4cc6a6b6e01e02122e4ed7e0c62a444804e4e1e5894484cd57252ee7d2348d77",
+    "original": "New independent finite certificate checks for the stated array construction.",
+    "license": "MIT for newly authored verification code and generated results.",
+    "scope": "Finite certificate checks; general theorems use the accompanying mathematical proofs."
+  },
+  {
+    "file": "check-results.json",
+    "sha256": "d2a626ee8cc49df3c0305e620f0d5d22b29f4b7b270fe197a1629b3115c5d1e3",
+    "original": "New independent finite certificate checks for the stated array construction.",
+    "license": "MIT for newly authored verification code and generated results.",
+    "scope": "Finite certificate checks; general theorems use the accompanying mathematical proofs."
+  }
+]

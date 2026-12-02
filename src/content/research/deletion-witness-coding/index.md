@@ -8,6 +8,7 @@ type: theorem
 level: ordinary
 sequences: [c]
 tags: [deletion-codes, witness-decks, representation-barrier]
+
 ---
 
 ## Statement
@@ -106,7 +107,7 @@ $$
 \prod_{i=1}^m\binom{6m}{2m+3i}\ge6^{m^2}
 $$
 
-such graphs. Consequently a state refining the histogram and determining its full arbitrary-deletion multiset needs exponentially many states within this single minimum histogram. Canonical choice of one witness, or retaining only a union of possible children, has different semantics and is not excluded. Complete constructions and concentration details are identified in [[source:deletion-witness-coding]].
+such graphs. Consequently a state refining the histogram and determining its full arbitrary-deletion multiset needs exponentially many states within this single minimum histogram. Canonical choice of one witness, or retaining only a union of possible children, has different semantics and is not excluded. Complete constructions and concentration details are identified in [Geometric point-deletion codes and minimum-witness deletion multisets](source:deletion-witness-coding).
 
 ## Almost every profile also has many deletion types
 

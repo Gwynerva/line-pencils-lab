@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "sevenColorCuts": 128,
+  "sevenColorTriangles": 35,
+  "totalMass": "64",
+  "maximumCut": "207/5",
+  "cutMargin": "19/15",
+  "dualDeficit": "1",
+  "gramIntegralCuts": 32,
+  "gramFractionalCutMargin": "2/411",
+  "scope": "Exact rational finite-color certificates only; probability and operator-norm realization arguments are not replaced by this check."
+}

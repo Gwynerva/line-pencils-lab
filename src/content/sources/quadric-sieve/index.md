@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "quadric-theta-sieve.md.txt"
 sourceType: "article"
+
 ---
 
 - [quadric-theta-sieve.md.txt](quadric-theta-sieve.md.txt)

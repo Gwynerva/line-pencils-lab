@@ -6,6 +6,7 @@ description: "Conditional smoothing estimates identify a sufficient unproved bou
 created: "2026-12-01"
 updated: "2026-12-02"
 locator: "2026-12-01-1250-partition-tail-positivity-criterion.md.txt"
+
 ---
 
 - [2026-12-01-1250-partition-tail-positivity-criterion.md.txt](2026-12-01-1250-partition-tail-positivity-criterion.md.txt)

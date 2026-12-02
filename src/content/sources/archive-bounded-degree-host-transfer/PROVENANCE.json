@@ -1,0 +1,79 @@
+[
+  {
+    "file": "c-bounded-degree-transfer.md.txt",
+    "original": "2026-11-29/c-bounded-degree-transfer.md",
+    "sha256": "25be0613f44d538b463ac95ae349f5d1ab98ceb834dd5b1955f0ca68593f9a1d",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-dual-curves.md.txt",
+    "original": "2026-11-29/c-dual-curves.md",
+    "sha256": "d2840b9cdd1d7e6dea14fa419dcb8220e47e3562e4f2c3c23833ac24a6af924c",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-no-conics.md.txt",
+    "original": "2026-11-29/c-no-conics.md",
+    "sha256": "59b11083daec952246caacaf2e16d0d1ced0a81f6f94bc0d4efc6b54939199fd",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-general-pencils.md.txt",
+    "original": "2026-11-29/c-general-pencils.md",
+    "sha256": "a42101f7f83c2f12f4d2cbd7f80204ea957abf1b2209bae8152aaed9623ab120",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-variable-parallel.md.txt",
+    "original": "2026-11-29/c-variable-parallel.md",
+    "sha256": "f2ce90325e31462d9fc3d288ede34107d5984466afdcd998a08caee133afdc2f",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-conic-clusters.md.txt",
+    "original": "2026-11-29/c-conic-clusters.md",
+    "sha256": "e76bbe6260f0c0c578a84c5923901f9e545e4f4a8a036d547f3b8ad5a4e0bf3a",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-conic-hyperplane.md.txt",
+    "original": "2026-11-29/c-conic-hyperplane.md",
+    "sha256": "60eea5f31a72d1cf81c86ce6d3cff1d4ea1f320c37d21d14dc637d46f31a67a2",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-conic-rank-one.md.txt",
+    "original": "2026-11-29/c-conic-rank-one.md",
+    "sha256": "0b6cd27023215fa4dbaa2089c8cd4f432150fc82d41a539e8debf1758ebfad80",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-cross-ratios.md.txt",
+    "original": "2026-11-29/c-cross-ratios.md",
+    "sha256": "81e42a0e8e3b6c4d2952c8382ff3b92c5e5fbf5ade5fbc9964345838afa47c3c",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-algebraic-gap.md.txt",
+    "original": "2026-11-29/c-algebraic-gap.md",
+    "sha256": "0892545a59854c59fc05935f11d6afa65c911abe118f619428b96fa201578254",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-algebraic-gap-review.md.txt",
+    "original": "2026-11-29/c-algebraic-gap-review.md",
+    "sha256": "fead2d679d0ba3c6f386dfda118c2a4aa72d6d127579c95a1c577d740224d793",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  }
+]

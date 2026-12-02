@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "excerptConvention": "Each excerpt is one unchanged contiguous UTF-8 byte interval; byte ends are exclusive.",
+  "records": [
+    {
+      "file": "difference-set-setup.md.txt",
+      "originalArchivePath": "2026-11-29/b-singer-mixed.md",
+      "originalSHA256": "720f78481e26114dd29151e6b5a1e374abbd682f98c5889661ddba17a56dcd49",
+      "originalBytes": 25160,
+      "byteInterval": {
+        "startInclusive": 75,
+        "endExclusive": 956,
+        "convention": "zero-based half-open over original file bytes"
+      },
+      "lineInterval": {
+        "firstOneBased": 3,
+        "lastOneBased": 3,
+        "lastLinePartial": false
+      },
+      "excerptSHA256": "72e167de1a4a42a2787cdd925e69ebe42c155c44fb71c35152d9c6b8e377609a",
+      "excerptBytes": 881,
+      "retainedScientificInput": "Perfect difference set, carrier notation and existence input.",
+      "requiredDependencies": "The statements assume a supplied perfect difference set; no existence theorem is required."
+    },
+    {
+      "file": "opposite-common-pair-rule.md.txt",
+      "originalArchivePath": "2026-11-29/b-singer-mixed.md",
+      "originalSHA256": "720f78481e26114dd29151e6b5a1e374abbd682f98c5889661ddba17a56dcd49",
+      "originalBytes": 25160,
+      "byteInterval": {
+        "startInclusive": 2154,
+        "endExclusive": 2620,
+        "convention": "zero-based half-open over original file bytes"
+      },
+      "lineInterval": {
+        "firstOneBased": 9,
+        "lastOneBased": 9,
+        "lastLinePartial": true
+      },
+      "excerptSHA256": "06322f8fb221c50f4d9d5877ee98a7519d700f8618b36df172584d38c5ccc847",
+      "excerptBytes": 466,
+      "retainedScientificInput": "The exact common-pair rule for opposite developments.",
+      "requiredDependencies": "Uses difference-set-setup. The unrelated template-count argument in the remainder of this long line is excluded."
+    },
+    {
+      "file": "anchored-and-finite-catalogue-bounds.md.txt",
+      "originalArchivePath": "2026-11-29/b-singer-mixed.md",
+      "originalSHA256": "720f78481e26114dd29151e6b5a1e374abbd682f98c5889661ddba17a56dcd49",
+      "originalBytes": 25160,
+      "byteInterval": {
+        "startInclusive": 5010,
+        "endExclusive": 19742,
+        "convention": "zero-based half-open over original file bytes"
+      },
+      "lineInterval": {
+        "firstOneBased": 13,
+        "lastOneBased": 52,
+        "lastLinePartial": false
+      },
+      "excerptSHA256": "ca9263b4bd0e460895325ebe4ef2e7e573afb22fd62117e05cacc9452f7688db",
+      "excerptBytes": 14732,
+      "retainedScientificInput": "Anchored resource theorem, exact scalar trace calculation, dense-model transfer, deletion cost and one-sided finite catalogue extension.",
+      "requiredDependencies": "Requires difference-set-setup, opposite-common-pair-rule, Roth and Varnavides. The finite-catalogue extension depends on the full anchored dense-model argument."
+    },
+    {
+      "file": "relative-corners-and-fixed-grid.md.txt",
+      "originalArchivePath": "2026-11-29/b-singer-relative-corners.md",
+      "originalSHA256": "3f592da0f5737ad3d3dc59e14e4d18ae43ef13fb7a8bbcf89fb4a706e5c01d88",
+      "originalBytes": 20405,
+      "byteInterval": {
+        "startInclusive": 111,
+        "endExclusive": 17291,
+        "convention": "zero-based half-open over original file bytes"
+      },
+      "lineInterval": {
+        "firstOneBased": 3,
+        "lastOneBased": 116,
+        "lastLinePartial": false
+      },
+      "excerptSHA256": "03188a64d55907bcd2c59a396f0deb90954c034c47bbe1b0b14779b4323f7129",
+      "excerptBytes": 17180,
+      "retainedScientificInput": "Three-cell theorem, bounded dense-model/counting proof, exact C4 limitation, label-dependent trace identity and fixed-grid resource consequence.",
+      "requiredDependencies": "Requires perfect-difference property and the precise dense weighted triangle-regularity/counting lemma. The final fixed-grid warning is part of the mathematical scope."
+    }
+  ]
+}

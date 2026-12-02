@@ -1,0 +1,3 @@
+verify-data.py and verification.json: original Line Pencils Lab verification material, MIT.
+Upstream program and status tables are referenced at commit e126faeb3f621ef4c85e3872c320a27a901f229e, not relicensed here.
+The upstream repository declares no code license at that revision.

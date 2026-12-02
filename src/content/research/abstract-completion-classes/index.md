@@ -8,6 +8,7 @@ sequences: [b]
 tags: [exact-counting, triangle-completion, affine-packages, parity, subclasses]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 A **core** here specifies every rich rank except three. Its energy is $E=\sum_{k\ge4}\binom k2t_k$, and $e=\binom n2-E$ is the pair budget available for triangles and ordinary pairs. Counting a core once and then its complete triangle interval counts numerical histograms without counting witnesses.
@@ -42,7 +43,7 @@ The maximum is over all representatives of the numerical core.
 
 ### Odd packages with unrestricted block count
 
-There is also a growing-rank region with no core block-count cap. Fix $0<\epsilon<1/2$ and retain $q,L$ as above. The same complete spectrum holds for every odd core with maximum rank at most $L^{1/2-\epsilon}$ and energy at most $q^2B_0/4$, where $B_0=cL^2/\log(L+2)$ and $c>0$ is a sufficiently small absolute constant from [[research:residue-certified-class]]. This permits $\Theta(n^2/\log n)$ core blocks. Another explicit local input gives the region $\binom{k}{2}\le B_0/2$, $E\le q^2B_0/4$ with $B_0=\lfloor L^{3/2}/16\rfloor$.
+There is also a growing-rank region with no core block-count cap. Fix $0<\epsilon<1/2$ and retain $q,L$ as above. The same complete spectrum holds for every odd core with maximum rank at most $L^{1/2-\epsilon}$ and energy at most $q^2B_0/4$, where $B_0=cL^2/\log(L+2)$ and $c>0$ is a sufficiently small absolute constant from the [residue-certified histogram class](research:residue-certified-class). This permits $\Theta(n^2/\log n)$ core blocks. Another explicit local input gives the region $\binom{k}{2}\le B_0/2$, $E\le q^2B_0/4$ with $B_0=\lfloor L^{3/2}/16\rfloor$.
 
 ### A mixed-core region governed by even mass
 
@@ -122,4 +123,10 @@ where the leave uses residual residue $\binom n2-r-s$. Loop over $S$ in its poly
 
 ## Scope
 
-These are full support-and-count theorems inside specified abstract classes. Finite-field hosts do not imply real realizability. The rank, energy, mass and block-count hypotheses remain essential; no formula for the unclassified complement of b(n) follows. Complete constructions and dependencies: [[source:abstract-completion]].
+These are full support-and-count theorems inside specified abstract classes. Finite-field hosts do not imply real realizability. The rank, energy, mass and block-count hypotheses remain essential; no formula for the unclassified complement of b(n) follows. Complete constructions and dependencies: [Affine constructions and parity-controlled triangle completions](source:abstract-completion).
+
+The complete eventual slice for each fixed maximum rank, including arbitrary ordinary-pair counts, is treated separately in the [fixed-rank quasipolynomial count](research:bounded-rank-abstract-count).
+
+A complete energy-controlled core spectrum and an aggregate count of the corresponding near-maximal-mass band are given in [energy-controlled triangle completion](research:low-energy-core-completion). Its energy hypotheses differ from the structural capacity bounds used here.
+
+The complete one-anchor uniform-rank region in the [uniform-rank one-anchor count](research:giant-anchor-uniform-slice) uses a resolvable design to construct a typical free graph, then decomposes it into fixed cliques. The independent local donor counts in the [two-capacity donor count](research:donor-capacity-count) require no prescribed triangle completion.

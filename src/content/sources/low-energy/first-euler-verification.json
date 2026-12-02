@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "balanced_energy_instances": 150,
+  "global_vs_two_candidate_instances": 997,
+  "point_count_min": "100",
+  "point_count_max": "100000",
+  "scope": "Finite arithmetic identities only; eventual feasibility and threshold need the stated proofs."
+}

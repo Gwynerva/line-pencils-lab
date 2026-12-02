@@ -8,6 +8,7 @@ sequences: [b, c]
 tags: [exact-counting, clean-realization, young-diagrams, graph-degrees]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -68,11 +69,11 @@ All other carrier intersections are double. There are $M-2m$ selected points and
 
 Choose $H$ generic hub lines. For each graph edge $ij$, add one leaf line through the intersection of hub lines $i,j$, avoiding all other prescribed nodes. The same generic-pencil argument creates exactly the prescribed triple concurrences $\{i,j,\text{leaf}_{ij}\}$. All carrier sizes are at least $m\ge4$ and $D=3m$, so the resource bound is again attained.
 
-The profile recovers $r$ and $S$, then $m=(r(r-1)-S)/3$ and $H=r-m$. Removing exactly $m$ unit deficits recovers the hub degree partition uniquely. Different parameter pairs therefore do not double count. The resource inequality bounds $H+m=O(\sqrt n+1)$, leaving polynomially many pairs. The Barnes–Savage recurrence counts bounded-length, bounded-largest-part graphical partitions in polynomial time. Full construction and recurrence dependencies: [[source:hypertree-defects]].
+The profile recovers $r$ and $S$, then $m=(r(r-1)-S)/3$ and $H=r-m$. Removing exactly $m$ unit deficits recovers the hub degree partition uniquely. Different parameter pairs therefore do not double count. The resource inequality bounds $H+m=O(\sqrt n+1)$, leaving polynomially many pairs. The Barnes–Savage recurrence counts bounded-length, bounded-largest-part graphical partitions in polynomial time. Full construction and recurrence dependencies: [Exact histogram resources for hypertrees and suspended graphs](source:hypertree-defects).
 
 ## Large real Young antichains
 
-In the notation of [[research:young-resonance-filtration]], the hypertree profiles have an ordinary pair at their minimum: otherwise Fisher's incidence-matrix inequality would give $r\ge N$, contrary to $N=2m^2-m>r$. Thus their ordinary-pair minimum is also $N$ and their saving level is
+In the notation of the [finite Young-kernel filtration](research:young-resonance-filtration), the hypertree profiles have an ordinary pair at their minimum: otherwise Fisher's incidence-matrix inequality would give $r\ge N$, contrary to $N=2m^2-m>r$. Thus their ordinary-pair minimum is also $N$ and their saving level is
 
 $$
 j=w-N=2m^2-4m-2.

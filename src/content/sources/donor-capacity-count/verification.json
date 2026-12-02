@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "singleCapacityProfiles": "409770",
+  "twoCapacityProfiles": "371868",
+  "freshRerun": true,
+  "scope": "Original exhaustive small-profile matching comparisons; aggregate two-capacity DP not implemented or benchmarked."
+}

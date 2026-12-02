@@ -34,3 +34,10 @@ test('rendered math must contain the same formula as Markdown, not stale cached 
  assert.throws(()=>assertRenderedMath('$x$',katex.renderToString('y'),'stale'),/differs from Markdown/);
  assert.equal(assertRenderedMath('$x<y$',katex.renderToString('x<y'),'entities'),1);
 });
+
+test('Windows line endings match HTML normalization without hiding changed mathematics',()=>{
+ const tex='\\begin{aligned}\nx&=1\\\\\ny&=2\n\\end{aligned}';
+ const markdown=`$$\r\n${tex.replaceAll('\n','\r\n')}\r\n$$`;
+ assert.equal(assertRenderedMath(markdown,katex.renderToString(tex,{displayMode:true}),'crlf'),1);
+ assert.throws(()=>assertRenderedMath(markdown,katex.renderToString(tex.replace('y&=2','y&=3'),{displayMode:true}),'crlf-stale'),/differs from Markdown/);
+});

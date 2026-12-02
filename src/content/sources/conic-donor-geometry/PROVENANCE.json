@@ -1,0 +1,38 @@
+[
+  {
+    "file": "b-conic-partial-orbits.md.txt",
+    "sha256": "d361cc15d946a0569a157aa0876f60211db142c6c63c59eb15d282a4a80e0b0b",
+    "original": [
+      "2026-11-29/b-conic-partial-orbits.md"
+    ],
+    "license": "Original rights retained; no new license assigned.",
+    "adaptation": "None; original bytes preserved."
+  },
+  {
+    "file": "b-conic-transversal.md.txt",
+    "sha256": "1683b174bc80c3e769971a972b465210a2563f884f4afbd8a95894cf2b338fc7",
+    "original": [
+      "2026-11-29/b-conic-transversal.md"
+    ],
+    "license": "Original rights retained; no new license assigned.",
+    "adaptation": "None; original bytes preserved."
+  },
+  {
+    "file": "check-conic-donors.py",
+    "sha256": "18fe7907f1c16f236cbd43b2a264c5620d2ff814f239d0abcb6edce4a048805e",
+    "original": [
+      "New independent exact finite checker and generated output implementing the stated mathematical construction."
+    ],
+    "license": "MIT.",
+    "adaptation": "New Lab verification material."
+  },
+  {
+    "file": "check-results.json",
+    "sha256": "851fa5078cd5342065c0038ef0f50f29bb9a106aeb8a5d06a95d0b9a579c13ed",
+    "original": [
+      "New independent exact finite checker and generated output implementing the stated mathematical construction."
+    ],
+    "license": "CC BY 4.0 for new verification metadata.",
+    "adaptation": "New Lab verification material."
+  }
+]

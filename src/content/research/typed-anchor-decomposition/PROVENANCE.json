@@ -1,0 +1,18 @@
+[
+  {
+    "file": "check-results.json",
+    "sha256": "7b826197f16bcbe4cc5eaa3976a080ea3ed0013a664d2a435ef44028e7e46283",
+    "original": [
+      "New independent exact fixed-matrix lattice and integral-kernel quota verification."
+    ],
+    "license": "CC BY 4.0 for new verification metadata."
+  },
+  {
+    "file": "check-typed-lattices.py",
+    "sha256": "62be262f853735ac450922499f553c81a0b6f74f1de651ba4dbd75db517772ff",
+    "original": [
+      "New independent exact fixed-matrix lattice and integral-kernel quota verification."
+    ],
+    "license": "MIT."
+  }
+]

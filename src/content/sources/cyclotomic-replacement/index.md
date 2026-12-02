@@ -6,6 +6,7 @@ created: "2026-12-02"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/cyclotomic-replacement/cyclotomic-replacement.md.txt"
 sourceType: "article"
+
 ---
 
 Preserved proof manuscript: `2026-12-01/breakthrough-math/hypotheses/real-cyclotomic-profile-replacement.md`. Individual authorship and literature priority are not established in the manuscript.

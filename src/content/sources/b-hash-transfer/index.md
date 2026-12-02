@@ -6,6 +6,7 @@ locator: "/line-pencils-lab/sources/b-hash-transfer/b-hash-transfer.md.txt"
 created: "2026-12-01"
 updated: "2026-12-02"
 sourceType: "article"
+
 ---
 
 Original project manuscript: `2026-12-01/b-hashed-bitset-independent-review.md`. Candidate-injective additive hash, exact graph quotient, Boolean shifts and storage bounds.

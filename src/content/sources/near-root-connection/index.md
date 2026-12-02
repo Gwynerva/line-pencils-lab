@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/near-root-connection/near-root-compositional-lower-bound.md.txt"
 sourceType: "article"
+
 ---
 
 Proof manuscript: `2026-12-01/autonomous-ideas/proofs/near-root-compositional-lower-bound.md`. The attached file preserves the original bytes.

@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "ordinary-monotone-clique-preparation-lower-bound.md.txt"
 sourceType: "article"
+
 ---
 
 - [ordinary-monotone-clique-preparation-lower-bound.md.txt](ordinary-monotone-clique-preparation-lower-bound.md.txt)

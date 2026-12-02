@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "excerptConvention": "Each excerpt is one unchanged contiguous UTF-8 byte interval; byte ends are exclusive.",
+  "records": [
+    {
+      "file": "norm-layers-and-intersection-test.md.txt",
+      "originalArchivePath": "2026-11-29/b-figueroa-norm-channels.md",
+      "originalSHA256": "d787e470780b2ed2f602130c4ef595030c82c54c2ea162def81570e382b763fb",
+      "originalBytes": 24346,
+      "byteInterval": {
+        "startInclusive": 125,
+        "endExclusive": 8593,
+        "convention": "zero-based half-open over original file bytes"
+      },
+      "lineInterval": {
+        "firstOneBased": 3,
+        "lastOneBased": 35,
+        "lastLinePartial": false
+      },
+      "excerptSHA256": "a8715d7b43e04fc81493190a8fbd2c298a1c54f1df514924ebb6861ca92233ad",
+      "excerptBytes": 8468,
+      "retainedScientificInput": "Defines the two developments, admissible norm labels, exact root/label swap, layer projective planes and exceptional incidence counts.",
+      "requiredDependencies": "Required by both the diagonal resource proof and the torus-mixing proof."
+    },
+    {
+      "file": "diagonal-resource-bound.md.txt",
+      "originalArchivePath": "2026-11-29/b-figueroa-norm-channels.md",
+      "originalSHA256": "d787e470780b2ed2f602130c4ef595030c82c54c2ea162def81570e382b763fb",
+      "originalBytes": 24346,
+      "byteInterval": {
+        "startInclusive": 11557,
+        "endExclusive": 16022,
+        "convention": "zero-based half-open over original file bytes"
+      },
+      "lineInterval": {
+        "firstOneBased": 53,
+        "lastOneBased": 61,
+        "lastLinePartial": false
+      },
+      "excerptSHA256": "856276be30d11f3fbc425fd916eecf5685b82079803e5d1e3a71fcf72733e7a0",
+      "excerptBytes": 4465,
+      "retainedScientificInput": "The arbitrary-mask two-development resource theorem and complete counting proof.",
+      "requiredDependencies": "Uses the norm layers and exceptional-incidence estimates in norm-layers-and-intersection-test."
+    },
+    {
+      "file": "uniform-mixing-and-anchor-barrier.md.txt",
+      "originalArchivePath": "2026-11-29/b-figueroa-tag-expansion.md",
+      "originalSHA256": "5218f6fc5bfc0d2c37776dc11e35276064d2b7a9e4e2942222b87ef30eaafb9b",
+      "originalBytes": 17460,
+      "byteInterval": {
+        "startInclusive": 156,
+        "endExclusive": 17460,
+        "convention": "zero-based half-open over original file bytes"
+      },
+      "lineInterval": {
+        "firstOneBased": 3,
+        "lastOneBased": 41,
+        "lastLinePartial": false
+      },
+      "excerptSHA256": "891b91494458a54b178a3eb06b6e393f9fa926480b83e59118b2fde5c2a2afcc",
+      "excerptBytes": 17304,
+      "retainedScientificInput": "Uniform Singer-torus spectral estimate and near-full-anchor deletion proof.",
+      "requiredDependencies": "Uses norm-layers-and-intersection-test and the cited bounded-degree point-count input; retain the uniformity and determinant-character argument."
+    },
+    {
+      "file": "semilinear-anchor-barrier.md.txt",
+      "originalArchivePath": "2026-11-29/b-semilinear-spread-barrier.md",
+      "originalSHA256": "a26dbf85033f9b4866e3d18dd77452ecdb0eded86f379a592447030bdfe77bdc",
+      "originalBytes": 9542,
+      "byteInterval": {
+        "startInclusive": 102,
+        "endExclusive": 8441,
+        "convention": "zero-based half-open over original file bytes"
+      },
+      "lineInterval": {
+        "firstOneBased": 3,
+        "lastOneBased": 47,
+        "lastLinePartial": false
+      },
+      "excerptSHA256": "4c70801f99ebc0f7d276571101267a5a0c17b62bff9e2871f0d8fa4c1a14d468",
+      "excerptBytes": 8339,
+      "retainedScientificInput": "Norm-circle/Fourier, old-line variance, good-flag charging and fixed-extension-degree generalization.",
+      "requiredDependencies": "The general d,j case uses the quadratic-extension norm-circle proof and the Gauss-sum calculation; neither can be omitted."
+    }
+  ]
+}

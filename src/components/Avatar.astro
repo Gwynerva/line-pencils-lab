@@ -1,0 +1,28 @@
+---
+import {avatarGradient,avatarInitials} from '../../scripts/media.mjs';
+import '../styles/avatars.css';
+const {id,name,avatar}=Astro.props;
+const colors=avatarGradient(id);const video=avatar?.type?.startsWith('video/');
+---
+<span class="avatar" aria-hidden="true"><span class="avatar-initials" style={`background:linear-gradient(145deg,${colors[0]},${colors[1]})`}>{avatarInitials(name,id)}</span>{avatar&&!video&&<img src={avatar.url} alt="" loading="lazy" width="36" height="36" onerror="this.hidden=true"/>}{video&&<>{avatar.poster&&<img src={avatar.poster.url} alt="" loading="lazy" width="36" height="36" onerror="this.hidden=true"/>}<video class="avatar-video" muted autoplay loop playsinline preload="metadata" poster={avatar.poster?.url}><source src={avatar.url} type={avatar.type}/></video></>}</span>
+<script>
+const videos=Array.from(document.querySelectorAll<HTMLVideoElement>('video.avatar-video'));
+const visible=new WeakSet<HTMLVideoElement>();
+function pause(video:HTMLVideoElement){video.pause();video.classList.remove('playing');}
+async function resume(video:HTMLVideoElement){
+ if(document.hidden||!visible.has(video))return;
+ video.muted=true;
+ try{await video.play();if(document.hidden||!visible.has(video))pause(video);}catch{video.classList.remove('playing');}
+}
+const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+ for(const entry of entries){const video=entry.target as HTMLVideoElement;if(entry.isIntersecting){visible.add(video);void resume(video);}else{visible.delete(video);pause(video);}}
+}):null;
+for(const video of videos){
+ video.addEventListener('playing',()=>{if(!document.hidden&&visible.has(video))video.classList.add('playing');else pause(video);});
+ video.addEventListener('error',()=>video.classList.remove('playing'));
+ video.addEventListener('waiting',()=>video.classList.remove('playing'));
+ video.addEventListener('pause',()=>video.classList.remove('playing'));
+ if(observer)observer.observe(video);else{visible.add(video);void resume(video);}
+}
+document.addEventListener('visibilitychange',()=>{for(const video of videos){if(document.hidden)pause(video);else void resume(video);}});
+</script>

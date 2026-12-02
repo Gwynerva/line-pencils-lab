@@ -1,0 +1,28 @@
+{
+  "imports": [
+    {
+      "file": "b-single-capacity-binomial.md.txt",
+      "origin": "2026-11-29/b-single-capacity-binomial.md",
+      "sha256": "2bfa58803db4502f473fbd409ce283e0633fa0d956c80aeb0543ccc0c8d1207d",
+      "rights": "Individual authorship and source license not established; original rights retained."
+    },
+    {
+      "file": "b-two-arbitrary-capacities.md.txt",
+      "origin": "2026-11-29/b-two-arbitrary-capacities.md",
+      "sha256": "95c865a328f284afa4a565443a26c50df6e24554516d47e08c2efeb547b75acf",
+      "rights": "Individual authorship and source license not established; original rights retained."
+    },
+    {
+      "file": "b-single-capacity-binomial-check.py",
+      "origin": "2026-11-29/.c-work/b-single-capacity-binomial-check.py",
+      "sha256": "df592a14844ba904c04ae2a1b1b9eb57e2c741d7dde2fff62bd277387340a735",
+      "rights": "Individual authorship and source license not established; original rights retained."
+    },
+    {
+      "file": "b-two-arbitrary-capacities-check.py",
+      "origin": "2026-11-29/.c-work/b-two-arbitrary-capacities-check.py",
+      "sha256": "e6af4e6b0a0444b180d36542df1b15a4f10785132f8c871248e7563ddc58b4c7",
+      "rights": "Individual authorship and source license not established; original rights retained."
+    }
+  ]
+}

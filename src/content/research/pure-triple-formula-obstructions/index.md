@@ -8,6 +8,7 @@ sequences: [b, c]
 tags: [pure-triples, generating-functions, mahler-equations, euler-products]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -35,13 +36,13 @@ These are obstructions to specified formula classes, not lower bounds on the run
 
 ### Fractional asymptotics and the natural boundary
 
-The full spectrum theorem [[research:pure-triple-spectrum]] gives
+The [complete pure-triple spectrum](research:pure-triple-spectrum) gives
 
 $$
 A_{\mathbb R}(n)=\frac{n^2}{6}-\frac{n^{3/2}}9+o(n^{3/2}).
 $$
 
-Its lower construction uses irreducible cubics, so the same estimate holds for $A_{\mathrm{cub}}$. Both series have radius one. If either were rational, subtracting $\sum n^2z^n/6$ would leave a rational series with coefficients asymptotic to $-n^{3/2}/9$. Rational-series coefficients are finite sums of polynomial multiples of exponentials. Their polynomial degrees are integers; a nonzero finite sum of distinct unit-modulus exponentials cannot tend to zero, as its mean squared modulus has a positive limit. Thus such a fractional leading power is impossible. The integer-coefficient Pólya–Carlson theorem gives the natural boundary, and D-finiteness is excluded because a linear differential equation with polynomial coefficients has only finitely many possible finite-plane singularities. [[source:carlson]]
+Its lower construction uses irreducible cubics, so the same estimate holds for $A_{\mathrm{cub}}$. Both series have radius one. If either were rational, subtracting $\sum n^2z^n/6$ would leave a rational series with coefficients asymptotic to $-n^{3/2}/9$. Rational-series coefficients are finite sums of polynomial multiples of exponentials. Their polynomial degrees are integers; a nonzero finite sum of distinct unit-modulus exponentials cannot tend to zero, as its mean squared modulus has a positive limit. Thus such a fractional leading power is impossible. The integer-coefficient Pólya–Carlson theorem gives the natural boundary, and D-finiteness is excluded because a linear differential equation with polynomial coefficients has only finitely many possible finite-plane singularities. [On power series with integer coefficients](source:carlson)
 
 On a progression $a+rn$, the quadratic polynomial changes but the correction remains $-(r^{3/2}/9)n^{3/2}+o(n^{3/2})$, giving the same argument.
 
@@ -55,7 +56,7 @@ $$
 
 For nonsquare $k$, the quadratic conjugates of $\lambda$ are $\lambda$ and $-\lambda$. A rational recurrence with this asymptotic must have a unique simple dominant pole at $1/\lambda$; rationality over $\mathbb Q$ forces the conjugate pole $-1/\lambda$, a contradiction. Every base is a power of a nonsquare base after repeatedly taking integer square roots. The $q$-kernel is spanned by finitely many residue operators applied to the $q^e$-kernel, so $q^e$-regularity implies $q$-regularity. This excludes every base.
 
-The coefficients are integers of size $O(n^2)$ and therefore have logarithmic height $O(\log n)$. The Mahler height theorem [[source:mahler-height-gap]], Theorem 1.2(b), would make any $k$-Mahler series with these coefficients $k$-regular, which has just been excluded. A rational inhomogeneous term can be eliminated using the equation at $z^k$.
+The coefficients are integers of size $O(n^2)$ and therefore have logarithmic height $O(\log n)$. The Mahler height theorem [A height gap theorem for coefficients of Mahler functions](source:mahler-height-gap), Theorem 1.2(b), would make any $k$-Mahler series with these coefficients $k$-regular, which has just been excluded. A rational inhomogeneous term can be eliminated using the equation at $z^k$.
 
 ### Finite modular sums
 
@@ -86,10 +87,10 @@ $$
 {(1-z)^3(1+z)^2(1-z+z^2)(1+z+z^2)}.
 $$
 
-The numerator has constant term one and leading coefficient two; the product of its root moduli is $1/2$. It has an interior zero, which the cyclotomic denominator cannot cancel. Consequently this rational function is not a finite Euler product, and the same sign argument applies. The classical packing input is identified in [[source:partial-triple-packings]].
+The numerator has constant term one and leading coefficient two; the product of its root moduli is $1/2$. It has an interior zero, which the cyclotomic denominator cannot cancel. Consequently this rational function is not a finite Euler product, and the same sign argument applies. The classical packing input is identified in [Enumerations of maximum partial triple systems](source:partial-triple-packings).
 
 ## Scope
 
-These Euler signs concern **pure-triple slices**. They do not determine eventual signs for the full scalar series of b or c; [[research:positive-log-obstruction]] proves a separate finite obstruction for the full real count. The natural boundaries of the full sequences are treated in [[research:natural-boundaries]]. Floors, divisor sums, nonlinear digit rules, nonlinear differential equations, and growing-state algorithms remain possible.
+These Euler signs concern **pure-triple slices**. They do not determine eventual signs for the full scalar series of b or c; the [positive component-model obstruction](research:positive-log-obstruction) proves a separate finite obstruction for the full real count. The natural boundaries of the full sequences are treated in the [natural-boundary theorem](research:natural-boundaries). Floors, divisor sums, nonlinear digit rules, nonlinear differential equations, and growing-state algorithms remain possible.
 
-The complete arguments and provenance are described in [[source:pure-triple-formula-obstructions]].
+The complete arguments and provenance are described in [Formula-class obstructions for complete pure-triple counts](source:pure-triple-formula-obstructions).

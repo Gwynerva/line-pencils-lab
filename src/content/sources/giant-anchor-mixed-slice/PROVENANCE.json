@@ -1,0 +1,29 @@
+[
+  {
+    "file": "b-giant-anchor-multiple-ranks.md.txt",
+    "sha256": "27c8c9ce20aa9390ce49839a0bcb407de32a151375845dfa5a9db4c9bc012375",
+    "original": [
+      "2026-11-29/b-giant-anchor-multiple-ranks.md"
+    ],
+    "license": "Original rights retained; no new license assigned.",
+    "adaptation": "None; original bytes preserved."
+  },
+  {
+    "file": "check-mixed-anchor-arithmetic.py",
+    "sha256": "37a4ad5edc0239bea4b54f268bdac7b5080c7ed24ae4d95cafdf3a069714149d",
+    "original": [
+      "New independent finite arithmetic verification of the stated coefficient, volume and local-lattice identities."
+    ],
+    "license": "MIT.",
+    "adaptation": "New Lab verification material."
+  },
+  {
+    "file": "check-results.json",
+    "sha256": "933b11fe6c7f58830771a7bbbd61b74779cf641140e9742433d6257ae92c3782",
+    "original": [
+      "New independent finite arithmetic verification of the stated coefficient, volume and local-lattice identities."
+    ],
+    "license": "CC BY 4.0 for new verification metadata.",
+    "adaptation": "New Lab verification material."
+  }
+]

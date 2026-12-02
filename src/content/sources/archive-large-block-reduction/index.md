@@ -6,8 +6,9 @@ created: "2026-11-29"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/archive-large-block-reduction/b-largest-half.md.txt"
 sourceType: "article"
+
 ---
 
-Preserved mathematical note from `2026-11-29/b-largest-half.md`. Authorship and reuse licensing were not specified in the supplied archive; no new license is assigned. Its large-order coloring input is [[source:efl-theorem]].
+Preserved mathematical note from `2026-11-29/b-largest-half.md`. Authorship and reuse licensing were not specified in the supplied archive; no new license is assigned. Its large-order coloring input is [A proof of the Erdős–Faber–Lovász conjecture](source:efl-theorem).
 
-Result: [[research:large-block-reduction]].
+Result: the [large-block reduction](research:large-block-reduction).

@@ -8,6 +8,7 @@ type: "theorem"
 level: "fundamental"
 sequences: ["b", "c"]
 tags: ["finite-kernel", "partitions", "rational-correction"]
+
 ---
 
 ## Statement
@@ -24,4 +25,4 @@ For $j\le-3$ the correction is zero. For $j\ge0$, only profiles with fewer than 
 
 The key seed is a generic planar projection of $\{0,1,2\}^d$: it has $N_d=3^d$ points and $R_d=(5^d-3^d)/2$ three-point lines. Choose $R_d-N_d\ge j$. Any profile with at least $R_d$ carriers can be constructed by privately extending these triples and building the remaining carriers on ordinary pairs, using at most $w-j$ points. Only the finite smaller-carrier kernel remains.
 
-The source accounts for preparation in $2^{O((j+1)\log(j+2))}$ bit operations. Summing to $w\le n+C$ gives this preparation plus a polynomial coefficient stage. Full profiles can have $w=\Theta(n^2)$, so this is not a fast full b or c algorithm. [[source:excess]].
+The source accounts for preparation in $2^{O((j+1)\log(j+2))}$ bit operations. Summing to $w\le n+C$ gives this preparation plus a polynomial coefficient stage. Full profiles can have $w=\Theta(n^2)$, so this is not a fast full b or c algorithm. [Finite corrections for fixed incidence-constraint excess](source:excess).

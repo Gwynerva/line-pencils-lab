@@ -8,6 +8,7 @@ type: "theorem"
 level: "ordinary"
 sequences: ["b", "c"]
 tags: ["generating-functions", "finite-kernel", "rich-mass"]
+
 ---
 
 ## Statement
@@ -19,7 +20,7 @@ $$
 A_{X,g}(n)=[z^{n+g}]\left(\prod_{k\ge3}\frac1{1-z^k}-\frac{B_{X,g}(z)}{Q_g(z)}\right),\qquad Q_g(z)=\prod_{i=1}^{g}(1-z^i).
 $$
 
-Here $B_{X,g}$ is effectively computable, has degree $O(g^2)$ and $O(g^3)$ total bits. For $g=0$ the correction is zero. This uses mass $S$; the weight $w=\sum(k-2)t_k$ in [[research:constraint-excess-kernels]] defines a different excess.
+Here $B_{X,g}$ is effectively computable, has degree $O(g^2)$ and $O(g^3)$ total bits. For $g=0$ the correction is zero. This uses mass $S$; the weight $w=\sum(k-2)t_k$ in [fixed constraint-excess corrections](research:constraint-excess-kernels) defines a different excess.
 
 ## Proof
 
@@ -31,4 +32,4 @@ Feasibility needs saving at least $g$, rather than exactly $g$. Any feasible wit
 
 ## Consequences and scope
 
-The formula counts the entire slice, with an unrestricted number of rich carriers. It does not give a fast formula for the whole sequence: in a general profile $g$ can grow quadratically with $n$. Proof and computational assumptions: [[source:mass-excess-correction]].
+The formula counts the entire slice, with an unrestricted number of rich carriers. It does not give a fast formula for the whole sequence: in a general profile $g$ can grow quadratically with $n$. Proof and computational assumptions: [Fixed rich-mass excess is a partition count minus a rational correction](source:mass-excess-correction).

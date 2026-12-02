@@ -1,0 +1,59 @@
+{
+  "files": [
+    {
+      "original": "2026-11-30/evening/linear-energy-core-completion.md",
+      "original_sha256": "1bdb111918f8293a99b376ca28e9361f5cbe07d3ce6138122ffba1cc27a44b6d",
+      "file": null,
+      "sha256": "1bdb111918f8293a99b376ca28e9361f5cbe07d3ce6138122ffba1cc27a44b6d",
+      "license": "Not established in the original file; original rights retained. No Lab license is assigned.",
+      "retained_in_bundle": false,
+      "note": "Source locator and hash only; complete unknown-license manuscript not redistributed."
+    },
+    {
+      "original": "2026-11-30/evening/energy-high-rank-peeling.md",
+      "original_sha256": "483f3485015578472452713763cc688baf20750ea4708fcd2c95cfd694e77031",
+      "file": null,
+      "sha256": "483f3485015578472452713763cc688baf20750ea4708fcd2c95cfd694e77031",
+      "license": "Not established in the original file; original rights retained. No Lab license is assigned.",
+      "retained_in_bundle": false,
+      "note": "Source locator and hash only; complete unknown-license manuscript not redistributed."
+    },
+    {
+      "original": "2026-11-30/evening/odd-energy-random-alteration.md",
+      "original_sha256": "0c1a519aac6179b60ad93779e3e9634bcbd5760af7c887b71a3ae0633d29bb42",
+      "file": null,
+      "sha256": "0c1a519aac6179b60ad93779e3e9634bcbd5760af7c887b71a3ae0633d29bb42",
+      "license": "Not established in the original file; original rights retained. No Lab license is assigned.",
+      "retained_in_bundle": false,
+      "note": "Source locator and hash only; complete unknown-license manuscript not redistributed."
+    },
+    {
+      "original": "2026-11-30/evening/near-max-mass-energy-count.md",
+      "original_sha256": "242e642dedf7c66e4e30e21f228a1b181f0e24ce958d0635ef8aed935472b687",
+      "file": null,
+      "sha256": "242e642dedf7c66e4e30e21f228a1b181f0e24ce958d0635ef8aed935472b687",
+      "license": "Not established in the original file; original rights retained. No Lab license is assigned.",
+      "retained_in_bundle": false,
+      "note": "Source locator and hash only; complete unknown-license manuscript not redistributed."
+    },
+    {
+      "original": "2026-11-30/evening/near_max_mass_energy_count.py",
+      "original_sha256": "f176cecc6c15f608471c96937e616db7c9c5bc8ddaa2e0a54413b41e3542ac19",
+      "file": "near_max_mass_energy_count.py",
+      "sha256": "6a5aec1330d50e716186ef98f20fef69235570502b3a6a4576d98a37385bc8cc",
+      "license": "Not established in the original file; original rights retained. No Lab license is assigned.",
+      "adaptation": "Runnable copy serializes large JSON integers as decimal strings and labels complexity in terms of the supplied energy budget. The count algorithm is unchanged; the original is preserved separately."
+    },
+    {
+      "original": "2026-11-30/evening/check_near_max_mass_energy_count.py",
+      "original_sha256": "580e28f3af21057986bacb039660755822a4585826f62e2714887007ef9ff8ba",
+      "file": "check_near_max_mass_energy_count.py",
+      "sha256": "580e28f3af21057986bacb039660755822a4585826f62e2714887007ef9ff8ba",
+      "license": "Not established in the original file; original rights retained. No Lab license is assigned."
+    }
+  ],
+  "attribution": "Individual authorship and source licenses are not established in the original manuscripts; the Lab presentation has separate credits.",
+  "verification": "Exact partition, prefix and full-band algebraic checks: 6670 identities and 181237 memoized states. See verification.json for the command and scope.",
+  "limits": "Checks verify partition identities, not a numerical dense-decomposition onset.",
+  "additional_runnable_adaptations": "CLI complexity bounds now use the supplied budget; unsafe JSON input integers are serialized as decimal strings. The count algorithm is unchanged."
+}

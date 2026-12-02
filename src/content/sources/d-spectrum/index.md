@@ -6,6 +6,7 @@ created: "2026-12-02"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/d-spectrum/d-spectrum.md.txt"
 sourceType: "article"
+
 ---
 
 Preserved proof manuscript: `2026-11-28/research-session-report-2026-11-28.md`. Individual authorship and literature priority are not established in the manuscript.

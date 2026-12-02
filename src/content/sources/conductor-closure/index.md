@@ -6,6 +6,7 @@ created: "2026-12-02"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/conductor-closure/conductor-closure.md.txt"
 sourceType: "article"
+
 ---
 
 Preserved proof manuscript: `2026-12-01/breakthrough-math/proofs/initial-conductor-closure-law.md`. Individual authorship and literature priority are not established in the manuscript.
@@ -14,4 +15,4 @@ The downloadable file preserves the original language and bytes. SHA-256: `df8b5
 
 License: not established for this manuscript; original rights are retained. Inclusion does not assign a new license.
 
-The compositum-degree identity is used in [[research:cyclotomic-common-field]]. Its interpretation as a minimum common field for freely padded histograms is not valid in general; [[research:conductor-profile-count]] gives an explicit counterexample and specifies the birth-order interpretation.
+The compositum-degree identity is used in the [common-field graph formula](research:cyclotomic-common-field). Its interpretation as a minimum common field for freely padded histograms is not valid in general; the [cyclotomic histogram compiler](research:conductor-profile-count) gives an explicit counterexample and specifies the birth-order interpretation.

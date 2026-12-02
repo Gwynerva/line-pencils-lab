@@ -2,20 +2,24 @@
 
 ## Mandatory publication pass
 
+The Lab is a curated knowledge base of current, useful results. Keep a research page only while it has independent mathematical value; historical priority or prior inclusion alone is insufficient. Preserve necessary attribution and evidence in cited sources, without retaining obsolete research pages as a public archive.
+
 An AI agent MUST complete **every step** before publishing an addition, update, merger or deletion. Small edits and batch imports follow the same gate; no step may be waived.
 
-1. **Survey the whole catalog.** Read these rules and [shared notation](notation.md). Review every research title, description, sequence, tag, link, backlink and cited source. Search the full text for related statements and equivalent terminology.
-2. **Choose a canonical home.** Each research page must be independently useful. Merge incremental additions and duplicates into an existing page. Cite a wholly external result directly; create research only for an independent contribution, explaining its difference.
+1. **Survey the whole catalog.** Read these rules and [shared notation](notation.md). Review every research title, description, sequence, tag, credit, link, backlink and cited source. Search the full text for related statements and equivalent terminology.
+2. **Choose a canonical home.** Each research page must be independently useful. Merge incremental additions and duplicates into an existing page. Check whether new evidence supersedes existing material: correct, consolidate or remove obsolete statements and pages. Retain a special case, method or obstruction only if its remaining value is clear. Cite a wholly external result directly; create research only for an independent contribution, explaining its difference.
 3. **Check the mathematics.** Read affected proofs and dependencies. Verify hypotheses, ranges, base cases, tables and evidence. Resolve conflicts by proof and checks, not recency. Distinguish theorems, conjectures and observations; a limitation of one method is not a general complexity bound.
 4. **Update all affected material together.** Include related research, summaries, sources, data and indirect dependencies. Before deletion or merger, inspect every citing page and search for the old ID, URL, title and equivalent claims. Repair references and proof dependencies before removal.
 5. **Edit the English.** Proofread titles, descriptions, bodies and captions for grammar, spelling, punctuation and clarity. Use professional, self-contained prose containing only information relevant to the mathematical question. Remove unrelated dates, agent/model/task names, session narratives and other operational debris. Preserve genuine bibliographic attribution.
 6. **Inspect the rendered mathematics and visuals.** Apply the blocking checks below; a successful parser is insufficient.
 7. **Verify the implementation.** Run relevant exact checks, `npm test`, `npm run build` and `npm run verify:dist`. Check metadata, citations, anchors, exports, files, search and filters. State reproduction limits and provide code or certificates for expensive computations.
-8. **Review the final whole catalog.** Confirm consistent notation, current summaries, no duplicate results and no broken dependencies. Record coverage, decisions and checks privately in `.audit/`. Publish only when all failures are resolved; do not create a public revision log.
+8. **Review the final whole catalog.** Confirm consistent notation, current summaries, no superseded or duplicate results and no broken dependencies. Remove sources and supporting files that are no longer used, preserving evidence still needed by retained claims. Record coverage, decisions and checks privately in `.audit/`. Publish only when all failures are resolved; do not create a public revision log.
+
+For agent-assisted publication, completing this pass does not authorize GitHub writes. Obtain the user's new, direct explicit consent before any push or pull request.
 
 ## Content modules and metadata
 
-Every page lives in `src/content/<collection>/<id>/index.md`, where collection is `research`, `sequences` or `sources`. Keep **all substantive content and supporting files inside these modules**; only site service assets, such as the logo and banner, belong elsewhere. Shared evidence belongs to a cited source module, without duplicate copies.
+Every page lives in `src/content/<collection>/<id>/index.md`, where collection is `research`, `sequences`, `sources` or `contributors`. Keep **all substantive content and supporting files inside these modules**; only site service assets, such as the logo and banner, belong elsewhere. Shared evidence belongs to a cited source module, without duplicate copies.
 
 The folder name must match its permanent lowercase-hyphenated `id`. Common metadata: `id`, `title`, `description`, `created`, `updated`. Use quoted ISO dates; preserve creation dates and change `updated` for substantive revisions. Titles and descriptions must immediately explain the subject and result to an outside reader. Titles contain no LaTeX or complex formula; simple labels such as `b(n)` are allowed. Optional `seoTitle` defaults to `title`.
 
@@ -23,11 +27,28 @@ Additional fields:
 
 | Collection | Fields |
 | --- | --- |
-| Research | `type`: theorem, lemma, conjecture, algorithm, observation or obstruction; `level`: fundamental, ordinary or auxiliary; `sequences`; topical `tags`. Importance does not certify proof. |
+| Research | `type`: theorem, lemma, conjecture, algorithm, observation or obstruction; `level`: fundamental, ordinary or auxiliary; `sequences`; topical `tags` (reuse canonical terms; avoid synonymous variants). Importance does not certify proof. |
 | Sequences | `id`: b, c or d; `values` containing exact decimal strings or separate lower/upper strings. Keep the mathematical summary manually edited; its latest 30 fundamental entries are generated by update date and stable ID. |
-| Sources | `sourceType`: website, article, book or other; precise `locator`; `authors` and `url` when known. A paper hosted online is still an article. |
+| Sources | `authors`: bibliographic names as `string[]`, independently of Lab participation; `sourceType`: website, article, book or other; precise `locator`; `url` when known. A mathematical manuscript, including a project proof, is an article even when hosted online; use other for software/data collections or mixed archives. |
+| Contributors (`contributors` routes) | `authorType`: person, ai or organization; optional `url` and person `orcid`. Reuse stable identities; a matching name alone does not establish identity. |
 
-Use UTF-8 for all text. Preserve native binary formats and imported attribution/licenses; do not assign the Lab license to imported work. Source pages describe only material actually cited, with a precise theorem/page/section locator.
+Use UTF-8 for all text. Preserve native binary formats and imported attribution/licenses; do not assign the Lab license to imported work. Source pages describe only material actually cited, with a precise theorem/page/section locator. Give each external bibliographic work its own source page and exact author list; cite separate inputs separately.
+
+## Attribution
+
+Keep the cited work’s bibliographic names in the source module. These are plain text, searchable and exported in `authors`; they do not create contributor profiles, avatars or credits. For example:
+
+```yaml
+authors: ["Mark Kim"]
+credits:
+  - {id: mark-kim, role: author, scope: work}
+```
+
+Profiles and `credits` belong only to established Lab participants. Citing an external author does not establish participation. When a participant is also a source’s author, include the name in `authors` and retain the explicit work credit, as with Mark Kim or Petra Radko. Preserve any distinct external editor/contributor role in the bibliography prose; do not relabel it as authorship.
+
+Credit only documented substantive participation: mathematical arguments, constructions, data, research software or verification of results. Formatting, copyediting, translation, layout, cosmetic changes and routine maintenance alone do not qualify. Agents must not add themselves or their model family for such work. Do not assign credits by default across the catalog; preserve external editorial attribution in bibliography prose, without an Editor role in Lab credits.
+
+Each Lab credit explicitly states its role (`author` or `contributor`) and scope: `work` for the research result or cited work; `presentation` for independently substantive Lab exposition or verification material. Record people and AI systems distinctly, using general names such as GPT or Claude. Preserve unknown authorship; never infer it from task labels, a platform or editorial assistance. Author metadata is relevant attribution, not permission to insert operational narratives into research. Optional `issued` uses an ISO date for the original work, including unpublished manuscripts.
 
 ## Structure, links and files
 
@@ -37,13 +58,21 @@ State the result, why it matters, its justification and limitations. Use subhead
 - Algorithms: **Statement**, **Method** and **Correctness**, with full preparation and execution costs.
 - Conjectures: **Statement** and **Evidence and motivation**. Observations: **Statement** and **Evidence**.
 
-Use `[[research:id]]` and `[[source:id#anchor]]` for citations; titles and backlinks are generated. Use relative paths for local images and files, staying inside the module. Every supporting file automatically appears in **Files** and the API; do not declare a separate download list. Keep scratch work and obsolete copies outside published modules.
+Use ordinary Markdown with typed destinations: `[the recurrence](research:id)`, `[the proof](research:id#proof)`, `[Kim’s preprint](source:id)`, `[Mark Kim](contributor:mark-kim)` and `[intersection totals](sequence:d)`. The build resolves addresses and backlinks and checks targets and anchors. Use relative paths for local images and files, staying inside the module. Every supporting file automatically appears in **Files** and the API; do not declare a separate download list. Keep scratch work and obsolete copies outside published modules.
+
+### Natural link text
+
+Use a short, descriptive word or phrase that fits the sentence and accurately identifies the destination. Link the relevant concept, result or author, not “click here”, “this article” or a bare URL. Keep the sentence understandable without following the link. Retain the full title when identifying a bibliographic work requires it; do not shorten labels into ambiguity. Link to the most specific relevant page or section, avoid adjacent links that look like one, and omit needless repetition while preserving necessary citations and proof dependencies.
+
+These rules apply to every editor and agent. A corpus-wide link review must be assigned explicitly, cover each content module and record its coverage privately; the main agent independently reviews the edits under the full publication pass. Guidance: [Wikipedia linking style](https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Linking), [Google cross-references](https://developers.google.com/style/cross-references) and [Microsoft link text](https://learn.microsoft.com/en-us/style-guide/urls-web-addresses).
 
 ## Blocking visual checks
 
 **Every formula must actually render as mathematics.** A KaTeX error, red error text, visible parse failure, missing formula or unintended raw LaTeX MUST reject publication. Inspect the built page; resolve the error and recheck before publishing. Automated validation must also fail on rendered math errors.
 
 Write display-math `$$` delimiters on separate lines; use `$...$` for inline math. Verify all new or changed notation against the whole Lab. Large formulas must fit a standard **800-pixel content width without horizontal scrolling**. Split or align equations and introduce intermediate definitions; do not shrink them to illegibility. Check mobile layout too.
+
+Inspect prose, emphasis and internal-link icons at narrow, mobile and desktop content widths. Commas, apostrophes, quotation marks and parentheses must follow normal English line breaking, without isolated closing punctuation or page-wide overflow. Confirm that code and mathematics remain unchanged. Check contributor credits, sidebar files/contents and action links for readable mobile layout and keyboard access.
 
 **Visually inspect every diagram and image on its actual page**, checking mathematical meaning, arrows, labels, clipping, spacing, contrast and readable text. Correct an unreadable, cluttered or misleading image to a clear, attractive version before publication. Inspect both selected site themes and desktop/mobile sizes.
 
@@ -59,3 +88,56 @@ flowchart TD
 ```
 
 The diagram source remains available without JavaScript.
+
+## Authoring capabilities
+
+Content bodies use Markdown with these extensions. The publication pass above remains mandatory.
+
+| Capability | Minimal syntax or reference |
+| --- | --- |
+| Subheadings and emphasis | `## Statement`, `### A case`, `**bold**`, `*emphasis*`; use descriptive headings for the generated contents list. |
+| Lists, quotations and links | Standard Markdown lists, `> quoted text`, and `[label](URL)`. |
+| Mathematics | `$n^2$` inline; display equations use `$$` on separate lines. KaTeX renders both; follow [shared notation](notation.md) and the visual checks above. |
+| Tables | Standard pipe tables support inline math; see the frozen-row/column options below. |
+| Diagrams | Fenced `mermaid` blocks with `accTitle` and `accDescr`; use the accessible, theme-aware example above. |
+| Code | Fenced blocks with a language, such as `python`, receive Shiki syntax highlighting; backticks mark inline code. |
+| Module references | `[natural phrase](research:stable-id)`, `[proof](source:stable-id#anchor)`, `[name](contributor:stable-id)`, `[intersection totals](sequence:d)`; addresses and backlinks are resolved automatically. Internal entity links receive destination icons and preview cards. |
+| Local images and downloads | `![Meaningful description](figure.svg)` and `[Evidence](data.json)` refer to files inside the same module. All supporting files also appear in Files and the API automatically; safe SVG images inherit the theme. |
+| Attribution and avatars | Source `authors` lists bibliography names; shared Lab contributor modules supply explicit role/scope credits and optional media described below. |
+
+For example, a small mathematical table needs only:
+
+```markdown
+| Quantity | Value |
+| --- | --- |
+| Pair budget | $\binom n2$ |
+```
+
+## Tables and contributor media
+
+Markdown tables render inline mathematics normally. Every table gets a keyboard-focusable, contained scroll region; column headers remain table headers. To freeze leading rows/columns and set the permitted height, place this paragraph immediately before the table (omit it for one frozen header row and a 32rem limit):
+
+```markdown
+[table rows=1 cols=1 height=28rem]
+
+| n | Value |
+| - | - |
+| 2 | $n^2$ |
+```
+
+Row and column counts are nonnegative integers capped at 20; zero disables freezing on that axis. Height accepts positive `rem`, `px` or `vh`. Leading body cells become row headers when columns are frozen. JavaScript measures variable row heights and column widths; without it, the first requested leading row/column remains sticky and the entire table stays readable and scrollable.
+
+An existing `contributors/<id>/index.md` may declare module-local media:
+
+```yaml
+avatar:
+  path: portrait.webp
+  type: image/webp # optional; when supplied, must match detected MIME
+# For video use e.g. path: introduction.webm, with optional poster: portrait.webp
+```
+
+The file must stay inside the contributor module and is exported with its other files. Supported media are detected from bytes: PNG, JPEG, GIF, WebP, AVIF, BMP, ICO, safe SVG, MP4, WebM and Ogg. Videos play automatically, muted and looping inline, pausing offscreen or in hidden tabs. A poster or deterministic gradient with name initials remains visible if playback is blocked. Missing avatar metadata or failed images use the same gradient fallback. Missing module files, unsafe paths and unsupported or mismatched media fail validation. Keep supplied portraits faithful to the credited identity. Contributor role and work/presentation scope remain explicit in shared credits and API exports.
+
+Entity action icons link to Markdown, JSON and the actual `main` branch module source on GitHub. Internal entity links in prose gain decorative Lucide destination icons; link text and accessible names are preserved. On narrow screens, sidebar sections form initially closed accordions between the page heading and body.
+
+At every content width, frontend typography follows normal English line breaking, with emergency wrapping for oversized words and URLs. Decorative destination icons precede their labels and stay attached to the first word; this adds no characters to Markdown, JSON, searchable DOM text or copied text. Code and mathematical source remain untouched. Authors do not need to insert manual nonbreaking characters.

@@ -8,6 +8,7 @@ type: "theorem"
 level: "ordinary"
 sequences: ["b"]
 tags: ["algebra", "exact-formula", "support"]
+
 ---
 
 ## Statement
@@ -24,7 +25,7 @@ $$
 (k-3)\binom k2\le\binom n2,\qquad r\le1+\left\lfloor\frac{\binom n2}{\binom k2}\right\rfloor
 $$
 
-can contribute. There are $O(n^2)$ such categories, with $k=O(n^{2/3})$. For $n<3$, $b(n)=1$. [[source:critical-boundary]].
+can contribute. There are $O(n^2)$ such categories, with $k=O(n^{2/3})$. For $n<3$, $b(n)=1$. [Counting all abstract histograms from infeasibility boundaries](source:critical-boundary).
 
 ## Proof
 

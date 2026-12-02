@@ -7,7 +7,8 @@ updated: "2026-12-02"
 type: "theorem"
 level: "fundamental"
 sequences: ["c"]
-tags: ["pure-ranks", "resource-limits", "construction"]
+tags: ["pure-ranks", "resource-limits", "constructions"]
+
 ---
 
 ## Statement
@@ -38,7 +39,7 @@ Choose k elements in a totally real cyclotomic integer order whose pairwise diff
 
 Equal-norm lattice-pair counting gives shells with $N_L=O(L^{dD})$ points and $T_L=\Omega(L^{(2d-6)D})$ rich lines. A greedy sum of independent copies realizes every exact T with exponent $1/2+3/d$; choose d large enough. A rank-preserving projection yields planar witnesses. Apply the construction separately to the finitely many occupied ranks of h. The pair budget gives the matching logarithmic lower bound.
 
-For the uniform estimate, use the cyclotomic trace basis to control coefficient heights and optimize d against $\log(T+2)/(k\log(k+1))$. All construction and small-T costs are included. [[source:pure-rank-universality]], [[source:uniform-pure-rank]].
+For the uniform estimate, use the cyclotomic trace basis to control coefficient heights and optimize d against $\log(T+2)/(k\log(k+1))$. All construction and small-T costs are included. [The square-root point-cost exponent for fixed rich ranks](source:pure-rank-universality), [A uniform resource bound for growing rich-line ranks](source:uniform-pure-rank).
 
 ## Consequences and limits
 
@@ -48,11 +49,13 @@ For fixed $K,\delta>0$, all histograms with maximum rank at most K and energy $E
 
 For any fixed finite set of ranks, the point-cost semigroup is not finitely generated: already one rank has unbounded multiplicity per point. Its saturation contains every pair $(n,h)$ with $n\ge1$, because the fixed-profile resource exponent is $1/2$. Consequently saturation erases the curvature and the distinction between abstract and real feasibility.
 
-Ordinary additive atoms do not give a smaller catalog. Generic one-point gluing gives $N_X(h+g)\le N_X(h)+N_X(g)-1$ for nonempty profiles. Hence every minimum-cost profile $(N_X(h),h)$ is an atom; apart from the free-point atom these are all atoms. Listing them through point budget $n$ is exactly as large as listing the sequence's support. These are structural restrictions on that semigroup encoding. [[source:support-geometry-extensions]].
+Ordinary additive atoms do not give a smaller catalog. Generic one-point gluing gives $N_X(h+g)\le N_X(h)+N_X(g)-1$ for nonempty profiles. Hence every minimum-cost profile $(N_X(h),h)$ is an atom; apart from the free-point atom these are all atoms. Listing them through point budget $n$ is exactly as large as listing the sequence's support. These are structural restrictions on that semigroup encoding. [A partition formula for generic-coordinate real histograms](source:support-geometry-extensions).
 
 
 ## Ranks five and six need no field extension
 
 For $k=5,6$ and every $\eta>0$, all targets $T$ admit rational pure-$k$ witnesses on $O_\eta(T^{1/2+\eta})$ points. Use evaluation alphabets $A_5=\{-2,-1,0,1,2\}$ and $A_6=A_5\cup\{12\}$, with coordinate lattice $\gcd(2,t)\mathbb Z^d$ in the slice at $t$.
 
-Every three normalized evaluation rows $(2/\gcd(2,t),t/\gcd(2,t))$ generate $\mathbb Z^2$. Therefore three integral evaluations on a ruling force all five or six evaluations to belong to the required lattices. The quadratic norm identity gives exact completion, and the same dense-slice and exact-target argument proves the near-half exponent. These scalar integer-lattice alphabets cannot exceed six rows: reduction modulo two leaves three projective directions, each accommodating at most two rows. This bounds that completion mechanism, not all rational constructions. [[source:rational-five-six]].
+Every three normalized evaluation rows $(2/\gcd(2,t),t/\gcd(2,t))$ generate $\mathbb Z^2$. Therefore three integral evaluations on a ruling force all five or six evaluations to belong to the required lattices. The quadratic norm identity gives exact completion, and the same dense-slice and exact-target argument proves the near-half exponent. These scalar integer-lattice alphabets cannot exceed six rows: reduction modulo two leaves three projective directions, each accommodating at most two rows. This bounds that completion mechanism, not all rational constructions. [Exact rational completion constructions with five- and six-point lines](source:rational-five-six).
+
+For an explicit all-order band allowing every rich rank simultaneously, see the [common toric counting slice](research:toric-deficiency-slice). Its phase grids yield a complete pair-deficit coefficient formula, while the near-quadratic consequence here fixes the allowed ranks before taking a limit.

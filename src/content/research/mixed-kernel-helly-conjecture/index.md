@@ -8,6 +8,7 @@ type: "conjecture"
 level: "ordinary"
 sequences: ["c"]
 tags: ["characters", "helly-property", "open-problem"]
+
 ---
 
 ## Statement
@@ -22,9 +23,9 @@ It is conjectured that an absolute C always permits a subset $Y\subseteq X$ with
 
 ## Evidence and motivation
 
-Each condition is a union of two character kernels. For primary groups, quadratic module spans give short descriptions; cyclic mixed-prime groups have the partition law of [[research:cyclic-orthogonal-count]]. The unresolved case is simultaneous sign compatibility across several primary components in a noncyclic group.
+Each condition is a union of two character kernels. In the faithful primary orthogonal class, quadratic module spans give the complete algorithm in the [primary abelian orthogonal compiler](research:primary-abelian-orthogonal-compiler). This geometric result alone does not establish a subsystem bound for arbitrary nonfaithful character systems. Cyclic mixed-prime groups have the partition law of the [cyclic orthogonal count](research:cyclic-orthogonal-count). The unresolved case is simultaneous sign compatibility across several primary components in a noncyclic group.
 
-Separate local square equations can admit different signs at different primes, so their intersection need not enforce the original global condition. A short irredundant example also supplies no universal upper bound. Even a weaker polynomial-in-$\log|A|$ subsystem theorem would help compile this geometric group class; it would not count all c(n). This remains a conjecture. [[source:mixed-kernel-helly]].
+Separate local square equations can admit different signs at different primes, so their intersection need not enforce the original global condition. A short irredundant example also supplies no universal upper bound. Even a weaker polynomial-in-$\log|A|$ subsystem theorem would help compile this geometric group class; it would not count all c(n). This remains a conjecture. [A Helly conjecture for mixed-prime character signs](source:mixed-kernel-helly).
 
 ## A quadratic lower bound is necessary
 
@@ -41,4 +42,4 @@ $$
 
 Different blocks meet at most once. On $\mathbb F_3^{6Q+1}\times\mathbb F_5^{6Q+1}$, let $a_0$ have coefficient vector $(1,0)$ and let $a_i$ have vector $(1,-2b_i)$ on each component, where $b_i$ is the block incidence vector. The witness $(1,b_j)$ has the same local sign $1-2|B_i\cap B_j|\in\{1,-1\}$ at both primes when $i\ne j$. For $i=j$ the value is $-11$, equal to $+1$ modulo three and $-1$ modulo five, so precisely its own global sign condition fails.
 
-Factoring out the common character kernel preserves every private witness and gives a faithful group of order at most $15^{6Q+1}$. All $Q^2$ conditions remain necessary, proving the quadratic lower bound. The exact construction and rank interpretation are in the attached proof in [[source:mixed-kernel-helly]]. The lower bound concerns subsets of the original conditions, rather than all possible algorithms or encodings.
+Factoring out the common character kernel preserves every private witness and gives a faithful group of order at most $15^{6Q+1}$. All $Q^2$ conditions remain necessary, proving the quadratic lower bound. The exact construction and rank interpretation are in the attached proof in [A Helly conjecture for mixed-prime character signs](source:mixed-kernel-helly). The lower bound concerns subsets of the original conditions, rather than all possible algorithms or encodings.

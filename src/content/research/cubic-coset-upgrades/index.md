@@ -8,6 +8,7 @@ type: theorem
 level: ordinary
 sequences: [b, c]
 tags: [cubic-curves, mixed-profiles, geometric-obstruction]
+
 ---
 
 ## Statement
@@ -50,7 +51,7 @@ with an absolute constant C. If the first two sets equal a finite set F on one c
 
 Indeed, the determinant equation defines a bounded-degree subvariety in a product of elliptic curves and multiplicative groups. The cited uniform theorem covers its finite-rank points by at most $C^{1+\sum\rho_i}$ cosets. Its relative Ueno-locus theorem, applied to the fixed finite-type family of degree-three plane maps, also bounds the degrees of maximal positive cosets: finitely many relative subgroup schemes suffice, and stratified fibre degrees are bounded. Translations preserve the polarization's numerical class, including the $\mathbb P^1$ torus boundary factors. A bound on the number of cosets alone would not justify this step.
 
-A real two-dimensional coset would give quadratic-size torsion grids with only linearly many values in each coordinate. Bounded-degree maps and Bézout would give quadratically many distinct triple lines on the three curves. The Elekes–Szabó triple-line theorem forces those curves to be the same cubic, contrary to the hypothesis. Nonreal cosets have real points in bounded-degree intersections with their conjugates. The remaining components are bounded-degree curves and isolated points. Each curve has a nonconstant coordinate projection, giving a linear bound in the associated finite coordinate set. In the repeated-F case at least one of the first two coordinates varies: two fixed distinct F-points determine one line, meeting the different third cubic finitely. This proves the asymmetric bound too. Primary theorem statements and degree dependencies are in [[source:cubic-coset-upgrades]].
+A real two-dimensional coset would give quadratic-size torsion grids with only linearly many values in each coordinate. Bounded-degree maps and Bézout would give quadratically many distinct triple lines on the three curves. The Elekes–Szabó triple-line theorem forces those curves to be the same cubic, contrary to the hypothesis. Nonreal cosets have real points in bounded-degree intersections with their conjugates. The remaining components are bounded-degree curves and isolated points. Each curve has a nonconstant coordinate projection, giving a linear bound in the associated finite coordinate set. In the repeated-F case at least one of the first two coordinates varies: two fixed distinct F-points determine one line, meeting the different third cubic finitely. This proves the asymmetric bound too. Primary theorem statements and degree dependencies are in [Uniform semiabelian incidence and cubic upgrade obstructions](source:cubic-coset-upgrades).
 
 This finite-rank argument includes smooth elliptic and acnodal multiplicative groups. It does not apply to the cuspidal additive group. For the narrower translated-torsion model, split-nodal blocks have at most two points and cuspidal blocks at most one; fixing these coordinates extends the linear bound without applying the theorem to an additive group.
 
@@ -70,7 +71,7 @@ $$
 t_2(A)+3t_4(A)\le3\delta a^{3/2}+O(a).
 $$
 
-For fixed sufficiently small $\delta$, the bounded-rank inverse theorem places A within $O(\sqrt a)$ edits of another closed cubic coset F, of order $a+O(\sqrt a)$. Write B for its exceptional points. If the two cubics differ, the asymmetric interaction estimate bounds the number of rank-four lines with at least two retained F-points and an old point by $O(|F|)$. Lines containing two B-points number $O(|B|^2)$, and the remaining external-secant cases number $O(a+|B|)$. Their total is O(a), contradicting the quadratic assumption. If the cubics agree, both closed cosets lie in one finite torsion group. A four-line must contain B-points, and the same two-B or one-external-secant split again gives O(a). This proves the deficit. The inverse theorem and uniform secant input are also used in [[research:pure-triple-spectrum]].
+For fixed sufficiently small $\delta$, the bounded-rank inverse theorem places A within $O(\sqrt a)$ edits of another closed cubic coset F, of order $a+O(\sqrt a)$. Write B for its exceptional points. If the two cubics differ, the asymmetric interaction estimate bounds the number of rank-four lines with at least two retained F-points and an old point by $O(|F|)$. Lines containing two B-points number $O(|B|^2)$, and the remaining external-secant cases number $O(a+|B|)$. Their total is O(a), contradicting the quadratic assumption. If the cubics agree, both closed cosets lie in one finite torsion group. A four-line must contain B-points, and the same two-B or one-external-secant split again gives O(a). This proves the deficit. The inverse theorem and uniform secant input are also used in the [complete pure-triple spectrum](research:pure-triple-spectrum).
 
 ### Forcing the obstruction from the entire histogram
 

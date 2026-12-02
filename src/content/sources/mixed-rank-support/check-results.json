@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "integerConvexInequalities": 3030,
+  "uniformMixtureIdentities": 588,
+  "envelopeInverseIdentities": 608,
+  "twoColorPointCost": "19/40",
+  "scope": "Exact rational identities underlying the envelopes. Wilson and Pippenger\u2013Spencer existence and the mixed-rank asymptotic limit require their written proofs."
+}

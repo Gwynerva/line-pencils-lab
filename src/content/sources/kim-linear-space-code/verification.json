@@ -1,0 +1,137 @@
+{
+  "status": "PASS",
+  "sourceCommit": "e126faeb3f621ef4c85e3872c320a27a901f229e",
+  "tables": [
+    {
+      "n": 13,
+      "candidates": 2347,
+      "possible": 729,
+      "minimalImpossible": 73,
+      "maximalPossible": 60,
+      "sha256": "ddda50d43abacd16fea5e900b1f4af6fd6bcbaabe5aee3b43c38a67d49ab4fb0"
+    },
+    {
+      "n": 14,
+      "candidates": 4843,
+      "possible": 1357,
+      "minimalImpossible": 111,
+      "maximalPossible": 92,
+      "sha256": "9ac5ac0d0ea71f6032719e2c7acef8be70d90c9f0bdeba4f923c8c1c61c9a744"
+    },
+    {
+      "n": 15,
+      "candidates": 10027,
+      "possible": 2558,
+      "minimalImpossible": 179,
+      "maximalPossible": 155,
+      "sha256": "bb4acc769446a990b08c4941f1c00808f0e07f3fed280de2767f7135ebaf6dea"
+    }
+  ],
+  "seedDecisionsIdentical": true,
+  "independentBlockPlacement": [
+    {
+      "n": 1,
+      "exact": "1"
+    },
+    {
+      "n": 2,
+      "exact": "1"
+    },
+    {
+      "n": 3,
+      "exact": "2"
+    },
+    {
+      "n": 4,
+      "exact": "3"
+    },
+    {
+      "n": 5,
+      "exact": "5"
+    },
+    {
+      "n": 6,
+      "exact": "9"
+    },
+    {
+      "n": 7,
+      "exact": "17"
+    },
+    {
+      "n": 8,
+      "exact": "29"
+    },
+    {
+      "n": 9,
+      "exact": "56"
+    }
+  ],
+  "upstreamExactReruns": [
+    {
+      "n": 1,
+      "exact": "1",
+      "nodes": 2
+    },
+    {
+      "n": 2,
+      "exact": "1",
+      "nodes": 3
+    },
+    {
+      "n": 3,
+      "exact": "2",
+      "nodes": 8
+    },
+    {
+      "n": 4,
+      "exact": "3",
+      "nodes": 15
+    },
+    {
+      "n": 5,
+      "exact": "5",
+      "nodes": 30
+    },
+    {
+      "n": 6,
+      "exact": "9",
+      "nodes": 65
+    },
+    {
+      "n": 7,
+      "exact": "17",
+      "nodes": 147
+    },
+    {
+      "n": 8,
+      "exact": "29",
+      "nodes": 281
+    },
+    {
+      "n": 9,
+      "exact": "56",
+      "nodes": 769
+    },
+    {
+      "n": 10,
+      "exact": "106",
+      "nodes": 0
+    },
+    {
+      "n": 11,
+      "exact": "202",
+      "nodes": 0
+    },
+    {
+      "n": 12,
+      "exact": "384",
+      "nodes": 198
+    },
+    {
+      "n": 13,
+      "exact": "729",
+      "nodes": 56213
+    }
+  ],
+  "limits": "Boolean status tables are not standalone nonexistence certificates. Orders not listed under exact reruns were checked for coverage and consistency only."
+}

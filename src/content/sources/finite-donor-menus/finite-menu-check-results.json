@@ -1,0 +1,393 @@
+{
+  "status": "PASS",
+  "completeUnionComparisons": 21,
+  "results": [
+    {
+      "multiplicities": [
+        0
+      ],
+      "count": 1
+    },
+    {
+      "multiplicities": [
+        1
+      ],
+      "count": 11
+    },
+    {
+      "multiplicities": [
+        2
+      ],
+      "count": 57
+    },
+    {
+      "multiplicities": [
+        0,
+        0
+      ],
+      "count": 1
+    },
+    {
+      "multiplicities": [
+        0,
+        1
+      ],
+      "count": 8
+    },
+    {
+      "multiplicities": [
+        0,
+        2
+      ],
+      "count": 33
+    },
+    {
+      "multiplicities": [
+        1,
+        0
+      ],
+      "count": 14
+    },
+    {
+      "multiplicities": [
+        1,
+        1
+      ],
+      "count": 67
+    },
+    {
+      "multiplicities": [
+        1,
+        2
+      ],
+      "count": 214
+    },
+    {
+      "multiplicities": [
+        2,
+        0
+      ],
+      "count": 87
+    },
+    {
+      "multiplicities": [
+        2,
+        1
+      ],
+      "count": 310
+    },
+    {
+      "multiplicities": [
+        2,
+        2
+      ],
+      "count": 835
+    },
+    {
+      "multiplicities": [
+        0,
+        0
+      ],
+      "count": 1
+    },
+    {
+      "multiplicities": [
+        0,
+        1
+      ],
+      "count": 10
+    },
+    {
+      "multiplicities": [
+        0,
+        2
+      ],
+      "count": 49
+    },
+    {
+      "multiplicities": [
+        1,
+        0
+      ],
+      "count": 18
+    },
+    {
+      "multiplicities": [
+        1,
+        1
+      ],
+      "count": 101
+    },
+    {
+      "multiplicities": [
+        1,
+        2
+      ],
+      "count": 369
+    },
+    {
+      "multiplicities": [
+        2,
+        0
+      ],
+      "count": 132
+    },
+    {
+      "multiplicities": [
+        2,
+        1
+      ],
+      "count": 538
+    },
+    {
+      "multiplicities": [
+        2,
+        2
+      ],
+      "count": 1628
+    }
+  ],
+  "reserveComparisons": [
+    {
+      "multiplicity": 0,
+      "reserve": [],
+      "count": 1,
+      "bandDPComparisons": 3,
+      "negativeDeficitObserved": false,
+      "reserveAboveMenu": false
+    },
+    {
+      "multiplicity": 0,
+      "reserve": [
+        3
+      ],
+      "count": 2,
+      "bandDPComparisons": 36,
+      "negativeDeficitObserved": true,
+      "reserveAboveMenu": false
+    },
+    {
+      "multiplicity": 0,
+      "reserve": [
+        5,
+        3
+      ],
+      "count": 7,
+      "bandDPComparisons": 150,
+      "negativeDeficitObserved": true,
+      "reserveAboveMenu": false
+    },
+    {
+      "multiplicity": 0,
+      "reserve": [
+        8,
+        4
+      ],
+      "count": 18,
+      "bandDPComparisons": 300,
+      "negativeDeficitObserved": true,
+      "reserveAboveMenu": true
+    },
+    {
+      "multiplicity": 1,
+      "reserve": [],
+      "count": 7,
+      "bandDPComparisons": 90,
+      "negativeDeficitObserved": false,
+      "reserveAboveMenu": false
+    },
+    {
+      "multiplicity": 1,
+      "reserve": [
+        3
+      ],
+      "count": 11,
+      "bandDPComparisons": 300,
+      "negativeDeficitObserved": true,
+      "reserveAboveMenu": false
+    },
+    {
+      "multiplicity": 1,
+      "reserve": [
+        5,
+        3
+      ],
+      "count": 28,
+      "bandDPComparisons": 735,
+      "negativeDeficitObserved": true,
+      "reserveAboveMenu": false
+    },
+    {
+      "multiplicity": 1,
+      "reserve": [
+        8,
+        4
+      ],
+      "count": 71,
+      "bandDPComparisons": 1960,
+      "negativeDeficitObserved": true,
+      "reserveAboveMenu": true
+    },
+    {
+      "multiplicity": 2,
+      "reserve": [],
+      "count": 25,
+      "bandDPComparisons": 525,
+      "negativeDeficitObserved": false,
+      "reserveAboveMenu": false
+    },
+    {
+      "multiplicity": 2,
+      "reserve": [
+        3
+      ],
+      "count": 35,
+      "bandDPComparisons": 1176,
+      "negativeDeficitObserved": true,
+      "reserveAboveMenu": false
+    },
+    {
+      "multiplicity": 2,
+      "reserve": [
+        5,
+        3
+      ],
+      "count": 74,
+      "bandDPComparisons": 2268,
+      "negativeDeficitObserved": true,
+      "reserveAboveMenu": false
+    },
+    {
+      "multiplicity": 2,
+      "reserve": [
+        8,
+        4
+      ],
+      "count": 190,
+      "bandDPComparisons": 7560,
+      "negativeDeficitObserved": true,
+      "reserveAboveMenu": true
+    },
+    {
+      "multiplicity": 0,
+      "reserve": [],
+      "count": 1,
+      "bandDPComparisons": 2,
+      "negativeDeficitObserved": false,
+      "reserveAboveMenu": false
+    },
+    {
+      "multiplicity": 0,
+      "reserve": [
+        3
+      ],
+      "count": 2,
+      "bandDPComparisons": 18,
+      "negativeDeficitObserved": false,
+      "reserveAboveMenu": false
+    },
+    {
+      "multiplicity": 0,
+      "reserve": [
+        5,
+        3
+      ],
+      "count": 7,
+      "bandDPComparisons": 60,
+      "negativeDeficitObserved": true,
+      "reserveAboveMenu": false
+    },
+    {
+      "multiplicity": 0,
+      "reserve": [
+        8,
+        4
+      ],
+      "count": 18,
+      "bandDPComparisons": 150,
+      "negativeDeficitObserved": true,
+      "reserveAboveMenu": true
+    },
+    {
+      "multiplicity": 1,
+      "reserve": [],
+      "count": 7,
+      "bandDPComparisons": 36,
+      "negativeDeficitObserved": false,
+      "reserveAboveMenu": false
+    },
+    {
+      "multiplicity": 1,
+      "reserve": [
+        3
+      ],
+      "count": 11,
+      "bandDPComparisons": 100,
+      "negativeDeficitObserved": false,
+      "reserveAboveMenu": false
+    },
+    {
+      "multiplicity": 1,
+      "reserve": [
+        5,
+        3
+      ],
+      "count": 25,
+      "bandDPComparisons": 210,
+      "negativeDeficitObserved": true,
+      "reserveAboveMenu": false
+    },
+    {
+      "multiplicity": 1,
+      "reserve": [
+        8,
+        4
+      ],
+      "count": 67,
+      "bandDPComparisons": 735,
+      "negativeDeficitObserved": true,
+      "reserveAboveMenu": true
+    },
+    {
+      "multiplicity": 2,
+      "reserve": [],
+      "count": 22,
+      "bandDPComparisons": 150,
+      "negativeDeficitObserved": false,
+      "reserveAboveMenu": false
+    },
+    {
+      "multiplicity": 2,
+      "reserve": [
+        3
+      ],
+      "count": 31,
+      "bandDPComparisons": 294,
+      "negativeDeficitObserved": false,
+      "reserveAboveMenu": false
+    },
+    {
+      "multiplicity": 2,
+      "reserve": [
+        5,
+        3
+      ],
+      "count": 58,
+      "bandDPComparisons": 504,
+      "negativeDeficitObserved": true,
+      "reserveAboveMenu": false
+    },
+    {
+      "multiplicity": 2,
+      "reserve": [
+        8,
+        4
+      ],
+      "count": 164,
+      "bandDPComparisons": 2268,
+      "negativeDeficitObserved": true,
+      "reserveAboveMenu": true
+    }
+  ],
+  "scope": "Every finite rich-histogram monomial enumerated independently. No assumed donor geometry, asymptotic formula or full sequence value is tested."
+}

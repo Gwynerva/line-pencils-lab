@@ -1,0 +1,30 @@
+[
+  {
+    "file": "b-dyadic-capacity-canonical.md.txt",
+    "original": "2026-11-29/b-dyadic-capacity-canonical.md",
+    "sha256": "ccd73dd195ed06ed118dafab6f3957e126848862bee09e2adfa74150caec837c",
+    "adaptation": "None: original bytes preserved.",
+    "license": "Unknown; original rights retained, no new licence inferred."
+  },
+  {
+    "file": "b-two-capacity-canonical.md.txt",
+    "original": "2026-11-29/b-two-capacity-canonical.md",
+    "sha256": "da522f13115b9a7234ce80ced21f397f7b157ee3a8afb0ca3257bf5cbf2e0c68",
+    "adaptation": "None: original bytes preserved.",
+    "license": "Unknown; original rights retained, no new licence inferred."
+  },
+  {
+    "file": "check-two-capacity-canonical.py",
+    "original": "2026-11-29/.c-work/b-two-capacity-canonical-check.py",
+    "sha256": "8e1be1976a5d4144a3b548a23c1b97af464f476acc77906c82db65adca8ffd7b",
+    "adaptation": "None: original bytes preserved.",
+    "license": "Unknown; original rights retained, no new licence inferred."
+  },
+  {
+    "file": "check-dyadic-support.py",
+    "original": "New independent Lab checker prepared in .audit/dyadic-capacity-independent-check.py",
+    "sha256": "ab8efafdad529cf7ee0eba18dbb9c0a57e2e2c16e49885d7e553f4caad0ea853",
+    "adaptation": "Optional JSON output path instead of a hard-coded audit path; no aggregate-count implementation is claimed.",
+    "license": "MIT; new Lab verification code."
+  }
+]

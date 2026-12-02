@@ -6,6 +6,7 @@ locator: "/line-pencils-lab/sources/carrier-gain-recursion/carrier-gain-recursio
 created: "2026-12-01"
 updated: "2026-12-02"
 sourceType: "article"
+
 ---
 
 Original project manuscript: `2026-12-01/b-global-recursion.md`. Sections 1–3: complete max-plus recurrence, simultaneous capacity table and profile functional.

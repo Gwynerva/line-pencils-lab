@@ -1,0 +1,33 @@
+{
+  "scope": "Finite arithmetic verification; all-order implications require the accompanying geometric proofs.",
+  "baseLower": {
+    "directions": "52330488",
+    "endpointBins": 20004,
+    "status": "PASS",
+    "entropyNumerator": "6.710867217526098158660637469162250782694028925292625783",
+    "costUpper": "1.0253388123326337630000000001",
+    "sharedColumnGain": "0.0001049835164750332336543575864013169793224553651082417062",
+    "lowerBound": "6.627530595228046137960005492355231937841971927942464729",
+    "claim": "This is a fresh finite catalog/transport verification; the all-order geometric profile theorem is a separate proof input."
+  },
+  "lowerTail": {
+    "status": "PASS",
+    "liminfLower": "6.6275542",
+    "script": "verify_c_lower_tail.py"
+  },
+  "upperBase": {
+    "status": "PASS",
+    "oldObjectiveUpper": "9.07047337929467919519805294577193245744402",
+    "oldBudget": "1.198631956299563",
+    "newBudgetUpper": "1.188844790",
+    "tightenedObjectiveUpper": "9.060686212996",
+    "twoScaleGainLower": "0.0051824919220951015859548248484677703433950"
+  },
+  "sharedHinges": {
+    "status": "PASS",
+    "gainLower": "0.0293130232593224638735612205165082353386305",
+    "gainUsed": "0.0293",
+    "limsupUpper": "9.031386212996",
+    "script": "verify_c_upper_shared_hinges.py"
+  }
+}

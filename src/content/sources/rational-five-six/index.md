@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "rational-five-six-slices.md.txt"
 sourceType: "article"
+
 ---
 
 - [rational-five-six-slices.md.txt](rational-five-six-slices.md.txt)

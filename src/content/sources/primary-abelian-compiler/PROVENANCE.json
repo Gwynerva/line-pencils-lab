@@ -1,0 +1,39 @@
+{
+  "files": [
+    {
+      "file": "primary-abelian-all-rank-compiler.md.txt",
+      "original": "2026-12-01/breakthrough-math/proofs/primary-abelian-all-rank-compiler.md",
+      "sha256": "89a78896ea146f1fa236049b880da7d6b2f5871bdf84048a630b535345651f3e",
+      "bytes": 12735,
+      "license": "unknown",
+      "adaptation": "none"
+    },
+    {
+      "file": "prime-exponent-group-compiler.md.txt",
+      "original": "2026-12-01/breakthrough-math/proofs/prime-exponent-group-compiler.md",
+      "sha256": "06d9736e469da28a3a9a1a56878013eabdef61d80639f5672a6aa91e27e0a00a",
+      "bytes": 11322,
+      "license": "unknown",
+      "adaptation": "none"
+    },
+    {
+      "file": "primary_abelian_compiler.py",
+      "original": "2026-12-01/breakthrough-math/experiments/primary_abelian_compiler.py",
+      "sha256": "5881a919b9a12f7cece032e9f12d39b51cd321a4bcaf9e64ed645c92291b1bbf",
+      "bytes": 4894,
+      "license": "unknown",
+      "adaptation": "none"
+    },
+    {
+      "file": "prime_exponent_compiler.py",
+      "original": "2026-12-01/breakthrough-math/experiments/prime_exponent_compiler.py",
+      "sha256": "5cacbf5b8fee6fda5721750eb071a74c8f95a24fd9580403cec21f7e214fb1f6",
+      "bytes": 1576,
+      "license": "unknown",
+      "adaptation": "none"
+    }
+  ],
+  "newPresentationLicense": "CC-BY-4.0",
+  "newCheckResultsLicense": "CC-BY-4.0",
+  "importedFilesRetainUnknownLicense": true
+}

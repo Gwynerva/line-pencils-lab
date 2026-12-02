@@ -8,6 +8,7 @@ sequences: [b, c]
 tags: ["treewidth", "witness-complexity", "representation-barrier"]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -29,4 +30,4 @@ $$
 
 where $v_a$ counts selected points on exactly $a$ rich carriers. The required incidence saving implies $u+\ell\le\Delta$. Since $\binom a2\le3[\binom a2-(a-1)]$ for $a\ge3$, at least $\binom r2-4\Delta$ carrier pairs meet at double points. Their subdivision is contained in the incidence graph. A graph of treewidth $t$ on $r$ vertices has at most $tr$ edges, giving $t=\Omega(r)$.
 
-For the second assertion use the projective-plane histogram $(q+1)^{q^2+q+1}$ on $n=q^2+q+1$ points, for prime powers $q$. Pair saturation forces every representative to be a projective plane. Its incidence matrix satisfies $BB^{\mathsf T}=qI+J$. The resulting spectral expansion gives every balanced separator size at least $n/8$, and hence treewidth at least $n/8-1$. This second family is abstract; it has no real realization. Complete elementary estimates: [[source:witness-width]].
+For the second assertion use the projective-plane histogram $(q+1)^{q^2+q+1}$ on $n=q^2+q+1$ points, for prime powers $q$. Pair saturation forces every representative to be a projective plane. Its incidence matrix satisfies $BB^{\mathsf T}=qI+J$. The resulting spectral expansion gives every balanced separator size at least $n/8$, and hence treewidth at least $n/8-1$. This second family is abstract; it has no real realization. Complete elementary estimates: [Some histograms force large treewidth in every incidence witness](source:witness-width).

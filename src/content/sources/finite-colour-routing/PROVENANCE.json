@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "file": "b-finite-route-cycles.md.txt",
+      "original": "2026-11-29/b-finite-route-cycles.md",
+      "originalSha256": "d10ed5d813ca58f7714c85d31534e4950fd3a31f322e731e5313c43a2fd2577a",
+      "originalByteRange": [
+        0,
+        8775
+      ],
+      "sha256": "d10ed5d813ca58f7714c85d31534e4950fd3a31f322e731e5313c43a2fd2577a",
+      "license": "unknown; importedrights retained"
+    },
+    {
+      "file": "b-random-typed-macro-obstruction.md.txt",
+      "original": "2026-11-29/b-random-typed-macro-obstruction.md",
+      "originalSha256": "e98cc682c02734b03bb78ff7d94257664d657c33a8fed9a2da4b9a956a9ffcb9",
+      "originalByteRange": [
+        0,
+        13494
+      ],
+      "sha256": "e98cc682c02734b03bb78ff7d94257664d657c33a8fed9a2da4b9a956a9ffcb9",
+      "license": "unknown; importedrights retained"
+    }
+  ],
+  "newPresentationLicense": "CC-BY-4.0"
+}

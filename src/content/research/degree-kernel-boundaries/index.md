@@ -8,6 +8,7 @@ sequences: [b, c]
 tags: ["degree-sequences", "linear-hypergraphs", "representation-barrier"]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -20,7 +21,7 @@ For a fixed realizable list, the attainable used-node counts without private sin
 
 The degree-cap polytope has half-integral extreme points whose fractional components are odd cycles. Replacing these by appropriate triple hyperedges and pairing the remaining odd defects gives a graph when the degree sum is even, or a graph plus one triple when it is odd. This realizes the parity-free inequalities. Generic joins give clean real carriers in this representation.
 
-Any loopless linear realization below the upper node count has a degree-preserving expansion increasing the node count by one: split a node of arity at least four, replace intersecting triples by pair nodes, or use the corresponding disjoint-triple switch. Repeating this operation reaches the upper endpoint. The exact moves and graphical-polytope input appear in [[source:degree-criteria]].
+Any loopless linear realization below the upper node count has a degree-preserving expansion increasing the node count by one: split a node of arity at least four, replace intersecting triples by pair nodes, or use the corresponding disjoint-triple switch. Repeating this operation reaches the upper endpoint. The exact moves and graphical-polytope input appear in [Degree summaries can preserve feasibility while losing point cost](source:degree-criteria).
 
 ## Why greedy merging does not recover the minimum
 
@@ -38,4 +39,4 @@ $$
 
 passes those conditions but cannot be a partial triple-system degree list. Both degree-$a$ vertices are saturated on $2a+1$ points; each would need to share a triple with both degree-one vertices, forcing the same carrier pair twice.
 
-Dominance smoothing also does not imply Schur positivity: the two-triple point-degree witness enumerator is $3s_{(2,1^4)}-5s_{(1^6)}$. These distinct failures prevent replacing the full geometric or linearity state by an unjustified positive degree character. Detailed constructions: [[source:degree-criteria]].
+Dominance smoothing also does not imply Schur positivity: the two-triple point-degree witness enumerator is $3s_{(2,1^4)}-5s_{(1^6)}$. These distinct failures prevent replacing the full geometric or linearity state by an unjustified positive degree character. Detailed constructions: [Degree summaries can preserve feasibility while losing point cost](source:degree-criteria).

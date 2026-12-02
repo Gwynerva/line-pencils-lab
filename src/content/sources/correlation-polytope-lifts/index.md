@@ -1,13 +1,16 @@
 ---
 id: correlation-polytope-lifts
-title: "Extension lower bounds for the correlation polytope"
-description: "Primary linear and semidefinite lower bounds used through an explicit face projection."
+title: "Exponential linear extension complexity of the correlation polytope"
+description: "Kaibel and Weltge prove that exact linear lifts of the correlation polytope require exponentially many inequalities."
 created: "2026-12-02"
 updated: "2026-12-02"
-url: "https://arxiv.org/pdf/1307.3543"
-locator: "Kaibel–Weltge, Theorem 1; Lee–Raghavendra–Steurer, Theorem 1.1."
-authors: ["Volker Kaibel", "Stefan Weltge", "James R. Lee", "Prasad Raghavendra", "David Steurer"]
-sourceType: "article"
+url: "https://arxiv.org/abs/1307.3543"
+locator: "A Short Proof that the Extension Complexity of the Correlation Polytope Grows Exponentially, version 6, Theorem 1, PDF page 3."
+sourceType: article
+authors: ["Volker Kaibel","Stefan Weltge"]
+
 ---
 
-Kaibel and Weltge, [A Short Proof that the Extension Complexity of the Correlation Polytope Grows Exponentially](https://arxiv.org/pdf/1307.3543), prove the linear lower bound 1.5^m. Lee, Raghavendra and Steurer, [Lower bounds on the size of semidefinite programming relaxations](https://www.dsteurer.org/paper/sdpsize.pdf), Theorem 1.1 on printed page 5, prove positive semidefinite rank 2^Ω(m^(2/13)). These are bounds on exact lifted representations, not scalar counting complexity. The papers are not reproduced.
+Volker Kaibel and Stefan Weltge, *A Short Proof that the Extension Complexity of the Correlation Polytope Grows Exponentially*, [arXiv:1307.3543, version 6](https://arxiv.org/pdf/1307.3543v6). Theorem 1 gives the linear extension lower bound $1.5^m$.
+
+The separate semidefinite lower bound used in the [histogram-polytope lift bounds](research:quadratic-image-extension-barrier) is due to Lee, Raghavendra and Steurer; see [Lower bounds on the size of semidefinite programming relaxations](source:semidefinite-relaxation-size). Neither paper is reproduced.

@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "universal-small-treewidth-witness-obstruction.md.txt"
 sourceType: "article"
+
 ---
 
 - [universal-small-treewidth-witness-obstruction.md.txt](universal-small-treewidth-witness-obstruction.md.txt)

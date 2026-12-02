@@ -1,0 +1,16 @@
+[
+  {
+    "file": "c-private-closure-limit.md.txt",
+    "original": "2026-11-29/c-private-closure-limit.md",
+    "sha256": "6e55c467723cfcae60bded9b81890754765697c14ce9a4bf63b20d6505b20a86",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-private-closure-variable.md.txt",
+    "original": "2026-11-29/c-private-closure-variable.md",
+    "sha256": "329eedfc351a08e50363f194724e9acb4fbf42d04148463d6dc196c7d7c8f81c",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  }
+]

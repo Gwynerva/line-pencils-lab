@@ -6,9 +6,10 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/abstract-completion/even-mass-scaled-mixed-completion.md.txt"
 sourceType: "article"
+
 ---
 
-The preserved project notes provide the constructions and exact aggregate counts. Their decomposition input is Peter Keevash, *Counting designs*, Theorem 2.1; the dense-core note proves the reduction to maximum matching and parity leaves. Individual attribution and priority are not established. Original bytes are retained.
+The preserved project notes provide the constructions and exact aggregate counts. Their decomposition input is [Typical clique decompositions in Counting designs](source:keevash-counting-designs), Theorem 2.1; the dense-core note proves the reduction to maximum matching and parity leaves. Individual attribution and priority are not established. Original bytes are retained.
 
 - [full-leading-entropy-polynomial-transversal-class.md](full-leading-entropy-polynomial-transversal-class.md.txt), original `2026-12-01/autonomous-ideas/proofs/full-leading-entropy-polynomial-transversal-class.md`, SHA-256 `54156eaa583bf8caaf074e79b05152af7d035296f3299c3346f00e94eea1c1a7`.
 - [constant-slack-affine-odd-completion.md](constant-slack-affine-odd-completion.md.txt), original `2026-12-01/autonomous-ideas/proofs/constant-slack-affine-odd-completion.md`, SHA-256 `2d0dd0e0a05a04c66ba287f16ab5f8ff72bdeebd4a55af1d2ab6f0bdf56de0d7`.

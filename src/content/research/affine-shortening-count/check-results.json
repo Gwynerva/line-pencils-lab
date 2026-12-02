@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "boundary_cases": 5005,
+  "maximum_dimension": 6,
+  "maximum_boundary": 8,
+  "constant_capacity_parameter_range": [
+    2,
+    16
+  ],
+  "largest_count": "3003",
+  "scope": "Exact determinant and recurrence versus independent vector-count DP; no asymptotic or donor-existence verification."
+}

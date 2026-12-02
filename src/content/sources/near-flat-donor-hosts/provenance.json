@@ -1,0 +1,22 @@
+{
+  "originalSHA256": "eca8294926078b0d27099ae22bd346a19eaa1e9efd57e7929ce87acc1b2eb415",
+  "selectedSegments": [
+    {
+      "startByteInclusive": 4382,
+      "endByteExclusive": 13853,
+      "sha256": "1f8348975ebb185ac0208d68581a69f20ba894a9dd3ceb93d17cea4851360684"
+    },
+    {
+      "startByteInclusive": 15029,
+      "endByteExclusive": 16277,
+      "sha256": "30a81866c944325472b8ba3b6ae9194757753af82326b24f5de181e07172acfc"
+    }
+  ],
+  "excerptSHA256": "56e1dc4b01121c69cbd4f8235a848be60f62a98879d64592b0af1c36a10ba935",
+  "rights": "Original project manuscript; retain upstream project attribution and license. No third-party proof attachment is copied.",
+  "originalPath": "2026-11-29/b-erdos-purdy.md",
+  "attachment": "near-flat-host-proof.md.txt",
+  "attachmentBytes": 10718,
+  "attachmentIsEntireOriginal": false,
+  "excerptNormalization": "The selected original byte segments are concatenated in their recorded order; one final LF is removed (10,719 concatenated bytes become the 10,718-byte attachment). Segment hashes identify original bytes; excerptSHA256 identifies the resulting UTF-8 attachment."
+}

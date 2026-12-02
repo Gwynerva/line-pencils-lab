@@ -1,0 +1,16 @@
+[
+  {
+    "file": "coordinator.md.txt",
+    "original": "2026-11-29/coordinator.md",
+    "sha256": "1bebdab5a3aeb02b14d258bc9fd596adf27ec0b41812114197280c62db6e289a",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "Contiguous proof-section excerpt; original mathematical text unchanged.",
+    "original_char_interval": [
+      14086,
+      17668
+    ],
+    "original_start_heading": "## Энтропийное исключение широкой полосы с малым числом двоек",
+    "original_end_heading_exclusive": "## Арифметические ядра",
+    "original_sha256": "eb7955db5b885ffd656532f30b164517abcc9a8df25c63edb5bbf8e3486f45d8"
+  }
+]

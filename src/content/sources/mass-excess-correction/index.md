@@ -6,6 +6,7 @@ created: "2026-11-30"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/mass-excess-correction/mass-excess-correction.md.txt"
 sourceType: "article"
+
 ---
 
 Proof manuscript: `2026-11-30/evening/fixed-excess-partition-correction.md`. Includes the small-overlap certificate argument and its real-algebraic decision bound. The parameter is rich mass excess, distinct from constraint excess. Licensing status unknown; no new license assigned.

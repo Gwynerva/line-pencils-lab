@@ -7,7 +7,8 @@ updated: "2026-12-02"
 type: "theorem"
 level: "ordinary"
 sequences: ["c"]
-tags: ["cyclic-groups", "bell-numbers", "exact-subclass"]
+tags: ["cyclic-groups", "bell-numbers", "subclasses"]
+
 ---
 
 ## Statement
@@ -32,10 +33,12 @@ For odd n, choose active primes, one positive exponent level at each active prim
 
 Indeed, on a rich matrix line all characters have the same cosine phase. At each prime power their phase signs agree up to a common signature. Composite ranks are permitted exactly when their prime signatures match, giving the partition. Conversely the Chinese remainder theorem realizes every signature partition and truncates its prime-power levels. Faithfulness can be supplied by one faithful character without changing the attainable profile set.
 
-For even n the 2-primary component has e possible non-scalar levels and contributes one distinguished partition object. Its singleton lowest-level block has ordinary rank two and contributes no rich entry; all other choices are recovered from the unique even rich rank. This gives the second formula. [[source:cyclic-compiler]].
+For even n the 2-primary component has e possible non-scalar levels and contributes one distinguished partition object. Its singleton lowest-level block has ordinary rank two and contributes no rich entry; all other choices are recovered from the unique even rich rank. This gives the second formula. [The cyclic mixed-prime partition law](source:cyclic-compiler).
 
 ## Computation and scope
 
 After factorization, a Bell triangle and the short product compute the count in polynomial time in $\log n$. Trial division includes factorization in an unconditional polynomial-in-n bound. This is the entire stated cyclic class, not all c(n).
 
-The sharp density bound for arbitrary finite orthogonal groups at ranks at least six is proved in [[research:orthogonal-phase-bound]]; it does not replace the exact cyclic count above.
+The sharp density bound for arbitrary finite orthogonal groups at ranks at least six is proved in the [orthogonal phase bound](research:orthogonal-phase-bound); it does not replace the exact cyclic count above.
+
+The complete primary abelian orthogonal class has the quasipolynomial algorithm in the [primary abelian orthogonal compiler](research:primary-abelian-orthogonal-compiler). The Bell formula here is faster and covers cyclic groups of mixed-prime order.

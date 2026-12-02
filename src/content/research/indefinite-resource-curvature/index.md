@@ -1,13 +1,14 @@
 ---
 id: "indefinite-resource-curvature"
 title: "The minimum point resource is neither submodular nor supermodular"
-description: "Two exact Young-diagram diamonds have opposite resource curvatures."
+description: "Explicit abstract and real configurations show that the minimum point budget violates both lattice submodularity and supermodularity."
 created: "2026-12-02"
 updated: "2026-12-02"
 type: "obstruction"
 level: "ordinary"
 sequences: ["b", "c"]
 tags: ["young-diagrams", "submodularity", "counterexample"]
+
 ---
 
 ## Statement
@@ -29,4 +30,4 @@ For a Young-diagram diamond with lower diagram $\lambda$, children $\alpha,\beta
 
 For a profile with r carriers and total mass S, each shared node of multiplicity a satisfies $\binom a2+a\ge3(a-1)$. Hence its total sharing gain obeys $3G\le\binom r2+S$, giving the lower bounds in the table. Rational point configurations attain them and have ordinary pairs. Long-anchor lifts preserve both signs at arbitrarily large orders.
 
-This obstructs replacing the stabilized resource function in [[research:young-resonance-filtration]] by a submodular rank or a supermodular rank without further structure. It is not a scalar counting lower bound. Exact coordinates and the proof are in [[source:resource-curvature]].
+This obstructs replacing the stabilized resource function in the [finite Young-kernel filtration](research:young-resonance-filtration) by a submodular rank or a supermodular rank without further structure. It is not a scalar counting lower bound. Exact coordinates and the proof are in [Both signs of Young resource curvature](source:resource-curvature).

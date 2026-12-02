@@ -8,6 +8,7 @@ type: theorem
 level: ordinary
 sequences: [c]
 tags: [potentials, projective-geometry, fields]
+
 ---
 
 ## Statement
@@ -115,7 +116,7 @@ The denominators are nonzero because their vanishing would make a forbidden coll
 
 The potential equalities $a=d$ and $c=ad$ implement copying and multiplication. A chain of m squaring gates, with rational terminal value two, forces $x^{2^m}=2$. It has nondegenerate real charts: use $P_i=(x_i,3,1)$, $Q_i=(x_i^2,x_i,1)$, $W_i=(3,x_{i+1},1)$ with $x_{i+1}=x_i^2$, and pin the last square with $(3,2,1)$. Direct substitution makes every required triple minor nonzero. Eisenstein gives field degree $2^m$.
 
-This is a labelled gate-system bound, not an intrinsic histogram degree bound. It does not contradict rational recovery from fully supplied numerical star values: those values already contain the necessary field information. Compact radicals and arithmetic circuits can describe the gate chain efficiently. The derivations are documented in [[source:six-potential-compatibility]].
+This is a labelled gate-system bound, not an intrinsic histogram degree bound. It does not contradict rational recovery from fully supplied numerical star values: those values already contain the necessary field information. Compact radicals and arithmetic circuits can describe the gate chain efficiently. The derivations are documented in [Potential equations for incidence reconstruction and compatibility](source:six-potential-compatibility).
 
 
 ## A labelled field can disappear after forgetting incidences
@@ -126,4 +127,4 @@ $$
 \bigl(\{0,1,2\}\times\{0,1,2,3\}\setminus\{(0,0)\}\bigr)\cup\{(17,0)\}.
 $$
 
-Deleting the grid corner leaves two vertical quadruples and seven triples; the remote point restores the horizontal triple and meets no other old secant. Thus even a genuine labelled field obstruction need not survive the numerical profile. It is the forced fifteen-point carrier structure above that makes its $\sqrt5$ obstruction intrinsic. [[source:six-potential-compatibility]]
+Deleting the grid corner leaves two vertical quadruples and seven triples; the remote point restores the horizontal triple and meets no other old secant. Thus even a genuine labelled field obstruction need not survive the numerical profile. It is the forced fifteen-point carrier structure above that makes its $\sqrt5$ obstruction intrinsic. [Potential equations for incidence reconstruction and compatibility](source:six-potential-compatibility)

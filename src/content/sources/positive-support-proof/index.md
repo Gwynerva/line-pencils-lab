@@ -6,6 +6,7 @@ locator: "/line-pencils-lab/sources/positive-support-proof/positive-support-proo
 created: "2026-12-01"
 updated: "2026-12-02"
 sourceType: "article"
+
 ---
 
 Original project manuscript: `2026-12-01/small-clique-algebra.md`. Small algebra construction and the support-preserving annihilator quotient; the dimension bound does not supply a fast multiplication table.

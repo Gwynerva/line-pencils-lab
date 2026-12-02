@@ -1,13 +1,14 @@
 ---
 id: "nonprincipal-field-spectra"
 title: "A profile need not have one least realization field"
-description: "Distinct field alternatives prevent a single canonical field label."
+description: "Explicit real histograms have incomparable minimal fields of realization, while their field intersection no longer realizes the same histogram."
 created: "2026-12-02"
 updated: "2026-12-02"
 type: "obstruction"
 level: "ordinary"
 sequences: ["c"]
 tags: ["fields", "alternatives", "deduplication"]
+
 ---
 
 ## Statement
@@ -24,4 +25,4 @@ In particular there are realizations over $K_k$ and $K_{k+1}$, whose intersectio
 
 ## Proof
 
-The field criterion follows from the inverse theorem and a majority-Galois lemma; those dependencies are material. [[source:field-alternatives]]. Field admission is an **OR** of filters here. Replacing it by a compositum **AND**, or summing conductors without deduplication, gives the wrong count. This is an obstruction to a single-field normal form, not to efficient scalar counting.
+The field criterion follows from the inverse theorem and a majority-Galois lemma; those dependencies are material. [Histograms with several incomparable realization fields](source:field-alternatives). Field admission is an **OR** of filters here. Replacing it by a compositum **AND**, or summing conductors without deduplication, gives the wrong count. This is an obstruction to a single-field normal form, not to efficient scalar counting.

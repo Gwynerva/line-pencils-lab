@@ -1,0 +1,5 @@
+Linear_Space_Types.pdf
+Mark Kim, Line-size types of finite linear spaces: an exhaustive computation up to fifteen points.
+DOI: https://doi.org/10.5281/zenodo.24567131
+Original author: Mark Kim. Licensed CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+PDF reproduced unchanged. Zenodo file MD5: b4615506a17ffbb32a37c2c6fac77442.

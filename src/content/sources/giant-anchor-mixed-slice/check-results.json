@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "exactVolumeComparisons": 260,
+  "bivariateCoefficientComparisons": 144,
+  "threeRankExactCoefficient": {
+    "budgets": [
+      48,
+      24
+    ],
+    "coefficient": 2,
+    "profiles": [
+      [
+        0,
+        8,
+        0
+      ],
+      [
+        6,
+        0,
+        3
+      ]
+    ],
+    "completeCoefficientComparisons": 171
+  },
+  "integerLatticeComparisons": 3444,
+  "bipartiteDegreeSequenceComparisons": 4096,
+  "scope": "Finite rational formula, local-lattice and Gale checks. No asserted finite decomposition threshold or complete realization algorithm is tested."
+}

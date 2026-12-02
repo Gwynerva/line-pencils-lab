@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "p": 5,
+      "algebra": "quadratic field",
+      "halfConic": 3,
+      "blocksBeforeExtraClass": 35,
+      "totalIncidence": 125,
+      "allResidualPairsChecked": 300
+    },
+    {
+      "p": 7,
+      "algebra": "split",
+      "halfConic": 3,
+      "blocksBeforeExtraClass": 77,
+      "totalIncidence": 343,
+      "allResidualPairsChecked": 0
+    },
+    {
+      "p": 13,
+      "algebra": "quadratic field",
+      "halfConic": 7,
+      "blocksBeforeExtraClass": 247,
+      "totalIncidence": 2197,
+      "allResidualPairsChecked": 14196
+    },
+    {
+      "p": 17,
+      "algebra": "quadratic field",
+      "halfConic": 9,
+      "blocksBeforeExtraClass": 425,
+      "totalIncidence": 4913,
+      "allResidualPairsChecked": 41616
+    },
+    {
+      "p": 19,
+      "algebra": "split",
+      "halfConic": 9,
+      "blocksBeforeExtraClass": 551,
+      "totalIncidence": 6859,
+      "allResidualPairsChecked": 0
+    }
+  ],
+  "scope": "Finite exact constructions and residual tests only; the general rational-curve obstruction uses the stated Weil-based proof."
+}

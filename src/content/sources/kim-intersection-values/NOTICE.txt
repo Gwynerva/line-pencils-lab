@@ -1,0 +1,7 @@
+Mark Kim, Counting the possible numbers of intersection points of n lines.
+Zenodo preprint, 1 December 2026. DOI: 10.5281/zenodo.24716348.
+Published article: https://zenodo.org/records/24716348
+Article license: CC BY 4.0, as stated by the Zenodo record.
+The article is linked externally; no local PDF is distributed.
+
+verify-intersection-formula.py and verification.json: original Line Pencils Lab verification material, MIT.

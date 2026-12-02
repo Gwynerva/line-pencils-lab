@@ -6,6 +6,7 @@ created: "2026-12-02"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/b-growth/b-growth.md.txt"
 sourceType: "article"
+
 ---
 
 Preserved proof manuscript: `2026-11-28/b-research-2026-11-28.md`. Individual authorship and literature priority are not established in the manuscript.

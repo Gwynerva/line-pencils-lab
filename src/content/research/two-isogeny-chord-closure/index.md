@@ -8,6 +8,7 @@ sequences: [b, c]
 tags: ["elliptic-curves", "isogenies", "clean-realization"]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -45,7 +46,7 @@ $$
 C^3-bA^2C+abB^2C-2b^2AB^2=0.
 $$
 
-The proof and an exact rational concurrency certificate are supplied in [[source:isogeny-chords]].
+The proof and an exact rational concurrency certificate are supplied in [Two-torsion chords generate a quotient cubic](source:isogeny-chords).
 
 ## Consequence for finite grids
 

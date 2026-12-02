@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "loopless-degree-collapse.md.txt"
 sourceType: "article"
+
 ---
 
 - [loopless-degree-collapse.md.txt](loopless-degree-collapse.md.txt)

@@ -8,6 +8,7 @@ type: "theorem"
 level: "ordinary"
 sequences: ["c"]
 tags: ["pure-triples", "spectrum"]
+
 ---
 
 ## Statement
@@ -35,7 +36,7 @@ $$
 
 The inverse step uses local Green–Tao lemmas and a stronger cubic-growth argument valid for every fixed $K=O(\sqrt n)$. The sharp band estimate also uses the uniform external-secant bound. The arithmetic construction finds nested cyclic subgroups through a second-derivative exponential-sum estimate. A fixed-parameter global structural theorem alone would not justify the growing-parameter range.
 
-The upper spectrum has genuine gaps; counting every integer up to its maximum overcounts the profiles. The formula determines the first correction term, not the exact all-n spectrum or a numerical onset. This is a slice of c(n), not a formula for the whole sequence. [[source:pure-triple-spectrum]].
+The upper spectrum has genuine gaps; counting every integer up to its maximum overcounts the profiles. The formula determines the first correction term, not the exact all-n spectrum or a numerical onset. This is a slice of c(n), not a formula for the whole sequence. [Asymptotic real triple-count spectrum and its missing interval](source:pure-triple-spectrum).
 
 ## A uniform finer deficit
 
@@ -69,8 +70,8 @@ $$
 L=\left\lfloor n^{1/4}\exp\!\left(-\frac{4\log n}{\log\log n}\right)\right\rfloor.
 $$
 
-Only $o(\sqrt n)$ indices are resonant. Every other index excludes an interval of length $\Omega(L\sqrt n)$ inside its own broad band. These intervals are disjoint from one another and from the outer-band gaps, which already exclude $n^{3/2}/9-O(n)$ values. Thus the extra deficit is $\Omega(nL)$; this exceeds $n^{5/4-\epsilon}$ eventually for each fixed $\epsilon>0$. The exact identity and majority inverse, including uniform constants and the distinct-band check, are identified in [[source:pure-triple-spectrum]].
+Only $o(\sqrt n)$ indices are resonant. Every other index excludes an interval of length $\Omega(L\sqrt n)$ inside its own broad band. These intervals are disjoint from one another and from the outer-band gaps, which already exclude $n^{3/2}/9-O(n)$ values. Thus the extra deficit is $\Omega(nL)$; this exceeds $n^{5/4-\epsilon}$ eventually for each fixed $\epsilon>0$. The exact identity and majority inverse, including uniform constants and the distinct-band check, are identified in [Asymptotic real triple-count spectrum and its missing interval](source:pure-triple-spectrum).
 
-The fractional-power correction also excludes several finite formula classes and forces both Euler signs for this slice: [[research:pure-triple-formula-obstructions]].
+The fractional-power correction also excludes several finite formula classes and forces both Euler signs for this slice: the [pure-triple formula obstructions](research:pure-triple-formula-obstructions).
 
-The complete pure-triple layer also has a theoretical exact $n^{O(\sqrt n)}$ algorithm; its cubic few-ordinary submodel has an effective parameter algorithm: [[research:pure-triple-exact-algorithms]].
+The complete pure-triple layer also has a theoretical exact $n^{O(\sqrt n)}$ algorithm; its cubic few-ordinary submodel has an effective parameter algorithm: the [exact pure-triple algorithms](research:pure-triple-exact-algorithms).

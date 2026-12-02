@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "Self-contained derivation in the linked research article and the identified manuscripts"
 sourceType: "article"
+
 ---
 
 G. Korchmáros, G. P. Nagy and N. Pace, [*k-nets embedded in a projective plane over a field*](https://arxiv.org/abs/1306.5779), establish the classical characteristic-zero cross-ratio restrictions and exclusion of five-nets. These facts are used as context rather than claimed as new results.

@@ -1,0 +1,37 @@
+[
+  {
+    "file": "c-ridge-margin-inverse.md.txt",
+    "original": "2026-11-29/c-ridge-margin-inverse.md",
+    "sha256": "df27553e90b404edfeda0c87e76b8f864499509238a4758fdf99143944eb855e",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-ridge-joint-high-types.md.txt",
+    "original": "2026-11-29/c-ridge-joint-high-types.md",
+    "sha256": "c4b16049a507e914882995dbc3a299e8d07b0ddc1d00e7feb00ac9389c1366b6",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-ridge-exact-mask-rounding.md.txt",
+    "original": "2026-11-29/c-ridge-exact-mask-rounding.md",
+    "sha256": "abd8bf41a0ea028051fb809f5291ec6130ab4ff5a2a327fab2422d2cdde220dd",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-ridge-number-field.md.txt",
+    "original": "2026-11-29/c-ridge-number-field.md",
+    "sha256": "2e5b904bb203f0ba7846b63c2d7701b0431787c0d24b6fdc63de4a6fce74792e",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-ridge-moment-compression.md.txt",
+    "original": "2026-11-29/c-ridge-moment-compression.md",
+    "sha256": "7c3c2e8aa488d1bb25522280d6f37fcd97c5c67ee5a03198cd5064847f7cb187",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  }
+]

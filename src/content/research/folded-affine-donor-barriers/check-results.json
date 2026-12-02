@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "q": 4,
+      "rows": 8,
+      "squares": 24,
+      "homogeneousNullity": 15,
+      "gaugeDimension": 15,
+      "orthogonality": true,
+      "randomGaugeLabelings": 20
+    },
+    {
+      "q": 8,
+      "rows": 32,
+      "squares": 448,
+      "homogeneousNullity": 63,
+      "gaugeDimension": 63,
+      "orthogonality": true,
+      "randomGaugeLabelings": 20
+    },
+    {
+      "q": 16,
+      "rows": 128,
+      "squares": 7680,
+      "homogeneousNullity": 255,
+      "gaugeDimension": 255,
+      "orthogonality": true,
+      "randomGaugeLabelings": 20
+    }
+  ],
+  "scope": "Exact finite square incidence, rank, orthogonality and gauge-label tests. Finite checks do not prove eventual classification or external character-sum inputs."
+}

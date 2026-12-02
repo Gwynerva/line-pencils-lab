@@ -5,9 +5,10 @@ description: "Arbitrary free group rank reduces to an integer model with an expl
 type: theorem
 level: ordinary
 sequences: [b, c]
-tags: ["cubic-curves", "pure-triples", "exact-subclass"]
+tags: ["cubic-curves", "pure-triples", "subclasses"]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -28,7 +29,7 @@ $$
 B(n)=A(n)+\mathbf1_{n\ge6,\ n\bmod8\in\{0,6\}}.
 $$
 
-These are complete rank-free classes, each realizable on any fixed smooth real cubic. Their histogram counts are $A(n)+1$ and $B(n)+1$. The same spectra occur on cuspidal and split-nodal cubics respectively. They are proper subclasses of [[research:pure-triple-spectrum]].
+These are complete rank-free classes, each realizable on any fixed smooth real cubic. Their histogram counts are $A(n)+1$ and $B(n)+1$. The same spectra occur on cuspidal and split-nodal cubics respectively. They are proper subclasses of the [complete pure-triple spectrum](research:pure-triple-spectrum).
 
 ## Proof
 
@@ -38,7 +39,7 @@ For the torsion-free model, the zero-sum index triples form an antichain in the 
 
 For $\mathbb Z\times C_2$, split the parameters into sets of sizes $a,b$. Zero triples are either three in the first component or one in the first and two in the second. Strong Sperner bounds the latter by the sum of the $a$ middle ranks of the two-subset order on $b$ elements. Aligned arithmetic progressions attain both contributions simultaneously. Maximizing over $a+b=n$ gives exactly the period-eight correction above. The torsion-free interval embeds in this model; only the additional maximum needs a new witness.
 
-Proofs, explicit rational parametrizations, and exact group/projective checks: [[source:small-torsion-cubic]]. The condition concerns generated torsion, even when individual chosen points have infinite order.
+Proofs, explicit rational parametrizations, and exact group/projective checks: [Exact triple-count spectra for cubic groups with small torsion](source:small-torsion-cubic). The condition concerns generated torsion, even when individual chosen points have infinite order.
 
 ## Torsion of order three: an extremal formula
 

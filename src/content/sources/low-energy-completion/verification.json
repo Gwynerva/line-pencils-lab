@@ -1,0 +1,7 @@
+{
+  "check": "python check_near_max_mass_energy_count.py",
+  "exit_code": 0,
+  "stdout": "PASS 6670 energy-Barnes,18-prefix and full near-maxmass identities; Fstates=181237",
+  "scope": "Exact partition, prefix and algebraic full-band identities; no numerical dense-decomposition cutoff certified.",
+  "large_integer_serialization": "Runnable count result is serialized as a decimal string."
+}

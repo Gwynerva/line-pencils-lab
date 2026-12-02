@@ -8,6 +8,7 @@ type: "lemma"
 level: "auxiliary"
 sequences: ["c"]
 tags: ["projection", "exact-construction", "coordinate-height"]
+
 ---
 
 ## Statement
@@ -24,4 +25,4 @@ This matrix preserves the rank of every set of at most three input vectors. Ever
 
 For three columns X, expand $\det(P(t)X)$. Distinct ordered triples of row indices have distinct exponents $j_1+Bj_2+B^2j_3$; their coefficients are integer minors of size at most $6H^3$. A nonzero integer polynomial with coefficients bounded by C cannot vanish at an integer $t\ge C+2$, since its leading term dominates all smaller terms. The two-column and one-column arguments use the first two rows and individual rows respectively. Linear maps cannot raise rank, so dependent sets are preserved as well.
 
-Rational inputs can first be cleared to integer homogeneous representatives. The construction is polynomial in the input size and preserves existing real dependencies; it does not turn abstract finite-field designs into real configurations. [[source:exact-projection]].
+Rational inputs can first be cleared to integer homogeneous representatives. The construction is polynomial in the input size and preserves existing real dependencies; it does not turn abstract finite-field designs into real configurations. [An explicit incidence-preserving projection](source:exact-projection).

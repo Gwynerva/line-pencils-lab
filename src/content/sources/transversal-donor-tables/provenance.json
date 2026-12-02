@@ -1,0 +1,22 @@
+{
+  "path": "2026-11-29/b-transversal-tables.md",
+  "sha256": "dd750c22afaece577b6150a677b293751dc8c154d94022bbaa3692eb8f40a42c",
+  "bytes": 49435,
+  "rights": "Original project manuscript rights retained; individual original authorship not established.",
+  "newLabChecker": {
+    "file": "check-long-class-completion.py",
+    "license": "MIT",
+    "basis": "New independent finite-field incidence checks; no historical verdict imports",
+    "privateOriginalCheckerSHA256": [
+      {
+        "file": "check-transversal-independent.py",
+        "sha256": "832e97b1c709386636b160474587714c1129c13dbe61cd553becef7431567587"
+      },
+      {
+        "file": "check-transversal-binary-fields.py",
+        "sha256": "dc0a5ec7181cd2ae654e461fc0696a2635742f24e07e86d49c3812406b73925f"
+      }
+    ],
+    "adaptation": "Combine the prime/binary checks into one standalone file; output path is relative to the checker, no dependency on the private audit directory."
+  }
+}

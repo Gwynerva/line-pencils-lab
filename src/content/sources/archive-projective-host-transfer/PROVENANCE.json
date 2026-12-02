@@ -1,0 +1,23 @@
+[
+  {
+    "file": "c-projective-height-secants-transfer.md.txt",
+    "original": "2026-11-29/c-projective-height-secants-transfer.md",
+    "sha256": "96971578bba5f1d878c60435d4582ddd12549c997d119fe068ce724f1bd9893e",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-projective-coefficient-marked-transfer.md.txt",
+    "original": "2026-11-29/c-projective-coefficient-marked-transfer.md",
+    "sha256": "e978208a793df8cbcac4f72b9c42e1bcc5d83da0c8c983d55b7787ac9eea90bf",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-projective-height-number-field.md.txt",
+    "original": "2026-11-29/c-projective-height-number-field.md",
+    "sha256": "bf621fa58491c3d737a3bc96380560481b735262b47a2e9ac7f7dab65a6139de",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  }
+]

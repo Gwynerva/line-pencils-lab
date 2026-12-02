@@ -1,0 +1,84 @@
+{
+  "files": [
+    {
+      "file": "b-frobenius-carriers.md.txt",
+      "original": "2026-11-29/b-frobenius-carriers.md",
+      "originalSha256": "c163893d36a86b48e858febd7f2d67bf8a3d5057dffabe65bd787439b4355f05",
+      "originalByteRange": [
+        0,
+        7353
+      ],
+      "sha256": "c163893d36a86b48e858febd7f2d67bf8a3d5057dffabe65bd787439b4355f05",
+      "bytes": 7353,
+      "kind": "exact original",
+      "license": "unknown; original rights retained"
+    },
+    {
+      "file": "b-masked-sylow-barrier.md.txt",
+      "original": "2026-11-29/b-masked-sylow-barrier.md",
+      "originalSha256": "26ddffc3618e6406c83029d243fa4439ebaeebf3b84fa4b188480183a1f77a6c",
+      "originalByteRange": [
+        0,
+        13201
+      ],
+      "sha256": "26ddffc3618e6406c83029d243fa4439ebaeebf3b84fa4b188480183a1f77a6c",
+      "bytes": 13201,
+      "kind": "exact original",
+      "license": "unknown; original rights retained"
+    },
+    {
+      "file": "product-fibre-budgets.md.txt",
+      "original": "2026-11-29/b-product-transport.md",
+      "originalSha256": "7e092b706501d23dca62629d036874950e5a1712739a9b3b46a85d11c8342028",
+      "originalByteRange": [
+        0,
+        8401
+      ],
+      "sha256": "6436a73e36de6eafbf5ac9dcaaa2f344cf30bc595f5a0c32f0816024462df7be",
+      "bytes": 8401,
+      "kind": "selected exact excerpt",
+      "license": "unknown; original rights retained"
+    },
+    {
+      "file": "affine-subspace-resource.md.txt",
+      "original": "2026-11-29/b-product-transport.md",
+      "originalSha256": "7e092b706501d23dca62629d036874950e5a1712739a9b3b46a85d11c8342028",
+      "originalByteRange": [
+        21646,
+        25225
+      ],
+      "sha256": "2ad7abc214d77b80752517093b04f5592699c2f633956a8463a28dd6b06c765a",
+      "bytes": 3579,
+      "kind": "selected exact excerpt",
+      "license": "unknown; original rights retained"
+    },
+    {
+      "file": "abelian-translation-orbits.md.txt",
+      "original": "2026-11-29/b-sylow-directional-sidon.md",
+      "originalSha256": "1c5c15bba80e8dbd64cd01a28c14760a224f8aadd25d822eec1fcdfd6024cb17",
+      "originalByteRange": [
+        6028,
+        8911
+      ],
+      "sha256": "7861a4faf964e4d2d46103c6bdc0419f154c8679ad66201acf82f3ad445053ae",
+      "bytes": 2883,
+      "kind": "selected exact excerpt",
+      "license": "unknown; original rights retained"
+    },
+    {
+      "file": "conjugation-chord-coordinates.md.txt",
+      "original": "2026-11-29/b-conjugation-channel.md",
+      "originalSha256": "b72af18325c7783ec3d3da66e8a15c608720e2df6871f06f441b1300bde2f2c9",
+      "originalByteRange": [
+        0,
+        2073
+      ],
+      "sha256": "32a9adae05b11e72d3dd05fe537b8d9efb123252f034825b348f146cccafbb10",
+      "bytes": 2073,
+      "kind": "selected exact excerpt",
+      "license": "unknown; original rights retained"
+    }
+  ],
+  "newPresentationLicense": "CC-BY-4.0",
+  "importedFilesRetainUnknownLicense": true
+}

@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "universal-graph-join-cost-compiler.md.txt"
 sourceType: "article"
+
 ---
 
 - [universal-graph-join-cost-compiler.md.txt](universal-graph-join-cost-compiler.md.txt)

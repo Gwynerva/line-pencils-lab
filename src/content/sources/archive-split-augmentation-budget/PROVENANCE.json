@@ -1,0 +1,16 @@
+[
+  {
+    "file": "c-split-augmentation-exact.md.txt",
+    "original": "2026-11-29/c-split-augmentation-exact.md",
+    "sha256": "5acc1f8d7e5db99e0c7172c3c8f1839419ef675a0b912dd41956df22c15fc70b",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-split-augmentation-limit.md.txt",
+    "original": "2026-11-29/c-split-augmentation-limit.md",
+    "sha256": "9b4a040a8b52bf0a579e5ab5c5572efda7b0d4c05bb02e986d647fd43416635c",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  }
+]

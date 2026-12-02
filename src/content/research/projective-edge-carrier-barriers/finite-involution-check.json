@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "p": 5,
+      "involutions": 25,
+      "split": 15,
+      "nonsplit": 10,
+      "totalIncidences": 60,
+      "physicalEdges": 15,
+      "allEdgePairs": 105,
+      "finiteCrossratioTests": 15
+    },
+    {
+      "p": 7,
+      "involutions": 49,
+      "split": 28,
+      "nonsplit": 21,
+      "totalIncidences": 168,
+      "physicalEdges": 28,
+      "allEdgePairs": 378,
+      "finiteCrossratioTests": 105
+    },
+    {
+      "p": 11,
+      "involutions": 121,
+      "split": 66,
+      "nonsplit": 55,
+      "totalIncidences": 660,
+      "physicalEdges": 66,
+      "allEdgePairs": 2145,
+      "finiteCrossratioTests": 990
+    },
+    {
+      "p": 13,
+      "involutions": 169,
+      "split": 91,
+      "nonsplit": 78,
+      "totalIncidences": 1092,
+      "physicalEdges": 91,
+      "allEdgePairs": 4095,
+      "finiteCrossratioTests": 2145
+    },
+    {
+      "p": 17,
+      "involutions": 289,
+      "split": 153,
+      "nonsplit": 136,
+      "totalIncidences": 2448,
+      "physicalEdges": 153,
+      "allEdgePairs": 11628,
+      "finiteCrossratioTests": 7140
+    }
+  ],
+  "scope": "Every involution, full block, edge-pair uniqueness and finite-chart quadratic sign for five prime orders; no asymptotic spectral or random-thinning theorem checked."
+}

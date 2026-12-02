@@ -6,6 +6,7 @@ locator: "/line-pencils-lab/sources/orbit-dag-proof/orbit-dag-proof.md.txt"
 created: "2026-12-01"
 updated: "2026-12-02"
 sourceType: "article"
+
 ---
 
 Original project manuscript: `2026-12-01/b-subquadratic-exponent.md`. Sections 2–3: cyclic transversal triangles and the distinction between graph states and histograms.

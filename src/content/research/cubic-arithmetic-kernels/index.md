@@ -7,7 +7,8 @@ updated: "2026-12-02"
 type: theorem
 level: ordinary
 sequences: [c]
-tags: [cubic-groups, exact-subclass]
+tags: [cubic-groups, subclasses]
+
 ---
 
 ## Statement
@@ -79,10 +80,12 @@ An element is omitted when its condition fails. This strip need not be an intege
 
 To prove this, the ordered closure defect $D$ of any finite subset is either zero or at least $s-1$. Quotient by its translation stabilizer of size $q$. At most one quotient element has a reflection preserving the quotient set; two would create an additional translation. If there are $t\ge2$ cosets, at least $t-1$ rows fail, giving $D\ge q^2(t-1)\ge s-1$. A single nonclosed coset has $D=s^2$. The identity $6W=s^2-D+3H_A+2F_A$, with $H_A\le s$ and $F_A\le3$, now bounds every noncoset by $L(s)$. A closed coset has $H_A=s$ and either one flex when $3\nmid s$, or zero or three when $3\mid s$. Subgroup and flex-free translate existence give precisely the divisibility conditions displayed above.
 
-The torsion-free and two-torsion spectra are treated separately in [[research:small-torsion-cubic-spectra]].
+The torsion-free and two-torsion spectra are treated separately in [small-torsion cubic spectra](research:small-torsion-cubic-spectra).
 
 ## Use and scope
 
-The prime-power interval counts use arithmetic on $O(\log N+\log s)$-bit integers. The top-strip pairs $(s,W)$ are counted by elementary divisor sums. Neither the general complement map nor a polynomial bound on numerical-state size prepares the unknown middle-density support. External points off the cubic and arbitrary real profiles remain outside these formulas. Full proofs and provenance: [[source:cubic-arithmetic-kernels]]. A restricted-family counterexample to generic image counting is [[research:cubic-mask-image-hardness]].
+The prime-power interval counts use arithmetic on $O(\log N+\log s)$-bit integers. The top-strip pairs $(s,W)$ are counted by elementary divisor sums. Neither the general complement map nor a polynomial bound on numerical-state size prepares the unknown middle-density support. External points off the cubic and arbitrary real profiles remain outside these formulas. Full proofs and provenance: [Arithmetic formulas for cubic subset triple spectra](source:cubic-arithmetic-kernels). A restricted-family counterexample to generic image counting is the [graph-restricted cubic image count](research:cubic-mask-image-hardness).
 
 The local standard-library [verification script](verify.py) checks complement identities and the closure-defect gap on all subsets of several small cyclic and noncyclic groups, and the specified top strip in four finite cyclic groups. These checks supplement the proofs without establishing their unbounded hypotheses.
+
+Two different exact families use the dual geometry of cubic groups: the [prime cubic-secant count](research:prime-cubic-secant-count) counts private extensions with bounded undesignated rich lines, while the [cyclic three-family count](research:cyclic-three-net-count) counts masks and extensions of a three-family grid with no undesignated rich lines. Neither formula counts arbitrary cubic subsets or all of c(n).

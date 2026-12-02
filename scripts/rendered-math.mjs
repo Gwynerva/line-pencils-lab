@@ -42,6 +42,8 @@ export function assertRenderedMath(markdown,html,label){
  assert.equal(rendered,formulas.length,`${label}: missing or unrendered mathematics (expected ${formulas.length}, found ${rendered})`);
  const entities={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"};
  const annotations=[...html.matchAll(/<annotation\b[^>]*\bencoding=["']application\/x-tex["'][^>]*>([\s\S]*?)<\/annotation>/g)].map(m=>m[1].replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos);/gi,(_,code)=>code[0]==='#'?String.fromCodePoint(parseInt(code.slice(code[1]?.toLowerCase()==='x'?2:1),code[1]?.toLowerCase()==='x'?16:10)):entities[code.toLowerCase()]));
- assert.deepEqual(annotations,formulas,`${label}: rendered formula text differs from Markdown`);
+ // HTML parsing normalizes source line endings; preserve every other TeX character.
+ const lineEndings=value=>value.replace(/\r\n?/g,'\n');
+ assert.deepEqual(annotations.map(lineEndings),formulas.map(lineEndings),`${label}: rendered formula text differs from Markdown`);
  return rendered;
 }

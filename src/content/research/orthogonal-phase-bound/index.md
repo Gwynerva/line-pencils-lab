@@ -1,13 +1,14 @@
 ---
 id: orthogonal-phase-bound
 title: "A sharp phase bound for all finite orthogonal groups at high ranks"
-description: "Modular cubes give the exact exponent at every rank, including composite ranks."
+description: "Sharp bounds control rich-line multiplicities in configurations built from finite orthogonal groups."
 created: "2026-12-01"
 updated: "2026-12-02"
 type: theorem
 level: ordinary
 sequences: [c]
 tags: [orthogonal-groups, sharp-bound, phases]
+
 ---
 
 ## Statement
@@ -56,8 +57,10 @@ $$
 
 There are at most three orbits. Two orbits force a common axis. With three, either the orders have type $(2,2,m)$, again with a unique high-order axis, or type $(2,3,m)$ with $m\le5$. Thus all rotations of order at least six share an axis, contradicting noncommuting quaternion directions. All high-rank isoclinic elements therefore commute, even at different angles, and conjugation preserves their generated subgroup A. Every high-rank cyclic line lies in a coset of A and cannot extend outside it. This proves the exact multiplicity relation and the bound.
 
-Finally take all phase vectors in $(\mathbb Z/2k\mathbb Z)^d$ with the same coordinate parity, acting by planar rotations. There are $2k^d$ elements; the projective configuration is pure k with $t_k=(2k)^{d-1}$. Every isoclinic circle extends to its full k-cycle, so no additional rich ranks occur. The exact subgroup argument is documented in [[source:orthogonal-phase-bound]].
+Finally take all phase vectors in $(\mathbb Z/2k\mathbb Z)^d$ with the same coordinate parity, acting by planar rotations. There are $2k^d$ elements; the projective configuration is pure k with $t_k=(2k)^{d-1}$. Every isoclinic circle extends to its full k-cycle, so no additional rich ranks occur. The exact subgroup argument is documented in [Sharp incidence bounds for finite orthogonal group configurations](source:orthogonal-phase-bound).
 
 ## Related classes
 
-The complete cyclic image has the faster arithmetic count in [[research:cyclic-orthogonal-count]]. The octonion restriction is different: [[research:octonion-profile-collapse]]. Generic metrics or tensor products can destroy phase coincidences; they do not supply a way around this theorem while retaining its finite-group hypotheses.
+The complete cyclic image has the faster arithmetic count in the [cyclic orthogonal count](research:cyclic-orthogonal-count). The octonion restriction is different: the [octonion profile classification](research:octonion-profile-collapse). Generic metrics or tensor products can destroy phase coincidences; they do not supply a way around this theorem while retaining its finite-group hypotheses.
+
+All representations of all primary abelian groups can be compiled exactly by the [primary abelian orthogonal compiler](research:primary-abelian-orthogonal-compiler), which uses the normal-core theorem for its prime-exponent nonabelian specialization.

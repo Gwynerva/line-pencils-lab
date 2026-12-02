@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "excerptConvention": "Unchanged contiguous UTF-8 byte slice; end is exclusive.",
+  "records": [
+    {
+      "file": "projective-labelwise-character-extension.md.txt",
+      "originalArchivePath": "2026-11-29/b-singer-labelwise-characters.md",
+      "originalSHA256": "a3f59417b09dfb28cd3d71803aabd1e83fa187b25e1b72525dd9969fff83a3cd",
+      "originalBytes": 11467,
+      "byteInterval": {
+        "startInclusive": 125,
+        "endExclusive": 11467,
+        "convention": "zero-based half-open over original file bytes"
+      },
+      "lineInterval": {
+        "firstOneBased": 3,
+        "lastOneBased": 57,
+        "lastLinePartial": false
+      },
+      "excerptSHA256": "e455c75aea0fdc44f8249d0366f1b3e102594abd676e1c30c3e6200d0a2d7dc6",
+      "excerptBytes": 11342,
+      "retainedScientificInput": "Projective theorem, homogenization, leading norm phases, bounded-degree tag descent and character count with gcd(d,m)=1.",
+      "requiredDependencies": "Uses the existing additive character tied-square proof for monic power testing/tag descent and its character-sum input. Keep the scalar-phase argument and gcd limitation."
+    }
+  ]
+}

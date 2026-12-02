@@ -1,0 +1,38 @@
+[
+  {
+    "file": "b-affine-cut-counterexample.md.txt",
+    "sha256": "84d580575ac2c1dbce296c8ca22dcd206d8fd82c740f73d6eaba3e3732b26107",
+    "original": [
+      "2026-11-29/b-affine-cut-counterexample.md"
+    ],
+    "license": "Original rights retained; no new license assigned.",
+    "adaptation": "None; original bytes preserved."
+  },
+  {
+    "file": "b-gram-cut-counterexample.md.txt",
+    "sha256": "5da0dcbaee70bd2e3e7846174472143cf3ee8469d95b3fcf82cfe57b0ef901bc",
+    "original": [
+      "2026-11-29/b-gram-cut-counterexample.md"
+    ],
+    "license": "Original rights retained; no new license assigned.",
+    "adaptation": "None; original bytes preserved."
+  },
+  {
+    "file": "check-residual-cuts.py",
+    "sha256": "f9e30019102ff4b9dfc13be83693509eb9f718b8d0b081f1527c3e0b7f10f4c6",
+    "original": [
+      "New independent exact rational implementation or output of the finite residual certificates."
+    ],
+    "license": "MIT.",
+    "adaptation": "New Lab verification material."
+  },
+  {
+    "file": "check-results.json",
+    "sha256": "73db65997c52546e59a24f9fbb54574836516059c285fcf13a6cc1a3f26254ba",
+    "original": [
+      "New independent exact rational implementation or output of the finite residual certificates."
+    ],
+    "license": "CC BY 4.0 for new verification metadata.",
+    "adaptation": "New Lab verification material."
+  }
+]

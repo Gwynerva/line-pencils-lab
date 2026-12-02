@@ -1,5 +1,32 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import '../styles/search.css';
+import fs from 'node:fs';
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+// Use the same Lucide symbols as ContentIcon, directly in the supported result template.
+const names={research:'flask-conical',sequences:'chart-no-axes-combined',website:'globe',article:'file-text',book:'book-open-text',other:'archive',person:'user-round',ai:'bot',organization:'building'};
+const icons=Object.fromEntries(Object.entries(names).map(([key,name])=>{
+ const source=fs.readFileSync(new URL(import.meta.resolve(`@lucide/astro/icons/${name}`)),'utf8');
+ const nodes=JSON.parse(source.match(/const iconData: LucideIconData = (.*);/)[1]).node;
+ return [key,`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${nodes.map(([tag,props])=>`<${tag} ${Object.entries(props).map(([k,v])=>`${k}="${v}"`).join(' ')}></${tag}>`).join('')}</svg>`];
+}));
+const variants=[['kind','research','research'],['kind','sequences','sequences'],['sourceType','website','website'],['sourceType','article','article'],['sourceType','book','book'],['sourceType','other','other'],['authorType','ai','ai'],['authorType','organization','organization'],['authorType','person','person']];
+const iconTemplate=variants.map(([field,value,icon])=>`{{#if eq(meta.${field}, "${value}")}}${icons[icon]}{{/if}}`).join('');
+const resultTemplate=`<li class="lab-search-result"><div class="lab-result-row"><span class="lab-result-icon">${iconTemplate}</span><div class="lab-result-content"><h2><a href="{{ url | safeUrl }}">{{ meta.title }}</a></h2>{{#if excerpt}}<p>{{+ excerpt +}}</p>{{/if}}</div></div>{{#if sub_results}}<ul class="lab-sub-results">{{#each sub_results as sub}}<li><a href="{{ sub.url | safeUrl }}">{{ sub.title }}</a><p>{{+ sub.excerpt +}}</p></li>{{/each}}</ul>{{/if}}</li>`;
 ---
-<Layout title="Search"><section class="page-heading"><p class="eyebrow">Across the library</p><h1>Search</h1><p class="lead">Search statements, proofs, source notes, and mathematical notation. Refine by sequence, importance, type, or tag.</p></section><link href={`${base}/pagefind/pagefind-ui.css`} rel="stylesheet"/><div id="search"></div><p id="search-error" hidden>Search could not load. Browse the <a href={`${base}/research/`}>Research Heap</a> or download the <a href={`${base}/api/v1/catalog.json`}>full text catalog</a>.</p><noscript><p>Search needs JavaScript. You can browse all research and sources, or download the full text JSON catalog.</p></noscript><script is:inline define:vars={{base}}>const script=document.createElement('script');script.src=base+'/pagefind/pagefind-ui.js';script.onload=()=>{new PagefindUI({element:'#search',showSubResults:true,showImages:false,baseUrl:base+'/',autofocus:true});};script.onerror=()=>{document.getElementById('search-error').hidden=false;};document.body.appendChild(script);</script></Layout>
+<Layout title="Search"><section class="page-heading"><p class="eyebrow">Across the library</p><h1>Search</h1><p class="lead">Search statements, proofs, source notes, and mathematical notation. Refine by sequence, importance, type, tag, or credited contributor.</p></section>
+<link href={`${base}/pagefind/pagefind-component-ui.css`} rel="stylesheet"/>
+<div id="search" class="lab-search">
+<pagefind-config preload bundle-path={`${base}/pagefind/`} base-url={`${base}/`}></pagefind-config>
+<pagefind-input autofocus placeholder="Search the library"></pagefind-input>
+<div class="lab-search-layout"><aside aria-label="Search filters"><p id="filter-loading" role="status">Loading filters…</p><pagefind-filter-pane open="sequence,importance,type"></pagefind-filter-pane></aside><div class="lab-search-matches"><pagefind-summary></pagefind-summary><pagefind-results><script is:inline type="text/pagefind-template" set:html={resultTemplate}/></pagefind-results></div></div>
+</div>
+<p id="search-error" hidden>Search could not load. Browse the <a href={`${base}/research/`}>Research Heap</a> or download the <a href={`${base}/api/v1/catalog.json`}>full text catalog</a>.</p>
+<noscript><p>Search needs JavaScript. Browse the <a href={`${base}/research/`}>Research Heap</a> and <a href={`${base}/sources/`}>Sources</a>, or download the <a href={`${base}/api/v1/catalog.json`}>full text catalog</a>.</p></noscript>
+<script is:inline define:vars={{base}}>const script=document.createElement('script');script.src=base+'/pagefind/pagefind-component-ui.js';script.onerror=()=>{document.getElementById('filter-loading').hidden=true;document.getElementById('search-error').hidden=false;};script.onload=()=>{
+ const input=document.querySelector('pagefind-input');let userInteracted=false;
+ const interacted=()=>{userInteracted=true;};document.addEventListener('pointerdown',interacted,{once:true});document.addEventListener('keydown',interacted,{once:true});
+ const update=()=>{if(document.querySelector('#search .pf-error')){document.getElementById('filter-loading').hidden=true;document.getElementById('search-error').hidden=false;return;}if(!userInteracted&&input?.querySelector('input'))input.focus();const filters=document.querySelector('pagefind-filter-pane');if(filters?.querySelector('input'))document.getElementById('filter-loading').hidden=true;};
+ const observer=new MutationObserver(update);observer.observe(document.getElementById('search'),{childList:true,subtree:true});update();
+};document.body.appendChild(script);</script>
+</Layout>

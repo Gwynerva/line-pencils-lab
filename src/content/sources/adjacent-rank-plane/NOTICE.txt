@@ -1,0 +1,3 @@
+New English exposition: CC BY 4.0. New Lab verification code: MIT.
+Imported code and source material retain their original rights; no additional license is assigned.
+See index.md and provenance.json for origins and verification scope.

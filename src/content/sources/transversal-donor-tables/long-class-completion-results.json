@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "nonextendibleFamilies": [
+    {
+      "p": 3,
+      "cocycleFailures": 4
+    },
+    {
+      "p": 5,
+      "cocycleFailures": 24
+    },
+    {
+      "p": 7,
+      "cocycleFailures": 60
+    },
+    {
+      "p": 11,
+      "cocycleFailures": 180
+    },
+    {
+      "p": 13,
+      "cocycleFailures": 264
+    }
+  ],
+  "commonAdditiveCompletions": 60,
+  "scope": "Exact finite intersection and missing-permutation checks, not a proof of Bruck or existence of a conditional mixed catalogue.",
+  "binaryFieldChecks": [
+    {
+      "q": 4,
+      "nonextensionCocycleFailures": 12,
+      "commonAdditiveCompletion": "PASS"
+    },
+    {
+      "q": 8,
+      "nonextensionCocycleFailures": 84,
+      "commonAdditiveCompletion": "PASS"
+    }
+  ]
+}

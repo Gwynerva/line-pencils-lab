@@ -1,14 +1,15 @@
 ---
 import '../styles/site.css';
+import '../styles/interactions.css';
 import {Sun,Moon,Monitor} from '@lucide/astro';
 import {themeBootstrap} from '../lib/themes.mjs';
 import 'katex/dist/katex.min.css';
 import logo from '../../public/logo.svg?raw';
 const {title,description='A working mathematical library of line intersection profiles.',indexPage=false}=Astro.props;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
-const nav=[['b(n)','sequences/b/'],['c(n)','sequences/c/'],['d(n)','sequences/d/'],['Research Heap','research/'],['Sources','sources/'],['Search','search/']];
+const nav=[['b(n)','sequences/b/'],['c(n)','sequences/c/'],['d(n)','sequences/d/'],['Research Heap','research/'],['Sources','sources/'],['Contributors','contributors/'],['Search','search/']];
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><meta name="description" content={description}/><title>{title} · Line Pencils Lab</title><meta property="og:title" content={`${title} · Line Pencils Lab`}/><meta property="og:description" content={description}/><meta property="og:type" content="article"/><link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`}/><link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}/><script is:inline set:html={themeBootstrap}/></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><meta name="description" content={description}/><title>{title} · Line Pencils Lab</title><meta property="og:title" content={`${title} · Line Pencils Lab`}/><meta property="og:description" content={description}/><meta property="og:type" content="article"/><link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`}/><link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}/><script is:inline set:html={themeBootstrap}/></head><body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="header-inner"><a class="brand" href={`${base}/`}><span class="brand-mark" aria-hidden="true" set:html={logo}/><span>Line Pencils <strong>Lab</strong></span></a><nav aria-label="Main navigation">{nav.map(([label,path])=><a aria-current={Astro.url.pathname===`${base}/${path}`?'page':undefined} href={`${base}/${path}`}>{label}</a>)}</nav><button id="theme" class="theme" aria-label="Change color theme" title="Change color theme"><Sun class="theme-sun" size={20} aria-hidden="true"/><Moon class="theme-moon" size={20} aria-hidden="true"/><Monitor class="theme-auto" size={20} aria-hidden="true"/></button></div></header>
 <main id="main" data-pagefind-body={indexPage?true:undefined}><slot/></main>
@@ -17,6 +18,8 @@ const nav=[['b(n)','sequences/b/'],['c(n)','sequences/c/'],['d(n)','sequences/d/
 import {readableDate} from '../lib/dates.mjs';
 import {themeState} from '../lib/themes.mjs';
 import {activateDiagrams} from '../lib/diagrams';
+import {activateLinkPreviews} from '../lib/link-previews.mjs';
+activateLinkPreviews();
 void activateDiagrams();
 function refreshDates(){document.querySelectorAll<HTMLTimeElement>('time[data-relative-date]').forEach(time=>{time.textContent=readableDate(time.dataset.relativeDate!);});}
 refreshDates();setInterval(refreshDates,60000);

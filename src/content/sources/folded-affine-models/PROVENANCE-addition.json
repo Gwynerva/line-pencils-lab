@@ -1,0 +1,28 @@
+{
+  "owner": "source:folded-affine-models",
+  "originalArchivePath": "2026-11-29/b-fixed-factor-affine-slices.md",
+  "originalSHA256": "b5d855f4659e81e960ae8743d34aa11361b1b2592435c307fdb60d2807ac043b",
+  "originalBytes": 12511,
+  "segments": [
+    {
+      "startByteInclusive": 103,
+      "endByteExclusive": 436,
+      "sha256": "0f4961ef03bffc1a4287c1782228909917dd4fda71d7606af0cd5e296465f7e3",
+      "bytes": 333
+    },
+    {
+      "startByteInclusive": 3407,
+      "endByteExclusive": 5911,
+      "sha256": "1990def4a249813a021baca11b9caa2adf22829b324c1bd3dc778ee74cdb1a90",
+      "bytes": 2504
+    }
+  ],
+  "assembly": "Exact first setup segment, two inserted LF separators, exact bounded-local-slices statement/proof segment; no text rewriting.",
+  "attachment": "bounded-local-slices.md.txt",
+  "attachmentSHA256": "0ef2ef82d0eaca4607cdc8135acce3a6a34c69d6ab9b16dceacd83f57d0f8add",
+  "attachmentBytes": 2839,
+  "rights": "Imported project manuscript: original rights retained; individual authorship and separate redistribution licence not established. No MIT/CC licence assigned to imported proof.",
+  "retained": "Fixed outer layers and bounded number of local supporting lines; incidence ceiling and complete proof.",
+  "excluded": "One-local-line special case; entropy/generating-function/tail assertions; arbitrary-slice budget already in donor-color-coverage; open packing-array targets.",
+  "publicWrites": false
+}

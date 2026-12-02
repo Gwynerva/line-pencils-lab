@@ -1,0 +1,18 @@
+{
+  "status": "PASS rational constants and inequalities",
+  "integerConvexityChecks": 10201,
+  "realThreshold": "13/220",
+  "realLinearCorrection": "1/10",
+  "abstractThreshold": "1/20",
+  "selectedCarrierMelchiorThreshold": "3/52",
+  "uniform31mAbstractLeadingPointCount": 768,
+  "narrowFamilyLeadingBudgets": {
+    "points": 837,
+    "availablePoints": 840,
+    "incidences": 3612,
+    "gBudget": 7179,
+    "availablePairBudget": 7200,
+    "consumedDualPairs": 6078
+  },
+  "scope": "Exact constant and inequality checks; no explicit finite onset or geometric witness is certified by this script."
+}

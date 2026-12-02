@@ -5,9 +5,10 @@ description: "A deletion procedure counts complete terminal histogram classes wh
 type: algorithm
 level: ordinary
 sequences: [b, c]
-tags: ["exact-subclass", "geometric-kernels", "dynamic-programming"]
+tags: ["subclasses", "geometric-kernels", "dynamic-programming"]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -29,7 +30,7 @@ The polynomial exponent is absolute. Thus $G=O(\sqrt{\log n})$ for $c$, or $G=O(
 
 ## Method
 
-Peeling carries upper capacities and zero-demand helper slots. These record any rich side lines forced by the surviving geometry; [[research:clean-skeleton-deletion]] explains why they cannot be forgotten.
+Peeling carries upper capacities and zero-demand helper slots. These record any rich side lines forced by the surviving geometry; the [line-deletion obstruction](research:clean-skeleton-deletion) explains why they cannot be forgotten.
 
 For $a\le G$ high demands $D_i\ge3$, retain only points shared by at least two high carriers. There are at most $\binom a2$ such points. Enumerate their real incidence and side-collinearity types using a sign-condition atlas on $2a$ line parameters, and then their selected physical-node subsets. Match side-rich lines injectively to eligible helper or demand-$2$ slots. Capped capacities and saturated helper counts give finitely many states.
 
@@ -48,7 +49,7 @@ Demand-$1$ slots become helpers, retaining the nonempty-point condition. A coin 
 
 In any witness retain all shared high points, move private high points generically on their unique carrier, and move unnecessary points to generic off-carrier positions. No new rich line appears, and every surviving side-line rank decreases or stays fixed. Every lost rich side line releases at least three ordinary-pair units, enough to reassign its former demand-$2$ label to an ordinary line. Hence the finite-front construction is necessary as well as sufficient. It preserves actual geometry rather than deleting individual real incidences.
 
-The shared-node atlas prepares the real fronts in $2^{O(a^2)}$ bit operations. Abstract skeleton enumeration gives the stated abstract bound. Capping the accumulated offset and helper types preserves every future terminal constraint. Nonnegative birth costs justify degree truncation; coin and interval histories count multisets rather than witnesses. The detailed recurrence, proof, and independent kernel checks are in [[source:canonical-peeling]].
+The shared-node atlas prepares the real fronts in $2^{O(a^2)}$ bit operations. Abstract skeleton enumeration gives the stated abstract bound. Capping the accumulated offset and helper types preserves every future terminal constraint. Nonnegative birth costs justify degree truncation; coin and interval histories count multisets rather than witnesses. The detailed recurrence, proof, and independent kernel checks are in [Deleting low incidence demands while preserving geometric constraints](source:canonical-peeling).
 
 ## A parameter-free certificate class
 
@@ -59,7 +60,7 @@ Q=\max\left(S_D,\rho(E_D+p),
 \mathbf1_{\text{nonempty terminal}}\right).
 $$
 
-Generic private high points, ordinary lines and fresh one-point carriers give a clean real certificate on $Q$ points. All profiles with $C+Q\le n$ can be counted in polynomial time without bounding $a$: their terminal coin aggregate is polynomial in $n$. This certificate may exceed the true minimum. When $\rho(E_D+p)\ge S_D$, it is exact, as proved in [[research:pair-dominated-residual]].
+Generic private high points, ordinary lines and fresh one-point carriers give a clean real certificate on $Q$ points. All profiles with $C+Q\le n$ can be counted in polynomial time without bounding $a$: their terminal coin aggregate is polynomial in $n$. This certificate may exceed the true minimum. When $\rho(E_D+p)\ge S_D$, it is exact, as proved in the [pair-budget attainment criterion](research:pair-dominated-residual).
 
 Even the parameter-free certificate class has original mass at most $4n$, and therefore misses exponentially many real profiles. Arbitrarily large high-active terminals remain outside the exact bounded-$G$ class. No full polynomial counter for either sequence follows.
 
@@ -69,4 +70,4 @@ Let $R_X(q)$ be the maximum number of rich lines on $q$ points in model $X$, and
 
 Necessity follows because the $m$ designated rich lines require $R_X(q)\ge m$. For sufficiency, take a pure-triple maximizing witness, label $m$ of its rich lines as active and every remaining rich line as a helper. The overshoot in the maximum is less than $q_X(m)$, so the helper reservoir suffices. Extra demand-$1$ lines are generic. Labeling side lines is essential: deleting their incidences would be invalid over the reals.
 
-The real maximum and its eventual qualification are in [[research:support-activity-limit]]. The abstract maximum is the ordinary maximum triangle-packing number, even when larger blocks are allowed. Its weighted parity proof, the polynomial aggregate sum after long readdition, and the general equivalence between helper kernels and higher-rich-line extrema are in [[source:rich-count-extrema]]. No exact higher-rank extremal oracle or complete unrestricted terminal compiler is inferred.
+The real maximum and its eventual qualification are in the [Bessel activity limit](research:support-activity-limit). The abstract maximum is the ordinary maximum triangle-packing number, even when larger blocks are allowed. Its weighted parity proof, the polynomial aggregate sum after long readdition, and the general equivalence between helper kernels and higher-rich-line extrema are in [Exact counting after eliminating low-rank incidence demands](source:rich-count-extrema). No exact higher-rank extremal oracle or complete unrestricted terminal compiler is inferred.

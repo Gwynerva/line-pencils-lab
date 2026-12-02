@@ -1,0 +1,66 @@
+[
+  {
+    "file": "b-binary-folding.md.txt",
+    "original": "2026-11-29/b-binary-folding.md",
+    "bytes": 25824,
+    "sha256": "d9314ba8a17ae78efee85dd1b93037cddd1942343331fa75e15d2e27c73e18b0",
+    "license": "unknown; original rights retained",
+    "adaptation": "none"
+  },
+  {
+    "file": "b-binary-partial-folding.md.txt",
+    "original": "2026-11-29/b-binary-partial-folding.md",
+    "bytes": 10124,
+    "sha256": "f75c38c7307d1abe95ee14d1e3add47a9beea9b3cc2a1a8c219e09ad8d10c39f",
+    "license": "unknown; original rights retained",
+    "adaptation": "none"
+  },
+  {
+    "file": "b-odd-folding.md.txt",
+    "original": "2026-11-29/b-odd-folding.md",
+    "bytes": 9362,
+    "sha256": "56d22c27c0bdd91e6dd520cc1e5448599f8a0d07b58d5a055cf50f8b511815ee",
+    "license": "unknown; original rights retained",
+    "adaptation": "none"
+  },
+  {
+    "file": "b-folded-mixed-target.md.txt",
+    "original": "2026-11-29/b-folded-mixed-target.md",
+    "bytes": 8036,
+    "sha256": "8e2f9fb6c3bcb12c20d5b5ed6cbc548a088e653630aa39e54dfc8c88d93d4d91",
+    "license": "unknown; original rights retained",
+    "adaptation": "none"
+  },
+  {
+    "file": "b-bose-layered.md.txt",
+    "original": "2026-11-29/b-bose-layered.md",
+    "bytes": 7346,
+    "sha256": "37e04fd23a5ec61c88dc1162ec1221f695881909708940f75d3385c186b53f4a",
+    "license": "unknown; original rights retained",
+    "adaptation": "none"
+  },
+  {
+    "file": "b-affine-group.md.txt",
+    "original": "2026-11-29/b-affine-group.md",
+    "bytes": 15929,
+    "sha256": "e3fd95f1a5bb3796197a9b27ff58f3c89bc7b7333edb885d2d733c3f5268d04a",
+    "license": "unknown; original rights retained",
+    "adaptation": "none"
+  },
+  {
+    "file": "b-affine-small-exchange.md.txt",
+    "original": "2026-11-29/b-affine-small-exchange.md",
+    "bytes": 11325,
+    "sha256": "7d5367099fa16718a25917a75be5af861f2b313dc191382df5c1752aaee57ff3",
+    "license": "unknown; original rights retained",
+    "adaptation": "none"
+  },
+  {
+    "file": "b-odd-quadratic-orbits.md.txt",
+    "original": "2026-11-29/b-odd-quadratic-orbits.md",
+    "bytes": 15723,
+    "sha256": "1b65c883eb91b2cf8333d0da8fa85ac9a0ac133eb2214cf0df575085197de010",
+    "license": "unknown; original rights retained",
+    "adaptation": "none"
+  }
+]

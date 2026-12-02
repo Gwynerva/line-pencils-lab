@@ -1,0 +1,10 @@
+{
+  "exit_code": 0,
+  "command": "python verify.py",
+  "results": [
+    "Prime59seed551points with degrees29,28,...,28",
+    "100 sampled undesignated lines tested against every551seed point in exact cyclotomic arithmetic; largest sampled line length2",
+    "13 restricted-partition coefficients checked by independent enumeration; first union boundary550/551 checked"
+  ],
+  "limits": "Sampling does not prove the unbounded external18theorem; formal algebraic proof remains necessary."
+}

@@ -2,7 +2,6 @@
 
 Requires NumPy. This enumerates 52,330,488 directions and may be expensive.
 The driver and catalogue-bound adjustment follow lower-certificate.md.txt.
-The publication audit did not rerun this full enumeration.
 """
 import sys
 from collections import defaultdict

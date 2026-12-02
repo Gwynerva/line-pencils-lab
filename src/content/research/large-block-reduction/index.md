@@ -8,6 +8,7 @@ sequences: [b]
 tags: [large-blocks, exact-counting, hypergraph-coloring]
 created: "2026-11-29"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -40,10 +41,10 @@ $$
 t_s(h)=u_{s+1}\quad(s\ge3),\qquad 0\le u_3\le t_2(h).
 $$
 
-Conversely, realize $h$ on $m$ external points and mark all blocks of size at least three, together with any $u_3$ two-point blocks. The marked blocks form a linear hypergraph. The large-order Erdős–Faber–Lovász theorem gives a proper edge coloring with at most $m\le k$ colors: intersecting blocks have different colors. Add a different point of $K$ for each color to every marked block of that color. The resulting blocks still share at most one point. Complete unused pairs by ordinary blocks. This constructs the required histogram. For the finitely many $m$ below the coloring theorem's threshold, assign separate colors to the at most $\binom m2$ marked blocks; sufficiently large $n$ supplies enough points in $K$. See [[source:efl-theorem]].
+Conversely, realize $h$ on $m$ external points and mark all blocks of size at least three, together with any $u_3$ two-point blocks. The marked blocks form a linear hypergraph. The large-order Erdős–Faber–Lovász theorem gives a proper edge coloring with at most $m\le k$ colors: intersecting blocks have different colors. Add a different point of $K$ for each color to every marked block of that color. The resulting blocks still share at most one point. Complete unused pairs by ordinary blocks. This constructs the required histogram. For the finitely many $m$ below the coloring theorem's threshold, assign separate colors to the at most $\binom m2$ marked blocks; sufficiently large $n$ supplies enough points in $K$. See [A proof of the Erdős–Faber–Lovász conjecture](source:efl-theorem).
 
 If $m<k$, every external histogram is allowed. Each gives exactly $1+t_2(h)$ choices of $u_3$, and the target multiplicities recover $h$ and $u_3$ uniquely. If $m=k$, exclude the single external histogram consisting of one block of size $m$: lifting it would create a block larger than $k$. Its weight is one. This proves both formulas. The argument counts histograms, even when several blocks have the same maximum rank.
 
 ## Scope
 
-The sufficiently large order is essential to this formulation; no explicit numerical onset is supplied. This is a reduction for the large-block slice, rather than a recurrence for all of b(n). Immediately below half the order, a coloring obstruction can prevent the lift. The derivation and extensions to several designated blocks are preserved in [[source:archive-large-block-reduction]].
+The sufficiently large order is essential to this formulation; no explicit numerical onset is supplied. This is a reduction for the large-block slice, rather than a recurrence for all of b(n). Immediately below half the order, a coloring obstruction can prevent the lift. The derivation and extensions to several designated blocks are preserved in [Exact large-block reduction for abstract histograms](source:archive-large-block-reduction).

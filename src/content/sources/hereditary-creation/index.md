@@ -6,6 +6,7 @@ description: "An incidence-ownership invariant survives point deletion and bound
 created: "2026-12-01"
 updated: "2026-12-02"
 locator: "2026-12-01-2244-finite-seed-hereditary-closure-entropy.md.txt"
+
 ---
 
 - [2026-12-01-2244-finite-seed-hereditary-closure-entropy.md.txt](2026-12-01-2244-finite-seed-hereditary-closure-entropy.md.txt)

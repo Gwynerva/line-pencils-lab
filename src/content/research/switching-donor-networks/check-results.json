@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "cut_vs_exhaustive_integral_flow_cases": 4585,
+  "neighbor_union_vs_exhaustive_histograms": 100,
+  "weighted_triangle_identity_pairs": 1240,
+  "scope": "Finite exact counting identities only. Does not verify asymptotic donor existence, primary triangle-decomposition inputs, or an implementation of the treewidth aggregate counter."
+}

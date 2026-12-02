@@ -1,13 +1,14 @@
 ---
 id: field-representative-obstruction
 title: "Abstract profiles need not have any field representative"
-description: "A profile-level obstruction excludes universal coordinate models for b."
+description: "Some abstract histograms counted by b(n) have no realization over any field."
 type: obstruction
 level: ordinary
 sequences: [b, c]
 tags: ["representability", "steiner-systems", "abstract-geometry"]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -30,4 +31,4 @@ $$
 
 points. In any field representative, the long-carrier union uses at least $LK-\binom L2$ points. At most thirteen points remain, and each of the twenty-six short carriers has at least three remaining points. Their pair budget is at least $26\binom32=78=\binom{13}2$, forcing the forbidden thirteen-point triple profile exactly. This contradiction proves the infinite family.
 
-The original published theorem and the explicit lift are documented in [[source:no-field-representative]]. This excludes the coordinate shortcut, rather than short combinatorial certificates or scalar algorithms.
+The original published theorem and the explicit lift are documented in [Abstract profiles need not have any field representative](source:no-field-representative). This excludes the coordinate shortcut, rather than short combinatorial certificates or scalar algorithms.

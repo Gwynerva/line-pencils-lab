@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "latticeMembershipCases": 3375,
+  "globalBalancesInsufficientExamples": 50,
+  "firstExample": {
+    "groupSize": 2,
+    "eachChannelEdges": 2,
+    "eachTriangleTypeCount": 1,
+    "localDegrees": [
+      1,
+      1,
+      1
+    ],
+    "localLatticePass": false
+  },
+  "lastExample": {
+    "groupSize": 100,
+    "eachChannelEdges": 9900,
+    "eachTriangleTypeCount": 4950,
+    "localDegrees": [
+      99,
+      99,
+      99
+    ],
+    "localLatticePass": false
+  },
+  "integralKernelQuotaRepairs": 500,
+  "scope": "Exact necessary local lattices and integral quota repairs for fixed matrices. No finite graph decomposition, dense-typicality theorem, sparse-star algorithm or universal onset is certified."
+}

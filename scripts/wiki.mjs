@@ -3,13 +3,25 @@ import {themeSvg} from './svg-colors.mjs';
 import { readEntries, references, base } from './catalog.mjs';
 import path from 'node:path';
 import fs from 'node:fs';
+import {referenceTarget,referenceUrl} from './reference-targets.mjs';
 export default function wiki(){return (tree,file)=>{
  const entries=readEntries();
  const source=String(file.path??'').replaceAll('\\','/');
- const moduleMatch=source.match(/\/(research|sources|sequences)\/([a-z0-9-]+)\/index\.md$/);
+ const moduleMatch=source.match(/\/(research|sources|sequences|contributors)\/([a-z0-9-]+)\/index\.md$/);
+ visit(tree,node=>{
+  if(!['link','definition'].includes(node.type)||!node.url)return;
+  const ref=referenceTarget(node.url);if(!ref)return;
+  if(!entries.some(entry=>entry.kind===ref.kind&&entry.id===ref.id))throw new Error(`Unknown Lab reference: ${node.url}`);
+  node.url=referenceUrl(ref);
+ });
  if(moduleMatch){
   for(const kind of ['image','link'])visit(tree,kind,node=>{
-   if(!node.url||/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(node.url))return;
+   if(!node.url)return;
+   // Resolve ordinary internal page links before treating a relative URL as a module file.
+   const resolved=new URL(node.url,`https://gwynerva.github.io${base}/${moduleMatch[1]}/${moduleMatch[2]}/`);
+   const destination=entries.find(e=>resolved.origin==='https://gwynerva.github.io'&&resolved.pathname.replace(/\/$/,'')===e.url.replace(/\/$/,''));
+   if(destination){node.url=destination.url+resolved.search+resolved.hash;return;}
+   if(/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(node.url))return;
    const match=node.url.match(/^([^?#]+)(.*)$/);if(!match)return;
    const relative=decodeURIComponent(match[1]);const dir=path.resolve('src/content',moduleMatch[1],moduleMatch[2]);const target=path.resolve(dir,relative);
    if(!target.startsWith(dir+path.sep)||relative.replaceAll('\\','/').split('/').includes('..'))throw new Error(`Asset escapes content module: ${node.url}`);
@@ -25,15 +37,4 @@ export default function wiki(){return (tree,file)=>{
   });
  }
 
- visit(tree,'text',(node,index,parent)=>{
-  if(!parent||parent.type==='link')return;
-  const regex=/\[\[(research|source):([a-z0-9-]+)(?:#([a-z0-9-]+))?\]\]/g;let match,last=0,parts=[];
-  while((match=regex.exec(node.value))){
-   if(match.index>last)parts.push({type:'text',value:node.value.slice(last,match.index)});
-   const target=entries.find(e=>e.kind===(match[1]==='source'?'sources':'research')&&e.id===match[2]);
-   if(!target)throw new Error(`Unknown reference ${match[0]}`);
-   parts.push({type:'link',url:target.url+(match[3]?`#${match[3]}`:''),children:[{type:'text',value:target.title}]});last=regex.lastIndex;
-  }
-  if(parts.length){if(last<node.value.length)parts.push({type:'text',value:node.value.slice(last)});parent.children.splice(index,1,...parts);return index+parts.length;}
- });
 };}

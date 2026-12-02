@@ -1,0 +1,4 @@
+---
+const {level,type,filters=false}=Astro.props;
+---
+{level&&<span class={`badge ${level}`} data-pagefind-filter={filters?`importance:${level}`:undefined}>{level}{type&&<>{' '}<span data-pagefind-filter={filters?`type:${type}`:undefined}>{type}</span></>}</span>}

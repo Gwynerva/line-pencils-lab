@@ -1,0 +1,128 @@
+[
+  {
+    "file": "b-saturated-profile-transfer.md.txt",
+    "original": "2026-11-29/b-saturated-profile-transfer.md",
+    "original_sha256": "84c80a53482a7bb9b5cd1e103264bf317b63571400ea663619a64f986df21207",
+    "sha256": "84c80a53482a7bb9b5cd1e103264bf317b63571400ea663619a64f986df21207",
+    "original_byte_intervals": [
+      [
+        0,
+        43932
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "b-general-donor-relocation.md.txt",
+    "original": "2026-11-29/b-general-donor-relocation.md",
+    "original_sha256": "9bf40327a03eb1ac95b49030c912e678ea0f68c584ddffcbb0b14baea1062ec2",
+    "sha256": "9bf40327a03eb1ac95b49030c912e678ea0f68c584ddffcbb0b14baea1062ec2",
+    "original_byte_intervals": [
+      [
+        0,
+        13767
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "b-weighted-donor-completion.md.txt",
+    "original": "2026-11-29/b-weighted-donor-completion.md",
+    "original_sha256": "442efc664c95eaab510efffb459c76959e3ef9e4ce63a782877596d3901ba110",
+    "sha256": "442efc664c95eaab510efffb459c76959e3ef9e4ce63a782877596d3901ba110",
+    "original_byte_intervals": [
+      [
+        0,
+        12231
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "b-colored-canonical-catalogue.md.txt",
+    "original": "2026-11-29/b-colored-canonical-catalogue.md",
+    "original_sha256": "b90d1fbab6a648d750270e467612a141d1c3ad704bfee4efe4deed8d5e4a2caa",
+    "sha256": "b90d1fbab6a648d750270e467612a141d1c3ad704bfee4efe4deed8d5e4a2caa",
+    "original_byte_intervals": [
+      [
+        0,
+        18951
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "b-canonical-network-anchors.md.txt",
+    "original": "2026-11-29/b-canonical-network-anchors.md",
+    "original_sha256": "dcaf894ff01b239162a4a1932d906f9b923671f0ad7df8e5f49a8d9fbaca2f72",
+    "sha256": "dcaf894ff01b239162a4a1932d906f9b923671f0ad7df8e5f49a8d9fbaca2f72",
+    "original_byte_intervals": [
+      [
+        0,
+        14576
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "b-canonical-low-rank-product.md.txt",
+    "original": "2026-11-29/b-canonical-low-rank-product.md",
+    "original_sha256": "5645cec0e2d9b83fde24a1a3d1c0fef021bbbfd237c03c91a9924f9f7db5da0a",
+    "sha256": "5645cec0e2d9b83fde24a1a3d1c0fef021bbbfd237c03c91a9924f9f7db5da0a",
+    "original_byte_intervals": [
+      [
+        0,
+        8718
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "b-complementary-cut-saturation.md.txt",
+    "original": "2026-11-29/b-complementary-cut-saturation.md",
+    "original_sha256": "bca0ed44b98c3c348d120446b43ed8d7d462b4ace27bf3454bb6a1edd9cf1334",
+    "sha256": "bca0ed44b98c3c348d120446b43ed8d7d462b4ace27bf3454bb6a1edd9cf1334",
+    "original_byte_intervals": [
+      [
+        0,
+        16098
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "b-binary-two-anchor-product.md.txt",
+    "original": "2026-11-29/b-binary-two-anchor-product.md",
+    "original_sha256": "a115a00c2d8af7d764a54a2d59f610127908391dea4743fc3d861eb1f109dae6",
+    "sha256": "a115a00c2d8af7d764a54a2d59f610127908391dea4743fc3d861eb1f109dae6",
+    "original_byte_intervals": [
+      [
+        0,
+        24706
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "b-finite-palette-completion.md.txt",
+    "original": "2026-11-29/b-finite-palette-completion.md",
+    "original_sha256": "110017f58168f7d42230cacbd15d0aa4a2cd58be47abbfc4d049f72c00d5b640",
+    "sha256": "110017f58168f7d42230cacbd15d0aa4a2cd58be47abbfc4d049f72c00d5b640",
+    "original_byte_intervals": [
+      [
+        0,
+        6452
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  }
+]

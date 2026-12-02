@@ -8,6 +8,7 @@ type: obstruction
 level: ordinary
 sequences: [b, c]
 tags: [representation-barrier, minimal-obstructions, designs]
+
 ---
 
 ## Statement
@@ -32,7 +33,7 @@ A Steiner triple system with girth greater than t+2 has no such trade. The high-
 
 Let $L=\lfloor\sqrt n/3\rfloor$ and take pairwise disjoint blocks of any selected ranks among $6j+1$, $1\le j\le L$. Their total vertex requirement is at most $3L^2+4L<n$ for large n. Their used-pair graph has even degrees, triangle-divisible size, and maximum degree $6L=o(n)$. Its complement is a sufficiently typical dense triangle-divisible graph, so the dense triangle-decomposition theorem completes it.
 
-This produces $2^L$ distinct feasible histograms saturating the pair budget. Deleting a block or shortening it strictly decreases pair energy. A feasible host generating a saturated target by these operations must consequently have exactly that target histogram. One host cannot cover two of them. The decomposition input and its typicality hypotheses are recorded in [[source:abstract-completion]].
+This produces $2^L$ distinct feasible histograms saturating the pair budget. Deleting a block or shortening it strictly decreases pair energy. A feasible host generating a saturated target by these operations must consequently have exactly that target histogram. One host cannot cover two of them. The decomposition input and its typicality hypotheses are recorded in [Affine constructions and parity-controlled triangle completions](source:abstract-completion).
 
 ### Many minimal forbidden carrier lists
 
@@ -58,4 +59,24 @@ $$
 
 The remaining carriers are therefore realizable on n points after adding free points; the same holds after further carrier deletions. The $2^m$ profiles are infeasible although their pair energy is only $O(n^{3/2})$. In the abstract setting feasibility is closed under block deletion, so the corresponding forbidden monomial ideal needs at least this many minimal generators. Real feasibility has no such general deletion closure: the explicit minimal forbidden family is valid, but that ideal interpretation is not asserted for c(n).
 
-The project derivations and the external high-girth theorem are identified in [[source:explicit-obstruction-catalogues]]. Allowing global trades, splitting blocks, parametric hosts or implicit generators changes the representation and is outside these bounds.
+The project derivations and the external high-girth theorem are identified in [High-girth systems and explicit profile obstructions](source:explicit-obstruction-catalogues). Allowing global trades, splitting blocks, parametric hosts or implicit generators changes the representation and is outside these bounds.
+
+## Maximal profiles inside the two-palette class
+
+Here the two-palette class is the array class counted by $A_K(N)$ in the [two-anchor entropy reduction](research:two-anchor-entropy-reduction), with palette size $M=\lfloor K\sqrt N\rfloor$.
+
+Fix $K\ge2$. For large primes $p$, choose $N=\lceil p^2/K^2\rceil$, $M=p$ and $m=N-2p-1$. Put $\ell=\lfloor m/p\rfloor$, $D=\ell-3$ and $w=\lceil4\sqrt{p\log p}\rceil$. First-row heights lie in $\ell\pm D$ and sum to $m$; independent affine permutations keep the other rows in $\ell\pm w$. Every resulting profile has weighted height mass $pm$, the universal upper bound inside $A_K$. It is therefore maximal in suffix order throughout $A_K$.
+
+For tail coordinates $v_r=h_{\ell+r}$ with $|r|>w$, the exact projection conditions are $v=\sum_rv_r\le p$ and
+
+$$
+\left|s-\sum_r rv_r\right|\le w(p-v),\qquad s=m-p\ell.
+$$
+
+The Laurent product $\prod_r(1-UY^r)^{-1}$ gives a polynomial-time coefficient computation, and projection fibres have size $\exp(o(p))$. With $\alpha=2/K^2$, the logarithm of the number of maximal profiles is
+
+$$
+p\bigl((1+\alpha)\log(1+\alpha)-\alpha\log\alpha\bigr)+o(p).
+$$
+
+A union of principal shortening ideals covering this class consequently needs exponentially many generators. This is a barrier for that representation inside $A_K$, not a lower bound against scalar formulas or arbitrary circuits. Full-row affine permutation histograms still number only $\exp(O(p))$, and their free shortening does not recover the full leading coefficient. [Exact counts and obstructions in two-anchor affine models](source:two-anchor-affine-models)

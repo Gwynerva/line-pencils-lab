@@ -1,0 +1,487 @@
+{
+  "status": "PASS",
+  "seconds": 1.4092560999997659,
+  "scope": "Fresh executions of all original bounded finite jobs; AST retains only imports and function definitions, never original top-level output writers. These checks do not prove the unbounded theorem.",
+  "sourceCode": [
+    {
+      "path": "2026-12-01\\breakthrough-math\\experiments\\primary_abelian_compiler.py",
+      "sha256": "5881a919b9a12f7cece032e9f12d39b51cd321a4bcaf9e64ed645c92291b1bbf",
+      "bytes": 4894
+    },
+    {
+      "path": "2026-12-01\\breakthrough-math\\experiments\\prime_exponent_compiler.py",
+      "sha256": "5cacbf5b8fee6fda5721750eb071a74c8f95a24fd9580403cec21f7e214fb1f6",
+      "bytes": 1576
+    }
+  ],
+  "primaryResults": [
+    {
+      "p": 3,
+      "invariant_exponents": [
+        2
+      ],
+      "z": null,
+      "n": 9,
+      "characters_up_to_sign": 5,
+      "faithful_representations_checked": 28,
+      "different_isoclinic_masks": 3,
+      "profile_count": 3,
+      "profiles": [
+        [],
+        [
+          [
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            9,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "invariant_exponents": [
+        1,
+        1
+      ],
+      "z": null,
+      "n": 9,
+      "characters_up_to_sign": 5,
+      "faithful_representations_checked": 22,
+      "different_isoclinic_masks": 11,
+      "profile_count": 3,
+      "profiles": [
+        [],
+        [
+          [
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            6
+          ]
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "invariant_exponents": [
+        2,
+        1
+      ],
+      "z": null,
+      "n": 27,
+      "characters_up_to_sign": 14,
+      "faithful_representations_checked": 16268,
+      "different_isoclinic_masks": 23,
+      "profile_count": 5,
+      "profiles": [
+        [],
+        [
+          [
+            3,
+            9
+          ]
+        ],
+        [
+          [
+            3,
+            9
+          ],
+          [
+            9,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            18
+          ]
+        ],
+        [
+          [
+            9,
+            3
+          ]
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "invariant_exponents": [
+        3
+      ],
+      "z": null,
+      "n": 27,
+      "characters_up_to_sign": 14,
+      "faithful_representations_checked": 16352,
+      "different_isoclinic_masks": 4,
+      "profile_count": 4,
+      "profiles": [
+        [],
+        [
+          [
+            3,
+            9
+          ]
+        ],
+        [
+          [
+            9,
+            3
+          ]
+        ],
+        [
+          [
+            27,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "invariant_exponents": [
+        1,
+        1,
+        1
+      ],
+      "z": null,
+      "n": 27,
+      "characters_up_to_sign": 14,
+      "faithful_representations_checked": 16070,
+      "different_isoclinic_masks": 560,
+      "profile_count": 5,
+      "profiles": [
+        [],
+        [
+          [
+            3,
+            9
+          ]
+        ],
+        [
+          [
+            3,
+            18
+          ]
+        ],
+        [
+          [
+            3,
+            27
+          ]
+        ],
+        [
+          [
+            3,
+            36
+          ]
+        ]
+      ]
+    },
+    {
+      "p": 2,
+      "invariant_exponents": [
+        4
+      ],
+      "z": [
+        8
+      ],
+      "n": 8,
+      "characters_up_to_sign": 4,
+      "faithful_representations_checked": 15,
+      "different_isoclinic_masks": 3,
+      "profile_count": 3,
+      "profiles": [
+        [],
+        [
+          [
+            4,
+            2
+          ]
+        ],
+        [
+          [
+            8,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "p": 2,
+      "invariant_exponents": [
+        3,
+        1
+      ],
+      "z": [
+        4,
+        0
+      ],
+      "n": 8,
+      "characters_up_to_sign": 4,
+      "faithful_representations_checked": 9,
+      "different_isoclinic_masks": 3,
+      "profile_count": 2,
+      "profiles": [
+        [],
+        [
+          [
+            4,
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "p": 2,
+      "invariant_exponents": [
+        3,
+        1
+      ],
+      "z": [
+        0,
+        1
+      ],
+      "n": 8,
+      "characters_up_to_sign": 5,
+      "faithful_representations_checked": 21,
+      "different_isoclinic_masks": 1,
+      "profile_count": 1,
+      "profiles": [
+        []
+      ]
+    },
+    {
+      "p": 2,
+      "invariant_exponents": [
+        2,
+        2
+      ],
+      "z": [
+        2,
+        0
+      ],
+      "n": 8,
+      "characters_up_to_sign": 4,
+      "faithful_representations_checked": 9,
+      "different_isoclinic_masks": 1,
+      "profile_count": 1,
+      "profiles": [
+        []
+      ]
+    },
+    {
+      "p": 2,
+      "invariant_exponents": [
+        2,
+        1,
+        1
+      ],
+      "z": [
+        2,
+        0,
+        0
+      ],
+      "n": 8,
+      "characters_up_to_sign": 4,
+      "faithful_representations_checked": 5,
+      "different_isoclinic_masks": 1,
+      "profile_count": 1,
+      "profiles": [
+        []
+      ]
+    },
+    {
+      "p": 2,
+      "invariant_exponents": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "z": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "n": 8,
+      "characters_up_to_sign": 8,
+      "faithful_representations_checked": 149,
+      "different_isoclinic_masks": 1,
+      "profile_count": 1,
+      "profiles": [
+        []
+      ]
+    }
+  ],
+  "primeExponentResults": [
+    {
+      "p": 7,
+      "d": 1,
+      "n": 7,
+      "raw_characters": 7,
+      "distinct_masks": 2,
+      "closed_supports": 2,
+      "C_values": [
+        0,
+        1
+      ],
+      "profile_count": 2
+    },
+    {
+      "p": 7,
+      "d": 2,
+      "n": 49,
+      "raw_characters": 49,
+      "distinct_masks": 4,
+      "closed_supports": 4,
+      "C_values": [
+        0,
+        1,
+        2
+      ],
+      "profile_count": 3
+    },
+    {
+      "p": 7,
+      "d": 3,
+      "n": 343,
+      "raw_characters": 343,
+      "distinct_masks": 16,
+      "closed_supports": 16,
+      "C_values": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "profile_count": 5
+    },
+    {
+      "p": 7,
+      "d": 4,
+      "n": 2401,
+      "raw_characters": 2401,
+      "distinct_masks": 156,
+      "closed_supports": 228,
+      "C_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "profile_count": 8
+    },
+    {
+      "p": 7,
+      "d": 5,
+      "n": 16807,
+      "raw_characters": 16807,
+      "distinct_masks": 3220,
+      "closed_supports": 21004,
+      "C_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        16
+      ],
+      "profile_count": 13
+    },
+    {
+      "p": 11,
+      "d": 3,
+      "n": 1331,
+      "raw_characters": 1331,
+      "distinct_masks": 16,
+      "closed_supports": 16,
+      "C_values": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "profile_count": 5
+    },
+    {
+      "p": 11,
+      "d": 4,
+      "n": 14641,
+      "raw_characters": 14641,
+      "distinct_masks": 156,
+      "closed_supports": 228,
+      "C_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "profile_count": 8
+    },
+    {
+      "p": 13,
+      "d": 3,
+      "n": 2197,
+      "raw_characters": 2197,
+      "distinct_masks": 16,
+      "closed_supports": 16,
+      "C_values": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "profile_count": 5
+    },
+    {
+      "p": 13,
+      "d": 4,
+      "n": 28561,
+      "raw_characters": 28561,
+      "distinct_masks": 156,
+      "closed_supports": 228,
+      "C_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "profile_count": 8
+    }
+  ],
+  "historicalPayloadsExactlyMatchIgnoringTiming": true
+}

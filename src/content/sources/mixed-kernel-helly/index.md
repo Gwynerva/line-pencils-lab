@@ -6,6 +6,7 @@ created: "2026-12-02"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/mixed-kernel-helly/mixed-kernel-helly.md.txt"
 sourceType: "article"
+
 ---
 
 Preserved proof manuscript: `2026-12-01/breakthrough-math/hypotheses/mixed-characteristic-two-kernel-helly.md`. Individual authorship and literature priority are not established in the manuscript.
