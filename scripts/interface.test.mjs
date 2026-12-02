@@ -37,10 +37,10 @@ test('avatars use deterministic gradients and sniff MIME rather than filename',(
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
 test('actual source links point to each module index on the publication branch',()=>{for(const entry of readEntries())assert.equal(entry.githubSource,`https://github.com/Gwynerva/line-pencils-lab/blob/main/src/content/${entry.kind}/${entry.id}/index.md`);});
-import wiki from './wiki.mjs';
+import moduleLinks from './module-links.mjs';
 import {pathToFileURL} from 'node:url';
 test('ordinary relative links resolve as entities before module file validation',async()=>{
- const processor=await createMarkdownProcessor({remarkPlugins:[wiki],rehypePlugins:[contentLinks]});
+ const processor=await createMarkdownProcessor({remarkPlugins:[moduleLinks],rehypePlugins:[contentLinks]});
  const {code}=await processor.render('[Profile](../../contributors/gpt/#credited-works) [gpt](contributor:gpt)',{fileURL:pathToFileURL(path.resolve('src/content/research/finite-template-palette-lift/index.md'))});
  assert.equal((code.match(/class="destination-icon"/g)??[]).length,2);
  assert.match(code,/href="\/line-pencils-lab\/contributors\/gpt\/#credited-works"/);
@@ -67,7 +67,7 @@ test('typography glue stays decorative and leaves text, contractions, code and m
 });
 
 test('typed Markdown targets preserve rich labels, references and preview metadata',async()=>{
- const processor=await createMarkdownProcessor({remarkPlugins:[math,wiki],rehypePlugins:[katex,contentLinks]});
+ const processor=await createMarkdownProcessor({remarkPlugins:[math,moduleLinks],rehypePlugins:[katex,contentLinks]});
  const {code}=await processor.render('[**the profile**](contributor:gpt#credited-works) [counts](sequence:d) [named][profile]\n\n[profile]: contributor:claude');
  assert.match(code,/href="\/line-pencils-lab\/contributors\/gpt\/#credited-works"/);
  assert.match(code,/<strong><span class="destination-start">/);
@@ -75,6 +75,6 @@ test('typed Markdown targets preserve rich labels, references and preview metada
  assert.match(code,/href="\/line-pencils-lab\/sequences\/d\/"/);assert.match(code,/href="\/line-pencils-lab\/contributors\/claude\/"/);
  assert.doesNotMatch(code,/href="(?:contributor|sequence):/);
  const broken=url=>({type:'root',children:[{type:'link',url,children:[{type:'text',value:'broken'}]}]});
- assert.throws(()=>wiki()(broken('research:does-not-exist'),{}),/Unknown Lab reference/);
- assert.throws(()=>wiki()(broken('contributor:invalid_id'),{}),/Malformed Lab reference/);
+ assert.throws(()=>moduleLinks()(broken('research:does-not-exist'),{}),/Unknown Lab reference/);
+ assert.throws(()=>moduleLinks()(broken('contributor:invalid_id'),{}),/Malformed Lab reference/);
 });

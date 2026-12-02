@@ -13,11 +13,12 @@ const resultTemplate=`<li class="lab-search-result"><div class="lab-result-row">
 <div id="search" class="lab-search">
 <pagefind-config preload bundle-path={`${base}/pagefind/`} base-url={`${base}/`}></pagefind-config>
 <pagefind-input autofocus placeholder="Search the library"></pagefind-input>
-<div class="lab-search-layout"><aside aria-label="Search filters"><p id="filter-loading" role="status">Loading filters…</p><pagefind-filter-pane open="sequence,importance,type"></pagefind-filter-pane></aside><div class="lab-search-matches"><pagefind-summary></pagefind-summary><pagefind-results><script is:inline type="text/pagefind-template" set:html={resultTemplate}/></pagefind-results></div></div>
+<div class="lab-search-layout"><aside aria-label="Search filters"><p id="filter-loading" role="status" hidden>Loading filters…</p><pagefind-filter-pane open="sequence,importance,type"></pagefind-filter-pane></aside><div class="lab-search-matches"><pagefind-summary></pagefind-summary><pagefind-results><script is:inline type="text/pagefind-template" set:html={resultTemplate}/></pagefind-results></div></div>
 </div>
 <p id="search-error" hidden>Search could not load. Browse the <a href={`${base}/research/`}>Research Heap</a> or download the <a href={`${base}/api/v1/catalog.json`}>full text catalog</a>.</p>
 <noscript><p>Search needs JavaScript. Browse the <a href={`${base}/research/`}>Research Heap</a> and <a href={`${base}/sources/`}>Sources</a>, or download the <a href={`${base}/api/v1/catalog.json`}>full text catalog</a>.</p></noscript>
 <script is:inline define:vars={{base}}>let userInteracted=false,focusedInput;
+document.getElementById('filter-loading').hidden=false;
 const interacted=()=>{userInteracted=true;};document.addEventListener('pointerdown',interacted,{once:true});document.addEventListener('keydown',interacted,{once:true});
 const script=document.createElement('script');script.src=base+'/pagefind/pagefind-component-ui.js';script.onerror=()=>{document.getElementById('filter-loading').hidden=true;document.getElementById('search-error').hidden=false;};script.onload=()=>{
  const input=document.querySelector('pagefind-input');

@@ -14,8 +14,8 @@ nav{gap:.3rem .4rem}
 nav a{padding:.35rem .65rem;border-radius:.45rem;color:var(--muted)}
 nav a[aria-current=page]{background:var(--control-hover);color:var(--accent);text-decoration:none}
 nav a:hover,nav a:focus-visible{background:var(--control-hover);color:var(--ink);text-decoration:none}
-.tags a{padding:.18rem .6rem;border:1px solid transparent;border-radius:999px;text-decoration:none;background:var(--surface);color:var(--muted)}
-.tags a:hover,.tags a:focus-visible{background:var(--control-hover);border-color:var(--line);color:var(--accent);text-decoration:none}
+.tags a{padding:.18rem .6rem;text-decoration:none}
+.tags a:hover,.tags a:focus-visible{color:var(--accent);text-decoration:none}
 button,.button{border-radius:.5rem;text-decoration:none}
 button:hover,button:focus-visible{background:var(--control-hover);border-color:var(--accent)}
 .button:hover,.button:focus-visible{background:var(--accent);color:var(--bg)}
@@ -28,13 +28,17 @@ button:hover,button:focus-visible{background:var(--control-hover);border-color:v
 .link-preview-description{font-size:.88rem;color:var(--muted);margin:.55rem 0 0}
 /* thei's scrollbar-mini + scrollbar-clear pattern: transparent track, a
    rounded content-box thumb and no arrow buttons; scrolling remains native. */
-@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent}}
+@supports not selector(::-webkit-scrollbar){
+*{scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent}}
 ::-webkit-scrollbar{width:8px;height:8px}
 ::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent;border:0}
 ::-webkit-scrollbar-button{display:none;width:0;height:0}
 ::-webkit-scrollbar-thumb{background:var(--scroll-thumb);background-clip:content-box;border:2px solid transparent;border-radius:999px}
 ::-webkit-scrollbar-thumb:hover,::-webkit-scrollbar-thumb:active{background-color:var(--scroll-thumb-hover)}
-@media(forced-colors:active){.prose a{text-decoration-color:LinkText}.link-preview{border-color:CanvasText}::-webkit-scrollbar-thumb{background-color:ButtonText}}
+@media(forced-colors:active){
+.prose a{text-decoration-color:LinkText}
+.link-preview{border-color:CanvasText}
+::-webkit-scrollbar-thumb{background-color:ButtonText}}
 
 /* Every text link shares the same hover/focus surface, including backlinks. */
 a:not(.avatar-link):hover,a:not(.avatar-link):focus-visible{background-color:var(--control-hover);border-radius:.22em}
@@ -43,9 +47,9 @@ a:not(.avatar-link):hover,a:not(.avatar-link):focus-visible{background-color:var
 .tags a{border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--bg));color:var(--accent);border-radius:999px}
 .tags a::before{content:'#';opacity:.6;margin-right:.25em}
 .tags a:hover,.tags a:focus-visible{background:color-mix(in srgb,var(--accent) 18%,var(--bg));border-color:var(--accent)}
-.entry-meta .badge.fundamental,.entry-meta .badge.ordinary,.entry-meta .badge.auxiliary{border:0;border-left:3px solid currentColor;border-radius:0;padding:0 .45rem;background:transparent;font-weight:600;line-height:1.4}
 .entry-meta .result-type,.entry-meta .source-kind,.entry-meta .info-label{background:none;border:0;border-radius:0;padding:0;color:var(--muted);font-size:.82rem}
-.entries .entry-meta{gap:.5rem .85rem}.entries .entry-meta time{margin-left:0;white-space:nowrap}
+.entries .entry-meta{gap:.5rem .85rem}
+.entries .entry-meta time{margin-left:0;white-space:nowrap}
 .entries .entry-meta .contributor-avatars{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.2rem .4rem;margin:0 0 0 auto;min-width:0}
 .entries .contributor-avatars .avatar{width:24px;height:24px}
 .entries .contributor-avatars .avatar-link{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .35rem;border-radius:.4rem;text-decoration:none;white-space:nowrap;color:var(--muted);font-size:.82rem}
@@ -54,10 +58,16 @@ a:not(.avatar-link):hover,a:not(.avatar-link):focus-visible{background-color:var
 /* Preserve capsule geometry in every interactive state. The generic link
    highlight must never override tag radii. */
 .tags a:hover,.tags a:focus-visible,.tags a:active{border-radius:999px}
-.entry-date{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap;color:var(--muted)}.entry-date svg{flex:none}
-.entry-meta .badge{white-space:nowrap}.entry-meta .badge>span{color:inherit}
-.entity-heading>.entry-meta{column-gap:1.15rem;row-gap:.6rem;margin-bottom:.65rem}.collection-trail{display:inline-flex;align-items:center;gap:.45rem;min-width:0}
-.entries h3 a.contributor-entry-title{display:inline-flex;align-items:center;gap:.85rem;padding:.2rem .35rem;margin-inline:-.35rem;border-radius:.45rem;max-width:100%}.contributor-entry-title>.avatar{width:3.25rem;height:3.25rem;flex:none}.contributor-entry-title .avatar-initials{font-size:1.1rem}.contributor-entry-title>span:not(.avatar){min-width:0}
+.entry-date{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap;color:var(--muted)}
+.entry-date svg{flex:none}
+.entry-meta .badge{white-space:nowrap}
+.entry-meta .badge>span{color:inherit}
+.entity-heading>.entry-meta{column-gap:1.15rem;row-gap:.6rem;margin-bottom:.65rem}
+.collection-trail{display:inline-flex;align-items:center;gap:.45rem;min-width:0}
+.entries h3 a.contributor-entry-title{display:inline-flex;align-items:center;gap:.85rem;padding:.2rem .35rem;margin-inline:-.35rem;border-radius:.45rem;max-width:100%}
+.contributor-entry-title>.avatar{width:3.25rem;height:3.25rem;flex:none}
+.contributor-entry-title .avatar-initials{font-size:1.1rem}
+.contributor-entry-title>span:not(.avatar){min-width:0}
 
 /* Contents links use text emphasis only, including keyboard focus. */
 .toc .sidebar-outline a:hover,.toc .sidebar-outline a:focus-visible{background:transparent;color:var(--accent)}

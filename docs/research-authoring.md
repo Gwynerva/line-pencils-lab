@@ -78,6 +78,8 @@ Inspect prose, emphasis and internal-link icons at narrow, mobile and desktop co
 
 SVG images and Mermaid use one drawing with the shared CSS palette, changing with the selected theme; do not create duplicate light/dark versions. Prefer `currentColor` or Lab color variables for SVG. Local SVG Markdown images are inlined and literal paints are mapped to the palette. Bitmap plots must remain readable in both themes. Supply meaningful alternative text and captions.
 
+Imported SVG files must be self-contained static artwork: no scripts, event handlers, embedded HTML, animation that changes attributes, external resources or CSS imports. External source/profile URLs must use HTTP or HTTPS.
+
 Use fenced `mermaid` blocks with `accTitle` and `accDescr`. Flowcharts and sequence diagrams support `$$...$$` mathematical labels ([syntax](https://mermaid.js.org/config/math.html)):
 
 ```mermaid

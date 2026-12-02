@@ -7,8 +7,9 @@ import matter from 'gray-matter';
 import {resolveCredits} from '../src/lib/contributors.mjs';
 import {sourceAuthors} from '../src/lib/bibliography.mjs';
 import {collectReferences} from './reference-targets.mjs';
-export const base='/line-pencils-lab';
-export const kinds=['sequences','research','sources','contributors'];
+import {base,collections,repositoryUrl} from '../src/lib/site.mjs';
+export {base};
+export const kinds=collections;
 export function moduleAssets(kind,id,root=process.cwd()) {
  const dir=path.join(root,'src/content',kind,id);const result=[];
  if(!fs.existsSync(dir)||!fs.statSync(dir).isDirectory())return result;
@@ -50,7 +51,7 @@ function loadEntries(root) {
    const avatar=resolveAvatar(data.avatar,kind,id,assets,root);
    const markdown=`${base}/raw/${kind}/${id}.md`;
    const moduleFiles=[{name:'index.md',path:'index.md',url:markdown,bytes:Buffer.byteLength(raw),sha256:createHash('sha256').update(raw,'utf8').digest('hex')},...assets];
-   entries.push({...data,...(avatar?{avatar}:{}),githubSource:`https://github.com/Gwynerva/line-pencils-lab/blob/main/src/content/${kind}/${id}/index.md`,seoTitle:data.seoTitle??data.title,id,kind,body:content,raw,assets,files:moduleFiles,...(data.url?{externalUrl:data.url}:{}),url:`${base}/${kind}/${id}/`,markdown:`${base}/raw/${kind}/${id}.md`});
+   entries.push({...data,...(avatar?{avatar}:{}),githubSource:`${repositoryUrl}/blob/main/src/content/${kind}/${id}/index.md`,seoTitle:data.seoTitle??data.title,id,kind,body:content,raw,assets,files:moduleFiles,...(data.url?{externalUrl:data.url}:{}),url:`${base}/${kind}/${id}/`,markdown:`${base}/raw/${kind}/${id}.md`});
   }
  }
  return entries;

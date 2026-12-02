@@ -4,7 +4,9 @@ import { readEntries, catalogIndex, base } from './catalog.mjs';
 import path from 'node:path';
 import fs from 'node:fs';
 import {referenceTarget,referenceUrl} from './reference-targets.mjs';
-export default function wiki(){return (tree,file)=>{
+import {assertSafeSvg} from './content-safety.mjs';
+import {siteOrigin} from '../src/lib/site.mjs';
+export default function moduleLinks(){return (tree,file)=>{
  const entries=readEntries(),targets=catalogIndex(entries);
  const source=String(file.path??'').replaceAll('\\','/');
  const moduleMatch=source.match(/\/(research|sources|sequences|contributors)\/([a-z0-9-]+)\/index\.md$/);
@@ -18,7 +20,7 @@ export default function wiki(){return (tree,file)=>{
   for(const kind of ['image','link'])visit(tree,kind,node=>{
    if(!node.url)return;
    // Resolve ordinary internal page links before treating a relative URL as a module file.
-   const resolved=new URL(node.url,`https://gwynerva.github.io${base}/${moduleMatch[1]}/${moduleMatch[2]}/`);
+   const resolved=new URL(node.url,`${siteOrigin}${base}/${moduleMatch[1]}/${moduleMatch[2]}/`);
    const pageRef=referenceTarget(resolved.href);
    const destination=pageRef&&targets.get(`${pageRef.kind}:${pageRef.id}`);
    if(destination){node.url=destination.url+resolved.search+resolved.hash;return;}
@@ -29,8 +31,8 @@ export default function wiki(){return (tree,file)=>{
    if(!fs.existsSync(target)||!fs.statSync(target).isFile())throw new Error(`Missing module asset: ${moduleMatch[1]}/${relative}`);
    node.url=`${base}/${moduleMatch[1]}/${moduleMatch[2]}/${path.relative(dir,target).split(path.sep).map(encodeURIComponent).join('/')}${match[2]}`;
    if(kind==='image'&&target.toLowerCase().endsWith('.svg')){
-    const svg=themeSvg(fs.readFileSync(target,'utf8').replace(/<\?xml[^>]*>/g,''));
-    if(/<script\b|\son[a-z]+\s*=|javascript:/i.test(svg))throw new Error(`Unsafe inline SVG: ${target}`);
+    const source=fs.readFileSync(target,'utf8');assertSafeSvg(source,target);
+    const svg=themeSvg(source.replace(/<\?xml[^>]*>/g,''));
     const alt=String(node.alt??'').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
     node.type='html';node.value=`<span class="inline-figure" role="img" aria-label="${alt}">${svg}<span class="figure-caption">${alt}</span></span>`;
    }

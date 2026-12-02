@@ -12,7 +12,6 @@ export function activateLinkPreviews(){
  function position(){
   if(!active||card.hidden)return;
   const rect=active.getBoundingClientRect(),width=document.documentElement.clientWidth,height=window.innerHeight,gap=10;
-  if(rect.bottom<0||rect.top>height){hide();return;}
   card.style.left=`${Math.max(12,Math.min(rect.left,width-card.offsetWidth-12))}px`;
   const above=rect.top-card.offsetHeight-gap;
   card.style.top=`${Math.max(12,Math.min(rect.bottom+gap+card.offsetHeight>height-12&&above>=12?above:rect.bottom+gap,height-card.offsetHeight-12))}px`;
