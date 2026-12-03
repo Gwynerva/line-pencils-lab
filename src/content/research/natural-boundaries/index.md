@@ -3,7 +3,7 @@ id: "natural-boundaries"
 title: "Natural boundaries exclude polynomial recurrences for b(n) and c(n)"
 description: "Integer coefficients and intermediate growth rule out fixed-order recurrences with polynomial coefficients for both full sequences."
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-03"
 type: "obstruction"
 level: "fundamental"
 sequences: ["b", "c"]
@@ -30,6 +30,27 @@ The conclusion applies to both sequences. Sources: [natural-boundary proof](sour
 This excludes a class of formulas; nonlinear recurrences, growing state spaces and scalar algorithms remain open.
 
 Even the polynomially growing pure-triple slices have natural boundaries and stronger digit-state and modular obstructions: the [pure-triple formula obstructions](research:pure-triple-formula-obstructions).
+
+## First-order algebraic differential equations
+
+The full abstract series $B(z)$ satisfies no nonzero polynomial relation in $B$ and $B'$ with coefficients in $\mathbb C(z)$.
+
+To prove this, put $\theta=z\,d/dz$, $z=e^{-t}$ and $L=\log(1/t)$. Lemma 5.1 of [Kim's growth preprint](source:kim-histogram-growth) gives
+
+$$
+\frac{\theta B(e^{-t})}{B(e^{-t})}
+\sim \frac{L^2}{4t^2}.
+$$
+
+Here $\theta B(e^{-t})$ denotes evaluation of $\theta B$ at $e^{-t}$. The established coefficient growth also makes $B(e^{-t})$ grow faster than every power of $1/t$. For example, its term at $n=\lfloor (L/(2t))^2\rfloor$ has logarithm asymptotic to $L^2/(4t)$.
+
+Clear denominators and replace $B'$ by $z^{-1}\theta B$. Group the putative relation as $\sum_{a,b}c_{a,b}(z)B^a(\theta B)^b$. Each nonzero $c_{a,b}(e^{-t})$ has leading term $C_{a,b}t^{m_{a,b}}$ with $C_{a,b}\ne0$. At degree $d=a+b$, the leading size of its summand is a nonzero constant times
+
+$$
+B(e^{-t})^d\,t^{m_{a,b}-2b}L^{2b}.
+$$
+
+Select the largest $d$, then the smallest $m_{a,b}-2b$, then the largest $b$. These choices determine a unique pair $(a,b)$. Every other term is of smaller order, so the sum cannot vanish. Higher derivative orders permit ties between distinct monomials with the same leading size.
 
 ## Fixed exponential-coefficient recurrences are excluded too
 

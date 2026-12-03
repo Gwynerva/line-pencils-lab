@@ -3,7 +3,7 @@ id: "critical-boundary-count"
 title: "Counting all abstract histograms from infeasibility boundaries"
 description: "A signed boundary-moment formula counts b(n) using polynomially many categories; computing their weights remains a separate problem."
 created: "2026-12-01"
-updated: "2026-12-02"
+updated: "2026-12-03"
 type: "theorem"
 level: "ordinary"
 sequences: ["b"]
@@ -25,7 +25,7 @@ $$
 (k-3)\binom k2\le\binom n2,\qquad r\le1+\left\lfloor\frac{\binom n2}{\binom k2}\right\rfloor
 $$
 
-can contribute. There are $O(n^2)$ such categories, with $k=O(n^{2/3})$. For $n<3$, $b(n)=1$. [Counting all abstract histograms from infeasibility boundaries](source:critical-boundary).
+can contribute. There are $O(n^2)$ such categories, with $k(k+1)\le 2n+12$, so $k=O(\sqrt n)$. For $n<3$, $b(n)=1$. [Counting all abstract histograms from infeasibility boundaries](source:critical-boundary).
 
 ## Proof
 
@@ -40,6 +40,19 @@ Z_{b,n}(t)=\frac1{(1-t)^{n-2}}-\sum_{k=3}^n\frac{B_{n,k}(t)}{(1-t)^{k-2}}.
 $$
 
 All poles cancel because $Z_{b,n}$ is a polynomial. Expanding at $1-t=0$ and taking the constant term gives the scalar formula. Deleting the smallest block of a minimal generator leaves a feasible parent, so $(r-1)\binom k2\le\binom n2$. A nonzero binomial weight needs $r\ge k-2$, yielding the cutoff.
+
+### A square-root cutoff
+
+For a contributing generator, $r\ge k-2$. Deleting one smallest block leaves a feasible parent with at least $k-3$ blocks of size at least $k$. Take any $k-3$ of these blocks. The sum of their sizes minus the sum of their pairwise intersections is a lower bound on their union. It follows that
+
+$$
+\begin{aligned}
+n&\ge k(k-3)-\binom{k-3}{2}\\
+ &=\frac{k(k+1)-12}{2}.
+\end{aligned}
+$$
+
+More generally, every minimal generator is obtained by appending one rank to a feasible parent. The [smaller candidate domain](research:abstract-pair-deletion#a-smaller-candidate-domain) therefore supplies an enumerable test set of size at most $(n-2)A_n$ for generator discovery. Certifying the parent and the other immediate deletions still requires exact feasibility decisions.
 
 ## Why it matters and what remains
 

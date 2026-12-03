@@ -3,7 +3,7 @@ id: "modular-support-rank"
 title: "Counting feasible histograms by modular recurrence rank"
 description: "An explicit prime bound prevents cancellation of witness weights and turns a modular rank into an exact distinct-histogram count."
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-03"
 type: "algorithm"
 level: "ordinary"
 sequences: ["b"]
@@ -27,7 +27,7 @@ Indeed $\mu_j=\sum_hW_hh^j$. The codes are distinct modulo $p$ and each positive
 
 ## Method
 
-If $A=[z^M](1-z)^{-1}\prod_{k=3}^n(1-z^{\binom k2})^{-1}$, the first $2A$ moments suffice. Berlekamp–Massey uses $O(A^2)$ field operations and $O(A)$ field elements after those moments are prepared. Preparing them remains expensive; an arbitrary small random prime is not a certified substitute. [modular-moment derivation](source:moments).
+Let $A_n$ be the size of the [smaller candidate domain](research:abstract-pair-deletion#a-smaller-candidate-domain), computed by its integer dynamic program. Since $A_n\ge b(n)$, the first $2A_n$ moments suffice. Berlekamp–Massey uses $O(A_n^2)$ field operations and $O(A_n)$ field elements after preparation. The domain bound reduces this part of the cost to $\exp(O(\sqrt n\log n))$ field operations. The cost of the labelled witness moments and the certified prime requirement still apply. [modular-moment derivation](source:moments).
 
 
 ## Preparing moments by graph orbits
@@ -40,7 +40,7 @@ $$
 
 A forward transfer stores the **total** mass of each graph-isomorphism orbit, applies the number of permissible insertions from one representative, and divides by the target edge count. Orbit-size factors must not be inserted again. Replacing multiplication by $y_k$ with the binomial shift $\mu'_j=\sum_{i\le j}\binom ji a_k^{j-i}\mu_i$ prepares the moments without histogram dictionaries.
 
-If $p>2D_n$, factorial normalization turns this shift into convolution of $\mu_i/i!$ with $a_k^j/j!$. Carry-safe integer packing computes that convolution exactly: choose a digit base larger than $2D_np^2$, multiply, extract digits, and reduce modulo p. This improves the arithmetic in each state without shrinking the graph catalog. The supplied implementation has an explicit finite certified-prime menu and rejects inputs outside its range. Proof, arithmetic accounting and code: [Exact orbit-moment convolution for clique configurations](source:orbit-moment-transfer).
+If $p>2A_n$, factorial normalization turns this shift into convolution of $\mu_i/i!$ with $a_k^j/j!$. To compute it with carry-safe integer packing, choose a digit base larger than $2A_np^2$, multiply, extract digits, and reduce modulo $p$. This improves the arithmetic in each state without shrinking the graph catalog. The supplied implementation uses the original pair-budget bound and an explicit finite menu of certified primes. Proof, arithmetic accounting and code: [Exact orbit-moment convolution for clique configurations](source:orbit-moment-transfer).
 
 ## Smaller random primes and isolation
 
