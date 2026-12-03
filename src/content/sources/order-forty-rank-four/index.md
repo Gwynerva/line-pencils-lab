@@ -3,9 +3,11 @@ id: "order-forty-rank-four"
 title: "Rank-four histogram certificates on forty points"
 description: "Four saturated design certificates, low-quartet constructions, and a complete restricted histogram count."
 created: "2026-12-03"
+authors: ["GPT"]
+credits:
+  - {id: gpt, role: author, scope: work}
 updated: "2026-12-03"
 sourceType: "other"
-authors: []
 locator: "The pair checker, the four saturated deficits, and the low- and high-quartet endpoint proofs below."
 
 ---

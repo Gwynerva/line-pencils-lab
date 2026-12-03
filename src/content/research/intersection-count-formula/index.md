@@ -48,6 +48,8 @@ Thus the set of subsequential limits of $[d(n)-n^2/2+(2/3)n^{3/2}]/\sqrt n$ is e
 
 ## Fast membership in the spectrum
 
+[GPT](contributor:gpt) derived the membership test below.
+
 Let $V(n)$ be the set of attainable intersection totals. For $n\ge39$, put $M=\binom n2$, $s=\lfloor\sqrt{n+2}\rfloor$ and $H=\max(U_{s-1},L_s-1)$, with the band endpoints defined above. The exact spectrum consists of the low bands $[L_k,U_k]\setminus\{U_k-1,U_k-3\}$ for $0\le k\le s$, together with the integers above $H$ up to $M$, omitting $M-1$ and $M-3$. Intervals here are integer intervals.
 
 To test $v$, reject it if $v\notin[1,M]$ or $M-v\in\{1,3\}$. Accept any other $v>H$. For $v\le H$ the first band whose upper endpoint reaches $v$ has index

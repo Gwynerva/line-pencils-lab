@@ -3,6 +3,8 @@ id: joint-window-entropy-relaxation
 title: "Joint rank-window constraints for real histogram entropy"
 description: "Joint crossing constraints give a computable entropy relaxation and strict separations between successive window tests."
 created: "2026-12-03"
+credits:
+  - {id: gpt, role: author, scope: work}
 updated: "2026-12-03"
 type: theorem
 level: fundamental

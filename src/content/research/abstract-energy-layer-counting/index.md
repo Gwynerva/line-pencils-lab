@@ -3,6 +3,8 @@ id: abstract-energy-layer-counting
 title: "Counting exact abstract energy layers"
 description: "Euler coefficients and compatible transversal banks give a sharp high-rank correction and reduce membership queries in dense layers."
 created: "2026-12-03"
+credits:
+  - {id: gpt, role: author, scope: work}
 updated: "2026-12-03"
 type: theorem
 level: fundamental

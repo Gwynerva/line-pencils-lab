@@ -3,6 +3,8 @@ id: "full-incidence-type-count"
 title: "Counting full incidence types"
 description: "Full real incidence types have logarithmic count 3n log n up to a linear error. Abstract block systems grow on the n-squared log n scale."
 created: "2026-12-03"
+credits:
+  - {id: gpt, role: author, scope: work}
 updated: "2026-12-03"
 type: theorem
 level: ordinary

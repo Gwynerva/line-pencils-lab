@@ -29,6 +29,8 @@ A suffix dynamic program for distinct partitions computes this class and its bir
 
 ## Number of profiles with large birth fields
 
+[GPT](contributor:gpt) derived the large-birth-field count.
+
 Let $E_\beta(n)$ count the members born at order $n$ whose minimum field degree there is at least $\beta n^{1/4}$, for fixed $\beta>0$. Define
 
 $$

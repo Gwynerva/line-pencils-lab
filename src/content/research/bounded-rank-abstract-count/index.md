@@ -115,6 +115,8 @@ The uncorrected term counts $u+t_3+2t_4=M$, where $t_2=r+3u$. The two correction
 
 ## A complete rank-four count at order forty
 
+[GPT](contributor:gpt) derived the order-forty classification.
+
 At $n=40$, write $x=t_4$. For each $0\le x\le130$, all $t_3$ from zero through the maximum below are feasible.
 
 | $x$ | Maximum $t_3$ |

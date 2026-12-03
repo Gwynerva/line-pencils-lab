@@ -31,6 +31,8 @@ Arbitrary pair order gives the direct $2^{O(n^2)}$ graph-state bound. The vertex
 
 ## Deleting a whole vertex star
 
+[GPT](contributor:gpt) derived the vertex-deletion recurrence and its state bounds.
+
 Let $\mathcal H(G)=\operatorname{supp}Z_G$. Choose the first vertex $v$ in a fixed order and partition its neighborhood into nonempty cliques. For a partition $P$, write $G_P$ for the graph left after deleting $v$ and every edge internal to a part. Write $h(P)_k$ for the number of parts of size $k-1$ when $k\ge3$. Then
 
 $$

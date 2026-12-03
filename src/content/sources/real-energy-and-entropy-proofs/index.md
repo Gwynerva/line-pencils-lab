@@ -3,6 +3,9 @@ id: real-energy-and-entropy-proofs
 title: "Real energy and entropy certificates"
 description: "Geometric lower bounds, directed crossing upper bounds and arity exclusions."
 created: "2026-12-03"
+authors: ["GPT"]
+credits:
+  - {id: gpt, role: author, scope: work}
 updated: "2026-12-03"
 sourceType: article
 locator: "Proof manuscripts and reproducible checks in this module"
@@ -12,5 +15,5 @@ The [polygonal region construction](continuation-planar-polygon-entropy.md.txt) 
 
 The [arity-three small-energy construction](continuation-real-small-energy-separation.md.txt), [Euler deficit prefactor](continuation-cubic-deficit-prefactor.md.txt), [arity stability](continuation-real-all-energy-arity-stability.md.txt) and [planar rank-tail analysis](continuation-planar-rank-tail.md.txt) give supporting scope and quantitative refinements.
 
-The original-language notes retain their attribution. Individual authorship, priority and manuscript license are unestablished. Original rights are retained. The Python checkers use NumPy, SciPy and mpmath where specified. Directed checks can take substantial time. The linked research pages give the parameters used for the stated bounds.
+The original-language notes retain their attribution. Priority and manuscript license are unestablished. Original rights are retained. The Python checkers use NumPy, SciPy and mpmath where specified. Directed checks can take substantial time. The linked research pages give the parameters used for the stated bounds.
 [Archive provenance and checksums](provenance.json).

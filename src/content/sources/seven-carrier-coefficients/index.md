@@ -3,6 +3,9 @@ id: "seven-carrier-coefficients"
 title: "Exact coefficients of the first geometric activity correction"
 description: "Catalogue matching and two rational point configurations determine every coefficient of the seven-carrier correction."
 created: "2026-12-03"
+authors: ["GPT"]
+credits:
+  - {id: gpt, role: author, scope: work}
 updated: "2026-12-03"
 locator: "verify-seven-carrier-coefficients.py, all 120 kernels at L=1 and 330 kernels at L=2"
 sourceType: "article"

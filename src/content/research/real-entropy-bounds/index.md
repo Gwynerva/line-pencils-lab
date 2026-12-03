@@ -32,6 +32,8 @@ Normalize rich carrier ranks by $\sqrt n$ and their counts by $1/\sqrt n$. For a
 
 ### Rational polygon constructions
 
+[GPT](contributor:gpt) derived the polygon construction and joint upper-bound refinement.
+
 Take a square integer grid cut out by a rational polygon. For each primitive direction, its normalized section lengths give the available carrier ranks. At a fixed direction cutoff the total rank density can be integrated by rational intervals and directed logarithms. A monotone allocation of row lengths preserves each initial rank. Generic rational private points extend the rows, and columns through selected extended rows use part of the same point budget. Choosing variable rank multisets in short windows makes the count injective after subtracting the fixed background. The shape and column certificate yield the lower bound on every sufficiently large order by taking a slightly smaller grid and filling the remaining point budget generically. [Polygon and extension proofs](source:real-energy-and-entropy-proofs).
 
 From the source module run:

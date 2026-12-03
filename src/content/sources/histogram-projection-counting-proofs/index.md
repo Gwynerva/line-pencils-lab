@@ -3,6 +3,9 @@ id: histogram-projection-counting-proofs
 title: "Projection and sampling proofs for histogram counting"
 description: "Exact high-rank projection and randomized sampling with a membership oracle."
 created: "2026-12-03"
+authors: ["GPT"]
+credits:
+  - {id: gpt, role: author, scope: work}
 updated: "2026-12-03"
 sourceType: article
 locator: "Proof manuscripts and reproducible checks in this module"
@@ -12,7 +15,7 @@ The [projection method](projected-c.md.txt) gives the geometric states and a bou
 
 The [clean cubic modules](continuation-c.md.txt) explain why their dynamic program counts distinct full histograms.
 
-The notes are preserved in their original language. Individual authorship, priority and manuscript license are unestablished. Original rights are retained.
+The notes are preserved in their original language. Priority and manuscript license are unestablished. Original rights are retained.
 [Archive provenance and checksums](provenance.json).
 
 The [sharp labelled witness count](continuation-witness-entropy.md.txt) uses the [fixed-palette linear-space bounds](source:enumerating-matroids-linear-spaces) and the [typicality of random clique deletion](source:typical-hypergraph-decompositions), with [typical graph completion](source:keevash-counting-designs). The [mixed decomposition note](continuation-mixed-designs.md.txt) gives the arithmetic conditions and the colour-balancing procedure.

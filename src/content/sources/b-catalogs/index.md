@@ -26,6 +26,8 @@ The 39 profiles between the order-nineteen bounds are included in the downloadab
 
 ## Proof at order eighteen
 
+[GPT](contributor:gpt) derived the order-eighteen census and order-nineteen bounds.
+
 For a rich block of size $k\ge4$, keep any $k-1$ of its points and leave the other pairs ordinary. A triple can likewise be replaced by ordinary pairs. These operations preserve pair-linearity and lower the rich pair energy. Once a profile has a witness, every descendant under these operations has one. Conversely, infeasibility of a descendant excludes each of its ancestors.
 
 Bit masks give direct witnesses for 699 profiles, including all 695 maximal profiles of the order-eighteen catalogue under shortening. The verification counts the set bits in every block and checks that no pair occurs twice. Shortening these witnesses yields the entire catalogue.

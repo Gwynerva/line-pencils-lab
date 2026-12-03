@@ -3,6 +3,9 @@ id: "b-vertex-transfer"
 title: "Exact histogram transfer by full vertex stars"
 description: "An exact vertex-deletion recurrence, a refined graph-state bound and downloadable checks for abstract histograms."
 created: "2026-12-03"
+authors: ["GPT"]
+credits:
+  - {id: gpt, role: author, scope: work}
 updated: "2026-12-03"
 locator: "verify-vertex-transfer.py, support comparison and residual-layer checks"
 sourceType: "article"

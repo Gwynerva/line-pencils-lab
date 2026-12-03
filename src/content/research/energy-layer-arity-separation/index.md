@@ -3,6 +3,8 @@ id: energy-layer-arity-separation
 title: "Bounded point arity misses full real energy layers"
 description: "Complete energy accounting separates real layers from point arities three, four and six in explicit regimes."
 created: "2026-12-03"
+credits:
+  - {id: gpt, role: author, scope: work}
 updated: "2026-12-03"
 type: theorem
 level: fundamental

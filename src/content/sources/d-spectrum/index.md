@@ -24,6 +24,8 @@ The witness index is a coordinate lookup, rather than the current unresolved-sta
 
 ## Finite spectrum refinements
 
+[GPT](contributor:gpt) derived the finite-spectrum refinements below.
+
 The [finite spectrum table](finite-spectra.tsv) gives $V(n)$ through order 38 as inclusive integer ranges. Entries after `| ?` remain undecided. The five further exclusions at $(27,96)$, $(28,102)$, $(29,109)$, $(30,115)$ and $(38,177)$ complete the spectra at orders 30 and 38 and narrow the bounds at 27, 28 and 29. The full finite table leaves nine membership decisions across seven orders.
 
 The [later proof excerpt](finite-spectrum-proof.md.txt) records the reductions and complete search domains for these exclusions and several earlier ones. Its cross-references refer to the original proof workspace. The [archival manifest](finite-spectrum-provenance.json) identifies supporting verification artifacts and their hashes. Selected terminal audit records document the coverage at orders [27](night-27-96-final-gpu-audit.txt), [28](night-conic-28-102-final-audit.txt) and [38](night-38-177-final-gpu-audit.txt), and a [simplicial coverage check](finite-simplicial-audit.txt) covers three ranks at each of orders 29 and 30. Reproducing the exhaustive searches requires the original solvers, inputs and logs. Original rights are retained for these materials.

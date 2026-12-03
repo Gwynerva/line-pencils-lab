@@ -30,6 +30,8 @@ where the Bessel expression denotes the displayed power series. In particular, $
 
 ## Seven-carrier kernels
 
+[GPT](contributor:gpt) derived the seven-carrier calculation.
+
 For $L\ge1$, let $D=(D_1,\ldots,D_7)$ run over sorted integer multisets satisfying $\max(1,3-L)\le D_i\le5$. Let $N_b(D)$ be the minimum point count of the corresponding abstract partial-carrier kernel. Let $N_c(D;L+D)$ be its clean real minimum with upper lengths $L+D_i$; no unlisted rich line is permitted. Put
 
 $$

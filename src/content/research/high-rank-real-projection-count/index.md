@@ -3,6 +3,8 @@ id: high-rank-real-projection-count
 title: "Count real high-rank projections by finite inclusion–exclusion"
 description: "Exact high-rank projections give a certified approximation to the logarithm of c(n) with bounded geometric enumeration."
 created: "2026-12-03"
+credits:
+  - {id: gpt, role: author, scope: work}
 updated: "2026-12-03"
 type: algorithm
 level: fundamental

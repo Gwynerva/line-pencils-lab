@@ -3,6 +3,9 @@ id: "c-order-sixteen"
 title: "Real histograms at order sixteen"
 description: "An exact algebraic witness, eleven individual real exclusions and a separate numerical upper bound."
 created: "2026-12-03"
+authors: ["GPT"]
+credits:
+  - {id: gpt, role: author, scope: work}
 updated: "2026-12-03"
 locator: "c16-evidence.zip: exact positive witness, exclusion replay and independent upper-bound counter."
 sourceType: "other"
