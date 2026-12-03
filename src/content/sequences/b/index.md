@@ -4,7 +4,7 @@ title: "b(n): abstract intersection histograms"
 description: "Counts multiplicity histograms of abstract pair-linear incidence systems; includes exact values, a complete recurrence and asymptotic bounds."
 created: "2026-12-02"
 updated: "2026-12-03"
-values: [{"n": 1, "exact": "1"}, {"n": 2, "exact": "1"}, {"n": 3, "exact": "2"}, {"n": 4, "exact": "3"}, {"n": 5, "exact": "5"}, {"n": 6, "exact": "9"}, {"n": 7, "exact": "17"}, {"n": 8, "exact": "29"}, {"n": 9, "exact": "56"}, {"n": 10, "exact": "106"}, {"n": 11, "exact": "202"}, {"n": 12, "exact": "384"}, {"n": 13, "exact": "729"}, {"n": 14, "exact": "1357"}, {"n": 15, "exact": "2558"}, {"n": 16, "exact": "4758"}, {"n": 17, "exact": "8733"}]
+values: [{"n": 1, "exact": "1"}, {"n": 2, "exact": "1"}, {"n": 3, "exact": "2"}, {"n": 4, "exact": "3"}, {"n": 5, "exact": "5"}, {"n": 6, "exact": "9"}, {"n": 7, "exact": "17"}, {"n": 8, "exact": "29"}, {"n": 9, "exact": "56"}, {"n": 10, "exact": "106"}, {"n": 11, "exact": "202"}, {"n": 12, "exact": "384"}, {"n": 13, "exact": "729"}, {"n": 14, "exact": "1357"}, {"n": 15, "exact": "2558"}, {"n": 16, "exact": "4758"}, {"n": 17, "exact": "8733"}, {"n": 18, "exact": "16112"}, {"n": 19, "lower": "29367", "upper": "29406"}]
 
 ---
 
@@ -22,6 +22,8 @@ The [pair-deletion recurrence](research:abstract-pair-deletion) explains termina
 
 Large-block inequalities give a [smaller candidate domain](research:abstract-pair-deletion#a-smaller-candidate-domain) with $\exp(\tfrac12\sqrt n\log n+O(\sqrt n))$ vectors. This reduces the size of explicit histogram codes. Testing which candidates are feasible and preparing the graph states remain separate costs.
 
+A recurrence [deleting a whole vertex star](research:abstract-pair-deletion#deleting-a-whole-vertex-star) has a time upper bound of $2^{\binom n2-(1/2-o(1))n^2/\log_2 n}$ for explicit support tables.
+
 ## Limits and structural facts
 
 $$
@@ -37,6 +39,8 @@ $$
 The stronger lower constant is proved on a binary subsequence; a matching universal lower bound and existence of a second-order limit remain open. The [abstract growth manuscript](source:b-growth) gives the proofs and a checked numerical lower certificate. [Kim’s growth preprint](source:kim-histogram-growth) independently obtains the leading term by tiered affine packings and large-block inequalities, with second-order bounds of $1.78853\ldots$ and $7.85875\ldots$.
 
 The generating function has a [natural boundary](research:natural-boundaries), which rules out eventual P-recursiveness. Concentration of its coefficient moments also excludes [first-order algebraic differential equations](research:natural-boundaries#first-order-algebraic-differential-equations). In every fixed histogram direction, $N_b(qh)^2/q\to2E(h)$ by the [abstract point-cost limit](research:abstract-quadratic-capacity).
+
+At fixed dilute activity, the [first geometric correction](research:support-geometric-correction) has coefficient $A_L=1$ for every $L\ge1$. The Fano incidence demand accounts for the coefficient.
 
 Two complementary variational reductions preserve the full leading logarithmic count. The [donor-volume variational formula](research:donor-profile-volume) maximizes an explicit convex volume over one compatible donor witness. The [two-anchor entropy reduction](research:two-anchor-entropy-reduction) approximates the count by histograms of a two-anchor array, with an explicit error tending to zero after division by $\sqrt n$. The outer geometric feasibility problems remain.
 
@@ -90,6 +94,8 @@ Arbitrary masks obey resource ceilings in specified polynomial catalogues, while
 
 ## Verified prefix
 
-The table gives the established exact prefix through n=17. Counts through n=12 come from the exhaustive project catalogue. The pair-deletion run in [Kim’s growth preprint](source:kim-histogram-growth) agrees through order nine. The values for n=13,…,15 come from [Kim’s exhaustive abstract classifications](source:kim-linear-space-types). The associated [code and data](source:kim-linear-space-code) include a fresh complete rerun through order thirteen and an independent block-placement check through order nine. Fresh complete searches at orders sixteen and seventeen give 4758 and 8733 histograms and reproduce the preserved [abstract histogram catalogues](source:b-catalogs). The order-eighteen archive reports 16112 rows whose completeness is still unresolved. The [downloadable exact checks](source:core-check) include an independent recurrence check for n=0,…,7.
+The exact prefix ends at $n=18$. Counts through order twelve come from the exhaustive project catalogue, and the pair-deletion run in [Kim’s growth preprint](source:kim-histogram-growth) agrees through order nine. The values for orders thirteen through fifteen come from [Kim’s exhaustive abstract classifications](source:kim-linear-space-types). The associated [code and data](source:kim-linear-space-code) include a fresh complete rerun through order thirteen and an independent block-placement check through order nine. Fresh complete searches give 4758 and 8733 at orders sixteen and seventeen. A separate verification of the full order-eighteen catalogue gives 16112. At order nineteen the checked frontier gives $29367\le b(19)\le29406$. [Abstract histogram catalogues and frontier](source:b-catalogs)
+
+The [downloadable exact checks](source:core-check) include an independent recurrence check for orders zero through seven.
 
 Folded affine tables illustrate why high incidence mass alone does not supply enough donors near the square-root rank: the [folded-affine donor bounds](research:folded-affine-donor-barriers). Small exchanges and specified complete quadratic developments obey distinct model restrictions in the [affine modification bounds](research:affine-donor-modification-limits). Neither result bounds unrestricted abstract configurations.

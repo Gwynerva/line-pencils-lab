@@ -1,0 +1,26 @@
+[
+  {
+    "file": "abstract-lowrank40.py",
+    "origin": "2026-12-03/order-40/abstract-lowrank40.py",
+    "sha256": "a672305309ac3b8861cbddd47b116be9f177e286d5145c6116a10eb3d353e033",
+    "license": "Original rights retained"
+  },
+  {
+    "file": "abstract-switch-40.py",
+    "origin": "2026-12-03/order-40/abstract-switch-40.py",
+    "sha256": "cc4cdf0e73e5646a8068f1d380593cefc98da382c50dfc416687e3f590864f8d",
+    "license": "Original rights retained"
+  },
+  {
+    "file": "abstract-d9-certificate.json",
+    "origin": "2026-12-03/order-40/abstract-d9-certificate.json",
+    "sha256": "ee61b61a7f07e1974369d5dcb117a4256259a7f33841bbf463e469a5344abf69",
+    "license": "Original rights retained"
+  },
+  {
+    "file": "abstract-switch-certificates.json",
+    "origin": "2026-12-03/order-40/abstract-switch-certificates.json",
+    "sha256": "a139f77839800c39609f90fefa0e59c26231bfd9778fa5b3fe7890de0e16f14f",
+    "license": "Original rights retained"
+  }
+]

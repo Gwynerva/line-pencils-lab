@@ -3,8 +3,8 @@ id: "c"
 title: "c(n): real line-arrangement histograms"
 description: "Counts intersection multiplicity histograms realizable by real lines; includes exact values, complete counting identities and geometric bounds."
 created: "2026-12-02"
-updated: "2026-12-02"
-values: [{"n": 1, "exact": "1"}, {"n": 2, "exact": "1"}, {"n": 3, "exact": "2"}, {"n": 4, "exact": "3"}, {"n": 5, "exact": "5"}, {"n": 6, "exact": "9"}, {"n": 7, "exact": "16"}, {"n": 8, "exact": "28"}, {"n": 9, "exact": "53"}, {"n": 10, "exact": "98"}, {"n": 11, "exact": "180"}, {"n": 12, "exact": "336"}, {"n": 13, "exact": "622"}, {"n": 14, "exact": "1120"}, {"n": 15, "exact": "2012"}, {"n": 16, "lower": "3617"}, {"n": 17, "lower": "6350"}, {"n": 18, "lower": "11193"}, {"n": 19, "lower": "19445"}, {"n": 20, "lower": "33614"}, {"n": 21, "lower": "55355"}, {"n": 22, "lower": "93212"}, {"n": 23, "lower": "156531"}]
+updated: "2026-12-03"
+values: [{"n": 1, "exact": "1"}, {"n": 2, "exact": "1"}, {"n": 3, "exact": "2"}, {"n": 4, "exact": "3"}, {"n": 5, "exact": "5"}, {"n": 6, "exact": "9"}, {"n": 7, "exact": "16"}, {"n": 8, "exact": "28"}, {"n": 9, "exact": "53"}, {"n": 10, "exact": "98"}, {"n": 11, "exact": "180"}, {"n": 12, "exact": "336"}, {"n": 13, "exact": "622"}, {"n": 14, "exact": "1120"}, {"n": 15, "exact": "2012"}, {"n": 16, "lower": "3618", "upper": "4083"}, {"n": 17, "lower": "6350"}, {"n": 18, "lower": "11193"}, {"n": 19, "lower": "19445"}, {"n": 20, "lower": "33614"}, {"n": 21, "lower": "55355"}, {"n": 22, "lower": "93212"}, {"n": 23, "lower": "156531"}]
 
 ---
 
@@ -56,6 +56,10 @@ The ratio $c(n+1)/c(n)$ tends to one **in natural density**, while its pointwise
 
 For every fixed nonempty histogram h, its minimum resource satisfies $\log N_c(qh)/\log q\to1/2$. This logarithmic resource limit follows from exact pure-rank constructions and differs from an asymptotic formula for the count c(n): the [pure-rank resource exponent](research:pure-rank-resource-exponent).
 
+Counting full incidence types up to relabelling gives logarithm $3n\log n+O(n)$, with the same bound over the rationals. [Full incidence type count](research:full-incidence-type-count).
+
+An explicit entire coefficient function gives the first difference between the abstract and real histogram activity polynomials at fixed activity. [Geometric correction to the activity limit](research:support-geometric-correction).
+
 The [cyclotomic field-rigidity theorem](research:cyclotomic-profile-rigidity) and the [cyclotomic histogram compiler](research:conductor-profile-count) describe a substantial arithmetic class; the [incomparable-field example](research:nonprincipal-field-spectra) explains why a single field label is insufficient in general. The compiler's field-degree labels refer to minimum-order realizations and can change after free padding. Sufficiency of the real cyclotomic closure for all histograms is the open [cyclotomic replacement conjecture](research:cyclotomic-replacement-conjecture). The [cyclic orthogonal count](research:cyclic-orthogonal-count) gives a complete Bell-number formula for a different specified class, rather than all c(n). The larger primary abelian orthogonal class has a complete $n^{O((\log(n+2))^2)}$-time, polynomial-space algorithm: the [primary abelian orthogonal compiler](research:primary-abelian-orthogonal-compiler). Its scope still concerns a geometric subclass.
 
 ## Structural reductions
@@ -70,7 +74,9 @@ The full two-parallel-direction class has exact logarithmic growth constant appr
 
 ## Verified prefix
 
-The exact prefix through $c(15)=2012$ is supported by the reproducible classification in [the real histogram certificates](source:c-exact-archive). At order fifteen, the complete arithmetic candidate set splits into 2,012 realizable and 1,503 excluded profiles, with no unresolved case. Exact positive certificates and support-verification scripts are available with the engine sources; the negative exclusions depend on the reviewed search implementation and geometric reductions. The separate thirteen-point certificates establish $c(13)=622$. The archived order-sixteen upper bound remains uncertified because a mixed-carrier stratum requires a separate exclusion proof.
+The exact prefix through $c(15)=2012$ is supported by reproducible classification. At order fifteen, the complete arithmetic candidate set splits into 2,012 realizable and 1,503 excluded profiles. Exact positive certificates and support-verification scripts accompany the engine sources. The negative exclusions depend on the geometric reductions and search implementation. The separate thirteen-point certificates establish $c(13)=622$. [Real histogram certificates](source:c-exact-archive).
+
+At order sixteen, $3618\le c(16)\le4083$. An exact algebraic witness adds one histogram to the positive support. The upper bound is an independent count of candidates satisfying necessary geometric conditions. The evidence also gives eleven individual exclusions at this order. [Order-sixteen evidence](source:c-order-sixteen).
 
 ## An exactly defined asymptotic slice
 
@@ -112,4 +118,4 @@ Projective coefficient-lattice hosts admit all-scale transfer, including their c
 
 ## Constructive lower bounds beyond the exact prefix
 
-Exact coordinate certificates and generic point insertions give lower bounds at orders sixteen through twenty-three. In particular, $c(21)\ge55355$, $c(22)\ge93212$ and $c(23)\ge156531$. These are distinct realizable histograms, not complete classifications or upper bounds. The table keeps their one-sided status explicit. The rational and real algebraic configurations are checked before their elementary extensions are counted: [real histogram certificates](source:c-exact-archive#constructive-lower-bounds).
+Exact coordinate certificates and generic point insertions give lower bounds at orders sixteen through twenty-three. In particular, $c(21)\ge55355$, $c(22)\ge93212$ and $c(23)\ge156531$. The rational and real algebraic configurations are checked before their elementary extensions are counted. [Real histogram certificates](source:c-exact-archive#constructive-lower-bounds).

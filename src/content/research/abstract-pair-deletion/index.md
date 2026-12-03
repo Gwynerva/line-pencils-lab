@@ -1,7 +1,7 @@
 ---
 id: "abstract-pair-deletion"
 title: "A complete recurrence for abstract intersection histograms"
-description: "Pair deletion gives an exact recurrence for b(n), counting distinct feasible histograms rather than labelled block systems."
+description: "Pair and vertex deletion compute all abstract histograms, with an explicit improvement in the graph-state exponent for vertex deletion."
 created: "2026-12-02"
 updated: "2026-12-03"
 type: "algorithm"
@@ -27,7 +27,45 @@ The pair $e$ either belongs to no rich block, or belongs to one unique rich bloc
 
 For implementation, replace polynomial addition by set union and multiplication by $y_k$ by a shift of the $k$th histogram coordinate. Components combine by Minkowski sum. Residual graph isomorphisms preserve the entire support; equal degree sequences alone do not justify merging states.
 
-This is a complete algorithm, with a conservative $2^{O(n^2)}$ bound. Support sets still store histogram codes. The measured symmetry improvement does not prove a smaller worst-case exponent. [pair-deletion derivation](source:b-transfer); the [certified modular-rank count](research:modular-support-rank). A downloadable standard-library small-order check is available in [the downloadable exact checks](source:core-check).
+Arbitrary pair order gives the direct $2^{O(n^2)}$ graph-state bound. The vertex order below sharpens it. Support sets still store histogram codes. [Pair-deletion derivation](source:b-transfer) · [Independent modular-rank count](research:modular-support-rank) · [Small-order checker](source:core-check).
+
+## Deleting a whole vertex star
+
+Let $\mathcal H(G)=\operatorname{supp}Z_G$. Choose the first vertex $v$ in a fixed order and partition its neighborhood into nonempty cliques. For a partition $P$, write $G_P$ for the graph left after deleting $v$ and every edge internal to a part. Write $h(P)_k$ for the number of parts of size $k-1$ when $k\ge3$. Then
+
+$$
+\mathcal H(G)=\bigcup_P\bigl(h(P)+\mathcal H(G_P)\bigr).
+$$
+
+For an edgeless graph, $\mathcal H(G)=\{0\}$.
+
+A witness groups each neighbor according to its block through $v$. Singletons give ordinary pairs. Conversely, adding $v$ to each part gives valid blocks, and deleting the pairs they use leaves any witness of $G_P$ available for extension. The union counts distinct histograms.
+
+### Time and memory
+
+After deleting $s$ vertices the number of possible labeled states is at most
+
+$$
+\min\!\left\{2^{\binom{n-s}{2}},\ \operatorname{Bell}(n)^s\right\}.
+$$
+
+The first bound counts edge sets on the fixed surviving labels. The second counts all paths of length $s$, since a neighborhood has at most $\operatorname{Bell}(n)\le n^n$ partitions. Split the depths at $s_0=\lfloor n/[2(\log_2 n+2)]\rfloor$. For $s<s_0$ the path bound has binary logarithm at most $M-n^2/(\log_2 n+2)+n/2$. For $s\ge s_0$ the graph bound has binary logarithm at most $M-s_0(2n-s_0-1)/2$. The sum over depths, including the cost of each state, gives deterministic bit time and memory at most
+
+$$
+2^{M-(1/2-o(1))n^2/\log_2 n}.
+$$
+
+For the state cost, there are $2^{O(n\log n)}$ clique partitions to test, including their generation costs. A histogram in any residual support encodes a partition of incidence mass at most $M$, since $k\le\binom k2$ for $k\ge3$. Thus each support has at most $2^{O(n)}$ entries, each of polynomial bit length. Deterministic dictionary work and support unions are absorbed by the same state overhead. The bound also applies to pair deletion ordered to finish every pair through the current vertex before proceeding. A partially processed star is specified by one full clique partition and its stopping position, with at most $n$ such positions.
+
+### A matching scale for the explicit state table
+
+On $m=n-s$ fixed surviving labels, a graph is reachable after deleting the first $s$ labels exactly when its complement has an edge partition into cliques colorable with $s$ colors, with disjoint cliques in each color. Restrict each deleted star to the surviving labels to obtain that partition. Conversely, give each color one deleted vertex and attach it to every clique of its color. Other pairs require only ordinary blocks.
+
+For almost every graph on $m$ labels the requisite clique partition has chromatic index $O(m/\log_2 m)$. Taking $s=\lceil C n/\log_2 n\rceil$ for a sufficiently large constant $C$ therefore yields $2^{M-O(n^2/\log_2 n)}$ distinct labeled states. To see the same lower scale when removing edges outside triangles, reserve two universal surviving vertices and apply the partition theorem to the complement on the other $m-2$ vertices. Those two vertices protect all retained edges from stripping. The future deleted vertices are also universal at their corresponding steps. A maximum-degree pivot may choose any universal vertex, since interchanging two universal vertices preserves the graph. Quotienting by isomorphism loses at most a factor of $n!$. This lower bound concerns explicit graph-state enumeration. [Random-graph clique partitions, Theorem 7](source:guo-patton-warnke-prague).
+
+### Exact checks
+
+The replay compares the full supports of pair and vertex deletion with the archived catalogues through order ten. It also checks the residual-layer characterization independently on three to five surviving labels and up to three deletions. The canonicalized run at order ten uses $461$ vertex-deletion states and $73\,668$ pair-deletion states, each with the same $106$ histograms. These are state counts for the supplied implementation. [Algorithm and replay](source:b-vertex-transfer).
 
 
 ![Canonical pair deletion partitions the possibilities into an ordinary pair or a rich block](pair-deletion.svg)
@@ -78,7 +116,7 @@ Alternatively, depth-first search assigns multiplicities in decreasing rank orde
 
 ### Scope of the improvement
 
-This domain counts candidates and supplies bounds for [modular support rank](research:modular-support-rank) and the [support-faithful algebra quotient](research:positive-support-quotient). Computing the feasible part can still use the graph recurrence and its $2^{O(n^2)}$ upper bound.
+This domain counts candidates and supplies bounds for [modular support rank](research:modular-support-rank) and the [support-faithful algebra quotient](research:positive-support-quotient). The [vertex-star recurrence](#deleting-a-whole-vertex-star) computes the feasible part with the graph-state bound above.
 
 Even if every histogram with maximum rank at most $K$ were counted in aggregate, the feasible remainder would contain at least $b(n-K-1)$ distinct histograms for $3\le K<n$. Adjoin a disjoint block of size $K+1$ to any witness on $n-K-1$ points and recover its original histogram by subtracting one from $t_{K+1}$. For $K=O(\sqrt n)$ this leaves a remainder with logarithm $\tfrac12\sqrt n\log n+O(\sqrt n)$. The estimate applies to a procedure that visits each remaining histogram. Aggregate scalar counting remains open.
 

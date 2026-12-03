@@ -3,7 +3,7 @@ id: "profile-invariant"
 title: "Definitions and pair-budget identity for b(n), c(n) and d(n)"
 description: "Abstract histograms, real line-arrangement histograms and distinct intersection totals share one pair-budget identity but count different objects."
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-03"
 type: "theorem"
 level: "fundamental"
 sequences: ["b", "c", "d"]
@@ -29,6 +29,7 @@ $$
 
 For $n=1,2$ all three values are one; for series use $b(0)=c(0)=1$. Real projective configurations can be placed in an affine chart and dualized to arrangements without parallels. This convention avoids losing valid projective types. Background: [formula overview](source:summary).
 
+A [full incidence type](research:full-incidence-type-count) records the simultaneous triples of particular lines. Its growth rate also describes the largest collection of distinct types that share a single rich histogram.
 
 ## Proof
 
