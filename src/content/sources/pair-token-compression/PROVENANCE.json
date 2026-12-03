@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "file": "b-pair-token-design.md.txt",
+      "original": "2026-11-29/b-pair-token-design.md",
+      "originalSha256": "393153cdda464d4856641d36d20db246e32f85da6a71642fdf5d3e26e795323a",
+      "originalByteRange": [
+        0,
+        14763
+      ],
+      "sha256": "75a078a1f76383154f7ee35115cc57ee47feac47b40d1758ddfd14e0d760647d",
+      "license": "unknown; importedrights retained"
+    }
+  ],
+  "newPresentationLicense": "CC-BY-4.0"
+}

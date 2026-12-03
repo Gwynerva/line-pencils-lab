@@ -1,11 +1,12 @@
 ---
 id: low-repetition-compiler
-title: "Polynomial counting when rich-line multiplicities repeat rarely"
-description: "Histograms with at most three repeated-rank excesses have equal abstract and real minimum sizes and an exact partition algorithm."
+title: "Exact counting with at most three repeated-rank excesses"
+description: "A recursive minimum and partition algorithm count the complete class with at most three repeated-rank excesses."
 created: "2026-12-01"
 updated: "2026-12-02"
 locator: "low-repetition-complete-compiler.md.txt"
 sourceType: "article"
+
 ---
 
 - [low-repetition-complete-compiler.md.txt](low-repetition-complete-compiler.md.txt)

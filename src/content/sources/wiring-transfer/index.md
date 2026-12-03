@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "nil-coxeter-profile-transfer-boundary.md.txt"
 sourceType: "article"
+
 ---
 
 - [nil-coxeter-profile-transfer-boundary.md.txt](nil-coxeter-profile-transfer-boundary.md.txt)

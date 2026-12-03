@@ -8,6 +8,7 @@ type: "obstruction"
 level: "ordinary"
 sequences: ["c"]
 tags: ["pappus", "clean-skeleton", "geometry"]
+
 ---
 
 ## Statement
@@ -29,4 +30,4 @@ The two base lines, six crossing lines, and the Pappus line $XYZ$ form a clean n
 
 Any characterization by forbidden sub-skeletons under this deletion operation would define a hereditary class. Therefore no such forbidden catalog, finite or infinite, characterizes clean realizability. This is a restriction on this skeleton language, not on all obstructions for real profiles. It explains the need to retain helper-line information in geometric recursion.
 
-Proof and scope: [[source:clean-skeleton-deletion]].
+Proof and scope: [Deleting lines can destroy exact incidence realizability](source:clean-skeleton-deletion).

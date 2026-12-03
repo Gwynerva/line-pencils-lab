@@ -7,7 +7,8 @@ updated: "2026-12-02"
 type: "theorem"
 level: "ordinary"
 sequences: ["b"]
-tags: ["triangle-packing", "exact-count", "subclasses"]
+tags: ["triangle-packing", "exact-counting", "subclasses"]
+
 ---
 
 ## Statement
@@ -21,7 +22,7 @@ $$
 
 ## Proof
 
-Here $D(n,K)$ is the maximum triangle packing in $K_n-K_K$, determined for all parameters by Bryant and Khodkar; see [[source:single-anchor-triples]]. Put $m=n-K$. If $m$ is even with $m\le K+1$, or odd with $m\le K$, then
+Here $D(n,K)$ is the maximum triangle packing in $K_n-K_K$, determined for all parameters by Bryant and Khodkar; see [Maximum packings of a complete graph with one clique removed](source:single-anchor-triples). Put $m=n-K$. If $m$ is even with $m\le K+1$, or odd with $m\le K$, then
 
 $$
 D(n,K)=\binom m2.
@@ -38,3 +39,5 @@ Q(n)=\sum_{K=4}^{n}\bigl(D(n,K)+1\bigr)=\frac7{72}n^3+O(n^2).
 $$
 
 There is no duplication: the unique block of rank at least four recovers $K$, and the triple coordinate recovers the summand's profile. Splitting each residue class $K\bmod6$ at the large-hole boundary reduces the sum to at most twelve quadratic progression sums. Thus $Q(n)$ takes a constant number of arithmetic operations, with an eventual quasipolynomial of degree three and period dividing twelve. This counts the stated slice of $b(n)$; other mixtures of large ranks require additional information.
+
+For any fixed other rich rank, the [uniform-rank one-anchor count](research:giant-anchor-uniform-slice) extends eventual exact control to a congruent dense range below the half-order anchor regime. Its resolvable-design and clique-decomposition proof leaves the onset unspecified; the all-parameter triangle formula here remains stronger for its own rank.

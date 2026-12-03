@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "catalogues": [
+    {
+      "p": 13,
+      "menu": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          1,
+          4
+        ]
+      ],
+      "fullDonors": 78,
+      "shortDonors": [
+        156,
+        156
+      ],
+      "distinctPairs": 7956
+    },
+    {
+      "p": 19,
+      "menu": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          6,
+          1,
+          3
+        ]
+      ],
+      "fullDonors": 209,
+      "shortDonors": [
+        342,
+        342
+      ],
+      "distinctPairs": 41895
+    },
+    {
+      "p": 31,
+      "menu": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          6,
+          1,
+          7
+        ]
+      ],
+      "fullDonors": 527,
+      "shortDonors": [
+        930,
+        930
+      ],
+      "distinctPairs": 296205
+    }
+  ],
+  "correlatedColorKernelIdentities": 36,
+  "scope": "Finite exact donor geometry and exact limiting kernel identities. The general concentration, prime-interval and decomposition theorems are separate proof inputs."
+}

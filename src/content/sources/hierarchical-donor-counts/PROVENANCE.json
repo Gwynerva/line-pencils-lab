@@ -1,0 +1,22 @@
+[
+  {
+    "file": "b-dyadic-exact-cuts.md.txt",
+    "original": "2026-11-29/b-dyadic-exact-cuts.md",
+    "sha256": "89a9e9660bbbda5dea1366eaa9f74d6fd5b6cc8996cc3c776afb53c1cee41aef",
+    "license": "Unknown; original rights retained. No license grant inferred.",
+    "adaptation": "None; original bytes preserved."
+  },
+  {
+    "file": "b-near-dyadic-exact-cuts.md.txt",
+    "original": "2026-11-29/b-near-dyadic-exact-cuts.md",
+    "sha256": "0678177b4aaf8ff8daf7d75e0f5b37e4f2468555064dd5daa0fd7d7ec4ae3475",
+    "license": "Unknown; original rights retained. No license grant inferred.",
+    "adaptation": "None; original bytes preserved."
+  },
+  {
+    "file": "check-hierarchical-counts.py",
+    "sha256": "08c58fd8e7fa41d9ce38a8b39df9422c097826cb935ac7db6071bfde1b6852a7",
+    "original": "New independent numerical support enumeration and local integer feasibility checks.",
+    "license": "MIT."
+  }
+]

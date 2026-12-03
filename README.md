@@ -2,7 +2,7 @@
 
 An English mathematical library for line intersections: abstract histograms **b(n)**, real histograms **c(n)** and distinct intersection totals **d(n)**.
 
-[Website](https://gwynerva.github.io/line-pencils-lab/) · [Publication rules](docs/research-authoring.md) · [Data and API](docs/data-access.md)
+[Website](https://gwynerva.github.io/line-pencils-lab/) · [Publication rules](docs/research-authoring.md) · [Data and API](docs/data-access.md) · [Technical conventions](docs/architecture.md)
 
 ## Develop and verify
 
@@ -21,13 +21,13 @@ Open the printed URL with `/line-pencils-lab/`. Full-text search is generated du
 
 ## Repository structure
 
-- `src/content/{research,sequences,sources}/<id>/`: isolated content modules containing `index.md` and all supporting files.
+- `src/content/{research,sequences,sources,contributors}/<id>/`: isolated content modules containing `index.md` and all supporting files.
 - `src/`: site templates, components and styles.
 - `public/`: site service assets.
 - `docs/`: publication rules, notation and export contract.
 - `.audit/`: private, ignored working material; never deployed.
 
-The three sequence summaries are maintained manually. Lists, citations, backlinks, downloadable files and JSON exports are generated from the modules. Math uses KaTeX, code uses Shiki, and diagrams support Mermaid. Source text remains accessible without JavaScript.
+The three sequence summaries are maintained manually. Lists, citations, backlinks, contributor profiles, downloadable files and JSON exports are generated from the modules. Math uses KaTeX, code uses Shiki, and diagrams support Mermaid. Source text remains accessible without JavaScript.
 
 ## Publish and license
 

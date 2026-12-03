@@ -1,0 +1,16 @@
+[
+  {
+    "file": "c.md.txt",
+    "original": "2026-11-29/c.md",
+    "sha256": "156b1572df7ff044fb8d2af77d40e15487cdb746085dd372daa14ddf453fe741",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "Contiguous proof-section excerpt; original mathematical text unchanged.",
+    "original_char_interval": [
+      374,
+      11373
+    ],
+    "original_start_heading": "## Удаление носителя малой степени",
+    "original_end_heading_exclusive": "## Необходимое покрытие",
+    "original_sha256": "d3639ea52dead294113cae23eae2e5b0230c07af792fff13e14c1b473a62b50c"
+  }
+]

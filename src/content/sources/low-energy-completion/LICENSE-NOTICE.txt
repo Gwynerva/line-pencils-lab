@@ -1,0 +1,3 @@
+Imported verification code retains its original rights. No original license was established in the files. It is not relicensed as MIT. New English presentation follows the Lab text license. Original manuscript full texts are not redistributed; provenance gives exact archive locators and hashes.
+
+The runnable counting copy adapts JSON integer serialization and CLI complexity labels to the supplied energy budget. Its counting recurrence is unchanged; the original is preserved separately.

@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/critical-boundary/full-abstract-critical-boundary-transform.md.txt"
 sourceType: "article"
+
 ---
 
 Proof manuscript: `2026-12-01/autonomous-ideas/proofs/full-abstract-critical-boundary-transform.md`. The attached file preserves the original bytes.

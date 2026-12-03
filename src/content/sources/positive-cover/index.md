@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "positive-lorentzian-cover-lower-bound.md.txt"
 sourceType: "article"
+
 ---
 
 - [positive-lorentzian-cover-lower-bound.md.txt](positive-lorentzian-cover-lower-bound.md.txt)

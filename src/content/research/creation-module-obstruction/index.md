@@ -8,6 +8,7 @@ sequences: [b, c]
 tags: ["creation-operators", "koszul-homology", "real-geometry"]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -30,6 +31,6 @@ triple lines. The monomial $z=t^{n-1}X_3^{T-1}$ is not in $M$: such a profile on
 
 The class of $vz$ in $M/vM$ is nonzero, since cancellation in the ambient domain would otherwise put $z$ in $M$. Every $w\in B_+$ kills it modulo $vM$. This proves the regular-sequence assertion.
 
-For selected generators $u_{i_1},\ldots,u_{i_m}$, form the alternating Koszul element with coefficients $u_{i_j}z$ in degree $m-1$. Its boundary vanishes by commuting products. If it were a boundary, coefficient comparison in the unique incoming top differential would give $u_{i_j}a=u_{i_j}z$ for some $a\in M$, again forcing $a=z$. Thus the class is nonzero. The source supplies all signs and grading conventions. [[source:creation-holes]].
+For selected generators $u_{i_1},\ldots,u_{i_m}$, form the alternating Koszul element with coefficients $u_{i_j}z$ in degree $m-1$. Its boundary vanishes by commuting products. If it were a boundary, coefficient comparison in the unique incoming top differential would give $u_{i_j}a=u_{i_j}z$ for some $a\in M$, again forcing $a=z$. Thus the class is nonzero. The source supplies all signs and grading conventions. [Homological obstructions for incidence creation operators](source:creation-holes).
 
-This obstructs a free or regular partition-module justification. It does not imply a negative scalar Hilbert numerator, large negative residual entropy, or failure of [[research:signed-partition-smoothing]].
+This obstructs a free or regular partition-module justification. It does not imply a negative scalar Hilbert numerator, large negative residual entropy, or failure of the [signed-partition ratio criterion](research:signed-partition-smoothing).

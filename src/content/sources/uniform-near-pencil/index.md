@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/uniform-near-pencil/uniform-near-pencil-kernel.md.txt"
 sourceType: "article"
+
 ---
 
 The preserved project proof note supplies the directional characterization, Boolean support algorithm, ordinary-moment identity and real gap comparison. It cites Saugata Basu, *Algorithms in Real Algebraic Geometry: A Survey*, Theorem 2.15, for sign-condition sampling.

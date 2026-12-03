@@ -8,6 +8,7 @@ sequences: [b, c]
 tags: ["theta-series", "quadrics", "exact-profile"]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -49,7 +50,7 @@ The point count is the sum of the $d$-square representation counts of $S+ct^2$ f
 
 Every nonvertical line with at least three selected points has the form $(t,u+tv)$, with $\|u\|^2=S$, $\|v\|^2=c$ and $u\cdot v=0$: three evaluations force the quadratic identity. If $q$ is the least denominator of $v$, integral evaluations lie in one residue class $a$ modulo $q$. Writing $W=qu$, $V=qv$ gives precisely the norm, orthogonality and congruence conditions in $A(q,a)$. Möbius inversion imposes $\gcd(q,V_1,\ldots,V_d)=1$. Each physical line therefore contributes exactly once, with the displayed number of selected evaluations. Vertical lines contain at most two points.
 
-Truncate $|w|\le q\sqrt S$, $|v|\le q\sqrt c$, the two norm degrees at $Sq^2,cq^2$, and the inner-product degree at $q^2\sqrt{Sc}$. Cauchy–Schwarz bounds partial products too. Thus the finite coefficient dynamic program has polynomially many numerical states and polynomial-bit counts. Full proof: [[source:quadric-sieve]].
+Truncate $|w|\le q\sqrt S$, $|v|\le q\sqrt c$, the two norm degrees at $Sq^2,cq^2$, and the inner-product degree at $q^2\sqrt{Sc}$. Cauchy–Schwarz bounds partial products too. Thus the finite coefficient dynamic program has polynomially many numerical states and polynomial-bit counts. Full proof: [Arithmetic extraction of integer-quadric intersection multiplicities](source:quadric-sieve).
 
 ## Boundary
 

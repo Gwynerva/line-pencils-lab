@@ -1,0 +1,9 @@
+---
+import Avatar from './Avatar.astro';
+import {authorTypeLabel,creditLabel} from '../lib/contributors.mjs';
+const {credits=[],compact=false,sidebar=false}=Astro.props;
+const people=[...new Set(credits.map(c=>c.id))].map(id=>({person:credits.find(c=>c.id===id),roles:[...new Set(credits.filter(c=>c.id===id).map(c=>`${c.scope==='work'?'Work':'Presentation'} · ${creditLabel(c.role,c.scope)}`))]}));
+---
+{sidebar&&people.length>0&&<ul class="sidebar-contributors" data-pagefind-ignore>{people.map(({person:c,roles})=><li><a href={c.url} class="sidebar-person"><span class="sidebar-person-heading"><Avatar id={c.id} name={c.name} avatar={c.avatar}/><span>{c.name}</span>{c.authorType==='ai'&&<span class="credit-ai">AI</span>}</span><span class="sidebar-person-role">{roles.join(' · ')}</span></a></li>)}</ul>}
+{compact&&people.length>0&&<div class="contributor-avatars" data-pagefind-ignore>{people.map(({person:c,roles})=><a href={c.url} class="avatar-link" title={`${c.name} · ${roles.join(' · ')}`} aria-label={`${c.name}, ${authorTypeLabel(c.authorType)}`}><Avatar id={c.id} name={c.name} avatar={c.avatar}/><span>{c.name}</span></a>)}</div>}
+{!sidebar&&!compact&&people.length>0&&<div class="credits">{people.map(({person:c,roles})=><p><a href={c.url}>{c.name}</a> · {roles.join(' · ')}</p>)}</div>}

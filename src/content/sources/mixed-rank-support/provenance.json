@@ -1,0 +1,13 @@
+{
+  "original": "2026-11-29/independent.md",
+  "originalSHA256": "c6967db54d75ba400f0975c1a4dbd65e9b0be08c861a70b91ce50af82346e850",
+  "startByte": 23583,
+  "endByte": 39817,
+  "excerptSHA256": "1fcef1785004116552f31cd6af3619fad9e49be5b7e6eb077ef04b8b1e4a75de",
+  "sections": [
+    "## Острый порог для конечного числа классов размеров",
+    "## Острый однородный порог с линейной погрешностью",
+    "## Неоднородный контрпример ко всем неокрашенным оценкам"
+  ],
+  "mode": "Complete adjacent support sections, unchanged UTF-8 bytes; no unrelated real-geometry sections copied."
+}

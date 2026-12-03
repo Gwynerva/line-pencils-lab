@@ -1,0 +1,3 @@
+Original excerpt: 2026-11-28/unexpected-math-research-2026-11-28.md, lines 53–126. UTF-8 text with normalized LF line endings. Original authorship and permissions are not established; original rights retained, no new license assigned.
+
+check.py: newly written independent rational verifier, MIT. New English exposition: CC BY 4.0.

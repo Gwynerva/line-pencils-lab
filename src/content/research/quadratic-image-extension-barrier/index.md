@@ -8,6 +8,7 @@ type: obstruction
 level: ordinary
 sequences: [b, c]
 tags: [complexity, representation-barrier]
+
 ---
 
 ## Statement
@@ -32,7 +33,7 @@ $$
 
 is nonnegative at every feasible integer histogram and linear in the lifted coordinates. Its zero face consists exactly of the binary box. Projecting that face to the products $h_ih_j$ gives the correlation polytope $\operatorname{conv}\{xx^T:x\in\{0,1\}^m\}$.
 
-Faces and linear images do not increase extension complexity. The correlation polytope has linear extension complexity at least $1.5^m$ and semidefinite extension size $2^{\Omega(m^{2/13})}$, giving the asserted bounds. [[source:correlation-polytope-lifts]]; [[source:quadratic-image-extension-barrier]].
+Faces and linear images do not increase extension complexity. The correlation polytope has linear extension complexity at least $1.5^m$ and semidefinite extension size $2^{\Omega(m^{2/13})}$, giving the asserted bounds. [Exponential linear extension complexity of the correlation polytope](source:correlation-polytope-lifts); [Lower bounds on the size of semidefinite programming relaxations](source:semidefinite-relaxation-size); [Correlation faces of complete quadratic histogram images](source:quadratic-image-extension-barrier).
 
 ## Scope
 

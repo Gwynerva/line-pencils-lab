@@ -8,6 +8,7 @@ type: theorem
 level: ordinary
 sequences: [c]
 tags: [finite-images, exact-counting, geometry]
+
 ---
 
 ## Statement
@@ -27,7 +28,7 @@ $$
 |f(S)|=D+1-b_0(K).
 $$
 
-This applies to the complete real histogram image in [[research:real-finite-image]], with $O(n)$ variables and polynomial degree. Polynomial input preparation here means arithmetic circuits; expanding every input coefficient list may require $n^{O(n)}$ space. The formula is exact but does not give a polynomial algorithm for computing its topological target.
+This applies to the complete real histogram image in the [complete real finite-image formula](research:real-finite-image), with $O(n)$ variables and polynomial degree. Polynomial input preparation here means arithmetic circuits; expanding every input coefficient list may require $n^{O(n)}$ space. The formula is exact but does not give a polynomial algorithm for computing its topological target.
 
 There is also a complete masked operator. Suppose N distinct nonzero projective seed points have polynomial coordinates $P_i(x)$ in p real parameters, degree at most d and coefficient bit height at most $\tau$. On a specified semialgebraic domain, delete exactly u seed points and add v distinct points outside the full seed. All ranks are allowed. The complete distinct histogram image has an exact one-free-variable formula with
 
@@ -70,9 +71,9 @@ $$
 
 where $e_r$ is the elementary symmetric polynomial. Each collinear subset contributes once for each of its pairs. Binomial inversion recovers every exact rich rank, and mixed-radix weights give an injective code H. This expression is multilinear in each visibility and determinant indicator.
 
-Substitute $\delta_{ijk}=\varepsilon/(\det(P_i,P_j,P_k)^2+\varepsilon)$ and $v_i=D_i/(D_i+\varepsilon)$. Multiplying H by the product Q of these denominators gives a polynomial R. At a fixed real parameter value, let $q_s>0$ be the first nonzero coefficient of Q. Then $r_s/q_s$ is exactly the active histogram code. One Lagrange selector imposes its index, the vanishing lower coefficients, positivity and the code equation, as in [[research:real-finite-image]].
+Substitute $\delta_{ijk}=\varepsilon/(\det(P_i,P_j,P_k)^2+\varepsilon)$ and $v_i=D_i/(D_i+\varepsilon)$. Multiplying H by the product Q of these denominators gives a polynomial R. At a fixed real parameter value, let $q_s>0$ be the first nonzero coefficient of Q. Then $r_s/q_s$ is exactly the active histogram code. One Lagrange selector imposes its index, the vanishing lower coefficients, positivity and the code equation, as in the [complete real finite-image formula](research:real-finite-image).
 
-Elementary symmetric coefficients are prepared by multiplying linear factors, rather than enumerating subsets. Multilinearity permits division-free denominator clearing by multiplying complementary factors. Degrees and coefficient heights remain polynomial; dense expansion is included in the stated real-algebraic bound. Union over branches precedes image cardinality, so different tags or realizations of one histogram contribute once. [[source:finite-image-topological-operators]].
+Elementary symmetric coefficients are prepared by multiplying linear factors, rather than enumerating subsets. Multilinearity permits division-free denominator clearing by multiplying complementary factors. Degrees and coefficient heights remain polynomial; dense expansion is included in the stated real-algebraic bound. Union over branches precedes image cardinality, so different tags or realizations of one histogram contribute once. [Finite-image topology and coupled deletion operators](source:finite-image-topological-operators).
 
 ## Why raw fibre topology is insufficient
 
@@ -80,4 +81,4 @@ A fixed real histogram fibre has clopen pieces indexed by exact incidence patter
 
 Raw Euler characteristic fails too: unordered affine configurations consisting of n collinear points form a bundle over the space of unoriented affine lines, with contractible fibre. Its homotopy type is a circle, so its Euler characteristic is zero although the histogram exists. Replacing $b_0(K)$ by $\chi(K)$ is also invalid; two witness paths to one target can form a loop.
 
-Finally, moments $\sum_i x_i^a y_i^b$ of any fixed total degree do not determine the histogram. Choose compensation points with full-rank moment Jacobian, add one collinear triple, and move a triple point transversely. The implicit function theorem adjusts the compensation coordinates to preserve every specified moment while destroying just that triple. A complete invariant must retain more than these fixed-degree moments. These obstructions concern representation choices, not scalar counting time. See [[research:finite-image-output-barriers]].
+Finally, moments $\sum_i x_i^a y_i^b$ of any fixed total degree do not determine the histogram. Choose compensation points with full-rank moment Jacobian, add one collinear triple, and move a triple point transversely. The implicit function theorem adjusts the compensation coordinates to preserve every specified moment while destroying just that triple. A complete invariant must retain more than these fixed-degree moments. These obstructions concern representation choices, not scalar counting time. See [histogram listing bounds](research:finite-image-output-barriers).

@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "p": 5,
+      "nonsquare": 2,
+      "heightParameterChecks": 0
+    },
+    {
+      "p": 13,
+      "nonsquare": 2,
+      "heightParameterChecks": 1920
+    },
+    {
+      "p": 17,
+      "nonsquare": 3,
+      "heightParameterChecks": 5376
+    },
+    {
+      "p": 29,
+      "nonsquare": 2,
+      "heightParameterChecks": 34944
+    }
+  ],
+  "scope": "Every nondegenerate t and nonopposite pair of heights for rho1,2 in four fields; exact common-point existence and both half-circle signs. No asymptotic Fourier estimate checked."
+}

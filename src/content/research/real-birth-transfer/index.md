@@ -8,6 +8,7 @@ type: algorithm
 level: ordinary
 sequences: [c]
 tags: [birth-recurrence, geometric-kernels, graph-factors]
+
 ---
 
 ## Statement
@@ -42,7 +43,7 @@ $$
 
 This proves necessity and sufficiency of PF. At d=0 it reduces to graphicality of the carrier-rank list. The kernel table has a preparation bound $2^{O(d^2)}$, including its $d^{O(d)}$ real feasibility decisions; after preparation a query takes $N^{O(d)}$. Since d can be quadratic in N, this does not improve the complete $N^{O(N)}$ real-algebraic baseline.
 
-For the support recurrence, delete a private point from any new minimum witness. A rank of at least four decreases by one; a triple disappears. The predecessor must first appear at N−1: otherwise the same private extension would realize the target on fewer points. The small one- and two-carrier seeds are covered by the elementary prefix through five. If no private point exists, PF applies. All automatic covers are genuine geometric constructions and all PF outputs are genuine witnesses; set union removes every duplication. The full operator and its checks are documented in [[source:real-birth-transfer]].
+For the support recurrence, delete a private point from any new minimum witness. A rank of at least four decreases by one; a triple disappears. The predecessor must first appear at N−1: otherwise the same private extension would realize the target on fewer points. The small one- and two-carrier seeds are covered by the elementary prefix through five. If no private point exists, PF applies. All automatic covers are genuine geometric constructions and all PF outputs are genuine witnesses; set union removes every duplication. The full operator and its checks are documented in [Exact real histogram extensions and graph-factor completion](source:real-birth-transfer).
 
 ## A separate strict-long release queue
 
@@ -68,4 +69,4 @@ $$
 U_n=\operatorname{Up}(\mathcal A_n)\setminus\bigl(\mathcal C_n\cup\{(3,n)\}\bigr).
 $$
 
-The removed target would append a triple to the full n-point line. Earlier births cannot create a new rank promotion. Their only possible extra single-carrier triple attachment is already obtained by promotion from the preceding two-carrier birth. Hash deduplication and old-support membership therefore suffice; no fresh geometric decision is needed for U. The Young rank bound makes this stage $O(|\mathcal A_n|\sqrt n)\operatorname{poly}(n)$ once the exact support is supplied. The unknown private-free batch cannot be inferred from previous scalar counts alone. Compare the unconditional growth consequence [[research:typical-real-growth]].
+The removed target would append a triple to the full n-point line. Earlier births cannot create a new rank promotion. Their only possible extra single-carrier triple attachment is already obtained by promotion from the preceding two-carrier birth. Hash deduplication and old-support membership therefore suffice; no fresh geometric decision is needed for U. The Young rank bound makes this stage $O(|\mathcal A_n|\sqrt n)\operatorname{poly}(n)$ once the exact support is supplied. The unknown private-free batch cannot be inferred from previous scalar counts alone. Compare the unconditional growth consequence the [density-one ratio limit](research:typical-real-growth).

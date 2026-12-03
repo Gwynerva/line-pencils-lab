@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/positive-log-obstruction/positive-log-obstruction.md.txt"
 sourceType: "article"
+
 ---
 
 The proof manuscript and geometric derivation are preserved as [logarithmic obstruction](/line-pencils-lab/sources/positive-log-obstruction/positive-log-obstruction.md.txt) and [geometric bound](/line-pencils-lab/sources/positive-log-obstruction/positive-log-geometry.md.txt). Original manuscripts: `2026-12-01/c-growth-ratio/notes/2026-12-01-1812-full-log-positivity-refuted.md` and `2026-12-01-1650-full-euler-positivity-refuted.md`.

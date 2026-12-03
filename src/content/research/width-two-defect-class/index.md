@@ -5,9 +5,10 @@ description: "When complementary line defects are at most two and total defect i
 type: theorem
 level: ordinary
 sequences: [b, c]
-tags: ["exact-subclass", "carrier-defects", "clean-realization"]
+tags: ["subclasses", "carrier-defects", "clean-realization"]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -34,4 +35,4 @@ For $D\equiv0\pmod3$, realize triple concurrence nodes of the prescribed carrier
 
 For the other residues, omit one ordinary selected carrier intersection, with one generic private point added when needed. Selecting the ports as in the proof keeps that intersection ordinary and gives precisely the required two incident defects. The cases $D=12,13,14$ fit these constructions explicitly. Whole-point deletion preserves cleanliness; generic fill creates no unintended rich line.
 
-Finally, if $a,b,c$ count the three ranks, then $2a+b=D$ and $a+b+c=r$. Counting the possible integers $a$ gives the stated multiplicity. Different $r,D,a$ determine different histograms. Full construction and finite polynomial-identity certificate description: [[source:width-two-defects]]. Defects at least three require further mechanisms; this is a complete slice of both sequences.
+Finally, if $a,b,c$ count the three ranks, then $2a+b=D$ and $a+b+c=r$. Counting the possible integers $a$ gives the stated multiplicity. Different $r,D,a$ determine different histograms. Full construction and finite polynomial-identity certificate description: [Exact counts for histograms in a three-rank window](source:width-two-defects). Defects at least three require further mechanisms; this is a complete slice of both sequences.

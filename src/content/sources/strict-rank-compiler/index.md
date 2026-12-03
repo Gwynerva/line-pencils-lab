@@ -1,11 +1,12 @@
 ---
 id: strict-rank-compiler
-title: "Polynomial counting when rich-line multiplicities repeat rarely"
-description: "Histograms with at most three repeated-rank excesses have equal abstract and real minimum sizes and an exact partition algorithm."
+title: "Exact point costs and counts for distinct rich-line ranks"
+description: "Distinct carrier lengths have equal abstract and real minimum point costs, computed through a strict-partition recurrence."
 created: "2026-12-01"
 updated: "2026-12-02"
 locator: "strict-rank-complete-compiler.md.txt"
 sourceType: "article"
+
 ---
 
 - [strict-rank-complete-compiler.md.txt](strict-rank-complete-compiler.md.txt)

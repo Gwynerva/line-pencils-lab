@@ -8,6 +8,7 @@ type: theorem
 level: ordinary
 sequences: [c]
 tags: [orthogonal-products, recurrence, preparation-barrier]
+
 ---
 
 ## Statement
@@ -83,4 +84,4 @@ $$
 
 These rational functions are different for different unordered pairs. Their reduced denominator factors recover the two projective directions: the numerator linear form has matrix rank two and cannot cancel either rank-one denominator factor. Thus a generic positive definite G makes every pair angle different.
 
-For a rich product line, equality of angular forms now forces every coordinate block to use the same three point labels. A linear isometry fixing three projective directions in their two-dimensional carrier is ±identity. The whole line is therefore a sign-diagonal copy of one original carrier. Global sign is irrelevant, giving exactly $2^{d-1}$ copies. Generic normalization discards the special resonances rather than compressing the original histogram. Derivations: [[source:orthogonal-product-spectrum]]. Special structured alternatives are [[research:orthogonal-phase-bound]] and [[research:unit-frame-products]].
+For a rich product line, equality of angular forms now forces every coordinate block to use the same three point labels. A linear isometry fixing three projective directions in their two-dimensional carrier is ±identity. The whole line is therefore a sign-diagonal copy of one original carrier. Global sign is irrelevant, giving exactly $2^{d-1}$ copies. Generic normalization discards the special resonances rather than compressing the original histogram. Derivations: [Intersection spectra of finite orthogonal product constructions](source:orthogonal-product-spectrum). Special structured alternatives are the [orthogonal phase bound](research:orthogonal-phase-bound) and [unit-frame histogram products](research:unit-frame-products).

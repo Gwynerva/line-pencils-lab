@@ -8,6 +8,7 @@ type: "theorem"
 level: "ordinary"
 sequences: ["b", "c"]
 tags: ["clean-skeleton", "finite-kernel", "certificates"]
+
 ---
 
 ## Statement
@@ -23,6 +24,6 @@ For each type the source gives six integer homogeneous line vectors. Exact cross
 
 ## Consequences and scope
 
-Consequently, in [[research:global-carrier-series]], a residual kernel with at most six short carriers has the same abstract and real maximum saving. The number of other, sufficiently long carriers is unrestricted. Seven carriers already admit the non-real Fano skeleton; this does not classify every seven-carrier kernel.
+Consequently, in the [common carrier generating function](research:global-carrier-series), a residual kernel with at most six short carriers has the same abstract and real maximum saving. The number of other, sufficiently long carriers is unrestricted. Seven carriers already admit the non-real Fano skeleton; this does not classify every seven-carrier kernel.
 
-Proof and scope: [[source:six-carrier-clean-realization]].
+Proof and scope: [Every incidence pattern on at most six rich lines is realizable](source:six-carrier-clean-realization).

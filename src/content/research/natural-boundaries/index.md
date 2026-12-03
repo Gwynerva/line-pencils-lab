@@ -3,11 +3,12 @@ id: "natural-boundaries"
 title: "Natural boundaries exclude polynomial recurrences for b(n) and c(n)"
 description: "Integer coefficients and intermediate growth rule out fixed-order recurrences with polynomial coefficients for both full sequences."
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-03"
 type: "obstruction"
 level: "fundamental"
 sequences: ["b", "c"]
-tags: ["generating-function", "asymptotics", "obstruction"]
+tags: ["generating-functions", "asymptotics", "obstruction"]
+
 ---
 
 ## Statement
@@ -24,11 +25,32 @@ $$
 
 They give radius one and superpolynomial growth on every progression. A rational series of radius one has at most polynomial coefficient growth, so these integer series are not rational. The Pólya–Carlson dichotomy therefore gives natural boundaries. A D-finite series has only finitely many possible singularities, excluding P-recursiveness.
 
-The conclusion applies to both sequences. Sources: [[source:boundary]], [[source:b-growth]], [[source:c-growth]]. The external inputs are [[source:carlson]] and [[source:stanley-dfinite]].
+The conclusion applies to both sequences. Sources: [natural-boundary proof](source:boundary), [abstract growth bounds](source:b-growth), [real growth bounds](source:c-growth). The external inputs are [On power series with integer coefficients](source:carlson) and [Differentiably Finite Power Series](source:stanley-dfinite).
 
 This excludes a class of formulas; nonlinear recurrences, growing state spaces and scalar algorithms remain open.
 
-Even the polynomially growing pure-triple slices have natural boundaries and stronger digit-state and modular obstructions: [[research:pure-triple-formula-obstructions]].
+Even the polynomially growing pure-triple slices have natural boundaries and stronger digit-state and modular obstructions: the [pure-triple formula obstructions](research:pure-triple-formula-obstructions).
+
+## First-order algebraic differential equations
+
+The full abstract series $B(z)$ satisfies no nonzero polynomial relation in $B$ and $B'$ with coefficients in $\mathbb C(z)$.
+
+To prove this, put $\theta=z\,d/dz$, $z=e^{-t}$ and $L=\log(1/t)$. Lemma 5.1 of [Kim's growth preprint](source:kim-histogram-growth) gives
+
+$$
+\frac{\theta B(e^{-t})}{B(e^{-t})}
+\sim \frac{L^2}{4t^2}.
+$$
+
+Here $\theta B(e^{-t})$ denotes evaluation of $\theta B$ at $e^{-t}$. The established coefficient growth also makes $B(e^{-t})$ grow faster than every power of $1/t$. For example, its term at $n=\lfloor (L/(2t))^2\rfloor$ has logarithm asymptotic to $L^2/(4t)$.
+
+Clear denominators and replace $B'$ by $z^{-1}\theta B$. Group the putative relation as $\sum_{a,b}c_{a,b}(z)B^a(\theta B)^b$. Each nonzero $c_{a,b}(e^{-t})$ has leading term $C_{a,b}t^{m_{a,b}}$ with $C_{a,b}\ne0$. At degree $d=a+b$, the leading size of its summand is a nonzero constant times
+
+$$
+B(e^{-t})^d\,t^{m_{a,b}-2b}L^{2b}.
+$$
+
+Select the largest $d$, then the smallest $m_{a,b}-2b$, then the largest $b$. These choices determine a unique pair $(a,b)$. Every other term is of smaller order, so the sum cannot vanish. Higher derivative orders permit ties between distinct monomials with the same leading size.
 
 ## Fixed exponential-coefficient recurrences are excluded too
 
@@ -39,7 +61,7 @@ $$
 \qquad |q|\ne1,
 $$
 
-with fixed polynomial coefficients. After passing to generating functions, choose the farthest dilation. The other arguments are contracted, leaving a linear differential equation whose forcing is analytic beyond the unit circle. It continues the farthest-dilated function through an arc, contrary to its natural boundary. This excludes the stated linear class, while leaving nonlinear and growing-state recurrences open. [[source:space-and-dilation]].
+with fixed polynomial coefficients. After passing to generating functions, choose the farthest dilation. The other arguments are contracted, leaving a linear differential equation whose forcing is analytic beyond the unit circle. It continues the farthest-dilated function through an arc, contrary to its natural boundary. This excludes the stated linear class, while leaving nonlinear and growing-state recurrences open. [Polynomial-space counting and fixed-exponential recurrence obstructions](source:space-and-dilation).
 
 
 ## The full abstract series has a stronger logarithmic obstruction
@@ -70,7 +92,7 @@ $$
 +\frac{\log(1/s)}{2s^2}+O(s^{-2}),
 $$
 
-which cannot be meromorphic. Exponentially small coefficient errors are analytic after distributional integration by parts. The exact normalization and proof are in [[source:b-differential-dilation]]. No analogous second-scale theorem for $\log C$ is assumed.
+which cannot be meromorphic. Exponentially small coefficient errors are analytic after distributional integration by parts. The exact normalization and proof are in [Differential and dilation obstructions for abstract histogram growth](source:b-differential-dilation). No analogous second-scale theorem for $\log C$ is assumed.
 
 ## Positive nonlinear contractions have a critical charge
 
@@ -85,10 +107,10 @@ with $k_i\ge2$, rational $R,a_\nu$, nonnegative integer exponents, and $a_\nu$ n
 
 Consequently no such positive scalar polynomial-contraction identity describes full $B$; for full $C$, only the exact charge $\rho=1$ remains possible. Division, signed cancellation, coupled auxiliary series and growing-state recurrences are outside this conclusion.
 
-If the formal Euler exponents of $B$ have a regular summatory expansion $x(c\log^2x+d\log x\log\log x+O(\log x))$, then necessarily $c=1/(4\zeta(2))$ and $d=1/(2\zeta(2))$. This is a conditional constraint on their regularity, not a formula for the exponents. A polynomial-time integer Euler-product model matches the full established coefficient-growth scale while differing from $b$ already at $n=2$. Thus entropy by itself is not a complexity obstruction. [[source:b-differential-dilation]].
+If the formal Euler exponents of $B$ have a regular summatory expansion $x(c\log^2x+d\log x\log\log x+O(\log x))$, then necessarily $c=1/(4\zeta(2))$ and $d=1/(2\zeta(2))$. This is a conditional constraint on their regularity, not a formula for the exponents. A polynomial-time integer Euler-product model matches the full established coefficient-growth scale while differing from $b$ already at $n=2$. Thus entropy by itself is not a complexity obstruction. [Differential and dilation obstructions for abstract histogram growth](source:b-differential-dilation).
 
 ## Signed auxiliary systems need a degenerate or richer leading balance
 
 A finite signed rational-dilation system containing $B$ is also impossible if every equation has exactly two fixed leading monomials, the remaining terms are uniformly smaller by a fixed positive power of $t$, and the square exponent-difference matrix has nonzero determinant in the commuting dilation-operator ring. Taking logarithms of the two opposite leading terms and applying the adjugate would give a nonzero finite dilation operator on $\log B$ of size only $O(\log(1/t))$, contradicting the same Laplace logarithmic branch.
 
-This criterion permits division after clearing denominators and imposes no growth assumption on the auxiliary functions. Multiterm leading faces, singular balance operators and infinitely switching leading terms remain possible. The precise hypotheses are in the stable-leading-face proof attached to [[source:b-differential-dilation]].
+This criterion permits division after clearing denominators and imposes no growth assumption on the auxiliary functions. Multiterm leading faces, singular balance operators and infinitely switching leading terms remain possible. The precise hypotheses are in the stable-leading-face proof attached to [Differential and dilation obstructions for abstract histogram growth](source:b-differential-dilation).

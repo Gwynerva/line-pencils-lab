@@ -8,6 +8,7 @@ type: algorithm
 level: ordinary
 sequences: [c]
 tags: [symbolic-families, exact-image, arithmetic-circuits]
+
 ---
 
 ## Statement
@@ -50,4 +51,4 @@ Its real zeros encode exactly the satisfying assignments. Chebyshev doubling com
 
 Encode each of $H,f_1,\ldots,f_m$ by a separate group of $K_g=2g+4$ points. All but one point stay on a private baseline; the last point moves transversely by a sufficiently small rational multiple of its polynomial. Uniform polynomial bounds on $[-1,1]$ make every initially nonzero cross determinant stay nonzero. The group has rich rank $K_g$ when its polynomial vanishes and $K_g-1$ otherwise. These disjoint rank pairs recover the complete bit vector, with no witness multiplicity. There are $(m+1)(m+4)$ points.
 
-Subtracting the distinct-profile count on $[-1,1]\setminus\{H=0\}$ from that on $[-1,1]$ therefore gives exactly the satisfying-assignment count. Multiple roots and conjugate parameter choices are automatically deduplicated. This proves the claimed circuit-input limitation, while leaving the dense-degree compiler intact. Its complete arithmetic and perturbation estimates are documented in [[source:univariate-profile-compiler]]. Compare the parameter-degree budget in [[research:algebraic-grammar-budget]].
+Subtracting the distinct-profile count on $[-1,1]\setminus\{H=0\}$ from that on $[-1,1]$ therefore gives exactly the satisfying-assignment count. Multiple roots and conjugate parameter choices are automatically deduplicated. This proves the claimed circuit-input limitation, while leaving the dense-degree compiler intact. Its complete arithmetic and perturbation estimates are documented in [Counting histograms in one-parameter algebraic families](source:univariate-profile-compiler). Compare the parameter-degree budget in [algebraic construction resource bounds](research:algebraic-grammar-budget).

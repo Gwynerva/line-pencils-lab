@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/support-bessel-correction/full-support-first-geometric-bessel-correction.md.txt"
 sourceType: "article"
+
 ---
 
 Proof manuscript: `2026-12-01/autonomous-ideas/proofs/full-support-first-geometric-bessel-correction.md`. The attached file preserves the original bytes.

@@ -1,0 +1,11 @@
+{
+  "origin": "2026-11-29/b-giant-anchor-uniform-rank.md",
+  "sourceSha256": "b5bfc7537ffab3a56ba386abbbadaec09f0bd90bc526807549d33da2b0d66c07",
+  "excerptSha256": "c24f9c099ea7717d812c0458b9a7820deabb0b018e413df850d87bd957c6d1b6",
+  "sourceByteInterval": [
+    0,
+    16513
+  ],
+  "adaptation": "Initial congruent-order theorem, full proof and progression sum only; UTF-8 LF normalization. Stronger all-order typed extension excluded. Original bibliography typo explicitly corrected in source page.",
+  "rights": "Original individual authorship/license unestablished; original rights retained. New checker MIT; new English presentation CC BY4.0."
+}

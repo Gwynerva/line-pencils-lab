@@ -1,0 +1,16 @@
+[
+  {
+    "file": "c.md.txt",
+    "original": "2026-11-29/c.md",
+    "sha256": "78a5cbe850d7f0906f59401dc680f5f7264d8f629dd409bce658f0d106af04a7",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "Contiguous proof-section excerpt; original mathematical text unchanged.",
+    "original_char_interval": [
+      19860,
+      25867
+    ],
+    "original_start_heading": "## Точный разрез по высоким рангам при нескольких главных прямых",
+    "original_end_heading_exclusive": "## Масштабирование кубического слоя",
+    "original_sha256": "d3639ea52dead294113cae23eae2e5b0230c07af792fff13e14c1b473a62b50c"
+  }
+]

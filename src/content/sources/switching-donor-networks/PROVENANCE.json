@@ -1,0 +1,30 @@
+[
+  {
+    "file": "b-network-switch-count.md.txt",
+    "original": "2026-11-29/b-network-switch-count.md",
+    "original_sha256": "d47a258f0c266b5056cf200cf69c8f466fae0deea1fbc314bcb97361f330e12a",
+    "sha256": "d47a258f0c266b5056cf200cf69c8f466fae0deea1fbc314bcb97361f330e12a",
+    "original_byte_intervals": [
+      [
+        0,
+        19120
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "b-switch-catalogue-count.md.txt",
+    "original": "2026-11-29/b-switch-catalogue-count.md",
+    "original_sha256": "deb5d4fd3656aa31ea717d8bd2a0c5678a6c21e57477c595d077a27be98b78d6",
+    "sha256": "deb5d4fd3656aa31ea717d8bd2a0c5678a6c21e57477c595d077a27be98b78d6",
+    "original_byte_intervals": [
+      [
+        0,
+        19919
+      ]
+    ],
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  }
+]

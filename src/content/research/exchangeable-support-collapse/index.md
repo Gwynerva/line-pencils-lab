@@ -8,6 +8,7 @@ sequences: [b, c]
 tags: ["probability", "exchangeability", "support"]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -26,6 +27,6 @@ Fix four labels $a,b,c,d$. Among all other labels, at most one can lie on both d
 
 Consistency of finite laws produces such an infinite law. Already two triples meeting on five points are feasible over the reals and have probability zero in every consistent family, so full support is impossible.
 
-Conversely, independently assign each label to one of countably many fixed real lines, with positive probabilities, or to a planar dust component that also has positive probability. Sample continuously on the assigned line or in the plane. Unintended incidences have probability zero, and every disjoint-carrier histogram has positive probability. This proves sharpness. [[source:exchangeable-model]].
+Conversely, independently assign each label to one of countably many fixed real lines, with positive probabilities, or to a planar dust component that also has positive probability. Sample continuously on the assigned line or in the plane. Unintended incidences have probability zero, and every disjoint-carrier histogram has positive probability. This proves sharpness. [Infinite exchangeable models exclude intersecting rich lines](source:exchangeable-model).
 
 For fixed sample size $n$ from an exchangeable $N$-model, a union bound gives intersection probability at most $3n\binom{n-1}4/(N-4)$. A limiting measure can thus erase genuine finite supports. Size-dependent full-support laws, rare-event conditioning and exact scalar aggregation are not excluded.

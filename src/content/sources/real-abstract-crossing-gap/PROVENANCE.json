@@ -1,0 +1,13 @@
+{
+  "original": "2026-11-29\\independent.md",
+  "sourceSha256": "c6967db54d75ba400f0975c1a4dbd65e9b0be08c861a70b91ce50af82346e850",
+  "sourceBytes": 52765,
+  "originalByteInterval": [
+    39817,
+    45680
+  ],
+  "excerptSha256": "cd45585e74b21b230b3f10fdfd057cde2d965e5eb2906ecc10fb6fed17150bcb",
+  "excerptBytes": 5863,
+  "adaptation": "One complete section extracted; bytes inside section unchanged.",
+  "license": "unknown; original rights retained"
+}

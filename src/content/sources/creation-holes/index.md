@@ -6,6 +6,7 @@ description: "Polynomial-module arguments show that adding rich lines through or
 created: "2026-12-01"
 updated: "2026-12-02"
 locator: "2026-12-01-2225-common-holes-all-creation-operators.md.txt"
+
 ---
 
 - [2026-12-01-2225-common-holes-all-creation-operators.md.txt](2026-12-01-2225-common-holes-all-creation-operators.md.txt)

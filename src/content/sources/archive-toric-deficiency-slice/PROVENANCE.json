@@ -1,0 +1,15 @@
+{
+  "originals": [
+    {
+      "file": "c-torus-grid-deficiency.md.txt",
+      "original": "2026-11-29/c-torus-grid-deficiency.md",
+      "sha256": "3f5d597f450dcc8834f191158f64306ee507af2693c109050c20515da58c7f77",
+      "license": "Unknown; no license grant is inferred.",
+      "adaptation": "None: original bytes preserved."
+    }
+  ],
+  "selection": "Initial contiguous proof through the stated band and its justification; later separate generalizations omitted. UTF-8 LF normalization.",
+  "file": "c-torus-grid-deficiency.md.txt",
+  "sha256": "e4bd8409806a87cbddf5304413ca2251ade34495cf156480b5f6a79a8acefc66",
+  "license": "Original rights retained; no new license assigned."
+}

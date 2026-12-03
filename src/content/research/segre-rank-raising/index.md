@@ -7,7 +7,8 @@ updated: "2026-12-02"
 type: "theorem"
 level: "ordinary"
 sequences: ["b", "c"]
-tags: ["construction", "segre", "rank-raising"]
+tags: ["constructions", "segre", "rank-raising"]
+
 ---
 
 ## Statement
@@ -35,6 +36,6 @@ $$
 
 The choices $s_j$ can be recovered successively from the output, so this expression counts profiles rather than choices of physical lines. Outputs from different inputs or different $r$ still need deduplication.
 
-For stronger resource bounds along every fixed rich-profile direction, see [[research:pure-rank-resource-exponent]]. The rank-raising operator by itself does not imply universal real realizability from a small pair-energy bound.
+For stronger resource bounds along every fixed rich-profile direction, see the [pure-rank resource exponent](research:pure-rank-resource-exponent). The rank-raising operator by itself does not imply universal real realizability from a small pair-energy bound.
 
-Proof and scope: [[source:segre-rank-raising]].
+Proof and scope: [Selective rank raising by a Segre construction](source:segre-rank-raising).

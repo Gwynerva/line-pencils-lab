@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "finite-image-dimension-lower-bound.md.txt"
 sourceType: "article"
+
 ---
 
 - [finite-image-dimension-lower-bound.md.txt](finite-image-dimension-lower-bound.md.txt)

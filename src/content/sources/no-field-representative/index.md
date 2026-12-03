@@ -7,6 +7,7 @@ updated: "2026-12-02"
 url: "https://link.springer.com/article/10.1007/s12215-024-01047-x"
 locator: "no-universal-field-profile-representative.md.txt"
 sourceType: "article"
+
 ---
 
 - [no-universal-field-profile-representative.md.txt](no-universal-field-profile-representative.md.txt)

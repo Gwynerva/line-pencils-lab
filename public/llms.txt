@@ -1,15 +1,19 @@
 # Line Pencils Lab
-English research on intersection profiles of lines: b(n), c(n), d(n).
+English research on abstract histograms b(n), real histograms c(n), and intersection totals d(n).
 Base URL: https://gwynerva.github.io/line-pencils-lab/
-Read /line-pencils-lab/api/v1/catalog.json for the complete catalog and page bodies.
-Individual records: /line-pencils-lab/api/v1/{sequences|research|sources}/{id}.json
-Original Markdown and LaTeX: /line-pencils-lab/raw/{collection}/{id}.md
-Sequence values: /line-pencils-lab/api/v1/sequences/{b|c|d}.json (values field).
-Proof status and importance are separate. Respect hypotheses and validity ranges.
-Large integer values are decimal strings. Exact values and bounds are distinguished.
-Follow links and backlinks for dependencies and provenance. Download evidence through cited links.
-No authentication, server API or browser execution is required to read the catalog.
 
-Research module assets: use each record's assets and downloads arrays. Their URLs live under /line-pencils-lab/research/{id}/{asset-path}. Relative links in raw Markdown are relative to the research page/module, not the raw-export URL.
+Catalog and full Markdown bodies: /line-pencils-lab/api/v1/catalog.json
+Records: /line-pencils-lab/api/v1/{research|sequences|sources|contributors}/{id}.json
+Original frontmatter and LaTeX: /line-pencils-lab/raw/{collection}/{id}.md
+Sequence values: the values field in /line-pencils-lab/api/v1/sequences/{b|c|d}.json
 
-Every record has files: module-relative filenames, direct URLs and byte sizes, including index.md. All text is UTF-8. Supporting files appear automatically in the page Files sidebar.
+Every record lists files with module-relative names, direct URLs and byte sizes, including index.md. Assets excludes index.md. Resolve relative links in Markdown against the page/module URL, not the raw-export URL.
+Source authors is a plain bibliographic name array, independent of Lab credits. External bibliography authors are not Lab contributor profiles. Credits resolve stable Lab contributor identities, distinguish people from AI systems, and state author/editor/contributor roles. Scope work identifies the original result or source; scope presentation identifies the Lab presentation. Follow a contributor profile's backlinks (contributors routes) for credited works. Unknown authorship is not inferred.
+Follow citations and backlinks for dependencies and provenance. Importance does not certify proof; preserve all hypotheses, ranges and reproduction limits.
+Text is UTF-8. Dates remain ISO in Markdown and JSON. Large integers are decimal strings, and exact sequence values are distinct from bounds. Native binary attachments retain their formats.
+All main text is static HTML. No authentication or JavaScript is needed to read the catalog or pages; browser full-text search uses Pagefind.
+
+Every files/assets item includes a SHA-256 checksum of the exact downloadable bytes (sha256, lowercase hexadecimal). Use it to verify downloaded evidence against the catalog snapshot.
+The catalog also exposes tagAliases for retired synonymous tags; entries use canonical tag names.
+
+Bounds may be one-sided; a missing endpoint is unknown, not an exact value.

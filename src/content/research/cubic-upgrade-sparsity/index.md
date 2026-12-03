@@ -8,6 +8,7 @@ sequences: [b, c]
 tags: ["cubic-curves", "incidence-bounds", "construction-barrier"]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -31,13 +32,13 @@ For each external point, the secant correspondence in additive group parameters 
 
 The convex translated-curve incidence bound applied with the large ambient translation sets $P,Q$ limits the retained pairs through one external point to $C\alpha^{-90}a^{2/3}$, where $\alpha=6U/a^2$. Retaining $c\alpha^2a^2$ pairs gives $\alpha^{92}\le Cb/a^{4/3}$ and the displayed estimate.
 
-For the smooth quadratic-cost conclusion, retained-edge extraction and additive structure put the marked pairs into bounded-rank pieces. Uniform Mordell–Lang bounds their external secants, giving $U\le\varepsilon a^2+C_\varepsilon b$. Taking $\varepsilon<\delta$ proves the assertion. This arithmetic argument is specific to smooth cubics; it must not be transferred to the cuspidal additive group. Detailed proofs and primary dependencies: [[source:cubic-upgrades]].
+For the smooth quadratic-cost conclusion, retained-edge extraction and additive structure put the marked pairs into bounded-rank pieces. Uniform Mordell–Lang bounds their external secants, giving $U\le\varepsilon a^2+C_\varepsilon b$. Taking $\varepsilon<\delta$ proves the assertion. This arithmetic argument is specific to smooth cubics; it must not be transferred to the cuspidal additive group. Detailed proofs and primary dependencies: [Dense cubic configurations limit external incidence upgrades](source:cubic-upgrades).
 
 ## Tangents and growing edits
 
 For every smooth real cubic, the number of ordered triples of distinct real torsion contacts whose tangents concur off the cubic is bounded by an absolute constant. Uniform bounds on both the number **and degrees** of maximal abelian cosets in the concurrence variety are needed: after intersecting conjugate cosets, any positive-dimensional real component meeting the external locus contradicts the tangent-coset classification. Only uniformly many isolated points remain.
 
-Consequently, adding $a$ external points to a closed cubic coset upgrades at most $2a+O(1)$ old ordinary tangent lines. This bounds tangent incidence counts, not torsion orders or the new lines formed by pairs of added points. Chords have a different behavior, described in [[research:two-isogeny-chord-closure]].
+Consequently, adding $a$ external points to a closed cubic coset upgrades at most $2a+O(1)$ old ordinary tangent lines. This bounds tangent incidence counts, not torsion orders or the new lines formed by pairs of added points. Chords have a different behavior, described in the [two-torsion chord closure](research:two-isogeny-chord-closure).
 
 ## Boundary
 

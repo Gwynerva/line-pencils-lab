@@ -1,0 +1,6 @@
+---
+import {ListTree,Files,UsersRound,Link,CalendarDays} from '@lucide/astro';
+const {title,kind='outline'}=Astro.props;
+const Icon={outline:ListTree,files:Files,credits:UsersRound,links:Link,dates:CalendarDays}[kind];
+---
+<details class={`sidebar-section sidebar-${kind}`}><summary><Icon size={18} aria-hidden="true"/>{title}</summary><div class="sidebar-section-body"><slot/></div></details>

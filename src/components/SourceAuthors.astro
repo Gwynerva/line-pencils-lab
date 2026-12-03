@@ -1,0 +1,7 @@
+---
+const {authors=[]}=Astro.props;
+---
+{authors.length>0&&<p class="source-authors" data-pagefind-body><strong>Source authors:</strong> {authors.join('; ')}</p>}
+<style>
+ .source-authors{font-size:.92rem;color:var(--muted);overflow-wrap:break-word}
+</style>

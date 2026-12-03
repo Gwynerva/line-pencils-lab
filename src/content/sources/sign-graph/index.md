@@ -6,6 +6,7 @@ created: "2026-12-02"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/sign-graph/sign-graph.md.txt"
 sourceType: "article"
+
 ---
 
 Preserved proof manuscript: `2026-12-01/breakthrough-math/proofs/cyclotomic-compositum-sign-graph.md`. Individual authorship and literature priority are not established in the manuscript.

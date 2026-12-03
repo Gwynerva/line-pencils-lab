@@ -7,7 +7,8 @@ updated: "2026-12-02"
 type: "theorem"
 level: "ordinary"
 sequences: ["c"]
-tags: ["slopes", "linear-algebra", "finite-image"]
+tags: ["slopes", "linear-algebra", "finite-images"]
+
 ---
 
 ## Statement
@@ -42,7 +43,7 @@ with $g_{n-1}=g_n=0$. Every real histogram occurs in this representation.
 
 The rank guard says each $\ell_{ij}$ is nonzero on $\ker L$. A finite union of proper linear subspaces cannot cover a real vector space, so one kernel vector makes every x-difference nonzero. Its coordinate equations give exactly S. The converse follows by evaluating each guard on the realizing vector. An affine change of coordinates can give any finite real configuration distinct abscissae and shrink every slope below 1/4.
 
-A k-point line contributes k distinct roots of multiplicity k−1 in $F_S$, one in each point's separated interval around 3i. Parallel lines cause no additional coincidences inside a point block, because each fixed slope through that point determines a unique line. A root of multiplicity q contributes $\max(q-a,0)$ to $g_a$; second differences count roots of exact multiplicity, proving the formula. [[source:slope-image]].
+A k-point line contributes k distinct roots of multiplicity k−1 in $F_S$, one in each point's separated interval around 3i. Parallel lines cause no additional coincidences inside a point block, because each fixed slope through that point determines a unique line. A root of multiplicity q contributes $\max(q-a,0)$ to $g_a$; second differences count roots of exact multiplicity, proving the formula. [Slope-matrix feasibility and intersection multiplicity extraction](source:slope-image).
 
 ## Limits
 

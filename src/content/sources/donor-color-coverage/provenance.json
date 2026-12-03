@@ -1,0 +1,23 @@
+{
+  "licensing": "Original rights retained. No separate redistribution license or individual original author established; no MIT/CC license is assigned to these imported bytes.",
+  "imports": [
+    {
+      "file": "macro-coverage-proof.md.txt",
+      "original": "../2026-11-29/b-macro-residual-cone.md",
+      "originalSHA256": "4200be2abc1968d3d783c48c7369d061506a9f701a2992de3084ad66fd1108f8",
+      "startByte": 0,
+      "endByte": 16128,
+      "excerptSHA256": "1f57c2ed9aa0f1ff75eede5b0467f2dbd1bd69b45bdae7ac983b78bbf817b8a0",
+      "scope": "Complete introduction and initial three main sections, including the nested uniform-atom discussion; excludes the unused final leading-entropy residual section."
+    },
+    {
+      "file": "b-coset-color-factor.md.txt",
+      "original": "../2026-11-29/b-coset-color-factor.md",
+      "originalSHA256": "9273b833bebb4ebca5f2b0d9625f35bce0342bbbfa23eded564e56ab3254759d",
+      "startByte": 0,
+      "endByte": 9927,
+      "excerptSHA256": "9273b833bebb4ebca5f2b0d9625f35bce0342bbbfa23eded564e56ab3254759d",
+      "scope": "Complete standalone manuscript, including the partial-direction tightness extension."
+    }
+  ]
+}

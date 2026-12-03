@@ -8,6 +8,7 @@ sequences: [b, c]
 tags: ["construction-classes", "entropy", "point-deletion"]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -26,7 +27,7 @@ For fixed $K$, the complete closure has logarithmic size $\pi\sqrt{2N/3}+o(\sqrt
 
 Assign each current rich line a set of owned points on it, whose size is at least the rank minus $K$ whenever this difference is positive, with all ownership sets disjoint. Seeds require no ownership. Private promotion assigns its new point to the promoted line; a new triple needs none; padding and generic union preserve the sets. Deleting a point removes it from its unique ownership set if necessary, while decreasing the corresponding rank requirement. This proves the invariant even with arbitrary deletions after long construction histories.
 
-The high-rank vector is a partition of mass at most $N$. The finitely many low ranks contribute only a polynomial factor by the pair budget, giving the upper entropy. Ordinary insertion and promotion from two triples realize all but polynomially many reduced partitions on $N-3$ units, giving the matching lower entropy. [[source:hereditary-creation]].
+The high-rank vector is a partition of mass at most $N$. The finitely many low ranks contribute only a polynomial factor by the pair budget, giving the upper entropy. Ordinary insertion and promotion from two triples realize all but polynomially many reduced partitions on $N-3$ units, giving the matching lower entropy. [Entropy limits for finite geometric construction catalogues](source:hereditary-creation).
 
 ## Growing seeds and precise scope
 
@@ -42,4 +43,4 @@ $$
 
 Thus even $K=o(\sqrt N)$ and unrestricted deletions leave an exponentially negligible fraction of real profiles. The constants follow by counting dyadic low-rank compositions and the high-rank partition separately.
 
-Segre rank raising, nongeneric gluing and one-point addition with several prescribed incidences are outside this operation set and can break ownership. This is a geometric completeness restriction, not a scalar complexity lower bound or a counterexample to the full ratio limit. Compare the different channel construction [[research:monochromatic-construction-closure]].
+Segre rank raising, nongeneric gluing and one-point addition with several prescribed incidences are outside this operation set and can break ownership. This is a geometric completeness restriction, not a scalar complexity lower bound or a counterexample to the full ratio limit. Compare the different construction in [single-rank construction closure](research:monochromatic-construction-closure).

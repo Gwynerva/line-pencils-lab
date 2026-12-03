@@ -1,11 +1,12 @@
 ---
 id: deletion-and-alternation
-title: "Compressed linear counting states must preserve incidence transitions"
-description: "Two exact identities show why small polynomial encodings can lose the pair information required for block insertion or deletion."
+title: "Collision-aware deletion and signed clique-support counterexamples"
+description: "Project proofs give a collision-corrected deletion identity and counterexamples to alternating or divided clique-support encodings."
 created: "2026-12-01"
 updated: "2026-12-02"
-locator: "collision-deletion-calculus.md.txt"
+locator: "collision-deletion-calculus.md.txt: collision-corrected deletion; alternating-clique-support-obstruction.md.txt: signed support obstruction; divided-clique-false-positive.md.txt: explicit false-positive construction."
 sourceType: "article"
+
 ---
 
 - [collision-deletion-calculus.md.txt](collision-deletion-calculus.md.txt)

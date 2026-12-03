@@ -7,7 +7,8 @@ updated: "2026-12-02"
 type: "theorem"
 level: "fundamental"
 sequences: ["b", "c"]
-tags: ["young-diagrams", "finite-kernel", "generating-function"]
+tags: ["young-diagrams", "finite-kernel", "generating-functions"]
+
 ---
 
 ## Statement
@@ -24,9 +25,9 @@ $$
 
 Raising a rank by one uses one private point; adding a rank k uses k−2 points on an ordinary pair. In both operations an ordinary pair remains. The increase of minimum point cost is no larger than the increase of w, proving monotonicity. Without ordinary-pair stabilization, adding a block can decrease the saving.
 
-The explicit pure-triple seed in [[research:constraint-excess-kernels]] absorbs every profile with sufficiently many carriers at level j. Remaining minimal profiles have bounded carrier count. Shared-node degrees are capped by the number of other carriers, so a minimal profile cannot have an unbounded excess rank. This places its diagram in the finite rectangle. Capped rank patterns and their partition tails then make $E_{X,j}^o$ rational.
+The explicit pure-triple seed in [fixed constraint-excess corrections](research:constraint-excess-kernels) absorbs every profile with sufficiently many carriers at level j. Remaining minimal profiles have bounded carrier count. Shared-node degrees are capped by the number of other carriers, so a minimal profile cannot have an unbounded excess rank. This places its diagram in the finite rectangle. Capped rank patterns and their partition tails then make $E_{X,j}^o$ rational.
 
-The difference $E_{X,j+1}^o-E_{X,j}^o$ selects exactly saving j; multiplying by $z^{-j}$ changes weight w to minimum point count $w-j$. Free padding contributes $1/(1-z)$. Sylvester–Gallai ensures every noncollinear real configuration has an ordinary pair, so the only missing boundary profile is the full n-point line, restored by the added one. The sum is locally finite. [[source:young-ideals]].
+The difference $E_{X,j+1}^o-E_{X,j}^o$ selects exactly saving j; multiplying by $z^{-j}$ changes weight w to minimum point count $w-j$. Free padding contributes $1/(1-z)$. Sylvester–Gallai ensures every noncollinear real configuration has an ordinary pair, so the only missing boundary profile is the full n-point line, restored by the added one. The sum is locally finite. [Finite minimal Young diagrams for fixed geometric point savings](source:young-ideals).
 
 ## Scope
 

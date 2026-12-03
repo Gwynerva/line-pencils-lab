@@ -5,7 +5,8 @@ description: "Exact theta-series products count the specified geometric family, 
 created: "2026-12-01"
 updated: "2026-12-02"
 sourceType: article
-locator: "Derivations and primary dependencies below"
+locator: "unit-frame-product-numbers.md, lines 5–150; unit-frame-density-loss-is-necessary.md, lines 5–78; short-cyclotomic-shells.md, lines 5–63. Original archive paths are identified below."
+
 ---
 
 Project provenance: `unit-frame-product-numbers.md`, `unit-frame-density-loss-is-necessary.md` and `short-cyclotomic-shells.md`, under `2026-12-01/breakthrough-math/proofs`.

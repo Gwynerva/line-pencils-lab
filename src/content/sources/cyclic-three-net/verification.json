@@ -1,0 +1,10 @@
+{
+  "exit_code": 0,
+  "command": "python check_three_net.py",
+  "results": [
+    "500 independent maximum-flow comparisons",
+    "6 exact subclass counts n=8,9,10,11,16,36",
+    "Exact cyclotomic geometry t=3,4,5,6; all triples tested, 9/48/150/360 intended collinear triples and no others"
+  ],
+  "limits": "Finite exact checks supplement the unbounded algebraic proof; they do not prove the theorem for every t or identify the class with c(n)."
+}

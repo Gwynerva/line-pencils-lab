@@ -1,0 +1,18 @@
+{
+  "files": [
+    {
+      "path": "2026-11-29/b-inverse-diagonal-resource.md",
+      "sha256": "991dac06beb4822816631b1edcb0c60ca579e55f9f776149428f1c700836d4a4",
+      "bytes": 5211,
+      "scope": "Full original exact proof; first is restricted complete-direction resource theorem, second supplies exact mask criterion and projective-invariance proof.",
+      "attachmentDisposition": "No copied attachment: fully incorporated by the second manuscript, avoiding duplicate proof prose."
+    },
+    {
+      "path": "2026-11-29/b-inversive-mask-pairs.md",
+      "sha256": "bcc9f1ce5a91ba9fe23cb9300522e15589a2572f0fb3523bfb1066edfd6e848b",
+      "bytes": 10760,
+      "scope": "Full original exact proof; first is restricted complete-direction resource theorem, second supplies exact mask criterion and projective-invariance proof."
+    }
+  ],
+  "rights": "Original project manuscript rights and attribution retained; individual original authorship not established."
+}

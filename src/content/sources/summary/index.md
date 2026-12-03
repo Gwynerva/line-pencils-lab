@@ -6,6 +6,7 @@ created: "2026-12-02"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/summary/summary.md.txt"
 sourceType: "other"
+
 ---
 
 Preserved proof manuscript: `FORMULAS-SUMMARY-RU.md`. Individual authorship and literature priority are not established in the manuscript.

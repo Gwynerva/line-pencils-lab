@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/residue-packing/universal-residue-packing-euler-box.md.txt"
 sourceType: "article"
+
 ---
 
 These preserved project proof notes provide the construction, canonical dynamic program and entropy comparison. Individual attribution and literature priority are not established. Original bytes are retained.

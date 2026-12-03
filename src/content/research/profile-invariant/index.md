@@ -8,6 +8,7 @@ type: "theorem"
 level: "fundamental"
 sequences: ["b", "c", "d"]
 tags: ["definitions", "duality", "pair-budget"]
+
 ---
 
 ## Statement
@@ -26,7 +27,7 @@ $$
 d(n)\le c(n)\le b(n).
 $$
 
-For $n=1,2$ all three values are one; for series use $b(0)=c(0)=1$. Real projective configurations can be placed in an affine chart and dualized to arrangements without parallels. This convention avoids losing valid projective types. Background: [[source:summary]].
+For $n=1,2$ all three values are one; for series use $b(0)=c(0)=1$. Real projective configurations can be placed in an affine chart and dualized to arrangements without parallels. This convention avoids losing valid projective types. Background: [formula overview](source:summary).
 
 
 ## Proof

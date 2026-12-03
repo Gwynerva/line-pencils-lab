@@ -8,6 +8,7 @@ sequences: ["b"]
 tags: ["graphs", "complexity", "obstruction"]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -32,4 +33,4 @@ orbits. For arbitrary n, take $q=\lfloor n/3\rfloor$ and add isolated points.
 
 ## Scope and consequence
 
-This explains why exact graph isomorphism alone cannot make complete forward orbit traversal subquadratic in the exponent. The same family has only $q^2+1$ histograms, determined by the number of chosen triangles. The barrier concerns a representation, not the information content or computational complexity of the scalar b(n). It does not exclude aggregating nonisomorphic graphs. See [[source:orbit-dag-proof]] and the complete recurrence [[research:abstract-pair-deletion]].
+This explains why exact graph isomorphism alone cannot make complete forward orbit traversal subquadratic in the exponent. The same family has only $q^2+1$ histograms, determined by the number of chosen triangles. The barrier concerns a representation, not the information content or computational complexity of the scalar b(n). It does not exclude aggregating nonisomorphic graphs. See [Exponential state counts in graph-orbit enumeration](source:orbit-dag-proof) and the [pair-deletion recurrence](research:abstract-pair-deletion).

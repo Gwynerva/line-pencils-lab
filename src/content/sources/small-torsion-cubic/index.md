@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "cuspidal-cubic-complete-spectrum.md.txt"
 sourceType: "article"
+
 ---
 
 - [cuspidal-cubic-complete-spectrum.md.txt](cuspidal-cubic-complete-spectrum.md.txt)

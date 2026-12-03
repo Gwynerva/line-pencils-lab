@@ -1,0 +1,37 @@
+{
+  "manuscript": "2026-11-30/research-session-report-2026-11-30.md",
+  "manuscript_sha256": "42a7974c21118ff095acf994602b0235e3342be9a88c118a27a5c49c44fbe580",
+  "interval": [
+    1189518,
+    1199549
+  ],
+  "code": "2026-11-30/count_c_three_net_profiles.py",
+  "code_sha256": "ec2d50949df1da09f5f8895278cd5f3fd200474f219ccfb91c3a807f85b2a851",
+  "new_text_license": "CC BY 4.0; original archive rights retained.",
+  "files": [
+    {
+      "file": "check_three_net.py",
+      "sha256": "e1f6794c938d4868e4f64cdf465c3306597e5bd95e4ba3a80fee4b99f7dd9669",
+      "original": "New Lab verification code, verification data or attribution metadata; no manuscript code copied.",
+      "license": "MIT"
+    },
+    {
+      "file": "count_c_three_net_profiles.py",
+      "sha256": "ec2d50949df1da09f5f8895278cd5f3fd200474f219ccfb91c3a807f85b2a851",
+      "original": "2026-11-30/count_c_three_net_profiles.py",
+      "license": "Original rights retained; source license not established."
+    },
+    {
+      "file": "NOTICE.txt",
+      "sha256": "a2d9ba06826f584654c3acd4d0e4568213a59c075ed953a5bccca7898a48a490",
+      "original": "New Lab verification code, verification data or attribution metadata; no manuscript code copied.",
+      "license": "CC BY 4.0; original source rights retained."
+    },
+    {
+      "file": "verification.json",
+      "sha256": "8081f570a25e9f50718926b74a3308cb7a889300c7d43f9c1557073c3aec78fc",
+      "original": "New Lab verification code, verification data or attribution metadata; no manuscript code copied.",
+      "license": "CC BY 4.0; original source rights retained."
+    }
+  ]
+}

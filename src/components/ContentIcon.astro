@@ -1,7 +1,5 @@
 ---
-import {ChartNoAxesCombined,FlaskConical,BookOpenText,FileText,Globe,Archive} from '@lucide/astro';
-const {kind,sourceType}=Astro.props;
-const sourceIcons={website:Globe,article:FileText,book:BookOpenText,other:Archive};
-const Icon=kind==='sequences'?ChartNoAxesCombined:kind==='research'?FlaskConical:(sourceIcons[sourceType]??Archive);
+import {entityIconKey,iconSvg} from '../../scripts/icons.mjs';
+const {kind,sourceType,authorType,size=20}=Astro.props;
 ---
-<Icon class="content-icon" size={20} stroke-width={1.7} aria-hidden="true"/>
+<Fragment set:html={iconSvg(entityIconKey({kind,sourceType,authorType}),{class:'content-icon',width:size,height:size})}/>

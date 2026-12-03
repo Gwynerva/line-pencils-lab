@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "file": "b-pgl-involutions.md.txt",
+      "original": "2026-11-29/b-pgl-involutions.md",
+      "sha256": "b58d69aa1a0a9d2475aa94bbd0e94d524c0df097289ec3ae1855b20a4f240ab8",
+      "bytes": 14974,
+      "license": "unknown; imported rights unchanged"
+    },
+    {
+      "file": "b-paley-unipotent.md.txt",
+      "original": "2026-11-29/b-paley-unipotent.md",
+      "sha256": "6937245c0700742b93c434e6bddb74f913b8d92c769ae800e707e343aa49061b",
+      "bytes": 10320,
+      "license": "unknown; imported rights unchanged"
+    }
+  ],
+  "newPresentationLicense": "CC-BY-4.0"
+}

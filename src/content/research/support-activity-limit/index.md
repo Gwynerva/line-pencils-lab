@@ -8,6 +8,7 @@ type: "theorem"
 level: "ordinary"
 sequences: ["b", "c"]
 tags: ["asymptotics", "generating-functions", "zeros"]
+
 ---
 
 ## Statement
@@ -30,11 +31,11 @@ $$
 n\min\{|\rho|:Z_{X,n}(\rho)=0\}\longrightarrow\beta.
 $$
 
-A zero satisfies $n\rho\to-\beta$. This describes both complete supports, rather than a class of witnesses. [[source:support-bessel]].
+A zero satisfies $n\rho\to-\beta$. This describes both complete supports, rather than a class of witnesses. [A common Bessel-function limit for abstract and real histogram support](source:support-bessel).
 
 ## Proof
 
-The fixed-rich-line theorem in [[research:global-carrier-series]] gives $X_r(n)=n^r/(r!)^2+O_r(n^{r-1})$. A histogram with $r$ rich lines is a weak composition over $n-2$ rank coordinates, so
+The fixed-rich-line theorem in the [common carrier generating function](research:global-carrier-series) gives $X_r(n)=n^r/(r!)^2+O_r(n^{r-1})$. A histogram with $r$ rich lines is a weak composition over $n-2$ rank coordinates, so
 
 $$
 X_r(n)\le\binom{r+n-3}{n-3}.
@@ -65,6 +66,6 @@ $$
 =t_2+\sum_{k\ge4}\left(\binom k2-3\right)t_k.
 $$
 
-Near the top, $t_2\le n+O_A(1)$, so the complete finite ordinary-window classification applies. Branches with a giant carrier cost quadratic excess and are excluded; only full cubic cosets remain, with their one or two flex-dependent triple counts. [[source:rich-count-extrema]].
+Near the top, $t_2\le n+O_A(1)$, so the complete finite ordinary-window classification applies. Branches with a giant carrier cost quadratic excess and are excluded; only full cubic cosets remain, with their one or two flex-dependent triple counts. [Exact counting after eliminating low-rank incidence demands](source:rich-count-extrema).
 
 Consequently $Z_{c,n}$ has internal zero coefficients for every sufficiently large $n$. The abstract polynomial also fails Newton log-concavity: for large $n\equiv1,3\pmod6$ its top three coefficients are $1,1,1$, while the next is at least $3$, using a pure-triple core and one- or two-quadruple cores with optimal triangle completion. Therefore neither whole activity polynomial admits a universal representation $\det(I+tA)$ with positive semidefinite Hermitian $A$. This is a restriction on the complete polynomial, not the single value at $t=1$.

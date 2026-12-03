@@ -8,6 +8,7 @@ sequences: [b, c]
 tags: ["lorentzian-polynomials", "exchange", "representation-barrier"]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -26,7 +27,7 @@ $$
 \sum_kkt_k=n+\binom r2.
 $$
 
-For two different histograms on this boundary, symmetric exchange in an M-convex set would move one unit between different rank coordinates. One of the two resulting histograms increases incidence mass while preserving carrier count. It violates the universal union bound $S\le n+\binom r2$. Thus each feasible M-convex piece contains at most one boundary histogram. Partition choices for private fills give at least $2^{\lfloor\sqrt n\rfloor/8}$ such histograms for all sufficiently large $n$. Lorentzian supports are M-convex, proving the consequence. Complete proof: [[source:positive-cover]].
+For two different histograms on this boundary, symmetric exchange in an M-convex set would move one unit between different rank coordinates. One of the two resulting histograms increases incidence mass while preserving carrier count. It violates the universal union bound $S\le n+\binom r2$. Thus each feasible M-convex piece contains at most one boundary histogram. Partition choices for private fills give at least $2^{\lfloor\sqrt n\rfloor/8}$ such histograms for all sufficiently large $n$. Lorentzian supports are M-convex, proving the consequence. Complete proof: [Positive exchange-based representations need exponentially many pieces](source:positive-cover).
 
 ## Related exact failures
 

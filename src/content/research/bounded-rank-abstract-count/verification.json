@@ -1,0 +1,365 @@
+{
+  "status": "PASS",
+  "range": [
+    30,
+    100
+  ],
+  "values": [
+    {
+      "n": 30,
+      "count": "5348",
+      "arithmeticCandidates": "5402"
+    },
+    {
+      "n": 31,
+      "count": "6152",
+      "arithmeticCandidates": "6162"
+    },
+    {
+      "n": 32,
+      "count": "6917",
+      "arithmeticCandidates": "6972"
+    },
+    {
+      "n": 33,
+      "count": "7880",
+      "arithmeticCandidates": "7921"
+    },
+    {
+      "n": 34,
+      "count": "8895",
+      "arithmeticCandidates": "8930"
+    },
+    {
+      "n": 35,
+      "count": "9958",
+      "arithmeticCandidates": "10000"
+    },
+    {
+      "n": 36,
+      "count": "11167",
+      "arithmeticCandidates": "11236"
+    },
+    {
+      "n": 37,
+      "count": "12535",
+      "arithmeticCandidates": "12544"
+    },
+    {
+      "n": 38,
+      "count": "13848",
+      "arithmeticCandidates": "13924"
+    },
+    {
+      "n": 39,
+      "count": "15453",
+      "arithmeticCandidates": "15500"
+    },
+    {
+      "n": 40,
+      "count": "17117",
+      "arithmeticCandidates": "17161"
+    },
+    {
+      "n": 41,
+      "count": "18851",
+      "arithmeticCandidates": "18906"
+    },
+    {
+      "n": 42,
+      "count": "20780",
+      "arithmeticCandidates": "20880"
+    },
+    {
+      "n": 43,
+      "count": "22942",
+      "arithmeticCandidates": "22952"
+    },
+    {
+      "n": 44,
+      "count": "25021",
+      "arithmeticCandidates": "25122"
+    },
+    {
+      "n": 45,
+      "count": "27487",
+      "arithmeticCandidates": "27556"
+    },
+    {
+      "n": 46,
+      "count": "30045",
+      "arithmeticCandidates": "30102"
+    },
+    {
+      "n": 47,
+      "count": "32691",
+      "arithmeticCandidates": "32761"
+    },
+    {
+      "n": 48,
+      "count": "35601",
+      "arithmeticCandidates": "35721"
+    },
+    {
+      "n": 49,
+      "count": "38800",
+      "arithmeticCandidates": "38809"
+    },
+    {
+      "n": 50,
+      "count": "41896",
+      "arithmeticCandidates": "42025"
+    },
+    {
+      "n": 51,
+      "count": "45505",
+      "arithmeticCandidates": "45582"
+    },
+    {
+      "n": 52,
+      "count": "49215",
+      "arithmeticCandidates": "49284"
+    },
+    {
+      "n": 53,
+      "count": "53043",
+      "arithmeticCandidates": "53130"
+    },
+    {
+      "n": 54,
+      "count": "57200",
+      "arithmeticCandidates": "57360"
+    },
+    {
+      "n": 55,
+      "count": "61742",
+      "arithmeticCandidates": "61752"
+    },
+    {
+      "n": 56,
+      "count": "66145",
+      "arithmeticCandidates": "66306"
+    },
+    {
+      "n": 57,
+      "count": "71184",
+      "arithmeticCandidates": "71289"
+    },
+    {
+      "n": 58,
+      "count": "76367",
+      "arithmeticCandidates": "76452"
+    },
+    {
+      "n": 59,
+      "count": "81690",
+      "arithmeticCandidates": "81796"
+    },
+    {
+      "n": 60,
+      "count": "87431",
+      "arithmeticCandidates": "87616"
+    },
+    {
+      "n": 61,
+      "count": "93627",
+      "arithmeticCandidates": "93636"
+    },
+    {
+      "n": 62,
+      "count": "99660",
+      "arithmeticCandidates": "99856"
+    },
+    {
+      "n": 63,
+      "count": "106487",
+      "arithmeticCandidates": "106602"
+    },
+    {
+      "n": 64,
+      "count": "113469",
+      "arithmeticCandidates": "113569"
+    },
+    {
+      "n": 65,
+      "count": "120629",
+      "arithmeticCandidates": "120756"
+    },
+    {
+      "n": 66,
+      "count": "128288",
+      "arithmeticCandidates": "128522"
+    },
+    {
+      "n": 67,
+      "count": "136520",
+      "arithmeticCandidates": "136530"
+    },
+    {
+      "n": 68,
+      "count": "144545",
+      "arithmeticCandidates": "144780"
+    },
+    {
+      "n": 69,
+      "count": "153515",
+      "arithmeticCandidates": "153664"
+    },
+    {
+      "n": 70,
+      "count": "162693",
+      "arithmeticCandidates": "162812"
+    },
+    {
+      "n": 71,
+      "count": "172075",
+      "arithmeticCandidates": "172225"
+    },
+    {
+      "n": 72,
+      "count": "182065",
+      "arithmeticCandidates": "182329"
+    },
+    {
+      "n": 73,
+      "count": "192712",
+      "arithmeticCandidates": "192721"
+    },
+    {
+      "n": 74,
+      "count": "203124",
+      "arithmeticCandidates": "203401"
+    },
+    {
+      "n": 75,
+      "count": "214671",
+      "arithmeticCandidates": "214832"
+    },
+    {
+      "n": 76,
+      "count": "226439",
+      "arithmeticCandidates": "226576"
+    },
+    {
+      "n": 77,
+      "count": "238457",
+      "arithmeticCandidates": "238632"
+    },
+    {
+      "n": 78,
+      "count": "251180",
+      "arithmeticCandidates": "251502"
+    },
+    {
+      "n": 79,
+      "count": "264700",
+      "arithmeticCandidates": "264710"
+    },
+    {
+      "n": 80,
+      "count": "277933",
+      "arithmeticCandidates": "278256"
+    },
+    {
+      "n": 81,
+      "count": "292480",
+      "arithmeticCandidates": "292681"
+    },
+    {
+      "n": 82,
+      "count": "307311",
+      "arithmeticCandidates": "307470"
+    },
+    {
+      "n": 83,
+      "count": "322422",
+      "arithmeticCandidates": "322624"
+    },
+    {
+      "n": 84,
+      "count": "338367",
+      "arithmeticCandidates": "338724"
+    },
+    {
+      "n": 85,
+      "count": "355207",
+      "arithmeticCandidates": "355216"
+    },
+    {
+      "n": 86,
+      "count": "371728",
+      "arithmeticCandidates": "372100"
+    },
+    {
+      "n": 87,
+      "count": "389785",
+      "arithmeticCandidates": "390000"
+    },
+    {
+      "n": 88,
+      "count": "408141",
+      "arithmeticCandidates": "408321"
+    },
+    {
+      "n": 89,
+      "count": "426831",
+      "arithmeticCandidates": "427062"
+    },
+    {
+      "n": 90,
+      "count": "446468",
+      "arithmeticCandidates": "446892"
+    },
+    {
+      "n": 91,
+      "count": "467162",
+      "arithmeticCandidates": "467172"
+    },
+    {
+      "n": 92,
+      "count": "487477",
+      "arithmeticCandidates": "487902"
+    },
+    {
+      "n": 93,
+      "count": "509535",
+      "arithmeticCandidates": "509796"
+    },
+    {
+      "n": 94,
+      "count": "531965",
+      "arithmeticCandidates": "532170"
+    },
+    {
+      "n": 95,
+      "count": "554763",
+      "arithmeticCandidates": "555025"
+    },
+    {
+      "n": 96,
+      "count": "578657",
+      "arithmeticCandidates": "579121"
+    },
+    {
+      "n": 97,
+      "count": "603720",
+      "arithmeticCandidates": "603729"
+    },
+    {
+      "n": 98,
+      "count": "628368",
+      "arithmeticCandidates": "628849"
+    },
+    {
+      "n": 99,
+      "count": "655013",
+      "arithmeticCandidates": "655290"
+    },
+    {
+      "n": 100,
+      "count": "682047",
+      "arithmeticCandidates": "682276"
+    }
+  ],
+  "limits": "Formula versus full residue criteria only. These finite arithmetic checks do not prove packing existence or an onset of thirty."
+}

@@ -6,6 +6,7 @@ created: "2026-11-29"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/pure-triple-spectrum/pure-triple-spectrum.md.txt"
 sourceType: "article"
+
 ---
 
 Proof manuscript: `2026-11-29/c-two-three-total.md`. Uses the Green-Tao local lemmas, the strong cubic inverse reduction, the uniform Mordell-Lang external-secant bound, and the van der Corput second-derivative estimate. The general inverse-reduction proof also invokes a strong Tits theorem; the bounded-rank branch admits the more direct local-lemma argument described in the companion inverse review. Licensing status unknown; no new license assigned.

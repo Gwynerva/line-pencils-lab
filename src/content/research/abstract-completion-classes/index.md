@@ -7,7 +7,8 @@ level: ordinary
 sequences: [b]
 tags: [exact-counting, triangle-completion, affine-packages, parity, subclasses]
 created: "2026-12-01"
-updated: "2026-12-02"
+updated: "2026-12-03"
+
 ---
 
 A **core** here specifies every rich rank except three. Its energy is $E=\sum_{k\ge4}\binom k2t_k$, and $e=\binom n2-E$ is the pair budget available for triangles and ordinary pairs. Counting a core once and then its complete triangle interval counts numerical histograms without counting witnesses.
@@ -23,6 +24,38 @@ T(n;q,K)=\binom{q^2+K-2}{K-2}.
 $$
 
 Taking the smallest prime $q\ge\sqrt n$ and $K=\lfloor n/q\rfloor$ gives $\log T=(1/2+o(1))\sqrt n\log n$, the full leading entropy of b(n), while the scalar count can be computed in polynomial time, including bit arithmetic.
+
+### A shared budget for affine tiers
+
+Let $U=q^2$ be the number of affine hosts, and let $J\ge1$. Assign ranks $3\le k\le K$ to tiers by $j=\lfloor K/k\rfloor$ and keep only tiers $1\le j\le J$. Write $W_j$ for the number of ranks in tier $j$ and $T_j$ for the number of requested blocks in that tier. A host may carry disjoint blocks from one tier. Allowing all assignments of hosts to tiers gives exactly the histograms with
+
+$$
+\sum_{j=1}^J\left\lceil T_j/j\right\rceil\le U.
+$$
+
+Let $W=\sum_j W_j$ and form the polynomials
+
+$$
+\begin{gathered}
+A_j(x)=(1-x)^{W_j+1}\sum_{h\ge0}\binom{jh+W_j}{W_j}x^h,\\
+A(x)=\prod_{j: W_j>0}A_j(x).
+\end{gathered}
+$$
+
+The number of distinct histograms in the class is
+
+$$
+\sum_{r=0}^W [x^r]A(x)\binom{U-r+W}{W}.
+$$
+
+With $q,K,J$ supplied, evaluation takes $O(K^2)$ arithmetic operations on integers of bit length polynomial in $K+\log q$. Use only nonempty tiers, so $J$ can be capped at $\lfloor K/3\rfloor$. For $J=\lfloor K/3\rfloor$ and the prime and column choices above, the logarithm of this count is
+
+$$
+\begin{gathered}
+\tfrac12\sqrt n\log n+(S+o(1))\sqrt n,\\
+S=\sum_{j\ge1}\frac{1+\log j}{j(j+1)}.
+\end{gathered}
+$$
 
 ### Odd cores at fixed pair-budget slack
 
@@ -42,7 +75,7 @@ The maximum is over all representatives of the numerical core.
 
 ### Odd packages with unrestricted block count
 
-There is also a growing-rank region with no core block-count cap. Fix $0<\epsilon<1/2$ and retain $q,L$ as above. The same complete spectrum holds for every odd core with maximum rank at most $L^{1/2-\epsilon}$ and energy at most $q^2B_0/4$, where $B_0=cL^2/\log(L+2)$ and $c>0$ is a sufficiently small absolute constant from [[research:residue-certified-class]]. This permits $\Theta(n^2/\log n)$ core blocks. Another explicit local input gives the region $\binom{k}{2}\le B_0/2$, $E\le q^2B_0/4$ with $B_0=\lfloor L^{3/2}/16\rfloor$.
+There is also a growing-rank region with no core block-count cap. Fix $0<\epsilon<1/2$ and retain $q,L$ as above. The same complete spectrum holds for every odd core with maximum rank at most $L^{1/2-\epsilon}$ and energy at most $q^2B_0/4$, where $B_0=cL^2/\log(L+2)$ and $c>0$ is a sufficiently small absolute constant from the [residue-certified histogram class](research:residue-certified-class). This permits $\Theta(n^2/\log n)$ core blocks. Another explicit local input gives the region $\binom{k}{2}\le B_0/2$, $E\le q^2B_0/4$ with $B_0=\lfloor L^{3/2}/16\rfloor$.
 
 ### A mixed-core region governed by even mass
 
@@ -90,6 +123,25 @@ At a fixed point, precisely $q$ hosts contribute; its expected degree is $2E/N$,
 
 For the fixed-slack odd class, assign ranks injectively to hosts and select each block's column subset uniformly. Free pairs have common bulk density at least $\delta$. Degrees and pair codegrees concentrate around their density predictions, with $O(qL^2)$ bounded-increment budget. Thus the residual bulk is typical. The $O(\sqrt n)$ padding points can be eliminated by triangle matchings before decomposing the bulk.
 
+### Counting all host allocations
+
+In [Kim’s fixed-quota construction](source:kim-histogram-growth), each host reserved for tier $j$ can fit any $j$ blocks from that tier, since their sizes are at most $\lfloor K/j\rfloor$. It cannot fit $j+1$, since each such size is greater than $K/(j+1)$. The minimum number of hosts needed in that tier is therefore $\lceil T_j/j\rceil$. Add these minima to test the shared budget. Blocks on one host are disjoint, and hosts share at most one point. Padding and adding the ordinary pairs give a linear space on $n$ points.
+
+At most $h$ hosts for tier $j$ allow $\binom{jh+W_j}{W_j}$ histograms by stars and bars. Taking successive differences gives a generating series that counts each histogram at its minimum host cost, with constant term one. The series is $A_j(x)/(1-x)^{W_j}$. The $(W_j+1)$st finite difference of a polynomial in $h$ of degree $W_j$ vanishes, so $A_j$ has degree at most $W_j$. Multiply the tier series and then multiply by $1/(1-x)$ to allow unused hosts. The coefficient of $x^U$ gives the displayed formula without counting a histogram twice.
+
+For each numerator, compute the first $W_j+1$ binomial coefficients and convolve with $(1-x)^{W_j+1}$ in $O(W_j^2)$ operations. Since $\sum_j W_j\le K$, ordinary polynomial multiplication and the final binomial sum keep the total within $O(K^2)$ operations. All binomials and intermediate products have polynomial bit length. The downloadable [finite check](check-shared-tier-count.py) compares the formula with direct sums of single-host histograms for 60 small parameter choices.
+
+Kim’s fixed quotas give the lower asymptotic bound. For the upper bound put $d=K-2$, $s=d/U$ and $j(k)=\lfloor K/k\rfloor$. The budget implies $\sum_k t_k/j(k)\le U$. Exponential weighting bounds the count by $e^{sU}\prod_{k=3}^K(1-e^{-s/j(k)})^{-1}$. Its logarithm is at most
+
+$$
+\begin{aligned}
+&d\bigl(1+\log(U/d)\bigr)\\
+&\qquad+\sum_{k=3}^K\log j(k)+O(ds).
+\end{aligned}
+$$
+
+The mean of the sum tends to $\sum_{j\ge1}\log j/[j(j+1)]$. This follows by truncating the Riemann sum away from zero and bounding the discarded terms by the integral of $\log(1/x)$ near zero. The [prime-gap bound](source:bhp-prime-gap) gives $q,K=\sqrt n+O(n^{0.2625})$, which yields the stated coefficient. The [affine shortening count](research:affine-shortening-count) starts with permutation cycles of different sizes on each line and attains coefficient two in its own class.
+
 ### Exact completion and parity control
 
 When $\Delta(F)=o(n)$, put $G=K_n\setminus F$, let $T$ be its odd-degree vertex set, and let $\nu$ be the maximum matching size in $G[T]$. If $T\ne\varnothing$, the minimum parity leave has size $a_T=|T|-\nu$: match as many terminals directly as possible and join each remaining terminal pair by a two-edge path. Replacing one edge by a path of length two or three adjusts the leave to $a_T+((e-a_T)\bmod3)$. If $T$ is empty, the smallest Eulerian leaves in the three residues have sizes $0,4,5$. These leaves have maximum degree at most five. The remaining graph is tridivisible and typical, so Keevash's triangle-decomposition theorem applies. Deleting triangles gives every smaller count.
@@ -122,4 +174,10 @@ where the leave uses residual residue $\binom n2-r-s$. Loop over $S$ in its poly
 
 ## Scope
 
-These are full support-and-count theorems inside specified abstract classes. Finite-field hosts do not imply real realizability. The rank, energy, mass and block-count hypotheses remain essential; no formula for the unclassified complement of b(n) follows. Complete constructions and dependencies: [[source:abstract-completion]].
+These are full support-and-count theorems inside specified abstract classes. Finite-field hosts do not imply real realizability. The rank, energy, mass and block-count hypotheses remain essential; no formula for the unclassified complement of b(n) follows. Complete constructions and dependencies: [Affine constructions and parity-controlled triangle completions](source:abstract-completion).
+
+The complete eventual slice for each fixed maximum rank, including arbitrary ordinary-pair counts, is treated separately in the [fixed-rank quasipolynomial count](research:bounded-rank-abstract-count).
+
+A complete energy-controlled core spectrum and an aggregate count of the corresponding near-maximal-mass band are given in [energy-controlled triangle completion](research:low-energy-core-completion). Its energy hypotheses differ from the structural capacity bounds used here.
+
+The complete one-anchor uniform-rank region in the [uniform-rank one-anchor count](research:giant-anchor-uniform-slice) uses a resolvable design to construct a typical free graph, then decomposes it into fixed cliques. The independent local donor counts in the [two-capacity donor count](research:donor-capacity-count) require no prescribed triangle completion.

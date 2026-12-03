@@ -8,6 +8,7 @@ sequences: [b, c]
 tags: ["support-counting", "moments", "aggregate-operators"]
 created: "2026-12-01"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -31,7 +32,7 @@ It lies within $1/4$ of the support size.
 
 ## Proof
 
-Each positive integer contributes an error $1/(8Da_i+1)<1/(8D)$ to the rational trace. For the fractional trace, bound each $a_i^\varepsilon-1$ by $B^\varepsilon-1$ and use the elementary exponential estimate. The zero terms contribute exactly zero. [[source:support-traces]].
+Each positive integer contributes an error $1/(8Da_i+1)<1/(8D)$ to the rational trace. For the fractional trace, bound each $a_i^\varepsilon-1$ by $B^\varepsilon-1$ and use the elementary exponential estimate. The zero terms contribute exactly zero. [Nonlinear trace formulas count distinct feasible histograms](source:support-traces).
 
 ## Evaluation is a separate requirement
 
@@ -60,4 +61,4 @@ $$
 \lambda(z_{\mathrm{all}}).
 $$
 
-Every saturated monomial uses precisely all pair resources, so linear reweighting cannot distinguish its Steiner witnesses. A different nonlinear support projection is still needed. The exact detector and failure are proved in [[source:resource-model-limits]].
+Every saturated monomial uses precisely all pair resources, so linear reweighting cannot distinguish its Steiner witnesses. A different nonlinear support projection is still needed. The exact detector and failure are proved in [Linear and multiplicative closure in compressed incidence models](source:resource-model-limits).

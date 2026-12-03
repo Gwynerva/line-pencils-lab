@@ -8,6 +8,7 @@ type: obstruction
 level: ordinary
 sequences: [c]
 tags: [fields, representation-barrier]
+
 ---
 
 ## Statement
@@ -45,7 +46,7 @@ K_{\ell^2}=\mathbb Q(\zeta_{\ell^2}+\zeta_{\ell^2}^{-1}),\qquad
 [K_{\ell^2}:\mathbb Q]=\ell(\ell-1)/2.
 $$
 
-This intrinsic field theorem and its long-carrier lifts are in [[research:cyclotomic-profile-rigidity]]. The new prime factor $\ell$ cannot divide the degree of any grammar witness. Distinct long-carrier lifts supply the stated exponential number of omissions at each sufficiently large order; their generating function is the distinct-part partition product in [[research:conductor-profile-count]].
+This intrinsic field theorem and its long-carrier lifts are in the [cyclotomic field-rigidity theorem](research:cyclotomic-profile-rigidity). The new prime factor $\ell$ cannot divide the degree of any grammar witness. Distinct long-carrier lifts supply the stated exponential number of omissions at each sufficiently large order; their generating function is the distinct-part partition product in the [cyclotomic histogram compiler](research:conductor-profile-count).
 
 The same obstruction allows algebraically independent free parameters: adjoining pure transcendental variables does not reduce a polynomial's algebraic degree, and any new algebraic constant subfield has relative degree dividing the finite extension over the rational function field. Special algebraically dependent real constants are not generic parameters in this sense.
 
@@ -75,10 +76,18 @@ For L added projective points there are at most 2L variables and degree-three de
 
 For s polynomials of degree at most D in d variables, take the product of those nonzero in each realized zero pattern. Evaluating these products at pattern witnesses gives a triangular matrix under inclusion, with nonzero diagonal. The products are linearly independent in degree at most sD, so there are at most $\binom{sD+d}{d}$ patterns.
 
-Clearing denominators in a rational point family gives $s=\binom n3$ determinant polynomials of degree $O(\delta)$. Their zero patterns determine every rich histogram. Compare this bound with $\log c(n)=\Omega(\sqrt n)$ from [[research:real-entropy-bounds]] to obtain
+Clearing denominators in a rational point family gives $s=\binom n3$ determinant polynomials of degree $O(\delta)$. Their zero patterns determine every rich histogram. Compare this bound with $\log c(n)=\Omega(\sqrt n)$ from the [real histogram growth bounds](research:real-entropy-bounds) to obtain
 
 $$
 d\log\bigl(e(1+O(n^3\delta)/d)\bigr)=\Omega(\sqrt n).
 $$
 
-For R families, add $\log R$ to the left. Fixed d requires exponential degree in $\sqrt n$; one curve requires $\delta\ge(c(n)-1)/O(n^3)$. Short arithmetic circuits of very large degree are not excluded. The component results and their dependencies are documented in [[source:algebraic-grammar-budget]].
+For R families, add $\log R$ to the left. Fixed d requires exponential degree in $\sqrt n$; one curve requires $\delta\ge(c(n)-1)/O(n^3)$. Short arithmetic circuits of very large degree are not excluded. The component results and their dependencies are documented in [Prime adjunction, algebraic sampling and zero-pattern budgets](source:algebraic-grammar-budget).
+
+### A robust marked-pattern obstruction
+
+For every prescribed degree bound $D$, there are positive constants $\kappa_D,\epsilon_D$ and an arity bound $R_D$ with arbitrarily large real systems having $m\asymp_D\sqrt n$ marked carriers and selected arities between seven and $R_D$. Every nontrivial carrier cut has more than $\kappa_D|A||B|$ crossing flags, yet changing at most $\epsilon_Dn$ flags cannot produce the same exact marked pattern over a number field of degree at most $D$.
+
+A projective frame and intersection chain force $t^d=2$ with $d>D$. Shear copies over its number-field coefficient box give quadratically many protected gadgets on only linearly many labels. Each selected physical node belongs to boundedly many copies. Low-degree peeling and weighted cut decomposition retain a macroscopic expanding component with quadratically many intact gadgets, so a small flag edit cannot hit them all. [Dense incidence patterns can require arbitrarily large field degree](source:archive-marked-field-degree-obstruction).
+
+The constants are chosen **after** $D$. This concerns preservation of marked incidences and robustness under deletion. It does not show that the same numerical histogram lacks a different low-degree representative, unlike the intrinsic field examples above.

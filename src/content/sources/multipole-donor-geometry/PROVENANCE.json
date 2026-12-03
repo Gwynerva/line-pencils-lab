@@ -1,0 +1,38 @@
+[
+  {
+    "file": "b-multipole-saturated-transfer.md.txt",
+    "sha256": "8f375d458ca5a31b63debc11a36f50eafada67d830c6b8893d081a147d9aa958",
+    "original": [
+      "2026-11-29/b-multipole-saturated-transfer.md"
+    ],
+    "license": "Original rights retained; no new license assigned.",
+    "adaptation": "None; original bytes preserved."
+  },
+  {
+    "file": "b-multipole-transfer.md.txt",
+    "sha256": "4705041afe9cab844d46d65ec87c4860f4a31b0689689239969a12fadb7a2997",
+    "original": [
+      "2026-11-29/b-multipole-transfer.md"
+    ],
+    "license": "Original rights retained; no new license assigned.",
+    "adaptation": "None; original bytes preserved."
+  },
+  {
+    "file": "check-multipole-donors.py",
+    "sha256": "30a0360499c9d0197ad5ad496056920d6631072d4c4075e50da86077cee7312f",
+    "original": [
+      "New independent exact finite checker and generated output implementing the stated mathematical construction."
+    ],
+    "license": "MIT.",
+    "adaptation": "New Lab verification material."
+  },
+  {
+    "file": "check-results.json",
+    "sha256": "b9c0e575de723436bed6267d4c1701f1aba8ebc4031695ec1b53181b5c02df2a",
+    "original": [
+      "New independent exact finite checker and generated output implementing the stated mathematical construction."
+    ],
+    "license": "CC BY 4.0 for new verification metadata.",
+    "adaptation": "New Lab verification material."
+  }
+]

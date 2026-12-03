@@ -8,6 +8,7 @@ type: "obstruction"
 level: "ordinary"
 sequences: ["c"]
 tags: ["generating-functions", "exact-certificates", "positivity"]
+
 ---
 
 ## Statement
@@ -36,7 +37,7 @@ $$
 q_n=nA_n-\sum_{j=1}^{n-1}q_jA_{n-j},\qquad nA_n=\sum_{j=1}^nq_jA_{n-j}.
 $$
 
-The known prefix $c(1),\ldots,c(14)$ and the bound $c(15)\ge2002$ supply positive lower bounds for the first 15 ghost coefficients of $C$ and the first 14 of $D$. If all subsequent ghost coefficients through the target index were nonnegative, the integer recurrence
+The verified exact prefix through $c(15)=2012$ supplies the required inputs: [real histogram certificates](source:c-exact-archive). The certificate conservatively uses the exact values $c(1),\ldots,c(14)$ and the weaker bound $c(15)\ge2002$ to obtain positive lower bounds for the first 15 ghost coefficients of $C$ and the first 14 of $D$. If all subsequent ghost coefficients through the target index were nonnegative, the integer recurrence
 
 $$
 L_0=1,\qquad L_n=\left\lfloor\frac1n\sum_{j=1}^{\min(m,n)}q_jL_{n-j}\right\rfloor
@@ -48,7 +49,7 @@ $$
 \log c(3600)>665.49,\qquad \log c(3600)>571.31.
 $$
 
-A finite geometric bound instead gives $\log c(3600)<557.11$. It counts all real histograms by positive weighted products. Its constraints follow from the crossing inequality for consecutive segments on rich lines and from their pair-intersection budget; rational support envelopes and 51 rational parameter bins cover every histogram. The preserved certificate evaluates both sides with integer arithmetic and outward rounding. The smaller contradiction has a margin exceeding 14.20 in natural logarithms. Full inequalities, rational parameters and the executable verification are given in [[source:positive-log-obstruction]].
+A finite geometric bound instead gives $\log c(3600)<557.11$. It counts all real histograms by positive weighted products. Its constraints follow from the crossing inequality for consecutive segments on rich lines and from their pair-intersection budget; rational support envelopes and 51 rational parameter bins cover every histogram. The preserved certificate evaluates both sides with integer arithmetic and outward rounding. The smaller contradiction has a margin exceeding 14.20 in natural logarithms. Full inequalities, rational parameters and the executable verification are given in [Exact certificate for negative logarithmic coefficients of real-profile series](source:positive-log-obstruction).
 
 Finally, nonnegative Euler exponents would make every coefficient of $\log A=\sum_j e_j\sum_{m\ge1}z^{jm}/m$ nonnegative, contradicting the result.
 
@@ -66,4 +67,4 @@ Their mandatory finite product $\prod_{d=1}^{15}(1+z^d)^{e_d^{\mathrm{lower}}}$ 
 
 The certificate proves existence within the stated index ranges; it does not locate a particular negative coefficient. It uses a lower bound for $c(15)$ and a bound for $c(3600)$, without treating either as an exact value. It leaves eventual logarithmic or Euler positivity, positivity of other quotient series, and pointwise $c(n+1)/c(n)\to1$ open. The occupancy obstruction is proved for $C$ and, consequently, its birth series $(1-z)C$; the analogous occupancy assertion for $D$ remains open. Positive sums of component products and correlated constructions are not excluded. Negative logarithmic coefficients alone do not prove a complex zero in the unit disk.
 
-For the pure-triple slices, infinitely many Euler exponents have each sign; this separate statement does not establish eventual signs for the full sequence: [[research:pure-triple-formula-obstructions]].
+For the pure-triple slices, infinitely many Euler exponents have each sign; this separate statement does not establish eventual signs for the full sequence: the [pure-triple formula obstructions](research:pure-triple-formula-obstructions).

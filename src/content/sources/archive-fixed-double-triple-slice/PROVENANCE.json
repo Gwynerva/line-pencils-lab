@@ -1,0 +1,15 @@
+{
+  "originals": [
+    {
+      "file": "c-two-fixed-ranks-full-slice.md.txt",
+      "original": "2026-11-29/c-two-fixed-ranks-full-slice.md",
+      "sha256": "53d57458251ad746c231b53a76822e9fce487e14eda9928c230974545c61ca0a",
+      "license": "Unknown; no license grant is inferred.",
+      "adaptation": "None: original bytes preserved."
+    }
+  ],
+  "selection": "Initial contiguous proof through the stated band and its justification; later separate generalizations omitted. UTF-8 LF normalization.",
+  "file": "c-two-fixed-ranks-full-slice.md.txt",
+  "sha256": "ee7640fb5fc5d1e3d45569966c39d4618a33f3adf340180f7ea286293f708293",
+  "license": "Original rights retained; no new license assigned."
+}

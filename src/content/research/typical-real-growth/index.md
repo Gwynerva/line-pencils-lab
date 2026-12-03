@@ -8,6 +8,7 @@ type: "theorem"
 level: "ordinary"
 sequences: ["c"]
 tags: ["ratios", "density", "limits"]
+
 ---
 
 ## Statement
@@ -20,7 +21,7 @@ $$
 
 ## Proof
 
-By [[research:real-entropy-bounds]], $\log c(N)=O(\sqrt N)$. Therefore sum $\log q_n$ and telescope. Hence $q_n\to1$ in natural density. This already rules out typical doubling.
+By the [real histogram growth bounds](research:real-entropy-bounds), $\log c(N)=O(\sqrt N)$. Therefore sum $\log q_n$ and telescope. Hence $q_n\to1$ in natural density. This already rules out typical doubling.
 
 The all-profile Young-boundary argument strengthens the lower growth estimate to
 
@@ -30,7 +31,7 @@ $$
 
 The number of incoming Young edges is bounded by the number of distinct rich ranks, at most $8\sqrt{n+1}$ by the crossing argument. There is one exceptional impossible outgoing edge, from the full n-line to the profile with an additional triple. The remaining boundary targets are new profiles.
 
-Combining the lower bound with telescoping gives $\log(q_n-1)/\log n\to-1/2$ in density. Neither the pointwise limit $q_n\to1$ nor the strict bound $q_n<2$ for all $n\ge3$ is proved here. Also $q_2=2$. [[source:c-ratio]].
+Combining the lower bound with telescoping gives $\log(q_n-1)/\log n\to-1/2$ in density. Neither the pointwise limit $q_n\to1$ nor the strict bound $q_n<2$ for all $n\ge3$ is proved here. Also $q_2=2$. [Density convergence of consecutive real histogram count ratios](source:c-ratio).
 
 
 ## Quantiles, bounded births and ages
@@ -70,6 +71,6 @@ This is the same telescoping bound applied backwards.
 
 ## Why aggregate growth does not settle the pointwise question
 
-Subexponential growth permits rare fixed-factor jumps: a nondecreasing scalar model such as $v_n=\lceil e^{\alpha\sqrt n}2^{\lfloor\sqrt n\rfloor}\rceil$, $\alpha>0$, has $\log v_n=\Theta(\sqrt n)$, a positive pointwise relative-increment lower bound of order $n^{-1/2}$, and the same density and quantile scales, yet has jumps tending to two at square indices. This is a logical countermodel for those scalar implications, not a geometric counterexample. Additional incidence information is needed to decide the pointwise real ratio. [[source:c-ratio]]
+Subexponential growth permits rare fixed-factor jumps: a nondecreasing scalar model such as $v_n=\lceil e^{\alpha\sqrt n}2^{\lfloor\sqrt n\rfloor}\rceil$, $\alpha>0$, has $\log v_n=\Theta(\sqrt n)$, a positive pointwise relative-increment lower bound of order $n^{-1/2}$, and the same density and quantile scales, yet has jumps tending to two at square indices. This is a logical countermodel for those scalar implications, not a geometric counterexample. Additional incidence information is needed to decide the pointwise real ratio. [Density convergence of consecutive real histogram count ratios](source:c-ratio)
 
-The full pointwise upper bound $q_n\le\exp(O(n^{1/3}))$ follows from the optimal universal pencil alphabet in [[research:deletion-witness-coding]]. Its sharp alphabet lower bound concerns each specified witness, so it does not lower-bound the actual ratio.
+The full pointwise upper bound $q_n\le\exp(O(n^{1/3}))$ follows from the optimal universal pencil alphabet in [point-deletion witness codes](research:deletion-witness-coding). Its sharp alphabet lower bound concerns each specified witness, so it does not lower-bound the actual ratio.

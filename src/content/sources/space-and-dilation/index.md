@@ -1,11 +1,12 @@
 ---
 id: space-and-dilation
-title: "Natural boundaries exclude polynomial recurrences for b(n) and c(n)"
-description: "Integer coefficients and intermediate growth rule out fixed-order recurrences with polynomial coefficients for both full sequences."
+title: "Polynomial-space counting and fixed-exponential recurrence obstructions"
+description: "Two project manuscripts separate polynomial-space complete counting from runtime and exclude fixed polynomial/exponential linear recurrences by natural boundaries."
 created: "2026-12-01"
 updated: "2026-12-02"
-locator: "polynomial-space-complete-count.md.txt"
+locator: "polynomial-space-complete-count.md.txt: complete counting with polynomial workspace; q-recurrence-natural-boundary.md.txt: the fixed polynomial/exponential linear-recurrence obstruction."
 sourceType: "article"
+
 ---
 
 - [polynomial-space-complete-count.md.txt](polynomial-space-complete-count.md.txt)

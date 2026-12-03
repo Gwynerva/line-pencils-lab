@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "seconds": 1.0258640999963973,
+  "checks": [
+    {
+      "p": 3,
+      "fullQuadraticSlopeCatalogueVariables": 27,
+      "constraintRank": 21,
+      "kernelDimension": 6,
+      "status": "PASS"
+    },
+    {
+      "p": 5,
+      "fullQuadraticSlopeCatalogueVariables": 75,
+      "constraintRank": 69,
+      "kernelDimension": 6,
+      "status": "PASS"
+    },
+    {
+      "p": 7,
+      "fullQuadraticSlopeCatalogueVariables": 147,
+      "constraintRank": 141,
+      "kernelDimension": 6,
+      "status": "PASS"
+    },
+    {
+      "p": 5,
+      "skewHalfChoices": 4,
+      "cubicSidonEveryChoice": true,
+      "orderedZeroSumFormula": "(p*p-1)/8",
+      "directionLowerBound": "d >= (3*p-13)/8",
+      "status": "PASS"
+    },
+    {
+      "p": 7,
+      "skewHalfChoices": 8,
+      "cubicSidonEveryChoice": true,
+      "orderedZeroSumFormula": "(p*p-1)/8",
+      "directionLowerBound": "d >= (3*p-13)/8",
+      "status": "PASS"
+    },
+    {
+      "p": 11,
+      "skewHalfChoices": 32,
+      "cubicSidonEveryChoice": true,
+      "orderedZeroSumFormula": "(p*p-1)/8",
+      "directionLowerBound": "d >= (3*p-13)/8",
+      "status": "PASS"
+    },
+    {
+      "p": 13,
+      "skewHalfChoices": 64,
+      "cubicSidonEveryChoice": true,
+      "orderedZeroSumFormula": "(p*p-1)/8",
+      "directionLowerBound": "d >= (3*p-13)/8",
+      "status": "PASS"
+    },
+    {
+      "p": 17,
+      "skewHalfChoices": 256,
+      "cubicSidonEveryChoice": true,
+      "orderedZeroSumFormula": "(p*p-1)/8",
+      "directionLowerBound": "d >= (3*p-13)/8",
+      "status": "PASS"
+    },
+    {
+      "p": 19,
+      "skewHalfChoices": 512,
+      "cubicSidonEveryChoice": true,
+      "orderedZeroSumFormula": "(p*p-1)/8",
+      "directionLowerBound": "d >= (3*p-13)/8",
+      "status": "PASS"
+    }
+  ],
+  "skewHalfSetsChecked": 876,
+  "scope": "Exact finite linear algebra for quadratic normal-form dimension and exhaustive skew-half cubic Sidon/ordered-zero-sum identities at listed primes. Does not verify nilpotent recurrence, uniform growing-dimension bounds, arbitrary group-coset theorems or all asymptotic error estimates."
+}

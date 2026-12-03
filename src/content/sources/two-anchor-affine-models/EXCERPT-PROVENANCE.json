@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "excerptConvention": "Each excerpt is one unchanged contiguous UTF-8 byte interval; byte ends are exclusive.",
+  "records": [
+    {
+      "file": "affine-determinant-and-homogeneous-entropy.md.txt",
+      "originalArchivePath": "2026-11-29/b-affine-two-palette-count.md",
+      "originalSHA256": "3d9ab2deafc7c25dfd90b0a45e029ce07ce5c37e8c6153d5d2fb29efa74d61f7",
+      "originalBytes": 15005,
+      "byteInterval": {
+        "startInclusive": 118,
+        "endExclusive": 15005,
+        "convention": "zero-based half-open over original file bytes"
+      },
+      "lineInterval": {
+        "firstOneBased": 3,
+        "lastOneBased": 62,
+        "lastLinePartial": false
+      },
+      "excerptSHA256": "5dad68dc767caf92954364375ea84e9e02c556896225fc18fd3513c747f55607",
+      "excerptBytes": 14887,
+      "retainedScientificInput": "Two-anchor affine realization, integer quotas, exact suffix determinant, homogeneous entropy constant and lower-bound rounding.",
+      "requiredDependencies": "Uses existing exact two-anchor reduction and affine determinant proof; prime-gap input for all orders; Wang–Wang Theorem 2.4 including the boundary mean for the sharp fixed-j lower bound."
+    },
+    {
+      "file": "maximal-profile-catalogue-barrier.md.txt",
+      "originalArchivePath": "2026-11-29/b-two-palette-maximal.md",
+      "originalSHA256": "06d327b7f9badaee44d6b738ac73ccb40a3a1a0fa1a8b759f5ffeed3f2543edb",
+      "originalBytes": 11217,
+      "byteInterval": {
+        "startInclusive": 95,
+        "endExclusive": 11217,
+        "convention": "zero-based half-open over original file bytes"
+      },
+      "lineInterval": {
+        "firstOneBased": 3,
+        "lastOneBased": 60,
+        "lastLinePartial": false
+      },
+      "excerptSHA256": "9706dee719da1fb12964fc23d939e40f4eba16cab89338c0abff418c9cdb46b8",
+      "excerptBytes": 11122,
+      "retainedScientificInput": "Realization of maximal profiles inside A_K, exact tail projection and exponential count, plus the necessary limitation on affine full-row histograms.",
+      "requiredDependencies": "Uses exact A_K reduction, affine permutation line intersections and Hoeffding; retain the final restricted-family limitation to avoid a generic complexity claim."
+    },
+    {
+      "file": "saturated-core-relative-layer-and-variance.md.txt",
+      "originalArchivePath": "2026-11-29/b-saturated-fat-array.md",
+      "originalSHA256": "ac6b74accbfc161dfebf6c634d6563e10dd5b80092cb7e1b891ac392d2718d90",
+      "originalBytes": 17996,
+      "byteInterval": {
+        "startInclusive": 104,
+        "endExclusive": 17996,
+        "convention": "zero-based half-open over original file bytes"
+      },
+      "lineInterval": {
+        "firstOneBased": 3,
+        "lastOneBased": 71,
+        "lastLinePartial": false
+      },
+      "excerptSHA256": "e3dd6ea18517ba98bbef730987083abcba4a8f500e949d03b8b342588334efc2",
+      "excerptBytes": 17892,
+      "retainedScientificInput": "Saturated-core factorization, simultaneous rectangle placement, exact residual layer, its entropy ceiling and general variance budget.",
+      "requiredDependencies": "Uses exact two-anchor reduction, equal-capacity binomial count and its parameter restrictions; prime-gap input only for the all-order realization."
+    },
+    {
+      "file": "balanced-code-two-word-relaxation.md.txt",
+      "originalArchivePath": "2026-11-29/b-mixed-packing-array-lp.md",
+      "originalSHA256": "7a1b9827c35a73c0f27f30db423e9d946cfdf17220fd923d2dc207898ed333e7",
+      "originalBytes": 10393,
+      "byteInterval": {
+        "startInclusive": 124,
+        "endExclusive": 5822,
+        "convention": "zero-based half-open over original file bytes"
+      },
+      "lineInterval": {
+        "firstOneBased": 3,
+        "lastOneBased": 43,
+        "lastLinePartial": false
+      },
+      "excerptSHA256": "0ab3e18ee690a3841b992e654abc27a0079a9527d169cc0ff13bfc02b8298529",
+      "excerptBytes": 5698,
+      "retainedScientificInput": "Exact centered-projector criterion and explicit feasible difference distribution with all Fourier coefficients.",
+      "requiredDependencies": "This is a balanced-code two-word relaxation, not the existing matching-support LP; requires no external construction survey."
+    }
+  ]
+}

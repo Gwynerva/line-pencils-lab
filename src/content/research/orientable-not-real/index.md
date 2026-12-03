@@ -8,6 +8,7 @@ sequences: [c]
 tags: [orientability, certificates, nonrealizability, pure-triples, spectrum]
 created: "2026-11-27"
 updated: "2026-12-02"
+
 ---
 
 ## Statement
@@ -45,9 +46,9 @@ $$
 T_0(n)=\frac{n^2-3n+2\gcd(n,3)}6
 $$
 
-triple vertices and no higher vertices. Hence $M_{\mathrm{top}}(n)\ge T_0(n)$, while the pair budget gives $M_{\mathrm{top}}(n)\le\lfloor\binom n2/3\rfloor$. Consequently $|T_{\mathrm{top}}(n)|=n^2/6+O(n)$. Every straight arrangement is a pseudoline arrangement. Subtracting the real spectrum cardinality from [[research:pure-triple-spectrum]] proves the displayed difference. See [[source:archive-pseudoline-overcount]] for the local substitution and its sources.
+triple vertices and no higher vertices. Hence $M_{\mathrm{top}}(n)\ge T_0(n)$, while the pair budget gives $M_{\mathrm{top}}(n)\le\lfloor\binom n2/3\rfloor$. Consequently $|T_{\mathrm{top}}(n)|=n^2/6+O(n)$. Every straight arrangement is a pseudoline arrangement. Subtracting the real spectrum cardinality from the [complete pure-triple spectrum](research:pure-triple-spectrum) proves the displayed difference. See [Independent local resolutions overcount the real pure-triple spectrum](source:archive-pseudoline-overcount) for the local substitution and its sources.
 
 ## Scope
 
-The asymptotic formula counts only the pure-triple slice; it does not count every orientable histogram or determine the exact topological maximum. Use orientability as a necessary filter inside [[research:real-finite-image]], rather than a replacement for real feasibility. Certificates, verification code, and the original proof: [[source:archive-orientable-exclusions]].
+The asymptotic formula counts only the pure-triple slice; it does not count every orientable histogram or determine the exact topological maximum. Use orientability as a necessary filter inside the [complete real finite-image formula](research:real-finite-image), rather than a replacement for real feasibility. Certificates, verification code, and the original proof: [Exact cofactor certificates for two orientable twelve-point types](source:archive-orientable-exclusions).
 

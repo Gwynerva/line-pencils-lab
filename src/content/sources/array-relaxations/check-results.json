@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "fractionalCertificates": [
+    {
+      "p": 8,
+      "cells": 72,
+      "withinComponentJoint": "1/72"
+    },
+    {
+      "p": 16,
+      "cells": 272,
+      "withinComponentJoint": "3/784"
+    },
+    {
+      "p": 32,
+      "cells": 1056,
+      "withinComponentJoint": "7/7200"
+    },
+    {
+      "p": 64,
+      "cells": 4160,
+      "withinComponentJoint": "15/61504"
+    }
+  ],
+  "enumeratedK44Matchings": 72,
+  "prescribedSupportChecks": [
+    {
+      "p": 5,
+      "supports": 20,
+      "conflictCliques": 5,
+      "cliqueSize": 4
+    },
+    {
+      "p": 13,
+      "supports": 156,
+      "conflictCliques": 13,
+      "cliqueSize": 12
+    }
+  ],
+  "momentRelaxationGapLowerBound": "13/800",
+  "scope": "Bounded exact certificate checks; the general impossibility and entropy-rounding results use the accompanying mathematical proofs."
+}

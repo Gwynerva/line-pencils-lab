@@ -1,0 +1,23 @@
+[
+  {
+    "file": "c-shared-tail-exact.md.txt",
+    "original": "2026-11-29/c-shared-tail-exact.md",
+    "sha256": "7028cbf6600753c004370dacbd2beaeb88ffb973f1cd269a38d8dd790236f03d",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-shared-triple-tail-exact.md.txt",
+    "original": "2026-11-29/c-shared-triple-tail-exact.md",
+    "sha256": "b64763860b639b4eac57f028da2aafccd8a089decdd9d521405ef34d895a095b",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-shared-triple-three-margins.md.txt",
+    "original": "2026-11-29/c-shared-triple-three-margins.md",
+    "sha256": "27e4c8471031415115e9bc4fb27aaee5fd422f24a30e9ec032eac83ffae57129",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  }
+]

@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "two-isogeny-chord-closure-mechanism.md.txt"
 sourceType: "article"
+
 ---
 
 - [two-isogeny-chord-closure-mechanism.md.txt](two-isogeny-chord-closure-mechanism.md.txt)

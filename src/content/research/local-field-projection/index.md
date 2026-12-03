@@ -8,6 +8,7 @@ type: algorithm
 level: ordinary
 sequences: [c]
 tags: [exact-projection, algebraic-fields, constructions]
+
 ---
 
 ## Statement
@@ -34,4 +35,4 @@ Thus $\log T=O(D^3\log(H+1))$ and the output logarithmic heights are $O(m^3D^3\l
 
 For direct sums, distinct component spaces are independent, preventing new cross-component triples. For ordinary-pair amalgamation, normalize the marked pair to $e_1,e_2$ inside each component field, identify those coordinates, and keep the remaining component coordinates in independent summands. A mixed dependent triple would put its singleton point in the shared two-dimensional space. That space contains only the marked ordinary pair from either component, so no new rich line appears. Projection preserves this argument.
 
-For phase constructions of maximum rank K, doubling coordinates makes them integral in $\mathbb Q(\zeta_{4k})$ with degree at most 4K and conjugate bound two. The projection consequently uses $\log T=O(K^3)$ even when many different cyclotomic fields occur. Source constructions must already exist; the theorem does not enumerate all c-profiles. [[source:local-field-projection]].
+For phase constructions of maximum rank K, doubling coordinates makes them integral in $\mathbb Q(\zeta_{4k})$ with degree at most 4K and conjugate bound two. The projection consequently uses $\log T=O(K^3)$ even when many different cyclotomic fields occur. Source constructions must already exist; the theorem does not enumerate all c-profiles. [Local-field rank projection and ordinary amalgamation](source:local-field-projection).

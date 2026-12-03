@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "polynomial-data-noncancellation.md.txt"
 sourceType: "article"
+
 ---
 
 - [polynomial-data-noncancellation.md.txt](polynomial-data-noncancellation.md.txt)

@@ -6,6 +6,7 @@ created: "2026-12-02"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/c-static-code/c-static-code.md.txt"
 sourceType: "article"
+
 ---
 
 Preserved proof manuscript: `2026-12-01/c-growth-ratio/notes/2026-12-01-1220-static-st-enumerative-image-code.md`. Individual authorship and literature priority are not established in the manuscript.

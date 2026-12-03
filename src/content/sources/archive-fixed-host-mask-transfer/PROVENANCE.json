@@ -1,0 +1,30 @@
+[
+  {
+    "file": "c-fixed-host-sieve-transfer.md.txt",
+    "original": "2026-11-29/c-fixed-host-sieve-transfer.md",
+    "sha256": "358c8188847d2c1e04d412556d45fb4b29e5a2047083b5842700dc93ec443c78",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-number-field-top-exact.md.txt",
+    "original": "2026-11-29/c-number-field-top-exact.md",
+    "sha256": "6f6fca166d45f7dabccea83b41702351090a6e78001de075bd51329fdcfaedff",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-pure-mask-number-field.md.txt",
+    "original": "2026-11-29/c-pure-mask-number-field.md",
+    "sha256": "b0c0215fde8d1d22d6572e14d7a0625b63441fb02c7d2902917652588dd033ac",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  },
+  {
+    "file": "c-pure-saturated-mask-limit.md.txt",
+    "original": "2026-11-29/c-pure-saturated-mask-limit.md",
+    "sha256": "52b84071786b656c836d6d3cae5d6ad2b7e0ae1f4bb075a17faa1083728cab1b",
+    "license": "Unknown; no license grant is inferred.",
+    "adaptation": "None: original bytes preserved."
+  }
+]

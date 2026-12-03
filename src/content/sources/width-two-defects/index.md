@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "width-two-defect-complete-count.md.txt"
 sourceType: "article"
+
 ---
 
 - [width-two-defect-complete-count.md.txt](width-two-defect-complete-count.md.txt)

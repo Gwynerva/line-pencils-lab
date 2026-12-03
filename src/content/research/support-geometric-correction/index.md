@@ -8,17 +8,18 @@ type: "theorem"
 level: "ordinary"
 sequences: ["b", "c"]
 tags: ["asymptotics", "geometry", "generating-functions"]
+
 ---
 
 ## Statement
 
-With $Z_{X,n}$ as in [[research:support-activity-limit]], locally uniformly for complex $z$,
+With $Z_{X,n}$ as in the [Bessel activity limit](research:support-activity-limit), locally uniformly for complex $z$,
 
 $$
 n^8\bigl(Z_{b,n}(z/n)-Z_{c,n}(z/n)\bigr)\longrightarrow\Psi(z).
 $$
 
-The entire function $\Psi$ is explicitly determined by finitely many seven-carrier interval kernels. It is positive for real $z>0$. This is a fixed-activity scaling theorem, not an asymptotic for $b(n)-c(n)$. [[source:support-bessel-correction]].
+The entire function $\Psi$ is explicitly determined by finitely many seven-carrier interval kernels. It is positive for real $z>0$. This is a fixed-activity scaling theorem, not an asymptotic for $b(n)-c(n)$. [The first geometric correction to histogram activity](source:support-bessel-correction).
 
 ## Finite kernel formula
 
@@ -38,7 +39,7 @@ Equivalently it is $A_\infty z^{15/2}I_1(2\sqrt z)$ plus a polynomial of degree 
 
 ## Proof
 
-Exact long removal reduces a profile with $L$ long and seven short carriers to demands $D$ above. At most six active residual carriers cannot distinguish abstract and clean real minima, by [[research:six-carrier-clean-realization]]. The Fano demand $3^7$ has minima $7$ and $8$, proving positivity.
+Exact long removal reduces a profile with $L$ long and seven short carriers to demands $D$ above. At most six active residual carriers cannot distinguish abstract and clean real minima, by the [six-carrier realization theorem](research:six-carrier-clean-realization). The Fano demand $3^7$ has minima $7$ and $8$, proving positivity.
 
 For each kernel the difference of the two minimum-point shifts cancels the padding pole. Its fixed-$r$ contribution is therefore
 
@@ -46,7 +47,7 @@ $$
 \frac{(N_c-N_b)n^{L-1}}{L!(L-1)!},\qquad r=L+7.
 $$
 
-Profiles with eight or more short carriers contribute lower powers. To sum uniformly, discard $r>C\log n$ using the negative-binomial tail bound of [[research:support-activity-limit]]. For the remaining profiles with $s\ge7$ short and $q=r-s\ge1$ long carriers, count short multisets and bound exact-sum long partitions by
+Profiles with eight or more short carriers contribute lower powers. To sum uniformly, discard $r>C\log n$ using the negative-binomial tail bound of the [Bessel activity limit](research:support-activity-limit). For the remaining profiles with $s\ge7$ short and $q=r-s\ge1$ long carriers, count short multisets and bound exact-sum long partitions by
 
 $$
 p_q(T)\le\frac{(T+q^2)^{q-1}}{q!(q-1)!}.
@@ -58,7 +59,7 @@ $$
 \sum_{q\ge1,\ s\ge7}\frac{(q+s)^2(eR)^q(2eR)^s n^{7-s}}{q!(q-1)!}.
 $$
 
-This is uniformly summable for $n>4eR$; terms with $s\ge8$ vanish, and $s=7$ gives the displayed kernel series by dominated convergence. The detailed interval-kernel proof and conventions are in [[source:support-bessel-correction]].
+This is uniformly summable for $n>4eR$; terms with $s\ge8$ vanish, and $s=7$ gives the displayed kernel series by dominated convergence. The detailed interval-kernel proof and conventions are in [The first geometric correction to histogram activity](source:support-bessel-correction).
 
 ## Scope
 

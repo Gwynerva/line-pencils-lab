@@ -6,6 +6,7 @@ created: "2026-12-02"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/conductor-compiler/conductor-compiler.md.txt"
 sourceType: "article"
+
 ---
 
 Preserved proof manuscript: `2026-12-01/breakthrough-math/proofs/conductor-profile-compiler.md`. Individual authorship and literature priority are not established in the manuscript.
@@ -14,4 +15,4 @@ The downloadable file preserves the original language and bytes. SHA-256: `32bc2
 
 License: not established for this manuscript; original rights are retained. Inclusion does not assign a new license.
 
-The scalar birth-order and accumulated histogram counts are used in [[research:conductor-profile-count]]. For accumulated counts, the variable u retains a birth-order label and does not necessarily record the minimum field degree after padding. The article gives an explicit counterexample to the stronger interpretation of the common-field claims in Section 8.
+The scalar birth-order and accumulated histogram counts are used in the [cyclotomic histogram compiler](research:conductor-profile-count). For accumulated counts, the variable u retains a birth-order label and does not necessarily record the minimum field degree after padding. The article gives an explicit counterexample to the stronger interpretation of the common-field claims in Section 8.

@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "file": "b-homothetic-circle-obstruction.md.txt",
+      "original": "2026-11-29/b-homothetic-circle-obstruction.md",
+      "sha256": "ad2ae083f9d401c94101c754d4024678cf041854fc65d73b9349802971a5baf9",
+      "bytes": 14216,
+      "license": "unknown; imported rights retained"
+    },
+    {
+      "file": "b-directional-fractional-circles.md.txt",
+      "original": "2026-11-29/b-directional-fractional-circles.md",
+      "sha256": "5999825b23d4e5a2a7e571ac8a5f50f11328b4d5105b786a5c35f0e8bb157626",
+      "bytes": 13654,
+      "license": "unknown; imported rights retained"
+    }
+  ],
+  "mergeIntoExistingManifest": true
+}

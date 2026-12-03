@@ -6,6 +6,7 @@ created: "2026-12-01"
 updated: "2026-12-02"
 locator: "gaussian-clique-factor-obstruction.md.txt"
 sourceType: "article"
+
 ---
 
 - [gaussian-clique-factor-obstruction.md.txt](gaussian-clique-factor-obstruction.md.txt)

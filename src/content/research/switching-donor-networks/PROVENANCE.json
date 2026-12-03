@@ -1,0 +1,16 @@
+[
+  {
+    "file": "check-switching-count.py",
+    "sha256": "f0a6b79721216c8620b982ad4601d1fc9206c7e47f1748b6337db774b99dddc7",
+    "original": "New independent finite network-cut, determinant-union and rational weighted-triangle checks.",
+    "license": "MIT for newly authored verification code and generated finite results.",
+    "scope": "Finite identities only; no implementation of the aggregate treewidth counter or design-existence proof."
+  },
+  {
+    "file": "check-results.json",
+    "sha256": "83d7d5adf44966bbb053dcc0f58c9b30ca558e112b82a2c35bb60eb6d67f6dfe",
+    "original": "New independent finite network-cut, determinant-union and rational weighted-triangle checks.",
+    "license": "MIT for newly authored verification code and generated finite results.",
+    "scope": "Finite identities only; no implementation of the aggregate treewidth counter or design-existence proof."
+  }
+]

@@ -6,6 +6,7 @@ created: "2026-12-02"
 updated: "2026-12-02"
 locator: "/line-pencils-lab/sources/terminal/terminal.md.txt"
 sourceType: "article"
+
 ---
 
 Preserved proof manuscript: `2026-12-01/autonomous-ideas/proofs/unbounded-pair-dominated-terminal-exact-count.md`. Individual authorship and literature priority are not established in the manuscript.
