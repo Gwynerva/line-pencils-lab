@@ -8,9 +8,7 @@ values: [{"n": 1, "exact": "1"}, {"n": 2, "exact": "1"}, {"n": 3, "exact": "2"},
 
 ---
 
-A rich histogram records the multiplicity counts $(t_3,\ldots,t_n)$; ordinary pairs are recovered from $\sum\binom k2t_k=\binom n2$. The [histogram conventions](research:profile-invariant) distinguish histograms from witnesses.
-
-Let $V(n)$ be the set of attainable intersection totals, so $d(n)=|V(n)|$. We regard the sequence as fully resolved when proved, efficiently evaluable formulas give both the count $d(n)$ and exact membership in $V(n)$ at every order. A certified finite table can supply the orders below the threshold of an eventual formula. For $n\ge39$ both tasks already have fast integer formulas. Nine membership decisions below that threshold remain in the finite spectrum.
+Let $V(n)$ be the set of numbers of distinct intersection points attained by arrangements of $n$ distinct real projective lines, so $d(n)=|V(n)|$. We regard the sequence as fully resolved when proved, efficiently evaluable formulas give both the count $d(n)$ and exact membership in $V(n)$ at every order. A certified finite table can supply the orders below the threshold of an eventual formula. For $n\ge39$ both tasks already have fast integer formulas. Nine membership decisions below that threshold remain in the finite spectrum.
 
 ## Closed formula
 
@@ -20,13 +18,7 @@ $$
 d(n)=\binom n2-r(n-1)+\frac{r(r+1)(2r+1)}6-2s+3+\mathbf1_{s^2>n}.
 $$
 
-The [closed intersection-count formula](research:intersection-count-formula) explains the band gaps, the explicit threshold and the underlying Salamon–Erdős spectrum. Use integer square roots when evaluating the cutoffs. The formula is not extended below its proven threshold. Mark Kim’s independent equivalent formula is proved for $n\ge40$ in [Kim’s intersection-count preprint](source:kim-intersection-values), with the published preprint linked from the source page.
-
-The corresponding first difference, valid for $n\ge39$, is
-
-$$
-d(n+1)-d(n)=n-\lfloor\sqrt{n-1}\rfloor-\mathbf1_{n+1\text{ is a square}}-\mathbf1_{n+3\text{ is a square}}.
-$$
+The [closed intersection-count formula](research:intersection-count-formula) explains the band gaps, the explicit threshold and the underlying Salamon–Erdős spectrum. Use integer square roots when evaluating the cutoffs. The band argument applies from order 39.
 
 The same band description gives a [fast membership test for $V(n)$](research:intersection-count-formula#fast-membership-in-the-spectrum) using a constant number of integer operations, including integer square roots. The spectrum can also be generated as a union of integer intervals in $O(\sqrt n)$ arithmetic operations.
 
@@ -60,12 +52,9 @@ Here $V(1)=\{0\}$ and $V(2)=\{1\}$. The exact prefix extends through $d(26)=250$
 | 36 | 163, 165 |
 | 37 | 170 |
 
-The complete order-fifteen histogram classification independently gives $d(15)=76$ by taking the set of intersection totals of its 2,012 realizable profiles. The support, exact positive certificates and verification scripts are included in [the real histogram certificates](source:c-exact-archive). This confirmation does not require the unresolved order-sixteen histogram exclusions.
+At order 27 the closed formula gives 269, while at least 270 totals occur. At order 38 it gives the verified value $563$. Its least eventual threshold for the count therefore lies in $[28,38]$. [Finite spectra](source:d-spectrum).
 
-These finite results come from constructive spectrum witnesses and complete upper exclusions, independently of whether every histogram at that order has been classified. In particular the 191 remaining candidates for the missing value at order 20 were all excluded. The short large-order formula fails at order 27: it gives 269, while at least 270 totals are attained. Its minimum eventual threshold is therefore in $[28,39]$. Finite spectra and certificates: [finite intersection spectra](source:d-spectrum).
+## Open questions
 
-## The smallest attainable totals
-
-For every $n\ge13$, the intersection spectrum up to $2n-2$ is exactly $\{1,n,2n-4,2n-2\}$. The proof uses the largest concurrent pencil and exact incidence inequalities; see the [smallest-total spectrum](research:lower-intersection-spectrum). This finite-threshold fact complements the complete formula from order 39.
-
-The coefficient-only version of the [complete real finite-image formula](research:real-finite-image#a-coefficient-only-formula) can decide every histogram directly. Collecting its accepted intersection totals gives a fully finite alternative below the closed-form threshold; the [two-signature real-zero test](research:hermite-feasibility) supplies the explicit feasibility indicator.
+- Which of the nine totals in the table can real line arrangements attain? Coordinate witnesses and exhaustive exclusions would complete the spectrum at every order.
+- What is the least order from which the closed count formula always holds? Deciding the highest remaining order where it fails would settle this even before the full spectrum is classified.

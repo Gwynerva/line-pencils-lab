@@ -15,7 +15,7 @@ The downloadable file is an original-language excerpt of lines 395–541. Unrela
 
 License: not established for this manuscript; original rights are retained. Inclusion does not assign a new license. Claims on this site are curated separately and should be assessed with the manuscript's hypotheses and dependencies.
 
-The preserved excerpt also includes the exact prefix through order 20 and the finite spectra at orders 21–38 (original lines 405–432). Orders 25, 26, 32 and 33, shown in bold in the preserved table, have no remaining possible additions; other orders retain interval bounds. The table combines attained totals with complete necessary upper restrictions. Coordinate witness indices and numerical spectrum witnesses are preserved below; these are archived certificates, not a new exhaustive rerun.
+The preserved excerpt also includes the exact prefix through order 20 and the finite spectra at orders 21–38 (original lines 405–432). Orders 25, 26, 32 and 33, shown in bold in the preserved table, have no remaining possible additions; the remaining intervals there describe the status in that excerpt. The current finite table below supersedes those intervals. The table combines attained totals with complete necessary upper restrictions. Coordinate witness indices and numerical spectrum witnesses are preserved below; these are archived certificates, not a new exhaustive rerun.
 
 - [d-atlas-witnesses.txt](d-atlas-witnesses.txt), original `2026-11-28/.c-work/d-atlas-witnesses.txt`, SHA-256 `d835d7a6dab3b6f87c1f7ef8631115e9b76afb6375e80e5c58c4068ed8eb2ff2`.
 - [spectrum-witness-types.txt](spectrum-witness-types.txt), original `2026-11-28/.c-work/spectrum-witness-types.txt`, SHA-256 `5c404f02c61bd5387001ce754e27301d34ab4ec7a10e825f355a94dc8d9c5f28`.

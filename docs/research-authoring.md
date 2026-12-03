@@ -34,6 +34,12 @@ Additional fields:
 
 Use UTF-8 for all text. Preserve native binary formats and imported attribution/licenses; do not assign the Lab license to imported work. Source pages describe only material actually cited, with a precise theorem/page/section locator. Give each external bibliographic work its own source page and exact author list; cite separate inputs separately.
 
+## Sequence summaries
+
+Choose the structure that best explains the sequence. Define the counted object and give the strongest verified formulas, limits, fundamental facts and remaining limitations. State hypotheses and ranges beside each claim. Distinguish exact values, bounds and approximations, and link to the canonical proofs or certificates.
+
+Keep the summary short enough to orient a new reader or agent in one reading. Replace superseded claims when evidence changes. Leave chronology, proof details and catalogues of special cases in their source or research modules. End the authored text with concrete open questions whose answers would determine a growth law, complete a classification or remove a fundamental computational barrier.
+
 ## Attribution
 
 Keep the cited work’s bibliographic names in the source module. These are plain text, searchable and exported in `authors`; they do not create contributor profiles, avatars or credits. For example:

@@ -29,7 +29,7 @@ $$
 d(n)=\left|\left\{\binom n2-\sum_{k=3}^n\left(\binom k2-1\right)t_k:\ (t_3,\ldots,t_n)\text{ is real-realizable}\right\}\right|.
 $$
 
-Use the real image in the [complete real finite-image formula](research:real-finite-image) and deduplicate totals. The short formula above is not asserted below its proven threshold. In particular $d(n)/\binom n2\to1$. The algebraic gap sum and square-cutoff first differences have a reproducible finite check in [the downloadable exact checks](source:core-check).
+Use the real image in the [complete real finite-image formula](research:real-finite-image) and deduplicate totals. At order 38 the short formula gives $563$, equal to the certified count. At order 27 it gives $269$, below the certified lower bound of $270$. Thus the least eventual threshold for the count belongs to $[28,38]$. The band proof for membership applies from order 39. [Finite spectrum table](source:d-spectrum#finite-spectrum-refinements). In particular $d(n)/\binom n2\to1$. The algebraic gap sum and square-cutoff first differences have a reproducible finite check in [the downloadable exact checks](source:core-check).
 
 
 The same threshold gives the exact first difference
