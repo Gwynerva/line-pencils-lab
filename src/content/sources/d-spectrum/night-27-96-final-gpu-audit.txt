@@ -1,0 +1,2 @@
+phase27-96-d2-m6-future-depth-clean-runs-angular-markers-saturated-signs-propagated-signs-critical-markers-all-ordinary-edges-typed-profiles-t2max48 raw 112884 admitted 112884 closed 112884 open 0 overflow 0 candidates [] next None raw_next None
+phase27-96-d3-m6-future-depth-angular-markers-saturated-signs-propagated-signs-critical-markers-all-typed-profiles-ordinary-edges-odd-colours-off-mass-limit-20-t2max49 raw 112890 admitted 112890 closed 112890 open 0 overflow 0 candidates [] next None raw_next None

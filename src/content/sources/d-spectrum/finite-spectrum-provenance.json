@@ -1,0 +1,112 @@
+{
+  "workspaceDirectory": "2026-12-02/d-spectrum",
+  "files": [
+    {
+      "path": "proof.md",
+      "sha256": "e6ad1a2b636ee633f154a0829dae2fe99f9792c24e8e12c6426af1605059351a"
+    },
+    {
+      "path": "table.tsv",
+      "sha256": "bed79c1a5ae9f66125dcb1bb615be955fe02c393e3a1b3ec6ef144a6d19d6d91"
+    },
+    {
+      "path": "verify_table.py",
+      "sha256": "a6261624bf852c49fc6e17d047b0c54d570e59c4c905566d5d2224d373259360"
+    },
+    {
+      "path": "weighted-incidence.md",
+      "sha256": "e5e63a013fe645b411307d5aa0d28244c095b682ad70f1aead7dcbcb2113818d"
+    },
+    {
+      "path": "manifest-22-65.txt",
+      "sha256": "375d23c679c3c252ab4c3784d3822cf79a08927e5f3a471b1f2ca8c25b63fb85"
+    },
+    {
+      "path": "check_21.py",
+      "sha256": "6e477d8260d4a22e032252487c963f0520fdb4bd477698ae4dfe6a1949239bc5"
+    },
+    {
+      "path": "check_exclusions.py",
+      "sha256": "83fa8d65769f2596653125bc17e0e22298a9109d47a01479c78c1aaa0273922e"
+    },
+    {
+      "path": "check_22_66.py",
+      "sha256": "f71efc54aa4ac8490cadcc57ac49a92bd6d4f32a54a325e5cb7f3392a89acb2f"
+    },
+    {
+      "path": "check_23.py",
+      "sha256": "851edefe6858971a4c4347b4ba2f569a92d4d0a6363dbce4b3c8c969736523f3"
+    },
+    {
+      "path": "abe-proof.md",
+      "sha256": "f1a55696027c68dab2bab873962863f50b0a148edf1e5b220dc0ae4fae92b669"
+    },
+    {
+      "path": "field-bounds.md",
+      "sha256": "5f335c65091550857480cb8db3974ac6e4bfb1fa3bc94309a7a09200f834488f"
+    },
+    {
+      "path": "residual-line.md",
+      "sha256": "f222e1e0fb5076be6611f05e8587a9cfd9017416604bd0e8a0325fedfa0bbb95"
+    },
+    {
+      "path": "check_simplicial_gpu.py",
+      "sha256": "f678349f589bbe73ad1af9a6d600b5c47aff2bcefab92b7aeb968fbdea051884"
+    },
+    {
+      "path": "check_night_simplicial_domains.py",
+      "sha256": "feb1ae9e750dee7375cbf498cfb9829606f1665a5ce80551c452782873c3848d"
+    },
+    {
+      "path": "audit_labs30.py",
+      "sha256": "c798b40c9ba7def3e5286cb8eec0014508b2ebd37ac6e95e293131510321b3ba"
+    },
+    {
+      "path": "gpu-session/combined-production.jsonl",
+      "sha256": "f4ac98a28ee33564570c5abb38f45842db637a963f50c4578a41640605e8298e"
+    },
+    {
+      "path": "check_base26_coverage.py",
+      "sha256": "f1968a75ee55c8b7972b86ee02f75062578080e683d31a4fd025c20241fd1ab6"
+    },
+    {
+      "path": "check_38_m10.py",
+      "sha256": "559bfc566ce8ebc2794f0147d335abbb087411c6165ccbb76c276bc472cc96eb"
+    },
+    {
+      "path": "check_night_defect_coverage.py",
+      "sha256": "cd1fb74f44f2cb45bd8ba96c86c1a71a3f1c99d74b8822fcd49b0fff89f89bc2"
+    },
+    {
+      "path": "check_conic_28_coverage.py",
+      "sha256": "58f7b6c375c8e63df3b24994036f3339f11eb0ad626fb20048cf990df26422de"
+    },
+    {
+      "path": "night-conic-28-102-final-audit.txt",
+      "sha256": "6eb0e89560df6373e254b5b03ff7639cac43545ccb79d74e38c36e06a02fafef"
+    },
+    {
+      "path": "night-38-177-final-gpu-audit.txt",
+      "sha256": "16d39336978379f9012c5b861f87c7b6a3b03d37983026937303050ef927ac94"
+    },
+    {
+      "path": "night-27-96-final-gpu-audit.txt",
+      "sha256": "e5006e5fc07c3a6e70c99eb2b53f1a14c72dd24b47454ffdc8fc132077689775"
+    }
+  ],
+  "excerpts": [
+    {
+      "name": "finite-spectra.tsv",
+      "original": "table.tsv",
+      "lines": [
+        1,
+        39
+      ]
+    },
+    {
+      "name": "finite-spectrum-proof.md.txt",
+      "original": "proof.md",
+      "fromHeading": "Дополнения к малым размерам"
+    }
+  ]
+}
