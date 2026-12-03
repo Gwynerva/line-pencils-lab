@@ -24,6 +24,8 @@ Large-block inequalities give a [smaller candidate domain](research:abstract-pai
 
 A recurrence [deleting a whole vertex star](research:abstract-pair-deletion#deleting-a-whole-vertex-star) has a time upper bound of $2^{\binom n2-(1/2-o(1))n^2/\log_2 n}$ for explicit support tables.
 
+For exact pair-energy layers, an [Euler coefficient with a spectral correction](research:abstract-energy-layer-counting) approximates the logarithm in polynomial time in its stated range. The same article gives a polylogarithmic membership-query algorithm for fixed positive-density exact layers. The running time of the membership oracle is separate. A [randomized arithmetic-envelope method](research:high-rank-real-projection-count#correctness) also bounds membership queries for the unrestricted count.
+
 ## Limits and structural facts
 
 $$
@@ -33,10 +35,10 @@ $$
 For $B_n=(\log b(n)-\tfrac12\sqrt n\log n)/\sqrt n$, the established refinements are
 
 $$
-2\le\liminf B_n\le\limsup B_n\le3,\qquad\limsup B_n>2.5226720.
+2\le\liminf B_n\le\limsup B_n\le3,\qquad\limsup B_n>2.5227769.
 $$
 
-The stronger lower constant is proved on a binary subsequence; a matching universal lower bound and existence of a second-order limit remain open. The [abstract growth manuscript](source:b-growth) gives the proofs and a checked numerical lower certificate. [Kim’s growth preprint](source:kim-histogram-growth) independently obtains the leading term by tiered affine packings and large-block inequalities, with second-order bounds of $1.78853\ldots$ and $7.85875\ldots$.
+The stronger lower constant is proved on a binary subsequence; a matching universal lower bound and existence of a second-order limit remain open. The [abstract growth manuscript](source:b-growth) gives the baseline estimates and the [binary menu optimization](research:abstract-energy-layer-counting#proof) supplies the stronger dyadic coefficient. [Kim’s growth preprint](source:kim-histogram-growth) independently obtains the leading term by tiered affine packings and large-block inequalities, with second-order bounds of $1.78853\ldots$ and $7.85875\ldots$.
 
 The generating function has a [natural boundary](research:natural-boundaries), which rules out eventual P-recursiveness. Concentration of its coefficient moments also excludes [first-order algebraic differential equations](research:natural-boundaries#first-order-algebraic-differential-equations). In every fixed histogram direction, $N_b(qh)^2/q\to2E(h)$ by the [abstract point-cost limit](research:abstract-quadratic-capacity).
 

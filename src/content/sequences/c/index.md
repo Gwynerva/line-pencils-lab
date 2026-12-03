@@ -50,7 +50,9 @@ $$
 d(n)\le c(n)\le b(n),\qquad\log c(n)=\Theta(\sqrt n).
 $$
 
-More precisely, the lower normalized logarithmic limit exceeds $6.6275542$ and the upper limit is at most $9.031386212996$. A common limit is not established. Proof and numerical certificates: the [real histogram growth bounds](research:real-entropy-bounds). The generating function has a natural boundary, so c is not eventually P-recursive: the [natural-boundary theorem](research:natural-boundaries).
+[Exact high-rank projection](research:high-rank-real-projection-count) gives a subexponential logarithmic approximation. [Energy-layer arity separation](research:energy-layer-arity-separation) limits bounded-arity enumeration. [Joint-window optimization](research:joint-window-entropy-relaxation) computes a separate continuous entropy relaxation.
+
+More precisely, the lower normalized logarithmic limit exceeds $6.93660406$ and the upper limit is at most $9.019786212996$. A common limit is not established. Proof and numerical certificates: the [real histogram growth bounds](research:real-entropy-bounds). The generating function has a natural boundary, so c is not eventually P-recursive: the [natural-boundary theorem](research:natural-boundaries).
 
 The ratio $c(n+1)/c(n)$ tends to one **in natural density**, while its pointwise limit and the strict bound below two for every $n\ge3$ remain open: the [density-one ratio limit](research:typical-real-growth). Generic abscissae give exactly $1+\sum_{a\le n-3}p(a)$ profiles, a proper controlled portion of c: the [generic-coordinate partition formula](research:generic-coordinate-profiles). Fixed constraint-excess slices have finite kernels: [fixed constraint-excess corrections](research:constraint-excess-kernels). A single rich rank can force growing algebraic carrier degree: the [forced carrier-degree theorem](research:forced-carrier-degree).
 

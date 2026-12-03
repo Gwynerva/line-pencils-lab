@@ -1,0 +1,37 @@
+[
+  {
+    "file": "continuation-c.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/continuation-c.md",
+    "archiveSha256": "6ce0aed8a425ef8f04ae65ab792b21ebfc884db6ea9254261fe522c5b1a14846",
+    "fileSha256": "6ce0aed8a425ef8f04ae65ab792b21ebfc884db6ea9254261fe522c5b1a14846",
+    "changes": []
+  },
+  {
+    "file": "continuation-witness-sampling-gap.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/continuation-witness-sampling-gap.md",
+    "archiveSha256": "efb6c6e72d5e5e44dbb60d1c2f2edc95f8a123194f6654a0f384cea7f47da328",
+    "fileSha256": "efb6c6e72d5e5e44dbb60d1c2f2edc95f8a123194f6654a0f384cea7f47da328",
+    "changes": []
+  },
+  {
+    "file": "membership-sampling.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/membership-sampling.md",
+    "archiveSha256": "a728182dfc5108214ca66ef5f7112e7f3a7897598b876903f3cec75df3705dc5",
+    "fileSha256": "a728182dfc5108214ca66ef5f7112e7f3a7897598b876903f3cec75df3705dc5",
+    "changes": []
+  },
+  {
+    "file": "projected-c-inclusion-exclusion.md.txt",
+    "archivePath": "2026-12-03/fast-scalar/projected-c-inclusion-exclusion.md",
+    "archiveSha256": "f9836ffeca67e8148c525069532bf8598e212fbe934e615433bbc1a451b5c19a",
+    "fileSha256": "f9836ffeca67e8148c525069532bf8598e212fbe934e615433bbc1a451b5c19a",
+    "changes": []
+  },
+  {
+    "file": "projected-c.md.txt",
+    "archivePath": "2026-12-03/fast-scalar/projected-c.md",
+    "archiveSha256": "9c616452f2c65f0456beb5732baef9c9ead2b64d4e07b631b3cf0510f46b82e9",
+    "fileSha256": "9c616452f2c65f0456beb5732baef9c9ead2b64d4e07b631b3cf0510f46b82e9",
+    "changes": []
+  }
+]

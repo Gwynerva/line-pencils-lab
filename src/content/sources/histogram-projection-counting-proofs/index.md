@@ -1,0 +1,16 @@
+---
+id: histogram-projection-counting-proofs
+title: "Projection and sampling proofs for histogram counting"
+description: "Exact high-rank projection and randomized sampling with a membership oracle."
+created: "2026-12-03"
+updated: "2026-12-03"
+sourceType: article
+locator: "Proof manuscripts and reproducible checks in this module"
+---
+
+The [projection method](projected-c.md.txt) gives the geometric states and a bound on omitted ranks. The [finite inclusion–exclusion proof](projected-c-inclusion-exclusion.md.txt) improves the discrete combination step. The guaranteed geometric enumeration uses [sign-condition sampling](source:basu-pollack-roy-real-geometry). Finite numerical timings depend on the algebraic solver. The [sampling proof](membership-sampling.md.txt) counts calls to an exact membership oracle separately from its running time. The [comparison of witness and histogram sampling](continuation-witness-sampling-gap.md.txt) concerns the induced distribution on histogram types.
+
+The [clean cubic modules](continuation-c.md.txt) explain why their dynamic program counts distinct full histograms.
+
+The notes are preserved in their original language. Individual authorship, priority and manuscript license are unestablished. Original rights are retained.
+[Archive provenance and checksums](provenance.json).

@@ -7,7 +7,7 @@ level: ordinary
 sequences: [b, c]
 tags: ["ratios", "partitions", "conditional-theorem"]
 created: "2026-12-01"
-updated: "2026-12-02"
+updated: "2026-12-03"
 
 ---
 
@@ -32,7 +32,7 @@ $$
 
 then $c(n+1)/c(n)=1+O(n^{-1/2})$ pointwise.
 
-For $m=6$, the established entropy bounds allow $A=6.62755$, $B=9.03139$ by the [real histogram growth bounds](research:real-entropy-bounds). Eventual coefficient positivity of $D/P_{6,5}$ would suffice, as would negative-part entropy less than $\sqrt{A^2-4\pi^2}$. **Neither input is established for the actual sequence.** The pointwise ratio limit therefore remains open.
+For $m=6$, the established entropy bounds allow $A=6.93660$, $B=9.01979$ by the [real histogram growth bounds](research:real-entropy-bounds). Eventual coefficient positivity of $D/P_{6,5}$ would suffice, as would negative-part entropy less than $\sqrt{A^2-4\pi^2}$. **Neither input is established for the actual sequence.** The pointwise ratio limit therefore remains open.
 
 ## Proof
 

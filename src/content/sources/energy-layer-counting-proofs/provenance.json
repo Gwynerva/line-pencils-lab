@@ -1,0 +1,137 @@
+[
+  {
+    "file": "affine-and-binary-layer-entropy.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/b-round5.md",
+    "archiveSha256": "63a32603f98ec81b37ad741d1a8b2ae36c0acf2b81e6abad665066d0e5bd9a7f",
+    "fileSha256": "63a32603f98ec81b37ad741d1a8b2ae36c0acf2b81e6abad665066d0e5bd9a7f",
+    "changes": []
+  },
+  {
+    "file": "audit-coarse-types.py",
+    "archivePath": "2026-12-03/optimization-probability/audit-coarse-types.py",
+    "archiveSha256": "1516450766afee2d745316fe254462e271d0924c46f21ea539832d6ae8c83676",
+    "fileSha256": "96c137b95212c1b8617fea77fd18e71db2f7f963a902914688e5f905c660a8e2",
+    "changes": [
+      "Portable working path and newline normalization",
+      "LF and final newline normalization"
+    ]
+  },
+  {
+    "file": "audit-two-affine-banks.py",
+    "archivePath": "2026-12-03/optimization-probability/audit-two-affine-banks.py",
+    "archiveSha256": "228b9dc51234fa8398be178215fd630accc0f0a6b7227c26586424188d6aade4",
+    "fileSha256": "7d60010d376b22feb7ef84b0184157b0c4dcf9426c3f78babb3f8a64752fe187",
+    "changes": [
+      "LF and final newline normalization"
+    ]
+  },
+  {
+    "file": "continuation-quadratic-relative.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/continuation-quadratic-relative.md",
+    "archiveSha256": "15a624dc3bf2a5451bf47eaae41b399f64fc52fe1b1e76f423c127c4743fe368",
+    "fileSha256": "ba76d49396adc29b837eba6e51985b0da2ba0661a886a712b207565dc9a18328",
+    "changes": [
+      "LF and final newline normalization"
+    ]
+  },
+  {
+    "file": "continuation-spectral-excess.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/continuation-spectral-excess.md",
+    "archiveSha256": "37b05d534dfc6f995e45c304e294ce2353b89ff27310bc3cd28d6a41efac8760",
+    "fileSha256": "37b05d534dfc6f995e45c304e294ce2353b89ff27310bc3cd28d6a41efac8760",
+    "changes": []
+  },
+  {
+    "file": "continuation-spectral-tail-law.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/continuation-spectral-tail-law.md",
+    "archiveSha256": "3093d7e9d5fdcae6e564c2d15314e11f1e5fda0a355e8ee77c87f28fd39208f7",
+    "fileSha256": "3093d7e9d5fdcae6e564c2d15314e11f1e5fda0a355e8ee77c87f28fd39208f7",
+    "changes": []
+  },
+  {
+    "file": "critical-energy-tilt.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/b-round16.md",
+    "archiveSha256": "0e74d521c40675e3c9d531ff72d91f01c5a191c5029d6e173a9312f80ac5c9c7",
+    "fileSha256": "f4c41295599b8800f6d6819a359af333d0d8469edb3c8358f84a1f8a8f3eeacd",
+    "changes": [
+      "LF and final newline normalization"
+    ]
+  },
+  {
+    "file": "dense-energy-transfer.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/b-round6.md",
+    "archiveSha256": "2c6ce7b6554feeb3fb7eaffef9de6e5551ccfb8d3c94ae08ac65c3143532a9f3",
+    "fileSha256": "dcf8091403543216c9b7fac7f5732d9f69f56141b9d081bc7e2564dfac225cb3",
+    "changes": [
+      "LF and final newline normalization"
+    ]
+  },
+  {
+    "file": "dense-layer-aggregation.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/b-round8.md",
+    "archiveSha256": "8ee113a4b01f47d4ec9f53c2c535e67004a2ab60a80b75db6374ac43fe359490",
+    "fileSha256": "bbf055d6681383780e847d184a1fc298cd953891dc122fe5e6805ab749f680ff",
+    "changes": [
+      "LF and final newline normalization"
+    ]
+  },
+  {
+    "file": "membership-window-aggregation.md.txt",
+    "archivePath": "2026-12-03/fast-scalar/exact-band-oracle.md",
+    "archiveSha256": "c0bea7906df83183f3f145910632e6707cce16ec257fe12775465c57b1c80ab6",
+    "fileSha256": "c0bea7906df83183f3f145910632e6707cce16ec257fe12775465c57b1c80ab6",
+    "changes": []
+  },
+  {
+    "file": "mixed-transversal-codes.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/b-round12.md",
+    "archiveSha256": "4f8885ab9de7cdbdabeef01bc48ffd027e4738029013a0778211ca60d7e6738b",
+    "fileSha256": "c1852bb8c08b35f49358abecce55143f7ce4415fe532d16db370b39ba41117a3",
+    "changes": [
+      "LF and final newline normalization"
+    ]
+  },
+  {
+    "file": "repeated-transversal-codes.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/b-round13.md",
+    "archiveSha256": "bcdf10853c6be6b8d31a8f80024fba56ddfc71c091b2381022e371aca8e00fa3",
+    "fileSha256": "5cf1492ec6a4dad93006af74f70bb782f71a23fe1f0cc5fd5a6afa996fda39c6",
+    "changes": [
+      "LF and final newline normalization"
+    ]
+  },
+  {
+    "file": "restricted-membership-and-rectangular-sector.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/b-round9.md",
+    "archiveSha256": "1085467dcf279f97b8bc14f4257ecfbfdc916f84a0534f8b594050bbbcbd759f",
+    "fileSha256": "452784cf42da696929abfa083a8eb17f6c9f22fe362e0aedfadae1cb49eb2f38",
+    "changes": [
+      "LF and final newline normalization"
+    ]
+  },
+  {
+    "file": "spectral-tail-large-deviations.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/b-round15.md",
+    "archiveSha256": "cc32986a7887b77ea42e2103c38cb64b20c1caf63d65544afb4b9cd3d3e14aa5",
+    "fileSha256": "22fc7341aef6b5e6b3404592c90631578e214539a32d8e3b93f133badddcd1ff",
+    "changes": [
+      "LF and final newline normalization"
+    ]
+  },
+  {
+    "file": "two-affine-banks.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/b-round14.md",
+    "archiveSha256": "e726a70b4bb59ae82109af260e1dbf0e254c82f2bae049a6c186323b6b25d3ac",
+    "fileSha256": "d4321f84d71283574004b03ade55863fd3f0c2dbc3e5af71230c18c12bac4fd0",
+    "changes": [
+      "LF and final newline normalization"
+    ]
+  },
+  {
+    "file": "unrestricted-polylogarithmic-queries.md.txt",
+    "archivePath": "2026-12-03/fast-scalar/bounds-polylog-oracle.md",
+    "archiveSha256": "89278bb88439444c11c42f7dc0f5dfddbd48dca5a091d1d3b094828547726818",
+    "fileSha256": "89278bb88439444c11c42f7dc0f5dfddbd48dca5a091d1d3b094828547726818",
+    "changes": []
+  }
+]
