@@ -12,3 +12,5 @@ The [spectral bound](continuation-spectral-excess.md.txt) reduces weighted Cauch
 
 Run `python audit-two-affine-banks.py` and `python audit-coarse-types.py` for finite checks. The notes are preserved in their original language. Individual authorship, priority and the manuscript license are unestablished. Original rights are retained.
 [Archive provenance and checksums](provenance.json).
+
+The [fixed-energy phase theorem](continuation-probability.md.txt) includes the realizable-layer variational formula. The [threshold proof](continuation-lp-threshold.md.txt) includes the quantitative finite-window reduction and certifies the interval for the typical threshold. Run `python check_lp_threshold_certificate.py` for the rational LP table and `python check_typical_threshold.py` for the integral upper check.

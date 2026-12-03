@@ -12,7 +12,7 @@ tags: [incidence-bounds, entropy, realizability]
 
 ## Statement
 
-Write $C(n,E)$ for the real histogram count at exact pair energy $E$. Write $C_R(n,E)$ for the count in the class admitting a realization of marked arity at most $R$ on its rich carriers, and $C_{\mathbb Q}(n,E)$ for the rational count. The following comparisons are between the lower and upper limiting values of $\log(\mathrm{count})/\sqrt n$.
+Write $C(n,E)$ for the real histogram count at exact pair energy $E$. Write $C_R(n,E)$ for the count in the class admitting a realization in which each point lies on at most $R$ rich carriers, and $C_{\mathbb Q}(n,E)$ for the rational count. The following comparisons are between the lower and upper limiting values of $\log(\mathrm{count})/\sqrt n$.
 
 - If $E/n^{3/2}\to\theta>0$, the lower value for $C$ exceeds the upper value for $C_3$ at every fixed $\theta$.
 - If $E/n^{3/2}\to\theta\ge1.35$, the lower value for $C_{\mathbb Q}$ exceeds the upper value for $C_4$.

@@ -27,6 +27,19 @@ $$
 
 This holds at all integer orders. The coefficient uses $O(QE)$ integer additions on integers of polynomial bit length. In this range the corrected value approximates the logarithm with error $o(q/\sqrt{\log\theta})$. For fixed $E/\binom n2\to\rho\in(0,1]$ and fixed $\varepsilon>0$, a separate algorithm brackets $\log B(n,E)$ with width $\varepsilon q$. It uses $(\log n)^{O_{\rho,\varepsilon}(1)}$ exact membership queries and polynomial work outside the oracle. [Proofs and checks](source:energy-layer-counting-proofs).
 
+## Fixed energy and the typical Euler threshold
+
+Let $A(E)$ be the same Euler coefficient with all ranks allowed. There is a computable threshold $2.47876<\theta_{\rm typ}<2.495$. For $E/q^3\to\theta<\theta_{\rm typ}$ and fixed $\theta>0$, the full exact layer satisfies $B(n,E)=A(E)(1-O(e^{-a q}))$ for some $a>0$. For fixed $\theta>\theta_{\rm typ}$, it satisfies $B(n,E)\le A(E)e^{-a q}$. Below the threshold the Euler recurrence therefore provides a polynomial-time relative approximation of the full exact layer. The statement concerns the typical profile at that energy. The [first forbidden profile](research:low-energy-euler-band) occurs earlier.
+
+For every fixed $\theta>0$, the limit of $q^{-1}\log B(n,E)$ is the computable function
+
+$$
+H_b(\theta)=\sup\left\{\int H(f(x))\,dx :
+ P(f)\le1,\; \frac12\int x^2f(x)\,dx\le\theta\right\}.
+$$
+
+Here $H(u)=(1+u)\log(1+u)-u\log u$ and the supremum uses nonnegative compactly supported step densities on positive ranks. The price $P(f)$ is the limiting point cost of the [mixed-rank linear programs](research:mixed-rank-support-threshold). For the typical threshold, condition a product of geometric variables on the exact energy. Its normalized rank density concentrates near the unconstrained Gibbs density. Scaling the mixed-rank price of that density gives the threshold. On the lower side its point budget has slack, and the large-deviation upper side rules out near-Gibbs profiles beyond the budget. Counting multiset coefficients on finite windows and controlling their tails gives the variational limit. Small bins can also be adjoined by independent Poisson colouring where the pair capacities permit it. [Phase theorem, finite programs and rational certificate](source:energy-layer-counting-proofs).
+
 ## Proof
 
 Write $s=q/\sqrt{\log\theta}$. Weighted pair counting gives every feasible profile the scalar constraint

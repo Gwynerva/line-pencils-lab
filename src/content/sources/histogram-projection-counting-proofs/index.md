@@ -14,3 +14,5 @@ The [clean cubic modules](continuation-c.md.txt) explain why their dynamic progr
 
 The notes are preserved in their original language. Individual authorship, priority and manuscript license are unestablished. Original rights are retained.
 [Archive provenance and checksums](provenance.json).
+
+The [sharp labelled witness count](continuation-witness-entropy.md.txt) uses the [fixed-palette linear-space bounds](source:enumerating-matroids-linear-spaces) and the [typicality of random clique deletion](source:typical-hypergraph-decompositions), with [typical graph completion](source:keevash-counting-designs). The [mixed decomposition note](continuation-mixed-designs.md.txt) gives the arithmetic conditions and the colour-balancing procedure.

@@ -10,9 +10,14 @@
     "file": "balanced-top-relaxation.md.txt",
     "archivePath": "2026-12-03/optimization-probability/balanced-top-relaxation.md",
     "archiveSha256": "0fbc1e7f0296f07c633d940817576a3a900623e81977d80869b2dceda7424638",
-    "fileSha256": "fa04075611355340fe72a80481e58aa596d1553beb0e8eb559180e9889b4d50b",
+    "fileSha256": "6e21a403b81887d99ffd9031b840a9a3db8874ede0500258608f8f87a4f661bd",
     "changes": [
-      "LF and final newline normalization"
+      "LF and final newline normalization",
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "poisson-bernoulli-relaxation.md",
+      "poisson-geometric-obstruction.md"
     ]
   },
   {
@@ -89,71 +94,142 @@
     "file": "continuation-cubic-deficit-prefactor.md.txt",
     "archivePath": "2026-12-03/optimization-probability/continuation-cubic-deficit-prefactor.md",
     "archiveSha256": "0cc7bfe836cbd49988f18dbe71e4b72be8bd024ca24abcc5f3e96133bbe868d8",
-    "fileSha256": "0cc7bfe836cbd49988f18dbe71e4b72be8bd024ca24abcc5f3e96133bbe868d8",
-    "changes": []
+    "fileSha256": "3160064fbaf2607f7cbb7579960f55edc87731abf980bf4aa5ed40e9ee824561",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "probability-round5.md"
+    ]
   },
   {
     "file": "continuation-planar-extension.md.txt",
     "archivePath": "2026-12-03/optimization-probability/continuation-planar-extension.md",
     "archiveSha256": "3cbed269443a417eb18138be539981bba64c02ab6d4c87f1545e5a3706ad8c7f",
-    "fileSha256": "3cbed269443a417eb18138be539981bba64c02ab6d4c87f1545e5a3706ad8c7f",
-    "changes": []
+    "fileSha256": "5426f2708121a0e5c04405e02a0a29dd7ad2a26332aa1b256548ec0c5b20b97a",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ]
   },
   {
     "file": "continuation-planar-polygon-entropy.md.txt",
     "archivePath": "2026-12-03/optimization-probability/continuation-planar-polygon-entropy.md",
     "archiveSha256": "aa1140b92a58da634994ae18c79e97ab6596ee13d2ecde9d2a7ce8d4a9935bbb",
-    "fileSha256": "aa1140b92a58da634994ae18c79e97ab6596ee13d2ecde9d2a7ce8d4a9935bbb",
-    "changes": []
+    "fileSha256": "e514901a8611903d6ebeb349f3c2eb99dcba84ab69e7f42029ea0a00a5015c0a",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "probability-round9.md",
+      "search-planar-mask.py"
+    ]
   },
   {
     "file": "continuation-planar-rank-tail.md.txt",
     "archivePath": "2026-12-03/optimization-probability/continuation-planar-rank-tail.md",
     "archiveSha256": "27a02a926dd98fe5bb4b3a39c236a0ba8ae57e60b1db980b21ac1bbc923402e7",
-    "fileSha256": "27a02a926dd98fe5bb4b3a39c236a0ba8ae57e60b1db980b21ac1bbc923402e7",
-    "changes": []
+    "fileSha256": "b2f4e8f73d02bf25c4f078cfe558628cd6182f2e4067e13e73c4048e3b905f3d",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ]
   },
   {
     "file": "continuation-real-all-energy-arity-stability.md.txt",
     "archivePath": "2026-12-03/optimization-probability/continuation-real-all-energy-arity-stability.md",
     "archiveSha256": "6bb33aa644eb79b54ee4857e84cba960ad284025370dc202639a4468e9fca9e8",
-    "fileSha256": "6bb33aa644eb79b54ee4857e84cba960ad284025370dc202639a4468e9fca9e8",
-    "changes": []
+    "fileSha256": "9e10e2b7eea41780c1e711f2cba36fca6dfb5a63328cb7cd580c894c9688aa1a",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "probability-round9.md"
+    ]
   },
   {
     "file": "continuation-real-all-energy-separation.md.txt",
     "archivePath": "2026-12-03/optimization-probability/continuation-real-all-energy-separation.md",
     "archiveSha256": "4c381ee336dcb9a2064347dc605a84c2e18d5876daccb5673a6d877582ec6749",
-    "fileSha256": "4c381ee336dcb9a2064347dc605a84c2e18d5876daccb5673a6d877582ec6749",
-    "changes": []
+    "fileSha256": "6a1121f72d668c017b32152f30d2dc5ee01b11b884b048d5788f3cf673a12651",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "probability-round8.md"
+    ]
   },
   {
     "file": "continuation-real-critical-energy-six-arity.md.txt",
     "archivePath": "2026-12-03/optimization-probability/continuation-real-critical-energy-six-arity.md",
     "archiveSha256": "2533b99f0359d5f52768673cafd08b3e9aaaa90594d7f7d658192e2c62a5a1dd",
-    "fileSha256": "2533b99f0359d5f52768673cafd08b3e9aaaa90594d7f7d658192e2c62a5a1dd",
-    "changes": []
+    "fileSha256": "67139132ab311d7c70a23ce4e06c9bc530ce802c0a4304857d6e4f68f4bd3fa1",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "search-synchronized-critical-mask.py"
+    ]
+  },
+  {
+    "file": "continuation-real-energy-transport-separation.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/continuation-real-energy-transport-separation.md",
+    "archiveSha256": "083662fb41d2f779294828da4d9fd4bff7301a12823edb352c3d005581effdf5",
+    "fileSha256": "5db610179f39b1a222426c86b68c5b999b04dec3a1b930d4dce0d199d8cfb49a",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "continuation-real-energy-range-separation.md",
+      "probability-round9.md"
+    ]
   },
   {
     "file": "continuation-real-four-arity-separation.md.txt",
     "archivePath": "2026-12-03/optimization-probability/continuation-real-four-arity-separation.md",
     "archiveSha256": "4d6afe9db3136cb28ba46a87197e9bc1abef43a477a9b835ac801732967ce991",
-    "fileSha256": "4d6afe9db3136cb28ba46a87197e9bc1abef43a477a9b835ac801732967ce991",
-    "changes": []
+    "fileSha256": "f9699d01dd9177a099b2b7a20bd2385ca20236dc059d6a8799303c5c8ee91a67",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "probability-round8.md"
+    ]
+  },
+  {
+    "file": "continuation-real-four-nodes.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/continuation-real-four-nodes.md",
+    "archiveSha256": "846443b6926a1b487477fb838dc63eba36bea8e6d947957e055041b7d8877064",
+    "fileSha256": "ec565e875aa4e205803cd81b450b21ee3993543e3c1cd4c34534d116c954a2c9",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "probability-round7.md"
+    ]
   },
   {
     "file": "continuation-real-small-energy-separation.md.txt",
     "archivePath": "2026-12-03/optimization-probability/continuation-real-small-energy-separation.md",
     "archiveSha256": "9752f3124be7332b275e3adaf26127c3eb1b31d73c78952c83843ffe4951af43",
-    "fileSha256": "9752f3124be7332b275e3adaf26127c3eb1b31d73c78952c83843ffe4951af43",
-    "changes": []
+    "fileSha256": "336bf45be6a6e07cfcdedc334cb8311b6cce3b0ec72f5c68d34dd70f514e1f78",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "probability-round8.md",
+      "real-cubic-entropy.md"
+    ]
   },
   {
     "file": "continuation-real-synchronized-law.md.txt",
     "archivePath": "2026-12-03/optimization-probability/continuation-real-synchronized-law.md",
     "archiveSha256": "e0a198b691354fef4c4682528fd08e6d907f76f15d7c66a3cd82f4f8fa1a595d",
-    "fileSha256": "e0a198b691354fef4c4682528fd08e6d907f76f15d7c66a3cd82f4f8fa1a595d",
-    "changes": []
+    "fileSha256": "8c1ff6eefc4687fb71d20a3fb61424b54a09992eaa2f29e7f4fe4560241299b1",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "probability-round9.md"
+    ]
   },
   {
     "file": "five-window-witness.json",
@@ -174,12 +250,35 @@
     ]
   },
   {
+    "file": "joint-four-window-crossing.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/c-round6.md",
+    "archiveSha256": "ef9f8d3b1127fbf9b6091140bd01f94211bff8bfd491e1aaa7aa42b3f06fdfb7",
+    "fileSha256": "9843cf6fc6a402fe16fea4a9ccdd5219dd06c4f42af2e60df7456fdaa5499ecf",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ]
+  },
+  {
+    "file": "joint-three-window-crossing.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/c-round5.md",
+    "archiveSha256": "60756e6fb9f3ea656f34da78e94d46c879c264f4ebe68d8dee2f58785d331f12",
+    "fileSha256": "53f7f3a2c2734a2f4343fd733098849ad266a792ad5b04d3d4d9400fcfbdb1a2",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "c-round4.md",
+      "verify-joint-clipped-windows.py"
+    ]
+  },
+  {
     "file": "joint-window-obstructions-and-upper-bound.md.txt",
     "archivePath": "2026-12-03/optimization-probability/c-round7.md",
     "archiveSha256": "455088f8fc49634d37a709260fbdb4da57eb0b7b249c34b443d709be3cf022d9",
-    "fileSha256": "8e058a08039d57b86c365608744e29d68b59f77d04f27a72ac209632d381625a",
+    "fileSha256": "b88b044f6e79bb3998272292de5cc898df07e9f3d8478962407f156f28d28979",
     "changes": [
-      "LF and final newline normalization"
+      "LF and final newline normalization",
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
     ]
   },
   {
@@ -193,9 +292,14 @@
     "file": "relaxation-entropy-interval.md.txt",
     "archivePath": "2026-12-03/optimization-probability/relaxation-entropy-interval.md",
     "archiveSha256": "6576e24f718a1e3688297faff718804f3aa64230dcd5701069a1b5ff483cfa69",
-    "fileSha256": "ef40c56d588e802a3226fd8a1b9dd2f42f2513e59aa2f5ace24ca465cfd9e312",
+    "fileSha256": "03fe4221ac4ae39a35abd70047c6668bdede6ba1f5fbf3285a99c8d8ddf88d0a",
     "changes": [
-      "LF and final newline normalization"
+      "LF and final newline normalization",
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "poisson-bernoulli-relaxation.md",
+      "real-energy-entropy.md"
     ]
   },
   {

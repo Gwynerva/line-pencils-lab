@@ -37,3 +37,15 @@ A different method samples feasible abstract histograms from an arithmetic envel
 ## Related exact counts
 
 For a separate clean cubic family, independent modules and a recoverable rank encoding give an exact dynamic program using $O(n^2)$ arithmetic operations or $O(n^3)$ bit operations. The recoverability is needed to count histograms rather than module witnesses. This adds a controlled subfamily to the [exact cubic-secant catalogue](research:prime-cubic-secant-count). [Module construction and generating function](source:histogram-projection-counting-proofs).
+
+## Why sampling labelled witnesses changes the distribution
+
+For a dense polynomially typical graph $G$, write $p=|E(G)|/\binom n2$ and let $a_i$ be the prescribed positive-density counts of clique sizes $r_i$. Assume the exact pair budget and the vertex congruences $\gcd_i(r_i-1)\mid d_G(v)$. The number of labelled decompositions $W_G(a)$ satisfies
+
+$$
+\log W_G(a)=\sum_i a_i\left[
+\log\binom n{r_i}+\binom{r_i}{2}\log p-\log a_i+1
+\right]-|E(G)|+o(n^2).
+$$
+
+A random greedy deletion argument with typical completion gives the lower estimate. A random ordering of the decomposition blocks gives the corresponding upper estimate. In particular witness counts retain density and multiplicity effects that are absent from a count of the support. The sharp labelled layer formula and the large-deviation bound for pairs on growing ranks quantify that bias. [Fixed-palette witness entropy and sampling proof](source:histogram-projection-counting-proofs).
