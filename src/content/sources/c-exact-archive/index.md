@@ -3,7 +3,7 @@ id: "c-exact-archive"
 title: "Real line-arrangement catalogues: exact counts and constructive bounds"
 description: "Reproducible classification through fifteen points, coordinate certificates and constructive lower bounds through twenty-three."
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-03"
 locator: "census-through-15.zip: exact prefix and completeness checks; real-positive-catalogues.zip: coordinate witnesses and positive extensions through order twenty-three; c13-proof.zip: thirteen-point proof."
 sourceType: "other"
 
@@ -27,6 +27,8 @@ Seventeen of the 34 encoded coordinate witnesses have explicitly traced origins 
 
 The archived exclusion of the type $(5^3,4^9)$ at order sixteen is not certified here. In `2026-11-28/c_primary_carriers.hpp`, `mixed_shared_configurations` discards primary footprints below fourteen. Four primary lines of lengths $5,5,5,4$ can have all six pair intersections selected, giving footprint thirteen and leaving three external points. That stratum needs a separate exclusion proof. The corresponding historical upper bound of 3639 therefore remains unverified; adding one for this withdrawn exclusion alone would not certify a corrected global upper bound. The original manuscript is preserved unchanged. The Lab's exact prefix ends at order fifteen.
 
+An independent numerical count gives $c(16)\le4083$ without using this archival exclusion. A verified algebraic witness also raises the order-sixteen lower bound to 3,618. [Order-sixteen evidence](source:c-order-sixteen).
+
 Preserved proof manuscript: `2026-11-28/c-exact-research-2026-11-28.md`. Individual authorship is not established in the manuscript.
 
 The downloadable file preserves the original language and bytes. SHA-256: `cd72523bed5a406c33e7f54bf1995994c60e9e87a917e6a7459614d716059ccb`.
@@ -49,6 +51,8 @@ The weighted local quadratic uses the relative-interior radial-isotropy input in
 ## Constructive lower bounds
 
 [The positive catalogue package](real-positive-catalogues.zip) combines exact rational configurations, a real algebraic coordinate atlas and the already established positive support at order fifteen. It gives constructive lower bounds at orders sixteen through twenty-three: 3617, 6350, 11193, 19445, 33614, 55355, 93212 and 156531 respectively. It asserts no completeness or upper bound beyond fifteen.
+
+The distinct additional order-sixteen witness is verified separately. [Order-sixteen algebraic witness](source:c-order-sixteen#algebraic-witness-and-lower-bound).
 
 A generic new point either avoids all determined lines or lies on exactly one chosen determined line. The first operation preserves every rich rank; the second raises only the chosen rank. An ordinary-line promotion is allowed only when an ordinary pair exists. Finite avoidance on the real projective plane proves both operations. Arbitrary deletion of a rich block is not used.
 

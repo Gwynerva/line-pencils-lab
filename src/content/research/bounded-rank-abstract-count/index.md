@@ -7,7 +7,7 @@ level: ordinary
 sequences: [b]
 tags: [bounded-rank, quasipolynomials, exact-counting, subclasses]
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-03"
 
 ---
 
@@ -112,6 +112,23 @@ Write $t=t_2$, $a=t_3$ and $b=t_4$. The complete criterion reduces to the follow
 These are conditions on histogram coordinates, not counts of their witnesses. The odd parity condition follows by pairing each point's incident block labels, producing a simple graph with degrees two and four; reversing this operation realizes every graphical list. The modulo-three tests use point-incidence residues $x-y\equiv n-1\pmod3$ for pair and triple incidences. Small exceptional triple patterns account for A and the listed exclusions. Larger neutral patterns are supplied by cubic graphs or the cyclic triples $\{i,i+1,i+3\}$ on a cyclic group of order at least seven. The finite residue criterion supplies the dense completion.
 
 The uncorrected term counts $u+t_3+2t_4=M$, where $t_2=r+3u$. The two corrections count failures of the complete residue tests modulo two and three; their exceptional regions are disjoint for large n. This is an eventual formula for the entire 2/3/4 slice, not just its zero-pair part.
+
+## A complete rank-four count at order forty
+
+[GPT](contributor:gpt) derived the order-forty classification.
+
+At $n=40$, write $x=t_4$. For each $0\le x\le130$, all $t_3$ from zero through the maximum below are feasible.
+
+| $x$ | Maximum $t_3$ |
+| --- | ---: |
+| $0$ through $9$ | $\lfloor(760-4x)/3\rfloor$ |
+| $10$ through $126$ | $260-2x$ |
+| $127$ | $4$ |
+| $128$ | $3$ |
+| $129$ | $1$ |
+| $130$ | $0$ |
+
+There are 17,117 profiles in this rank-four slice. In particular, 118 of them cover every pair by a triple or quartet. Four explicit designs complete the order-forty cases left open by the [mixed-design table](source:colbourn-rosa-stinson-mixed-designs). The small-$x$ endpoints, the exclusions near $x=130$, and the runnable pair checks are given in the [finite rank-four proof](source:order-forty-rank-four).
 
 ## Verification and limits
 

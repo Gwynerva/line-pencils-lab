@@ -1,9 +1,9 @@
 ---
 id: "support-geometric-correction"
 title: "The first geometric correction to the histogram activity limit"
-description: "Seven-line incidence patterns determine the leading difference between abstract and real dilute activity polynomials."
+description: "The Fano configuration supplies the first difference between abstract and real dilute activity polynomials, with an explicit Bessel function."
 created: "2026-12-01"
-updated: "2026-12-02"
+updated: "2026-12-03"
 type: "theorem"
 level: "ordinary"
 sequences: ["b", "c"]
@@ -19,9 +19,18 @@ $$
 n^8\bigl(Z_{b,n}(z/n)-Z_{c,n}(z/n)\bigr)\longrightarrow\Psi(z).
 $$
 
-The entire function $\Psi$ is explicitly determined by finitely many seven-carrier interval kernels. It is positive for real $z>0$. This is a fixed-activity scaling theorem, not an asymptotic for $b(n)-c(n)$. [The first geometric correction to histogram activity](source:support-bessel-correction).
+The limit is the entire function
 
-## Finite kernel formula
+$$
+\Psi(z)=\sum_{j\ge0}\frac{z^{j+8}}{j!(j+1)!}
+       =z^{15/2}I_1(2\sqrt z),
+$$
+
+where the Bessel expression denotes the displayed power series. In particular, $\Psi(z)>0$ for real $z>0$. [The activity correction](source:support-bessel-correction) · [Evaluation of its finite coefficients](source:seven-carrier-coefficients).
+
+## Seven-carrier kernels
+
+[GPT](contributor:gpt) derived the seven-carrier calculation.
 
 For $L\ge1$, let $D=(D_1,\ldots,D_7)$ run over sorted integer multisets satisfying $\max(1,3-L)\le D_i\le5$. Let $N_b(D)$ be the minimum point count of the corresponding abstract partial-carrier kernel. Let $N_c(D;L+D)$ be its clean real minimum with upper lengths $L+D_i$; no unlisted rich line is permitted. Put
 
@@ -29,17 +38,38 @@ $$
 A_L=\sum_D\bigl(N_c(D;L+D)-N_b(D)\bigr).
 $$
 
-There are at most $330$ demand multisets. A private-point witness has at most $35$ points. Hence $0\le A_L\le11550$, and for $L\ge35$ the upper bounds are irrelevant: $A_L=A_\infty$. Then
+The kernel expansion is
 
 $$
 \Psi(z)=\sum_{L\ge1}\frac{A_Lz^{L+7}}{L!(L-1)!}.
 $$
 
-Equivalently it is $A_\infty z^{15/2}I_1(2\sqrt z)$ plus a polynomial of degree at most $41$, where the Bessel expression denotes its entire power series. These constants are finite, effectively computable kernels; their numerical values are not asserted here.
+Every coefficient satisfies $A_L=1$. In each list of demands, only the Fano demand $(3,3,3,3,3,3,3)$ has different abstract and clean real minima.
 
 ## Proof
 
-Exact long removal reduces a profile with $L$ long and seven short carriers to demands $D$ above. At most six active residual carriers cannot distinguish abstract and clean real minima, by the [six-carrier realization theorem](research:six-carrier-clean-realization). The Fano demand $3^7$ has minima $7$ and $8$, proving positivity.
+### The finite calculation
+
+For $L=1$ the allowed demands range from $2$ to $5$ and give $120$ multisets. For $L=2$ the range is $1$ to $5$ and gives $330$. Test each multiset against the exact catalogues in increasing point order through $15$. A rich line of rank $k$ may occupy any slot $i$ with $D_i\le k\le D_i+L$. Track subsets of the seven slots to assign every rich line to a different slot. An unassigned slot of demand at least three invalidates the assignment. Unassigned slots of demand two require distinct ordinary pairs, and slots of demand one can use generic lines through a selected point. The abstract calculation sets each upper bound to $D_i$, since abstract blocks can be shortened by removing incidences. These checks compute the minima whenever the requisite catalogue contains a witness. [Abstract catalogue](source:b-catalogs) · [Real catalogue](source:c-exact-archive) · [Exact replay](source:seven-carrier-coefficients).
+
+Both calculations leave the same two multisets beyond order $15$, namely $(4,5,5,5,5,5,5)$ and $(5,5,5,5,5,5,5)$. Write $S=\sum_iD_i$ and let $G$ be the number of points saved by sharing carriers after abstract shortening. If $u$ pairs of carriers have no shared point, summing over shared points $p$ of multiplicity $a_p$ gives
+
+$$
+\begin{aligned}
+21-G &= u+\sum_p\binom{a_p-1}{2},\\
+42-\sum_pa_p
+     &= 2u+\sum_pa_p(a_p-2)\\
+     &\le 3(21-G).
+\end{aligned}
+$$
+
+Here $42$ counts two incidences for each of the $21$ possible carrier pairs. Each shared point uses $\binom a2$ such pairs and saves $a-1$ points. Since the shared incidence mass is at most $S$, the minimum is at least $S-21+\lceil(42-S)/3\rceil$. This gives $16$ and $17$ points in the two cases. Rational witnesses attain these bounds with seven designated lines of exact lengths $D_i$. The replay checks every line determined by a pair of selected points and verifies that the witnesses have no extra rich lines. [Exact coordinates and verifier](source:seven-carrier-coefficients).
+
+The resulting minima differ only at $D=3^7$, with $N_b=7$ and $N_c=8$ for both $L=1$ and $L=2$. For $L\ge2$ the list of demands is unchanged and the upper bounds are nondecreasing. All equal minima therefore remain equal. The Fano demand cannot be realized over the reals on seven points, even with unrestricted upper bounds. Its seven triples would account for all $21$ pairs of a noncollinear set, contrary to the Sylvester–Gallai theorem. Its eight-point witness already works at $L=1$.
+
+### The activity limit
+
+Exact long removal reduces a profile with $L$ long and seven short carriers to the demands $D$ above. With at most six active residual carriers, the abstract and clean real minima agree by the [six-carrier realization theorem](research:six-carrier-clean-realization).
 
 For each kernel the difference of the two minimum-point shifts cancels the padding pole. Its fixed-$r$ contribution is therefore
 
@@ -63,4 +93,4 @@ This is uniformly summable for $n>4eR$; terms with $s\ge8$ vanish, and $s=7$ giv
 
 ## Scope
 
-The preparation uses only fixed-size kernels, but the limit holds on fixed compact sets of $z$. Total counts require $z=n$; substituting this growing value into the limit is unjustified. Higher geometric corrections need additional short-core orders.
+The limit is uniform on fixed compact sets of $z$. Recovering the total counts would require control at $z=n$. Higher geometric corrections require additional short-carrier kernels.

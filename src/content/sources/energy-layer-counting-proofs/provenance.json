@@ -1,0 +1,258 @@
+[
+  {
+    "file": "affine-and-binary-layer-entropy.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/b-round5.md",
+    "archiveSha256": "63a32603f98ec81b37ad741d1a8b2ae36c0acf2b81e6abad665066d0e5bd9a7f",
+    "fileSha256": "d2c329371135ea46579da322ab13f505aa2ad175a108dc31205a12bbc214f037",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "binary-law-opt.py",
+      "continuation-intermediate-energy.md"
+    ]
+  },
+  {
+    "file": "affine-exterior-tail.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/b-round7.md",
+    "archiveSha256": "1ca40bb0d33711688cb0e7859c14347e2608d512adeae6ff18d10f9166529e74",
+    "fileSha256": "e552cb14e05d7a4837f893d0a0aa9bc6335e0139b18a5006f48ca9e9f83da2c5",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ]
+  },
+  {
+    "file": "audit-binary-law.py",
+    "archivePath": "2026-12-03/optimization-probability/audit-binary-law.py",
+    "archiveSha256": "d017bc1d3f8828ef66e986839582f116a983de3aa364488dee9a79b74de1cf5b",
+    "fileSha256": "d017bc1d3f8828ef66e986839582f116a983de3aa364488dee9a79b74de1cf5b",
+    "changes": []
+  },
+  {
+    "file": "audit-coarse-types.py",
+    "archivePath": "2026-12-03/optimization-probability/audit-coarse-types.py",
+    "archiveSha256": "1516450766afee2d745316fe254462e271d0924c46f21ea539832d6ae8c83676",
+    "fileSha256": "96c137b95212c1b8617fea77fd18e71db2f7f963a902914688e5f905c660a8e2",
+    "changes": [
+      "Portable working path and newline normalization",
+      "LF and final newline normalization"
+    ]
+  },
+  {
+    "file": "audit-ewens-bins.py",
+    "archivePath": "2026-12-03/optimization-probability/audit-ewens-bins.py",
+    "archiveSha256": "d6253e6506af422e11e952f2b6fc09cfddc8aabf0b57eccc3704e54612ee1cfe",
+    "fileSha256": "d6253e6506af422e11e952f2b6fc09cfddc8aabf0b57eccc3704e54612ee1cfe",
+    "changes": []
+  },
+  {
+    "file": "audit-two-affine-banks.py",
+    "archivePath": "2026-12-03/optimization-probability/audit-two-affine-banks.py",
+    "archiveSha256": "228b9dc51234fa8398be178215fd630accc0f0a6b7227c26586424188d6aade4",
+    "fileSha256": "7d60010d376b22feb7ef84b0184157b0c4dcf9426c3f78babb3f8a64752fe187",
+    "changes": [
+      "LF and final newline normalization"
+    ]
+  },
+  {
+    "file": "check_lp_threshold_certificate.py",
+    "archivePath": "2026-12-03/optimization-probability/check_lp_threshold_certificate.py",
+    "archiveSha256": "ba204bf78f63d7f93f8b06aa1651e285b6b8c3a32da2c65f7ba93a9943de090e",
+    "fileSha256": "ba204bf78f63d7f93f8b06aa1651e285b6b8c3a32da2c65f7ba93a9943de090e",
+    "changes": []
+  },
+  {
+    "file": "check_typical_threshold.py",
+    "archivePath": "2026-12-03/optimization-probability/check_typical_threshold.py",
+    "archiveSha256": "22efa544f9af5f6ce75f9f418d7f1830983acf8269a0455073f2beae41e3baea",
+    "fileSha256": "22efa544f9af5f6ce75f9f418d7f1830983acf8269a0455073f2beae41e3baea",
+    "changes": []
+  },
+  {
+    "file": "continuation-lp-threshold.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/continuation-lp-threshold.md",
+    "archiveSha256": "ec9b42901e5539663e300500b478ce88da1675da324abf03298790c70d9972d3",
+    "fileSha256": "4a65a9d71c2626cce21f33943618be3d164abdb12b08cfb3930867a4f980a219",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ]
+  },
+  {
+    "file": "continuation-probability.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/continuation-probability.md",
+    "archiveSha256": "2a2614d28b91c26487647cedc0aeaf2ff0b78a38a5fb0cc67b5e0db97627462f",
+    "fileSha256": "bc35f0fea41013795494dfacedbe9b4230af926d9343137dffea7d6bfcf5a863",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "probability.md"
+    ]
+  },
+  {
+    "file": "continuation-quadratic-relative.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/continuation-quadratic-relative.md",
+    "archiveSha256": "15a624dc3bf2a5451bf47eaae41b399f64fc52fe1b1e76f423c127c4743fe368",
+    "fileSha256": "9adee30fc3760feb89085271eec423225706ccfcaccd0a76cf789ff886601ad8",
+    "changes": [
+      "LF and final newline normalization",
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "continuation-intermediate-energy.md",
+      "dyadic_layer_certificate.py"
+    ]
+  },
+  {
+    "file": "continuation-saturation.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/continuation-saturation.md",
+    "archiveSha256": "24e775c0c5884b948cba48388e1e22d67610a2d82beaacae8d00f87d6cb44fb2",
+    "fileSha256": "0281965c35b5127a13cfb90704d98f5f2fac8b93ece5f4508057f34664ab0b26",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "../../2026-11-28/b-research-2026-11-28.md",
+      "algorithm.md"
+    ]
+  },
+  {
+    "file": "continuation-spectral-excess.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/continuation-spectral-excess.md",
+    "archiveSha256": "37b05d534dfc6f995e45c304e294ce2353b89ff27310bc3cd28d6a41efac8760",
+    "fileSha256": "c6be207a3879d7a92fd930a17e2a6344559133987a2ec5ca1d2eb1eeab7b4448",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ]
+  },
+  {
+    "file": "continuation-spectral-tail-law.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/continuation-spectral-tail-law.md",
+    "archiveSha256": "3093d7e9d5fdcae6e564c2d15314e11f1e5fda0a355e8ee77c87f28fd39208f7",
+    "fileSha256": "9275598d45cd8f443da4693f73a865c395ca6de9c825fdf9f6786eef605e7c55",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ]
+  },
+  {
+    "file": "critical-energy-tilt.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/b-round16.md",
+    "archiveSha256": "0e74d521c40675e3c9d531ff72d91f01c5a191c5029d6e173a9312f80ac5c9c7",
+    "fileSha256": "845bc286cba11794c904283649873e3ddbbc4c66624e598532d28c7b9fac0b21",
+    "changes": [
+      "LF and final newline normalization",
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ]
+  },
+  {
+    "file": "dense-energy-transfer.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/b-round6.md",
+    "archiveSha256": "2c6ce7b6554feeb3fb7eaffef9de6e5551ccfb8d3c94ae08ac65c3143532a9f3",
+    "fileSha256": "fb4f7684baed7874037106ecb4bd56a3c10504e0667333cf0efb9c2ba1e1a835",
+    "changes": [
+      "LF and final newline normalization",
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "audit-layer-transfer.py"
+    ]
+  },
+  {
+    "file": "dense-layer-aggregation.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/b-round8.md",
+    "archiveSha256": "8ee113a4b01f47d4ec9f53c2c535e67004a2ab60a80b75db6374ac43fe359490",
+    "fileSha256": "4bf0db692c01a99074a51ee081b86907c3e92231ce589dce2c5c172d8dc4a460",
+    "changes": [
+      "LF and final newline normalization",
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ]
+  },
+  {
+    "file": "membership-window-aggregation.md.txt",
+    "archivePath": "2026-12-03/fast-scalar/exact-band-oracle.md",
+    "archiveSha256": "c0bea7906df83183f3f145910632e6707cce16ec257fe12775465c57b1c80ab6",
+    "fileSha256": "48ab7f4e421630ab013da55c37c14aff70ee974841eebc33b505b95e37cec1f3",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "bounds-entropy-bracket.md",
+      "exact-band-oracle.py"
+    ]
+  },
+  {
+    "file": "mixed-transversal-codes.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/b-round12.md",
+    "archiveSha256": "4f8885ab9de7cdbdabeef01bc48ffd027e4738029013a0778211ca60d7e6738b",
+    "fileSha256": "6bf4c1d50204cf6de98737fe6274cbef925b41e374fb22155bd563cd677db0dc",
+    "changes": [
+      "LF and final newline normalization",
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "audit-mixed-transversal.py"
+    ]
+  },
+  {
+    "file": "repeated-transversal-codes.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/b-round13.md",
+    "archiveSha256": "bcdf10853c6be6b8d31a8f80024fba56ddfc71c091b2381022e371aca8e00fa3",
+    "fileSha256": "37aba35b5c02681ea6d5a071803185ebd8bcacd186f704b8cb942094538852bf",
+    "changes": [
+      "LF and final newline normalization",
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ]
+  },
+  {
+    "file": "restricted-membership-and-rectangular-sector.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/b-round9.md",
+    "archiveSha256": "1085467dcf279f97b8bc14f4257ecfbfdc916f84a0534f8b594050bbbcbd759f",
+    "fileSha256": "d8915b8168ebcf1355382e8afc54c7e9f29af736d6f302abb5a55f72e2dce685",
+    "changes": [
+      "LF and final newline normalization",
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "audit-rectangular-sector.py",
+      "continuation-b-next.md"
+    ]
+  },
+  {
+    "file": "spectral-tail-large-deviations.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/b-round15.md",
+    "archiveSha256": "cc32986a7887b77ea42e2103c38cb64b20c1caf63d65544afb4b9cd3d3e14aa5",
+    "fileSha256": "2bc5efddd1f5ea12844541701ab51dcbae52865fdc04ed7c0e1edb3c38fb6422",
+    "changes": [
+      "LF and final newline normalization",
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ]
+  },
+  {
+    "file": "two-affine-banks.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/b-round14.md",
+    "archiveSha256": "e726a70b4bb59ae82109af260e1dbf0e254c82f2bae049a6c186323b6b25d3ac",
+    "fileSha256": "6396ee659deae375d210e7bf7404cc6840a976088e24a52d43ffaab53b838339",
+    "changes": [
+      "LF and final newline normalization",
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ]
+  },
+  {
+    "file": "typical-threshold-certificate.json",
+    "archivePath": "2026-12-03/optimization-probability/typical-threshold-certificate.json",
+    "archiveSha256": "7539373e164d551a5520dae549470217e199c0a547638e602d93a94f1abbbdb8",
+    "fileSha256": "5b48e22eed1722e0582c88056031b77c55de49e396ea74cf3d5c96c4adb1dba8",
+    "changes": [
+      "LF and final newline normalization"
+    ]
+  },
+  {
+    "file": "unrestricted-polylogarithmic-queries.md.txt",
+    "archivePath": "2026-12-03/fast-scalar/bounds-polylog-oracle.md",
+    "archiveSha256": "89278bb88439444c11c42f7dc0f5dfddbd48dca5a091d1d3b094828547726818",
+    "fileSha256": "31150767bccc3a15a3547751fa260025cbcf21498d3b0479395aaa16db4a59d6",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ]
+  }
+]

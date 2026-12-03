@@ -3,7 +3,7 @@ id: c-growth
 title: "Certified asymptotic bounds for real intersection histogram counts"
 description: "Transport constructions and weighted incidence inequalities give explicit lower and upper constants for the logarithmic growth of c(n)."
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-03"
 locator: "c-growth.md.txt; lower-certificate.md.txt; weighted-entropy-refinement.md.txt; entropy-refinements.md.txt"
 sourceType: article
 
@@ -13,7 +13,7 @@ The preserved manuscripts give the geometric profile reduction, the quadratic-fi
 
 The original lower certificate is in `2026-11-28/c-asymptotic-research-2026-11-28.md`, lines 50–165 and 922–929. The upper baseline and hinge refinement are in `2026-11-28/unexpected-math-research-2026-11-28.md`, the weighted-constraints section before the structural finite exclusions.
 
-`entropy-refinements.md.txt` preserves the further lower-tail, adaptive-covariance, variance-tail and shared-hinge arguments from the November 30 manuscript. The final refinements give a lower constant 6.6275542 and upper constant 9.031386212996 for the [real histogram growth bounds](research:real-entropy-bounds). The crossing inputs are [Improving the Crossing Lemma by Characterizing Dense 2-Planar and 3-Planar Graphs](source:crossing-linear-refinement) and [A first view on the density of 5-planar graphs](source:crossing-five-planar).
+`entropy-refinements.md.txt` preserves the further lower-tail, adaptive-covariance, variance-tail and shared-hinge arguments from the November 30 manuscript. These refinements give a lower constant 6.6275542 and upper constant 9.031386212996. The [current real histogram growth bounds](research:real-entropy-bounds) also incorporate the later polygonal and joint-window constructions. The crossing inputs are [Improving the Crossing Lemma by Characterizing Dense 2-Planar and 3-Planar Graphs](source:crossing-linear-refinement) and [A first view on the density of 5-planar graphs](source:crossing-five-planar).
 
 ## Verification
 

@@ -3,7 +3,7 @@ id: real-entropy-bounds
 title: "Explicit asymptotic growth bounds for real intersection histograms"
 description: "Geometric constructions and incidence inequalities bound the logarithm of c(n) between explicit multiples of the square root of n."
 created: "2026-11-28"
-updated: "2026-12-02"
+updated: "2026-12-03"
 type: theorem
 level: fundamental
 sequences: [c]
@@ -17,12 +17,12 @@ For real histogram counts,
 
 $$
 \begin{aligned}
-6.6275542&<\liminf_{n\to\infty}\frac{\log c(n)}{\sqrt n},\\
-\limsup_{n\to\infty}\frac{\log c(n)}{\sqrt n}&\le9.031386212996.
+6.93660406&<\liminf_{n\to\infty}\frac{\log c(n)}{\sqrt n},\\
+\limsup_{n\to\infty}\frac{\log c(n)}{\sqrt n}&\le9.019786212996.
 \end{aligned}
 $$
 
-In particular $\log c(n)=\Theta(\sqrt n)$. The bounds do not establish that the normalized logarithm has a limit. [real growth bounds](source:c-growth).
+In particular $\log c(n)=\Theta(\sqrt n)$. The bounds do not establish that the normalized logarithm has a limit. The lower bound holds already over the rational numbers. [Main proof and numerical certificates](source:real-energy-and-entropy-proofs).
 
 ## Proof
 
@@ -30,7 +30,20 @@ In particular $\log c(n)=\Theta(\sqrt n)$. The bounds do not establish that the 
 
 Normalize rich carrier ranks by $\sqrt n$ and their counts by $1/\sqrt n$. For a limiting measure with absolutely continuous density $f$, the histogram entropy is $\int H(f)$, where $H(v)=(1+v)\log(1+v)-v\log v$. Szemerédi–Trotter bounds control both rank tails. Thinning and generic private additions realize independent multiplicity choices on compact rank windows. This identifies the relevant entropy along each limiting family without assuming that all families have one common limit.
 
-### A constructive lower bound
+### Rational polygon constructions
+
+[GPT](contributor:gpt) derived the polygon construction and joint upper-bound refinement.
+
+Take a square integer grid cut out by a rational polygon. For each primitive direction, its normalized section lengths give the available carrier ranks. At a fixed direction cutoff the total rank density can be integrated by rational intervals and directed logarithms. A monotone allocation of row lengths preserves each initial rank. Generic rational private points extend the rows, and columns through selected extended rows use part of the same point budget. Choosing variable rank multisets in short windows makes the count injective after subtracting the fixed background. The shape and column certificate yield the lower bound on every sufficiently large order by taking a slightly smaller grid and filling the remaining point budget generically. [Polygon and extension proofs](source:real-energy-and-entropy-proofs).
+
+From the source module run:
+
+~~~sh
+python check_planar_lattice_entropy.py --shape many-corners --aspect 2.34755 --height 230 --target 6.93257259834826
+python check_planar_lattice_extension.py --shape many-corners --aspect 2.34755 --height 8 --baseline 6.93257259834826 --anchor .146 --beta 11.6 --width .00002 --count 79000 --columns 32 --target 6.93660406
+~~~
+
+### A number-field construction
 
 Use the image of a four-dimensional integer ellipsoid over $\mathbb Q(\sqrt5)$. Each saturated primitive direction contributes an explicitly computed constant density on a bounded rank interval. Integer transport moves selected carrier lengths to the right; generic private points supply the required increments. Additional carriers share those new points and give a further entropy gain without increasing the point budget.
 
@@ -41,7 +54,7 @@ S>6.710867217526098,\qquad
 N<1.025338812332634,
 $$
 
-and the shared-carrier contribution exceeds $0.00010498$. A separate set of primitive pairs in $\mathbb Z[\varphi]$, $\varphi^2=\varphi+1$, supplies additional directions outside the base cutoff. Disjoint boxes and a prime-ideal union bound certify their number; unit normalization prevents repeated slopes. Their combined normalized entropy contribution exceeds $0.000023655035388$. Exact rational comparisons with the same upper budget give the stated lower constant.
+and the shared-carrier contribution exceeds $0.00010498$. A separate set of primitive pairs in $\mathbb Z[\varphi]$, $\varphi^2=\varphi+1$, supplies additional directions outside the base cutoff. Disjoint boxes and a prime-ideal union bound certify their number; unit normalization prevents repeated slopes. Their combined normalized entropy contribution exceeds $0.000023655035388$. Exact rational comparisons with the same upper budget give the weaker bound $6.6275542$ by a different construction.
 
 These are finite constructive certificates, followed by the geometric entropy argument. [real growth bounds](source:c-growth).
 
@@ -98,6 +111,14 @@ K_0-0.0293<9.031386212996.
 $$
 
 The source supplies every weight, cell range, tail estimate and rounding direction. The attached scripts reproduce the finite inequalities with explicit rounding margins. [real growth bounds](source:c-growth).
+
+### Joint upper certificate
+
+The [joint-window constraints](research:joint-window-entropy-relaxation) strengthen scalar incidence bounds using truncated loads and a joint covariance test. Pricing the anchor and incidence moments gives a directed gain of at least $0.0409$ from the base bound $9.060686212996$. The certificate accounts for the complete incidence range. It uses no regularity assumption on real configurations. [Proof and finite checks](source:real-energy-and-entropy-proofs).
+
+~~~sh
+python verify-calibrated-upper.py --gain .0409 --full-cubic --max-depth 9
+~~~
 
 ## Consequences and limits
 

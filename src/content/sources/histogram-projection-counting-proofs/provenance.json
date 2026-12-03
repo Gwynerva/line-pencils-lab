@@ -1,0 +1,83 @@
+[
+  {
+    "file": "continuation-c.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/continuation-c.md",
+    "archiveSha256": "6ce0aed8a425ef8f04ae65ab792b21ebfc884db6ea9254261fe522c5b1a14846",
+    "fileSha256": "048c1108a62191b0e1c8a67c86d0f3b049977cdd6b5448fd8a8930a30d72dd8f",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "../../2026-12-01/autonomous-ideas/proofs/two-isogeny-chord-closure-mechanism.md",
+      "count-prime-cubic.py"
+    ]
+  },
+  {
+    "file": "continuation-mixed-designs.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/continuation-mixed-designs.md",
+    "archiveSha256": "c179471b90b816a5f6fdd382425aec37661a530aafa87a2b3e8fb1823319f1ab",
+    "fileSha256": "b20f81351aa62dbfbfd4d85420dd83942784ae2c63340286b6f30d10911be63a",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "continuation-proper-spaces.md"
+    ]
+  },
+  {
+    "file": "continuation-witness-entropy.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/continuation-witness-entropy.md",
+    "archiveSha256": "ce15bc603304f7a2bb47e52b36e78c8a3fa4d40f93ba054efb2445215dc306dc",
+    "fileSha256": "d125c452af72bf42c155d0ea96187524db96a63ed6a52189b34900b6469ced6b",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ]
+  },
+  {
+    "file": "continuation-witness-sampling-gap.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/continuation-witness-sampling-gap.md",
+    "archiveSha256": "efb6c6e72d5e5e44dbb60d1c2f2edc95f8a123194f6654a0f384cea7f47da328",
+    "fileSha256": "9e74beac7df246b5ac7c5fa6225eec4b81ff8daaee21e1734bc4ce34844945c3",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ]
+  },
+  {
+    "file": "membership-sampling.md.txt",
+    "archivePath": "2026-12-03/optimization-probability/membership-sampling.md",
+    "archiveSha256": "a728182dfc5108214ca66ef5f7112e7f3a7897598b876903f3cec75df3705dc5",
+    "fileSha256": "9aa9b6119944dcc84f3ebdd346790086e183da16cfefd64a563b050c14be8fe9",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "../fast-scalar/bounds-entropy-bracket.md",
+      "sample-envelope.py"
+    ]
+  },
+  {
+    "file": "projected-c-inclusion-exclusion.md.txt",
+    "archivePath": "2026-12-03/fast-scalar/projected-c-inclusion-exclusion.md",
+    "archiveSha256": "f9836ffeca67e8148c525069532bf8598e212fbe934e615433bbc1a451b5c19a",
+    "fileSha256": "9cccb4fcf671bae560377d286b4390ad68567b4b49c0e4f22e241ba320415bfc",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "check-inclusion-exclusion.py",
+      "projected_c.py"
+    ]
+  },
+  {
+    "file": "projected-c.md.txt",
+    "archivePath": "2026-12-03/fast-scalar/projected-c.md",
+    "archiveSha256": "9c616452f2c65f0456beb5732baef9c9ead2b64d4e07b631b3cf0510f46b82e9",
+    "fileSha256": "2f1949f798bcbccd03b87831194fdb6b8945f576a0c7db034ac0bbee420bc6b1",
+    "changes": [
+      "Portable cross-references, primary DOI correction where applicable, or LF normalization"
+    ],
+    "unbundledArchiveReferences": [
+      "projected_c.py"
+    ]
+  }
+]

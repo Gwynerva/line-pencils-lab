@@ -1,0 +1,10 @@
+Coverage check for the simplicial branches of (29,109) and (30,115).
+Command in the proof workspace: python check_simplicial_gpu.py --complete
+The other ranks and reductions are documented in the proof excerpt.
+
+29 6 raw 131581 admissible 43410 remaining 0 first []
+29 7 raw 103623 admissible 33645 remaining 0 first []
+29 8 raw 64079 admissible 20748 remaining 0 first []
+30 6 raw 208043 admissible 200192 remaining 0 first []
+30 7 raw 169408 admissible 160534 remaining 0 first []
+30 8 raw 103591 admissible 95178 remaining 0 first []
