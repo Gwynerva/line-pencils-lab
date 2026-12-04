@@ -7,7 +7,7 @@ level: ordinary
 sequences: [c]
 tags: [pure-triples, exact-counting, cubic-groups, parameter-algorithms]
 created: "2026-12-01"
-updated: "2026-12-02"
+updated: "2026-12-04"
 
 ---
 
@@ -73,3 +73,5 @@ Exact finite verification of the core degree and deletion identities is describe
 ## Scope
 
 The arithmetic compiler is complete for the cubic model, including its initial range. Noncubic pure-triple profiles prevent substituting this model for the entire real layer. The full-real algorithm additionally depends on the uniform structural theorem and its unprepared constants; it is a theoretical bound, not a released executable with a numerical cutoff. The eventual all-real count with $t_2\le n$ is a different classification in [few-ordinary histogram counts](research:few-ordinary-profiles). A polynomial full-sequence scalar formula remains open.
+
+An independent [sampled-secant algorithm](research:mixed-real-column-decoder) enumerates the complete real pure-triple column in $\exp(O(n^{2/3}\log^{4/3}n))$ bit operations. Its upper-range test uses incidence bounds instead of the uniform cubic inverse. The same decoder handles mixed columns with sublinear total excess.

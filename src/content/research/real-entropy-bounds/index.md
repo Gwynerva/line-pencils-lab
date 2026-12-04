@@ -3,12 +3,13 @@ id: real-entropy-bounds
 title: "Explicit asymptotic growth bounds for real intersection histograms"
 description: "Geometric constructions and incidence inequalities bound the logarithm of c(n) between explicit multiples of the square root of n."
 created: "2026-11-28"
-updated: "2026-12-03"
+updated: "2026-12-04"
 type: theorem
 level: fundamental
 sequences: [c]
 tags: [asymptotics, entropy, incidence-bounds]
-
+credits:
+  - {id: gpt, role: author, scope: work}
 ---
 
 ## Statement
@@ -17,7 +18,7 @@ For real histogram counts,
 
 $$
 \begin{aligned}
-6.93660406&<\liminf_{n\to\infty}\frac{\log c(n)}{\sqrt n},\\
+6.93663406&<\liminf_{n\to\infty}\frac{\log c(n)}{\sqrt n},\\
 \limsup_{n\to\infty}\frac{\log c(n)}{\sqrt n}&\le9.019786212996.
 \end{aligned}
 $$
@@ -42,6 +43,24 @@ From the source module run:
 python check_planar_lattice_entropy.py --shape many-corners --aspect 2.34755 --height 230 --target 6.93257259834826
 python check_planar_lattice_extension.py --shape many-corners --aspect 2.34755 --height 8 --baseline 6.93257259834826 --anchor .146 --beta 11.6 --width .00002 --count 79000 --columns 32 --target 6.93660406
 ~~~
+
+### Additional rational directions
+
+The two computations above certify the baseline $6.93660406$. An analytic addition gives the stated lower bound without enumerating the extra directions. On the original polygon scale the shape contains $[0,.09]^2$: its monotone boundary includes the vertex $(.35330/2.34755,.22763)$. For each coprime $a,b$ in $\{5001,\ldots,10000\}$ take the lines $bX+aY=t$. Near the origin their section length in primitive lattice steps is $x=t/(ab)$. For $0<x<L=.09/10000$ both intercepts lie in the small square, so this family contributes density $ab$ throughout that interval. These directions are distinct and beyond the original cutoff.
+
+With $N=5000$, the number of pairs excluded by a common divisor is at most $\sum_{j=2}^{10000}(N/j+1)^2<.70N^2$, using $\sum_{j\ge2}j^{-2}<.65$ and $\sum_{j=2}^{10000}1/j<10$. The extra density therefore exceeds $G=.30N^4$. The original density $f$ has integral below $F=50{,}000{,}000$ on this interval: at most $2(230)^2+2$ directions each have projection width at most $460$ in the unit square.
+
+Use the original extension certificate with the low-rank column contribution discarded below $.146$, as permitted in its formula (3). Insert the new families there before choosing the joint length multisets. Their number is fixed as the grid grows. On compact subintervals of $(0,L)$ the same fine-window private additions cost a vanishing fraction of the point budget; then let the left endpoint tend to zero. Since $H'(u)=\log(1+1/u)\ge1/(1+u)$, integration in the added density followed by Jensen's inequality in $x$ gives
+
+$$
+\begin{aligned}
+\Delta&=\int_0^L [H(f+G)-H(f)]\,dx,\\
+\Delta&\ge L\log\!\left(1+\frac{G}{1+F/L}\right)\\
+&>.00003000.
+\end{aligned}
+$$
+
+Indeed the logarithm exceeds $\log 34>10/3$. The certificate normalizes this gain by $\sqrt{\rho+B}<1$, since the polygon area satisfies $\rho\le1/2.34755$ and its extra budget satisfies $B/\rho<.001877460671$. Generic private additions can be chosen rationally. This proves the improvement for every sufficiently large order in the lower-limit statement.
 
 ### A number-field construction
 

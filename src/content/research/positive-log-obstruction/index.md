@@ -1,17 +1,21 @@
 ---
 id: "positive-log-obstruction"
-title: "Positive independent component models cannot count all real profiles"
-description: "Exact certificates exclude positive logarithmic and arbitrary independent occupancy models."
+title: "Interior zeros force exponential signed Euler exponents"
+description: "Both histogram series have a zero of modulus at most 0.9. Their Euler exponents have exponentially large subsequences of each sign."
 created: "2026-12-01"
-updated: "2026-12-02"
+updated: "2026-12-04"
+credits:
+  - {id: gpt, role: author, scope: work}
 type: "obstruction"
-level: "ordinary"
-sequences: ["c"]
+level: "fundamental"
+sequences: ["b", "c"]
 tags: ["generating-functions", "exact-certificates", "positivity"]
 
 ---
 
 ## Statement
+
+Both ordinary generating functions for $b$ and $c$ have a zero of modulus at most $0.9$. In each formal Euler product the positive and negative exponents have subsequences of exponential magnitude. The [interior-zero proof](research:positive-log-obstruction#interior-zeros-and-signed-euler-exponents) gives exact certificates using the verified initial counts.
 
 Use $c(0)=1$ and define
 
@@ -65,6 +69,38 @@ Their mandatory finite product $\prod_{d=1}^{15}(1+z^d)^{e_d^{\mathrm{lower}}}$ 
 
 ## Consequences and scope
 
-The certificate proves existence within the stated index ranges; it does not locate a particular negative coefficient. It uses a lower bound for $c(15)$ and a bound for $c(3600)$, without treating either as an exact value. It leaves eventual logarithmic or Euler positivity, positivity of other quotient series, and pointwise $c(n+1)/c(n)\to1$ open. The occupancy obstruction is proved for $C$ and, consequently, its birth series $(1-z)C$; the analogous occupancy assertion for $D$ remains open. Positive sums of component products and correlated constructions are not excluded. Negative logarithmic coefficients alone do not prove a complex zero in the unit disk.
+The certificate proves existence within the stated index ranges; it does not locate a particular negative coefficient. It uses a lower bound for $c(15)$ and a bound for $c(3600)$, without treating either as an exact value. The interior-zero argument below additionally settles eventual Euler positivity for both full series. Positivity of other quotient series and pointwise $c(n+1)/c(n)\to1$ remain open. The occupancy obstruction is proved for $C$ and, consequently, its birth series $(1-z)C$; the analogous occupancy assertion for $D$ remains open. Positive sums of component products and correlated constructions are not excluded. Negative logarithmic coefficients alone do not prove a complex zero in the unit disk.
 
-For the pure-triple slices, infinitely many Euler exponents have each sign; this separate statement does not establish eventual signs for the full sequence: the [pure-triple formula obstructions](research:pure-triple-formula-obstructions).
+For the pure-triple slices, infinitely many Euler exponents also have each sign: the [pure-triple formula obstructions](research:pure-triple-formula-obstructions).
+
+## Interior zeros and signed Euler exponents
+
+Both $A(z)=\sum b(n)z^n$ and $A(z)=\sum c(n)z^n$, with constant coefficient one, have a zero in $|z|\le9/10$. Let $\rho$ denote the smallest modulus of a zero for the series in question. In the formal Euler product, the positive and negative parts of the exponents both satisfy
+
+$$
+\limsup_{j\to\infty}\max(\pm e_j,0)^{1/j}=\rho^{-1}\ge10/9.
+$$
+
+**A common analytic upper bound.** Put $r=9/10$, $x=\sqrt n$, $t=\lceil\sqrt{2n}\rceil$. There are fewer than $t$ blocks longer than $t$, by the union bound with pairwise intersections subtracted. For $m<t$ long blocks their total excess above $t$ is at most $n+\binom m2-mt\le n$. The corresponding partitions have count at most $\exp(\pi\sqrt{2n/3})$: apply the partition product at $e^{-\beta}$ using $\log\prod_{j\ge1}(1-e^{-\beta j})^{-1}\le\pi^2/(6\beta)$ and optimize. For sizes $3$ through $t$ use the pair budget at $\beta=x^{-3}$. The budget contributes at most $x/2$ to the log count. Using $-\log(1-e^{-z})\le-\log z+z$, the remaining contribution is bounded by
+
+$$
+\begin{aligned}
+S&=3+\sum_{i=1}^{t-1}\log(2x^3/i^2),\\
+S&\le3+\sqrt2\,x(\log x+2).
+\end{aligned}
+$$
+
+Here $\beta\sum_{k\le t}\binom k2<3$, and integrating $\log u$ from $1$ to $t-1$ bounds the log factorial. Together these estimates give $\log b(n)\le\sqrt2\,x\log x+5.9x+3$. The tangent inequality $\log x\le\log60+x/60-1$ yields $\log b(n)-0.1n<350$. Summing the geometric majorant using $-\log r>0.105$ gives $\log A(r)<356$.
+
+**A zero-free disk contradicts the certified prefix.** Write $\ell_j=[z^j]\log A$. In a zero-free closed disk the logarithm with value zero at the origin is analytic. Integrate its real part on $|z|=r$ against $|\sum_j p_j e^{\mathrm{i}j\theta}|^2$ for real weights $p_j$. Orthogonality gives
+
+$$
+\sum_{i<j}p_i p_j\ell_{j-i}r^{j-i}
+\le \log A(r)\sum_i p_i^2 .
+$$
+
+For the [abstract coefficients](sequence:b) take weights one on $\{0,1,2,17,18,19\}$ and zero elsewhere. With $q_j=j\ell_j$, use $q_j=jA_j-\sum_{i=1}^{j-1}q_iA_{j-i}$. For $j=15,\ldots,19$ the resulting lower bounds are $11009,20061,35956,66343,115255$; only $A_{19}$ uses a lower bound. The two clusters have positive internal contributions and their cross contribution divided by six exceeds $599$.
+
+For the [real coefficients](sequence:c), let $a_0=1$ and use the certified values through 15 followed by $3618,6350,11193,19445,33614$ as lower bounds through 20. Write $v_j=[z^j]\log(\sum a_i z^i)$. Give frequencies $0,\ldots,4$ weights $a_i r^i$, and frequencies $14,\ldots,20$ weights $0.25,0.4,0.6,0.9,1.3,1.8,2.6$. Modulo $z^{21}$ the difference of the two logarithms equals $(A-\sum a_i z^i)/(\sum a_i z^i)$ since the numerator starts at degree 16. Thus $\sum_{i=0}^4a_i(\ell_{j-i}-v_{j-i})=A_j-a_j\ge0$ for the seven upper frequencies. Applying the same rational recurrence to $v$ gives lower bounds $182,278,422,611,880,1231,1686$ for $r^j\sum_{i=0}^4 a_i v_{j-i}$. Internal contributions are nonnegative by the first six log coefficients. The squared weights sum to less than $21.55$ and the weighted cross contribution divided by $21.55$ exceeds $403$. Both tests contradict the common upper bound. The [exact rational check](verify-interior-zeros.py) reads the certified sequence tables and verifies the two comparisons.
+
+**Signs.** The power series $\log A$ has radius $\rho$. Möbius inversion gives $\sum e_jz^j=\sum_{m\ge1}\mu(m)\log A(z^m)/m$. Terms with $m\ge2$ define an analytic function on $|z|<\sqrt\rho$ by normal convergence, so the exponent series has radius $\rho$ and continues locally at positive $\rho$, where $A(\rho)>0$. Its positive and negative parts each have radius at least $\rho$. If only one had radius exactly $\rho$, Pringsheim's theorem would force a singularity at positive $\rho$ that the other part could not cancel. This proves the two limsup claims. Exponential exponent magnitudes have linear bit length and give no exponential time lower bound for the coefficients.

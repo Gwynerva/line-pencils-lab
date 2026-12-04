@@ -3,7 +3,7 @@ id: "pure-rank-resource-exponent"
 title: "Fixed real histogram directions have square-root point-cost exponent"
 description: "Each fixed mixture of rich ranks can be realized arbitrarily close to the exponent allowed by the pair budget."
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-04"
 type: "theorem"
 level: "fundamental"
 sequences: ["c"]
@@ -59,3 +59,5 @@ For $k=5,6$ and every $\eta>0$, all targets $T$ admit rational pure-$k$ witnesse
 Every three normalized evaluation rows $(2/\gcd(2,t),t/\gcd(2,t))$ generate $\mathbb Z^2$. Therefore three integral evaluations on a ruling force all five or six evaluations to belong to the required lattices. The quadratic norm identity gives exact completion, and the same dense-slice and exact-target argument proves the near-half exponent. These scalar integer-lattice alphabets cannot exceed six rows: reduction modulo two leaves three projective directions, each accommodating at most two rows. This bounds that completion mechanism, not all rational constructions. [Exact rational completion constructions with five- and six-point lines](source:rational-five-six).
 
 For an explicit all-order band allowing every rich rank simultaneously, see the [common toric counting slice](research:toric-deficiency-slice). Its phase grids yield a complete pair-deficit coefficient formula, while the near-quadratic consequence here fixes the allowed ranks before taking a limit.
+
+For fixed maximal rank, these resource estimates also give [complete mixed triple columns](research:mixed-real-column-decoder). Pure donors supply their lower ranges and sampled secants decide every remaining number of triples.

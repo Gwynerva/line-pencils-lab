@@ -7,8 +7,9 @@ level: ordinary
 sequences: [b, c]
 tags: ["subclasses", "geometric-kernels", "dynamic-programming"]
 created: "2026-12-01"
-updated: "2026-12-02"
-
+updated: "2026-12-04"
+credits:
+  - {id: gpt, role: author, scope: work}
 ---
 
 ## Statement
@@ -71,3 +72,19 @@ Let $R_X(q)$ be the maximum number of rich lines on $q$ points in model $X$, and
 Necessity follows because the $m$ designated rich lines require $R_X(q)\ge m$. For sufficiency, take a pure-triple maximizing witness, label $m$ of its rich lines as active and every remaining rich line as a helper. The overshoot in the maximum is less than $q_X(m)$, so the helper reservoir suffices. Extra demand-$1$ lines are generic. Labeling side lines is essential: deleting their incidences would be invalid over the reals.
 
 The real maximum and its eventual qualification are in the [Bessel activity limit](research:support-activity-limit). The abstract maximum is the ordinary maximum triangle-packing number, even when larger blocks are allowed. Its weighted parity proof, the polynomial aggregate sum after long readdition, and the general equivalence between helper kernels and higher-rich-line extrema are in [Exact counting after eliminating low-rank incidence demands](source:rich-count-extrema). No exact higher-rank extremal oracle or complete unrestricted terminal compiler is inferred.
+
+## How often the first deletion applies
+
+Let $P(n)$ count the nonempty abstract histograms with a rich carrier of size at least $r-1$. Put $q=\sqrt n$. Then
+$$
+\log P(n)=q\log q-q\log\log q+O(q).
+$$
+Thus the fraction of the full catalog admitting even the first such deletion is $\exp(-q\log\log q+O(q))$. This measures coverage of the deletion rule independently of how expensive its terminal subproblem is.
+
+### Proof
+
+Delete a largest block of size $k$ and put $m=n-k$, $z=\sqrt m$. From every other block of size $j\ge4$ retain $j-1$ points outside the deleted block; there are enough because two blocks meet in at most one point. Discard triples. The resulting abstract histogram has at most $r-1\le k$ blocks. Its ranks, together with $k$ and the number of discarded triples, recover the original histogram by increasing every retained rank by one. The latter two integers cost only a polynomial number of choices. The ranks at most $z$ admit at most $\binom{k+\lfloor z\rfloor}{\lfloor z\rfloor}$ multiplicity vectors. The [tail count in the growth proof](source:b-growth) gives $\exp(O(z))$ feasible vectors on ranks above $z$. The empty residual contributes one choice.
+
+For fixed $k$ the logarithm is consequently at most $z\log(1+k/z)+O(q)$. Write $t=k/n$. Since $z\log(q/z)\le q/e$, it suffices to bound $q\sqrt{1-t}\log(1+tq)$. When $t\le1/\log q$ the claimed bound follows directly. Otherwise let $y=t\log q$. Use $\sqrt{1-t}\le1-t/2$, $\log(1+tq)\ge(\log q)/2$ and $1+tq\le2tq$. The remaining error divided by $q$ is at most $\log(2y)-y/4+O(1)$, which is bounded above.
+
+Conversely take $k=\lfloor n/\log q\rfloor$ and a prime $p\le\sqrt{n-k}$ with $p=q-O(q/\log q)$, available from the [short prime interval theorem](source:bhp-prime-gap). In the affine plane of order $p$ reserve $D=\lfloor k/(2p)\rfloor$ distinct lines for each size $j=3,\ldots,p$, disjoint as lists of lines. For each $j$, use any number from zero to $D$ of its lines, shortening each to $j$ points. Add the separate $k$-block and pad with unused points. Distinct choices of multiplicities give distinct profiles, all with $r-1\le pD\le k$. Their number is $(D+1)^{p-2}$ and has the stated logarithm. Dividing by the [full abstract count](sequence:b) gives the fraction above.

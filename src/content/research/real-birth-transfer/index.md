@@ -3,7 +3,9 @@ id: real-birth-transfer
 title: "An exact extension recurrence for real intersection histogram support"
 description: "New histograms arise from private-point extensions or a finite geometric-kernel test completed by graph factors; no scalar recurrence is implied."
 created: "2026-12-01"
-updated: "2026-12-02"
+updated: "2026-12-04"
+credits:
+  - {id: gpt, role: author, scope: work}
 type: algorithm
 level: ordinary
 sequences: [c]
@@ -70,3 +72,27 @@ U_n=\operatorname{Up}(\mathcal A_n)\setminus\bigl(\mathcal C_n\cup\{(3,n)\}\bigr
 $$
 
 The removed target would append a triple to the full n-point line. Earlier births cannot create a new rank promotion. Their only possible extra single-carrier triple attachment is already obtained by promotion from the preceding two-carrier birth. Hash deduplication and old-support membership therefore suffice; no fresh geometric decision is needed for U. The Young rank bound makes this stage $O(|\mathcal A_n|\sqrt n)\operatorname{poly}(n)$ once the exact support is supplied. The unknown private-free batch cannot be inferred from previous scalar counts alone. Compare the unconditional growth consequence the [density-one ratio limit](research:typical-real-growth).
+
+## Two realizable deletions can have an impossible joint histogram
+
+For each integer $d\ge5$ there is an abstract configuration on $2d+3$ points with a distinguished ordinary pair. Deleting either endpoint gives a realizable labelled configuration. Even the unlabelled histogram of the full configuration is impossible over the reals.
+
+Take two $(d+1)$-point blocks meeting at $O$, with remaining points $A_i,B_i$ indexed modulo $d$. Add two points $U,V$ and declare the triples $A_iB_iU$, $A_iB_{i+1}V$ and $OUV$. All other uncovered pairs are ordinary. Distinct blocks share at most one point. The pair $A_0,B_2$ is ordinary. After deleting $A_0$, place $A_1,\ldots,A_{d-1}$ at abscissae $1,\ldots,d-1$ on $y=0$. Place $B_1,\ldots,B_{d-1},B_0$ at abscissae $1,\ldots,d$ on $y=1$. Take $O,U,V$ at infinity in the horizontal, vertical and slope-one directions respectively. Every other line meets each horizontal at most once and has no further selected point unless its direction is marked. This verifies all collinearities. The symmetry $A_i\leftrightarrow B_{2-i}$ gives the other deletion.
+
+Suppose any configuration realized the full histogram. If the intersection of its two large lines were unselected, only one point would be external. Each additional triple would use this point and a distinct point of the first large line, allowing at most $d+1$ triples instead of $2d+1$. Hence the intersection $O$ is selected and exactly two points are external. Each additional triple uses two of the $4d$ pairs joining an external point to a noncorner point on a large line, except a possible triple through $O$ and both external points. To attain $2d+1$, that triple must occur and all $4d$ pairs must be used. Each external point therefore matches the two sets of $d$ noncorner points bijectively.
+
+Send the triple through $O$ to infinity. The large lines are parallel, and the two matchings act on abscissae as translations by distinct constants. The same finite nonempty set would equal its translate by their nonzero difference, contradicting the existence of its least element. The obstruction persists even when the final configuration may change its labelling and incidence structure. A recurrence based on the two individual deletion tests therefore needs an additional compatibility condition.
+
+## How many continuations can one histogram have?
+
+For a single $n$-point histogram, allow the representative to vary before adding one point. The largest possible number of distinct child histograms has logarithm $\Theta(\sqrt n)$. The upper bound follows from the [growth estimate for all real histograms](research:real-entropy-bounds).
+
+For the lower bound choose $m$ distinct ranks $3,\ldots,m+2$ with total size at most $n$, taking $m=\Theta(\sqrt n)$. Given any subset of these ranks, choose one carrier per rank, with precisely the chosen carriers passing through a new centre $O$. Put the prescribed numbers of generic points on the carriers and pad to $n$ generic points. Avoid the finite forbidden incidences successively so that the only rich lines are the carriers, and the only old secants through $O$ are the chosen carriers. Adding $O$ increases exactly those ranks by one. The successive differences of the before and after counts recover the subset, starting at rank three, giving $2^m$ children of one histogram. A fixed representative, by contrast, has at most $1+L+\binom L2$ child histograms for $L\le\binom n2$ old secants: the new point meets zero, one, or at least two of them. Thus polynomially many fixed representatives and all their geometric one-point insertions cannot cover this parent’s children.
+
+## First appearances under addition
+
+In either model let $\mu(h)$ be the minimum point count for a rich histogram, with $\mu(0)=0$. Consider attainable pairs $(n,h)$ with coordinatewise addition. Their indecomposable nonzero elements are exactly $(1,0)$ and $(\mu(h),h)$ for $h\ne0$.
+
+Indeed, for nonzero histograms $u,v$, identify one point from each of two minimum witnesses. In the abstract model blocks from opposite parts share at most the identified point. In the real model put that point at the origin and apply a generic invertible linear map to the second part. Every unintended coincidence or mixed triple excludes a proper algebraic set of maps: one may move a nonzero point off a fixed secant, or apply the inverse map to interchange the two parts. The resulting profile is $u+v$, so $\mu(u+v)\le\mu(u)+\mu(v)-1$. A first appearance therefore cannot split into two nonzero attainable pairs. Conversely, padding contributes $(1,0)$ to every pair strictly above its first appearance, proving the characterization. In particular a generating set for this additive construction already contains every profile at its first order.
+
+The [worst first order on a layer](research:real-layer-point-threshold) has an explicit formula when the excess over triple lines is sufficiently large.
