@@ -3,7 +3,7 @@ id: "pure-triple-spectrum"
 title: "An asymptotic count of real histograms with only triple rich lines"
 description: "A sharp missing upper interval determines the first correction to the number of attainable triple multiplicities."
 created: "2026-11-29"
-updated: "2026-12-02"
+updated: "2026-12-04"
 type: "theorem"
 level: "ordinary"
 sequences: ["c"]
@@ -75,3 +75,5 @@ Only $o(\sqrt n)$ indices are resonant. Every other index excludes an interval o
 The fractional-power correction also excludes several finite formula classes and forces both Euler signs for this slice: the [pure-triple formula obstructions](research:pure-triple-formula-obstructions).
 
 The complete pure-triple layer also has a theoretical exact $n^{O(\sqrt n)}$ algorithm; its cubic few-ordinary submodel has an effective parameter algorithm: the [exact pure-triple algorithms](research:pure-triple-exact-algorithms).
+
+The lower interval alone also suffices for an [exact sample-based enumeration](research:mixed-real-column-decoder) of the remaining candidate counts. This algorithm does not use the inverse estimate for the sizes of the gaps.

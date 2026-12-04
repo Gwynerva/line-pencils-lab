@@ -3,12 +3,13 @@ id: explicit-obstruction-catalogues
 title: "Explicit histogram obstruction catalogues require many entries"
 description: "Bounded incidence trades, shrinking host configurations and minimal forbidden histograms impose separate lower bounds on explicit representations."
 created: "2026-12-01"
-updated: "2026-12-02"
+updated: "2026-12-04"
 type: obstruction
 level: ordinary
 sequences: [b, c]
 tags: [representation-barrier, minimal-obstructions, designs]
-
+credits:
+  - {id: gpt, role: author, scope: work}
 ---
 
 ## Statement
@@ -20,6 +21,12 @@ Three natural explicit representations have different, substantial size obstruct
 3. For both abstract and real profiles, there are $\exp(\Omega(\sqrt n))$ infeasible histograms on n points for which every proper carrier-deletion subprofile is feasible. The pair budget alone does not detect them.
 
 The first assertion counts decompositions, the second hosts, and the third forbidden histograms. None is a lower bound for computing b(n) or c(n), or for compressed symbolic descriptions.
+
+### Exact abstract boundary under block deletion
+
+For a feasible vector $u=(t_4,\ldots,t_n)$, let $T(u)$ be its largest feasible number of triples at this order. Abstract deletion gives the entire interval $0,\ldots,T(u)$. Its top is coordinatewise maximal: any additional higher block could be shortened to one triple, contradicting maximality of $T(u)$. Conversely every maximal histogram is a column top. Adding one triple to the top gives a minimal forbidden vector in the full nonnegative lattice. Removing a higher block from this vector is feasible by replacing that block by a triple in a witness for the top. Every minimal forbidden vector having a positive triple coordinate arises this way, by deleting one triple.
+
+Consequently $b(n)=\sum_u(1+T(u))$, and the number of maximal vectors lies between $b(n)/(1+\lfloor\binom n2/3\rfloor)$ and $b(n)$. The forbidden neighbor need not satisfy the pair budget. This argument uses abstract block shortening; it gives no deletion rule for arbitrary real incidences.
 
 ## Proof
 

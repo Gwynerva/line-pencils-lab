@@ -3,7 +3,7 @@ id: "natural-boundaries"
 title: "Natural boundaries exclude polynomial recurrences for b(n) and c(n)"
 description: "Integer coefficients and intermediate growth rule out fixed-order recurrences with polynomial coefficients for both full sequences."
 created: "2026-12-02"
-updated: "2026-12-03"
+updated: "2026-12-04"
 type: "obstruction"
 level: "fundamental"
 sequences: ["b", "c"]
@@ -107,7 +107,7 @@ with $k_i\ge2$, rational $R,a_\nu$, nonnegative integer exponents, and $a_\nu$ n
 
 Consequently no such positive scalar polynomial-contraction identity describes full $B$; for full $C$, only the exact charge $\rho=1$ remains possible. Division, signed cancellation, coupled auxiliary series and growing-state recurrences are outside this conclusion.
 
-If the formal Euler exponents of $B$ have a regular summatory expansion $x(c\log^2x+d\log x\log\log x+O(\log x))$, then necessarily $c=1/(4\zeta(2))$ and $d=1/(2\zeta(2))$. This is a conditional constraint on their regularity, not a formula for the exponents. A polynomial-time integer Euler-product model matches the full established coefficient-growth scale while differing from $b$ already at $n=2$. Thus entropy by itself is not a complexity obstruction. [Differential and dilation obstructions for abstract histogram growth](source:b-differential-dilation).
+The [interior zero and Euler exponent theorem](research:positive-log-obstruction#interior-zeros-and-signed-euler-exponents) rules out polynomially bounded partial sums of the formal Euler exponents of $B$: each exponent is a difference of consecutive partial sums. A polynomial-time integer Euler-product model matches the full established coefficient-growth scale while differing from $b$ already at $n=2$. Thus entropy by itself is not a complexity obstruction. [Differential and dilation obstructions for abstract histogram growth](source:b-differential-dilation).
 
 ## Signed auxiliary systems need a degenerate or richer leading balance
 

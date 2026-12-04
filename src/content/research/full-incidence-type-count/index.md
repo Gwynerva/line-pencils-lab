@@ -5,7 +5,7 @@ description: "Full real incidence types have logarithmic count 3n log n up to a 
 created: "2026-12-03"
 credits:
   - {id: gpt, role: author, scope: work}
-updated: "2026-12-03"
+updated: "2026-12-04"
 type: theorem
 level: ordinary
 sequences: ["b", "c"]
@@ -65,3 +65,19 @@ The logarithm of the product is $O(n^2)$ because $\binom nk z^{\binom k2}\le n^2
 ## Scope
 
 The number of full types gives an output-size lower bound for listing them explicitly. A histogram merges many types and the count $c(n)$ is a single integer, so neither task inherits this output-size lower bound. Incidence types also forget projective moduli, such as the cross-ratio of four concurrent lines.
+
+## An explicit fibre with only triples
+
+Set $s=\lfloor n/\log n\rfloor$ and $u=n-s$. For all sufficiently large $n$, the histogram with $t_3=2u$ and no higher multiplicities has at least
+
+$$
+\exp\bigl(3n\log n-4n\log\log n-O(n)\bigr)
+$$
+
+unlabelled real incidence types. All $u$ new points can be intersections of secants of the same $s$ seed points.
+
+Choose algebraically independent affine seed coordinates. For each new label select four seeds meeting each earlier four-set in at most one label. An earlier set forbids at most $6\binom{s-2}{2}$ choices, leaving $\Omega(s^4)$ choices at every step since $n=o(s^2)$. Pair the four seeds in label order. Insert the intersection of the two resulting secants.
+
+A seed secant contains a new centre only when it defines that centre. Indeed, three distinct seed secants concurrent away from the seeds must have disjoint endpoints; moving one endpoint breaks concurrence. These genericity conditions hold simultaneously. They also separate all centres because each defining secant is used once. For any triple involving a centre, the other two points depend on at most two of its four seeds. Moving an unused seed moves the centre along its other defining secant. Identical collinearity therefore requires the other two points to lie on that secant, where only its two seeds remain. Thus each centre introduces exactly two triples.
+
+The labelled triple pattern recovers each four-set from the two triples through its centre. Forgetting the labels loses at most $n!$ choices. Taking logarithms of $(\Omega(s^4))^u/n!$ gives the bound. The same finite family can use rational seeds by avoiding the finitely many proper algebraic exceptional sets. This fibre measures the cost of listing every incidence type; a histogram counter can use fewer representatives.

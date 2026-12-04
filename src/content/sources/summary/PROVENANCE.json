@@ -2067,35 +2067,6 @@
       "license": "Not established; original rights retained. No new license assigned."
     },
     {
-      "file": "b-growth.md.txt",
-      "path": "/line-pencils-lab/sources/b-growth/b-growth.md.txt",
-      "sha256": "73a06d7e6214dd899a16fc4459cfa35c40ab3cc2dec32e7458d2ffc7409fada0",
-      "bytes": 85599,
-      "original": [
-        "2026-11-28/b-research-2026-11-28.md"
-      ],
-      "license": "Not established; original rights retained. No new license assigned.",
-      "excerpt_line_ranges": [
-        [
-          1,
-          180
-        ],
-        [
-          362,
-          377
-        ],
-        [
-          417,
-          436
-        ],
-        [
-          487,
-          536
-        ]
-      ],
-      "original_sha256": "4f2818e9cb6ed91d436360c28d27b8b9781fa177a20f8997147f2f78ae7f7604"
-    },
-    {
       "file": "verify-b-second-lower.py",
       "path": "/line-pencils-lab/sources/b-growth/verify-b-second-lower.py",
       "sha256": "79efc1934048bef75f5580338c02f2edc7c7acf6909b2ca27717714bac825bb1",

@@ -3,12 +3,13 @@ id: "abstract-pair-deletion"
 title: "A complete recurrence for abstract intersection histograms"
 description: "Pair and vertex deletion compute all abstract histograms, with an explicit improvement in the graph-state exponent for vertex deletion."
 created: "2026-12-02"
-updated: "2026-12-03"
+updated: "2026-12-04"
 type: "algorithm"
 level: "fundamental"
 sequences: ["b"]
 tags: ["recurrence", "exact-counting", "graphs"]
-
+credits:
+  - {id: gpt, role: author, scope: work}
 ---
 
 ## Statement
@@ -42,6 +43,16 @@ $$
 For an edgeless graph, $\mathcal H(G)=\{0\}$.
 
 A witness groups each neighbor according to its block through $v$. Singletons give ordinary pairs. Conversely, adding $v$ to each part gives valid blocks, and deleting the pairs they use leaves any witness of $G_P$ available for extension. The union counts distinct histograms.
+
+### Uniform time bound for the complete count
+
+For $M=\binom n2$, $L=\log_2 n$ and $\gamma=\ln 2+0.000095$, the complete scalar has deterministic bit complexity at most
+
+$$
+2^{M-\gamma n^2/L+O(n^2/L^2)}.
+$$
+
+For each candidate include the ordinary pairs. Every witness has a labelling in which both the remaining pair count and the total processed degree stay near their expectations under random labelling. Filtering stars by these two statistics bounds the number of early search histories. For the complementary range of rank distributions, build two lists of partial packings and match complementary pair masks. The [proof and rational threshold certificate](source:filtered-star-count) account for the cost of rejected states as well. The simpler unfiltered algorithm below also has an explicit memory bound.
 
 ### Time and memory
 
