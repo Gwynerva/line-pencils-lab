@@ -96,3 +96,19 @@ In either model let $\mu(h)$ be the minimum point count for a rich histogram, wi
 Indeed, for nonzero histograms $u,v$, identify one point from each of two minimum witnesses. In the abstract model blocks from opposite parts share at most the identified point. In the real model put that point at the origin and apply a generic invertible linear map to the second part. Every unintended coincidence or mixed triple excludes a proper algebraic set of maps: one may move a nonzero point off a fixed secant, or apply the inverse map to interchange the two parts. The resulting profile is $u+v$, so $\mu(u+v)\le\mu(u)+\mu(v)-1$. A first appearance therefore cannot split into two nonzero attainable pairs. Conversely, padding contributes $(1,0)$ to every pair strictly above its first appearance, proving the characterization. In particular a generating set for this additive construction already contains every profile at its first order.
 
 The [worst first order on a layer](research:real-layer-point-threshold) has an explicit formula when the excess over triple lines is sufficiently large.
+
+## Dense births requiring a linear number of covering lines
+
+For infinitely many orders $n$, the births outside the automatic covers include a histogram with $t_4=\Theta(n^2)$ for which every realization on $n$ points needs $\Omega(n)$ lines to cover its points. This rules out generating the entire residual set by unions of $o(n)$ collinear sequences, even with deletions.
+
+Take four rows of $m\ge8$ integer points with abscissas from $0$ to $m-1$ and ordinates from $0$ to $3$. Write $b=\lfloor m/4\rfloor$. The lines $x=a+cy$ with $0\le a<b$ and $1\le c\le b$ give $b^2$ distinct four-point lines. Only the rows contain more than four points. Add a translate of the points $(u,u^3)$ for integers $-8m\le u\le8m$. Each pair $1\le i<j\le4m$ yields a distinct three-point line with third parameter $-i-j$, since the three roots of a cubic of the form $u^3-\alpha u-\beta$ sum to zero. No line contains four points of this curve. Choose the translation outside the finitely many lines and points that cause mixed triples or coincidences.
+
+The combined histogram has a witness on $N=20m+1$ points. Start at its minimum order. While its birth is an automatic cover, pass to a parent born one order earlier. Each reverse step lowers each of $t_3,t_4$ by at most one and never increases the mass $B=\sum_{k\ge5}kt_k$. After at most $N$ steps the terminal histogram therefore satisfies
+
+$$
+t_3\ge\binom{4m}{2}-N,\qquad t_4\ge b^2-N,\qquad B\le4m.
+$$
+
+At its birth order $n$, pair counting gives $n(n-1)\ge6t_3\ge48m^2-O(m)$. Thus $n$ grows without bound, and for large $m$ the descent ends outside the automatic covers above the initial orders of the recurrence. Since $n\le N$, the surviving four-point count is quadratic in $n$.
+
+In every realization at that order, at most $B$ points lie on lines of rank at least five. Each other line covers at most four points. Any cover by $s$ lines therefore satisfies $4s\ge n-4m$. Using the lower bound on $n$, this gives $s/n\ge(1-1/\sqrt3)/4-o(1)$. This obstruction uses only the terminal histogram and applies regardless of which parents were chosen.
