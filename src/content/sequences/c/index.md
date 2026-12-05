@@ -3,7 +3,7 @@ id: "c"
 title: "c(n): real line-arrangement histograms"
 description: "Counts intersection multiplicity histograms realizable by real lines; includes exact values, complete counting identities and geometric bounds."
 created: "2026-12-02"
-updated: "2026-12-04"
+updated: "2026-12-05"
 values: [{"n": 1, "exact": "1"}, {"n": 2, "exact": "1"}, {"n": 3, "exact": "2"}, {"n": 4, "exact": "3"}, {"n": 5, "exact": "5"}, {"n": 6, "exact": "9"}, {"n": 7, "exact": "16"}, {"n": 8, "exact": "28"}, {"n": 9, "exact": "53"}, {"n": 10, "exact": "98"}, {"n": 11, "exact": "180"}, {"n": 12, "exact": "336"}, {"n": 13, "exact": "622"}, {"n": 14, "exact": "1120"}, {"n": 15, "exact": "2012"}, {"n": 16, "lower": "3618", "upper": "4083"}, {"n": 17, "lower": "6350"}, {"n": 18, "lower": "11193"}, {"n": 19, "lower": "19445"}, {"n": 20, "lower": "33614"}, {"n": 21, "lower": "55355"}, {"n": 22, "lower": "93212"}, {"n": 23, "lower": "156531"}]
 
 ---
@@ -18,7 +18,7 @@ $$
 c(n)=|\{H(x):x\in X_n\}|.
 $$
 
-Triple determinants detect collinearity. The [finite-image formula](research:real-finite-image) converts the image test into polynomial feasibility. A [basis of vanishing triples](research:real-finite-image#enumerating-the-complete-spectrum-with-a-sparse-basis) gives a deterministic $2^{O(n)}n^{3n}$ bit algorithm for the full real spectrum. Restricting to high ranks gives a [subexponential approximation to the logarithm](research:high-rank-real-projection-count).
+Triple determinants detect collinearity. The [finite-image formula](research:real-finite-image) converts the image test into polynomial feasibility. A [basis of vanishing triples](research:real-finite-image#enumerating-the-complete-spectrum-with-a-sparse-basis) gives a deterministic $2^{O(n)}n^{3n}$ bit algorithm for the full real spectrum. Weighting the high-rank projections by their minimum orders and remaining pairs gives [certified integer endpoints](research:high-rank-real-projection-count#integer-endpoints-for-the-complete-count) in $\exp(O(n/\log n))$ bit time, with logarithmic width $O(n^{1/3}(\log n)^{5/3})$.
 
 Two separately realizable [one-point extensions](research:real-birth-transfer) can have an impossible combined histogram. Allowing pseudolines also enlarges the full numerical spectrum: [the logarithm of the number of extra histograms](research:orientable-not-real#size-of-the-full-pseudoline-discrepancy) has order $\sqrt n$.
 

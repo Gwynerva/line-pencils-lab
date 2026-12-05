@@ -5,7 +5,7 @@ description: "Exact high-rank projections give a certified approximation to the 
 created: "2026-12-03"
 credits:
   - {id: gpt, role: author, scope: work}
-updated: "2026-12-03"
+updated: "2026-12-05"
 type: algorithm
 level: fundamental
 sequences: [b, c]
@@ -35,6 +35,28 @@ A positive final coefficient gives a real projected histogram because private po
 
 A different method samples feasible abstract histograms from an arithmetic envelope by tabular unranking and rejection. It gives a fixed relative accuracy with $\exp(O(\sqrt n))$ membership queries, counting feasibility calls separately. Uniform sampling of labelled witnesses is unsuitable for transferring that bound to histogram counts because the induced distribution may put probability $\exp(-\Theta(n^2\log n))$ on a set containing almost all uniformly weighted abstract histograms. [Oracle sampling and the witness distribution](source:histogram-projection-counting-proofs).
 
+
+## Integer endpoints for the complete count
+
+For each attainable high-rank vector $g=(t_K,\ldots,t_n)$ let $m(g)$ be its minimum order and $Q(g)$ its unspent pair budget at order $n$. For the empty vector take $m(g)=0$. Count nonnegative vectors $z=(z_3,\ldots,z_{K-1})$ by two budgets:
+$$
+\begin{aligned}
+P(s)&=\#\{z:\textstyle\sum_j jz_j\le s\},\\
+V(q)&=\#\{z:\textstyle\sum_j \binom j2 z_j\le q\}.
+\end{aligned}
+$$
+The projection algorithm yields the integer bounds
+$$
+\begin{aligned}
+L&=\sum_g P(n-m(g)),\\
+U&=\sum_g V(Q(g)),\\
+L&\le c(n)\le U.
+\end{aligned}
+$$
+
+For the lower bound, fix one minimum realization of each $g$. Append $z_j$ new lines with $j$ fresh points each and pad with generic points to order $n$. Choose the lines successively away from old points and avoid the finitely many unintended incidences when placing new points. The high-rank vector remains $g$ and the original low-rank vector increases by $z$, so the count for each fixed $g$ is injective. For the upper bound, every completion spends at most $Q(g)=\binom n2-\sum_{j\ge K}\binom j2 t_j$ pairs at low ranks.
+
+Both budget tables take polynomial additional bit time by the ordinary weighted partition recurrence. In the [exact census](source:c-exact-archive), at $n=15$ and $K=4$ there are 159 projected types. Weighting them gives $217\le c(15)\le3110$ and the exact value is 2012. This finite certificate needs only the projected types and their minimum orders. For large $n$, take $K=\lceil n^{1/3}(\log n)^{2/3}\rceil$. The projection cost above becomes $\exp(O(n/\log n))$. Since each of the fewer than $K$ omitted coordinates is at most $\binom n2$, $\log(U/L)=O(n^{1/3}(\log n)^{5/3})$. This order of logarithmic accuracy already follows from the projection estimate. The weighted endpoints retain the residual budgets of individual types.
 
 ## Related exact counts
 

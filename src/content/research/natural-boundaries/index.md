@@ -3,7 +3,7 @@ id: "natural-boundaries"
 title: "Natural boundaries exclude polynomial recurrences for b(n) and c(n)"
 description: "Integer coefficients and intermediate growth rule out fixed-order recurrences with polynomial coefficients for both full sequences."
 created: "2026-12-02"
-updated: "2026-12-04"
+updated: "2026-12-05"
 type: "obstruction"
 level: "fundamental"
 sequences: ["b", "c"]
@@ -114,3 +114,15 @@ The [interior zero and Euler exponent theorem](research:positive-log-obstruction
 A finite signed rational-dilation system containing $B$ is also impossible if every equation has exactly two fixed leading monomials, the remaining terms are uniformly smaller by a fixed positive power of $t$, and the square exponent-difference matrix has nonzero determinant in the commuting dilation-operator ring. Taking logarithms of the two opposite leading terms and applying the adjugate would give a nonzero finite dilation operator on $\log B$ of size only $O(\log(1/t))$, contradicting the same Laplace logarithmic branch.
 
 This criterion permits division after clearing denominators and imposes no growth assumption on the auxiliary functions. Multiterm leading faces, singular balance operators and infinitely switching leading terms remain possible. The precise hypotheses are in the stable-leading-face proof attached to [Differential and dilation obstructions for abstract histogram growth](source:b-differential-dilation).
+
+## Rounding a P-recursive model for the abstract count
+
+Fix integers $a\ge1$ and $d\ge0$. No real P-recursive sequence $y_j$ stays between two positive constant multiples of $b(aj+d)$ for all sufficiently large $j$. In particular, rounding such a model cannot recover the full abstract count on a progression. The recurrence may have arbitrary complex polynomial coefficients.
+
+**Proof.** Finite changes preserve P-recursiveness, so make every coefficient positive. The [abstract growth bounds](source:b-growth) imply $\log y_j=\Theta(\sqrt j\log j)$ as $j\to\infty$. Put $Y(z)=\sum_j y_j z^j$, $r=e^{-t}$, $L=\log(1/t)$ and $W=t^{-2}L^2$. The series converges for $|z|<1$. For each fixed derivative order $k$,
+$$
+Y^{(k)}(r)/Y(r)=\Theta(W^k).
+$$
+Indeed, the term at $j=\lfloor\delta W\rfloor$ gives $Y(r)\ge\exp(\eta tW)$ for sufficiently small fixed $\delta,\eta>0$: its growth contribution is proportional to $\sqrt\delta\,tW$, and its exponential penalty is at most $\delta tW$. For $j<cW$, a sufficiently small fixed $c>0$ gives $\log y_j\le\eta tW/2$. For $j>CW$ with $C$ sufficiently large, $\log y_j\le tj/2$ by monotonicity of $\log j/\sqrt j$ for large $j$. Summation of both tails, even with the factor $j^k$, is negligible compared with $Y(r)$. Inside the window the falling factorial of order $k$ is comparable to $W^k$.
+
+By the [D-finite equivalence](source:stanley-dfinite), a P-recursive model satisfies $\sum_k p_k(z)Y^{(k)}(z)=0$ for polynomial coefficients, some nonzero. If $v_k$ is the order of a nonzero $p_k$ at one, the magnitude of its term divided by $Y(r)$ is comparable to $t^{v_k-2k}L^{2k}$. Minimize $v_k-2k$, then maximize $k$ among ties. This single term dominates the sum of the magnitudes of all others, a contradiction.

@@ -3,7 +3,7 @@ id: "b"
 title: "b(n): abstract intersection histograms"
 description: "Counts multiplicity histograms of abstract pair-linear incidence systems; includes exact values, a complete recurrence and asymptotic bounds."
 created: "2026-12-02"
-updated: "2026-12-04"
+updated: "2026-12-05"
 values: [{"n": 1, "exact": "1"}, {"n": 2, "exact": "1"}, {"n": 3, "exact": "2"}, {"n": 4, "exact": "3"}, {"n": 5, "exact": "5"}, {"n": 6, "exact": "9"}, {"n": 7, "exact": "17"}, {"n": 8, "exact": "29"}, {"n": 9, "exact": "56"}, {"n": 10, "exact": "106"}, {"n": 11, "exact": "202"}, {"n": 12, "exact": "384"}, {"n": 13, "exact": "729"}, {"n": 14, "exact": "1357"}, {"n": 15, "exact": "2558"}, {"n": 16, "exact": "4758"}, {"n": 17, "exact": "8733"}, {"n": 18, "exact": "16112"}, {"n": 19, "lower": "29367", "upper": "29406"}]
 
 ---
@@ -38,6 +38,8 @@ $$
 The stronger lower estimate uses a binary subsequence. [Growth bounds](source:b-growth), [Kim’s independent leading asymptotic](source:kim-histogram-growth), [binary construction](research:abstract-energy-layer-counting#proof).
 
 At fixed pair energy $E=\sum_{k\ge3}\binom{k}{2}t_k$, let $B(n,E)$ count the feasible profiles. When $E/n^{3/2}\to\theta>0$, $\log B(n,E)/\sqrt n$ has a computable limit. The unrestricted Euler coefficient approximates the count with exponentially small relative error in $\sqrt n$ below a threshold $2.47876<\theta_{\rm typ}<2.495$. Above it, the feasible fraction is exponentially small. [Fixed-energy limit](research:abstract-energy-layer-counting#fixed-energy-and-the-typical-euler-threshold).
+
+The growth scale also excludes [rounding a P-recursive model](research:natural-boundaries#rounding-a-p-recursive-model-for-the-abstract-count), even on a fixed arithmetic progression.
 
 ## Open questions
 
